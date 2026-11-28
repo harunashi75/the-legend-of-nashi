@@ -59,6 +59,7 @@ import { CANAAN_UNDER_ART } from './client/art/under-art.js';
 import { CANAAN_VFX_BOSS } from './client/art/vfx-boss.js';
 import { CANAAN_VFX } from './client/art/vfx-art.js';
 import { CANAAN_ELVEN_ART } from './client/art/elven-art.js';
+import { CANAAN_HOUSE_FACADES } from './client/art/house-facades.js';
 import { CANAAN_NATURE_ART } from './client/art/nature-art.js';
 import { CANAAN_LAIR_DECOR } from './client/art/lair-art.js';
 import * as preferences from './client/preferences.js';
@@ -120,6 +121,7 @@ Object.assign(
   { CANAAN_VFX_BOSS },
   { CANAAN_VFX },
   { CANAAN_ELVEN_ART },
+  { CANAAN_HOUSE_FACADES },
   { CANAAN_NATURE_ART },
   { CANAAN_LAIR_DECOR },
   preferences,

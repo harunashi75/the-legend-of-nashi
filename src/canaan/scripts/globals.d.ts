@@ -47,6 +47,7 @@ declare global {
   var CANAAN_DUNGEON_TILES: typeof import('../client/art/dungeon-tiles.js').CANAAN_DUNGEON_TILES;
   var CANAAN_DWARF_ART: typeof import('../client/art/dwarf-art.js').CANAAN_DWARF_ART;
   var CANAAN_ELVEN_ART: typeof import('../client/art/elven-art.js').CANAAN_ELVEN_ART;
+  var CANAAN_HOUSE_FACADES: typeof import('../client/art/house-facades.js').CANAAN_HOUSE_FACADES;
   var CANAAN_HOUSE_FURNITURE: typeof import('../client/art/house-furniture.js').CANAAN_HOUSE_FURNITURE;
   var CANAAN_I18N: typeof import('../client/i18n/i18n.js').CANAAN_I18N;
   var CANAAN_ICON_ART: typeof import('../client/icons/icon-art.js').CANAAN_ICON_ART;
@@ -476,7 +477,6 @@ declare global {
   var CANAAN_GUILD: any;
   var CANAAN_HERO_SPRITES: any;
   var CANAAN_HOUSE: any;
-  var CANAAN_HOUSE_FACADES: any;
   var CANAAN_HOUSE_RENDER: any;
   var CANAAN_ITEM_MENU: any;
   var CANAAN_KEYS: any;

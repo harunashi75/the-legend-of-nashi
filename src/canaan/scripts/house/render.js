@@ -1,5 +1,5 @@
 // Dessin des bâtiments où l'on entre : intérieurs, abords et finitions des façades ; le dessin des meubles est dans
-// client/art/house-furniture.js, les façades et leurs architectures dans scripts/house/facades.js. Aucune règle ici : la place des meubles est dans shared/rules/house.js, les bâtiments et les portes dans
+// client/art/house-furniture.js, les façades et leurs architectures dans client/art/house-facades.js. Aucune règle ici : la place des meubles est dans shared/rules/house.js, les bâtiments et les portes dans
 // scripts/house/house.js.
 // house.js appelle CANAAN_HOUSE_RENDER.create(scène) une fois : la scène lui donne ses pièces, ses portes et ses
 // meubles (lus à chaque image, jamais modifiés ici).
@@ -37,7 +37,7 @@
         MAT.m.fillRect(rx, ry, rw, rh);
       }
     };
-    // État relu par les modules (client/art/house-furniture.js, scripts/house/facades.js) : variables réassignées ou posées plus tard.
+    // État relu par les modules (client/art/house-furniture.js, client/art/house-facades.js) : variables réassignées ou posées plus tard.
     const LIVE = {
       get FX() {
         return FX;
@@ -676,7 +676,7 @@
     // Noms des lieux : même facture que les invitations [E] (sprite-kit.js).
     const label = (c, text, x, y, col) => drawCanaanName(c, text, x, y, col);
 
-    // Façades et architectures (scripts/house/facades.js).
+    // Façades et architectures (client/art/house-facades.js).
     const {
       OUT,
       LOOKS,
@@ -698,7 +698,14 @@
       paintForm
     } = CANAAN_HOUSE_FACADES.create({
       state: LIVE,
-      R
+      R,
+      TS,
+      clock: () => time,
+      view: () => ({ camX, camY, W, H }),
+      glow: (x, y, r, col) => canaanLight(x, y, r, col),
+      // world-look.js est chargé après : vent et obscurité lus à chaque usage.
+      windAt: (x, y) => (typeof windAt === 'function' ? windAt(x, y) : 0.5),
+      darkness: () => (typeof worldAmbience === 'function' ? worldAmbience().dark || 0 : 0)
     });
     // Effets animés d'un bâtiment (lueurs, fumée, clapotis) : notés pendant la peinture de son image gardée (FX),
     // puis rejoués à chaque image par-dessus.

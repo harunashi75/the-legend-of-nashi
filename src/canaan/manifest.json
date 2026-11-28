@@ -304,11 +304,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-house-facades",
-      "file": "scripts/house/facades.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-house-render",
       "file": "scripts/house/render.js"
     },
