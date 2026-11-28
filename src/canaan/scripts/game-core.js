@@ -582,6 +582,20 @@ const canaanDisplay = {
   // Conseils de Lumi (guide.js) : astuces au bon moment pour découvrir le jeu.
   tips: true
 };
+// Touches réglables (client/ui/keybinds.js), avec les actions des extensions, puis les Paramètres
+// (client/ui/settings.js), qui appliquent à canaanDisplay les réglages gardés.
+CANAAN_KEYS.start({
+  toast,
+  extensionKeys: () => canaanExtensionIds().flatMap(id => canaanExtension(id).keys || [])
+});
+CANAAN_SETTINGS.start({
+  toast,
+  display: canaanDisplay,
+  started: () => started,
+  save: () => saveGame(),
+  desktopApp: window.canaanDesktop || null,
+  closeWindow: () => window.close()
+});
 let shake = 0,
   time = 0,
   started = false,

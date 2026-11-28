@@ -262,7 +262,7 @@ Le **Camp de l’Aurore** (`CANAAN_CAMP`, `game-core.js`) est la seule zone sûr
 
 ## Paramètres
 
-Bouton « ⚙️ Paramètres » sur l’écran d’accueil, dans le menu pause et en haut de l’écran (`scripts/settings.js`). Échap ferme la fenêtre.
+Bouton « ⚙️ Paramètres » sur l’écran d’accueil, dans le menu pause et en haut de l’écran (`client/ui/settings.js`, touches réglables dans `client/ui/keybinds.js`). Échap ferme la fenêtre.
 
 - **Son** : couper ou activer, volume de la musique, volume des effets.
 - **Affichage** : plein écran (aussi F11), résolution de la fenêtre (tailles courantes qui tiennent sur l’écran), échelle de l’affichage (75 à 150 %), synchronisation verticale (s’applique au redémarrage, bouton « Redémarrer le jeu »), limite d’images par seconde (selon l’écran, 30, 60, 90, 120, 144, 165, 240) et compteur d’images par seconde.

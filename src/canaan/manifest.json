@@ -129,16 +129,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-keybinds",
-      "file": "scripts/keybinds.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-settings",
-      "file": "scripts/settings.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-item-rules",
       "file": "scripts/item-rules.js"
     },

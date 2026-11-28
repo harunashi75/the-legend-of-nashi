@@ -56,6 +56,7 @@ declare global {
   var CANAAN_I18N: typeof import('../client/i18n/i18n.js').CANAAN_I18N;
   var CANAAN_ICON_ART: typeof import('../client/icons/icon-art.js').CANAAN_ICON_ART;
   var CANAAN_ICONS: typeof import('../client/icons/icons.js').CANAAN_ICONS;
+  var CANAAN_KEYS: typeof import('../client/ui/keybinds.js').CANAAN_KEYS;
   var CANAAN_LAIR_DECOR: typeof import('../client/art/lair-art.js').CANAAN_LAIR_DECOR;
   var CANAAN_LAYOUT: typeof import('../client/ui/layout.js').CANAAN_LAYOUT;
   var CANAAN_MERCHANT_ART: typeof import('../client/art/merchants.js').CANAAN_MERCHANT_ART;
@@ -64,6 +65,7 @@ declare global {
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
   var CANAAN_PORTAL_ART: typeof import('../client/art/portal-art.js').CANAAN_PORTAL_ART;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
+  var CANAAN_SETTINGS: typeof import('../client/ui/settings.js').CANAAN_SETTINGS;
   var CANAAN_SHALLOWS: typeof import('../client/world/shallows.js').CANAAN_SHALLOWS;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
@@ -98,6 +100,7 @@ declare global {
   var cleanHeroName: typeof import('../shared/save/schema.js').cleanHeroName;
   var cleanPseudo: typeof import('../shared/net/messages.js').cleanPseudo;
   var clearXp: typeof import('../shared/rules/stats.js').clearXp;
+  var closeSettings: typeof import('../client/ui/settings.js').closeSettings;
   var COMPANION_TALENTS: typeof import('../shared/data/classes.js').COMPANION_TALENTS;
   var composeMusic: typeof import('../client/audio/music.js').composeMusic;
   var CONTRACT_RANKS: typeof import('../shared/data/guild.js').CONTRACT_RANKS;
@@ -191,6 +194,8 @@ declare global {
   var itemStats: typeof import('../shared/rules/stats.js').itemStats;
   var JEWEL_ICON: typeof import('../shared/data/equipment.js').JEWEL_ICON;
   var JEWEL_SLOTS: typeof import('../shared/data/equipment.js').JEWEL_SLOTS;
+  var keybindCapture: typeof import('../client/ui/keybinds.js').keybindCapture;
+  var keybindReset: typeof import('../client/ui/keybinds.js').keybindReset;
   var LAIR_DEFAULT_THEME: typeof import('../shared/data/lairs.js').LAIR_DEFAULT_THEME;
   var LAIR_RULES: typeof import('../shared/data/lairs.js').LAIR_RULES;
   var LAIR_THEMES: typeof import('../shared/data/lairs.js').LAIR_THEMES;
@@ -249,6 +254,7 @@ declare global {
   var nextWeaponUpgrade: typeof import('../shared/rules/items.js').nextWeaponUpgrade;
   var normalizeRelayUrl: typeof import('../shared/net/messages.js').normalizeRelayUrl;
   var normalizeRoomCode: typeof import('../shared/net/messages.js').normalizeRoomCode;
+  var openSettings: typeof import('../client/ui/settings.js').openSettings;
   var PAD_BUTTONS: typeof import('../client/input/gamepad.js').PAD_BUTTONS;
   var PAD_DEADZONE: typeof import('../client/input/gamepad.js').PAD_DEADZONE;
   var PAD_TRIGGER: typeof import('../client/input/gamepad.js').PAD_TRIGGER;
@@ -321,6 +327,7 @@ declare global {
   var questReady: typeof import('../shared/rules/quests.js').questReady;
   var QUESTS: typeof import('../shared/data/quests.js').QUESTS;
   var questXp: typeof import('../shared/rules/quests.js').questXp;
+  var quitGame: typeof import('../client/ui/settings.js').quitGame;
   var randomLook: typeof import('../shared/data/looks.js').randomLook;
   var RARITY_WEIGHTS: typeof import('../shared/data/equipment.js').RARITY_WEIGHTS;
   var rarityInfo: typeof import('../shared/rules/items.js').rarityInfo;
@@ -365,6 +372,11 @@ declare global {
   var secondaryRange: typeof import('../shared/rules/stats.js').secondaryRange;
   var seededRandom: typeof import('../shared/rules/puzzles.js').seededRandom;
   var sellValue: typeof import('../shared/rules/economy.js').sellValue;
+  var settingsRestart: typeof import('../client/ui/settings.js').settingsRestart;
+  var settingsStep: typeof import('../client/ui/settings.js').settingsStep;
+  var settingsTab: typeof import('../client/ui/settings.js').settingsTab;
+  var settingsTabStep: typeof import('../client/ui/settings.js').settingsTabStep;
+  var settingsToggle: typeof import('../client/ui/settings.js').settingsToggle;
   var SHELL_LORE: typeof import('../shared/data/quests.js').SHELL_LORE;
   var SHELL_REWARDS: typeof import('../shared/data/quests.js').SHELL_REWARDS;
   var shellRewardsDue: typeof import('../shared/rules/quests.js').shellRewardsDue;
@@ -484,7 +496,6 @@ declare global {
   var CANAAN_HOUSE: any;
   var CANAAN_HOUSE_RENDER: any;
   var CANAAN_ITEM_MENU: any;
-  var CANAAN_KEYS: any;
   var CANAAN_LAIRS: any;
   var CANAAN_LEATHER: any;
   var CANAAN_LIFE: any;
@@ -505,7 +516,6 @@ declare global {
   var CANAAN_SAVE_SCHEMA: any;
   var CANAAN_SAVE_STORE: any;
   var CANAAN_SEA: any;
-  var CANAAN_SETTINGS: any;
   var CANAAN_SHOP: any;
   var CANAAN_SKILLS: any;
   var CANAAN_SLOT_MENU: any;
@@ -590,7 +600,6 @@ declare global {
   var classPage: any;
   var classPageTo: any;
   var clearTouchControls: any;
-  var closeSettings: any;
   var currentZoneName: any;
   var dispatchCanaanAction: any;
   var drawArtefact: any;
@@ -640,15 +649,12 @@ declare global {
   var guildTurnIn: any;
   var hit: any;
   var itemStatsOf: any;
-  var keybindCapture: any;
-  var keybindReset: any;
   var makeDungeon: any;
   var monsterDamage: any;
   var newRegionWorld: any;
   var onInstanceBossDown: any;
   var openArenaPortal: any;
   var openDungeonGates: any;
-  var openSettings: any;
   var pickClass: any;
   var prestigeRoll: any;
   var prewarmInstance: any;
@@ -660,7 +666,6 @@ declare global {
   var questTrack: any;
   var questTrade: any;
   var questTurnIn: any;
-  var quitGame: any;
   var regionAt: any;
   var regionBanner: any;
   var renderCharacter: any;
@@ -669,11 +674,6 @@ declare global {
   var resetCanaanLights: any;
   var scaleBossHp: any;
   var sellInventoryCell: any;
-  var settingsRestart: any;
-  var settingsStep: any;
-  var settingsTab: any;
-  var settingsTabStep: any;
-  var settingsToggle: any;
   var showArtefactTooltip: any;
   var showEquippedTooltip: any;
   var showGearTooltip: any;
