@@ -33,7 +33,7 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-world-look` | `drawWorldTile`, `worldAmbience` |
 | `canaan-item-rules` | `rarityRoll` |
 | `canaan-gear-engine` | `giveGear` |
-| `canaan-inventory-capacity` | `updateCapacity` |
+| `canaan-interface-foundation` (capacité du sac) | `updateCapacity` |
 | `canaan-ui` | `renderInventory`, `renderCharacter`, `charSlot`, `showGearTooltip`, `showEquippedTooltip` |
 | `canaan-class-talents` | `renderTalents` |
 | `canaan-quest-field` | `canaanQuestField` |

@@ -29,7 +29,6 @@
     "scripts/equipment.js",
     "scripts/world-map.js",
     "scripts/map-panel.js",
-    "scripts/inventory-capacity.js",
     "scripts/class-talents.js",
     "scripts/summons.js",
     "scripts/class-weapons.js",
