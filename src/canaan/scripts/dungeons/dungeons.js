@@ -116,6 +116,16 @@
   });
   // Dessin (scripts/dungeons/render.js) : la scène donne les cases, les plans, l'état de l'exploration et les sorties.
   const ART = CANAAN_DUNGEON_RENDER.create({
+    ...canaanSceneLinks,
+    instances: () => instances,
+    difficulty: () => instanceDifficulty(),
+    entrance: () => instanceEntrance,
+    arena: () => CANAAN_ARENA,
+    arenaName: CANAAN_ARENA_NAME,
+    biomeColors: BIOME_COLORS,
+    tileAt: (x, y) => tileAt(x, y),
+    field: (...args) => field(...args),
+    glyphFont: (...args) => canaanGlyphFont(...args),
     WALL,
     GATE,
     FLOOR,

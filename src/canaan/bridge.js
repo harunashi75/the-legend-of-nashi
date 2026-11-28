@@ -82,6 +82,7 @@ import { CANAAN_CAMP_GROUND } from './client/art/camp-ground.js';
 import { CANAAN_CAMP_RENDER } from './client/art/camp-render.js';
 import { CANAAN_HOUSE_RENDER } from './client/art/house-render.js';
 import { CANAAN_UNDER_RENDER } from './client/art/under-render.js';
+import { CANAAN_DUNGEON_RENDER } from './client/art/dungeon-render.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -176,6 +177,7 @@ Object.assign(
   { CANAAN_CAMP_RENDER },
   { CANAAN_HOUSE_RENDER },
   { CANAAN_UNDER_RENDER },
+  { CANAAN_DUNGEON_RENDER },
   preferences,
   music,
   gamepad,

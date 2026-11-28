@@ -10,7 +10,6 @@
     "scripts/world-entities.js",
     "scripts/world-generation.js",
     "scripts/sprite-kit.js",
-    "scripts/dungeons/render.js",
     "scripts/dungeons/dungeons.js",
     "scripts/interface-foundation.js",
     "scripts/pixel-art.js",

@@ -52,6 +52,7 @@ declare global {
   var CANAAN_CREATURE_ART: typeof import('../client/art/creature-art.js').CANAAN_CREATURE_ART;
   var CANAAN_DUNGEON_BUILD: typeof import('../client/world/dungeon-build.js').CANAAN_DUNGEON_BUILD;
   var CANAAN_DUNGEON_DECOR: typeof import('../client/art/dungeon-decor.js').CANAAN_DUNGEON_DECOR;
+  var CANAAN_DUNGEON_RENDER: typeof import('../client/art/dungeon-render.js').CANAAN_DUNGEON_RENDER;
   var CANAAN_DUNGEON_TILES: typeof import('../client/art/dungeon-tiles.js').CANAAN_DUNGEON_TILES;
   var CANAAN_DWARF_ART: typeof import('../client/art/dwarf-art.js').CANAAN_DWARF_ART;
   var CANAAN_ELVEN_ART: typeof import('../client/art/elven-art.js').CANAAN_ELVEN_ART;
@@ -487,7 +488,6 @@ declare global {
   var CANAAN_DUNGEON_BOSS_LOOKS: any;
   var CANAAN_DUNGEON_EXPLORE: any;
   var CANAAN_DUNGEON_MOBS: any;
-  var CANAAN_DUNGEON_RENDER: any;
   var CANAAN_DUNGEON_SECRET_LOOKS: any;
   var CANAAN_ENEMY_RAW_DAMAGE: any;
   var CANAAN_EQUIPMENT: any;
