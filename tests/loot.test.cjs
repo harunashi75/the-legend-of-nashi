@@ -86,7 +86,7 @@ test('Raid 4 : Jugement de Célestia, choix Normal ou Héroïque, puissance et b
  // Chaque instance a son sol de donjon : aucune case indéfinie.
  assert.ok(run('instances.every((d,i)=>makeDungeon(i).every(row=>row.every(Number.isInteger)))'));
  // Fenêtre du portail : deux difficultés, Normal au niveau 58, Héroïque au niveau 60.
- const portal=lv=>{run('game.hero.level='+lv+';openPortal({instance:9})');return g.document.getElementById('window').innerHTML};
+ const portal=lv=>{run('game.hero.level='+lv+';CANAAN_PORTALS.open({instance:9})');return g.document.getElementById('window').innerHTML};
  let html=portal(58);
  assert.match(html,/data-difficulty="normal" >/);assert.match(html,/data-difficulty="heroic" disabled>/);
  assert.match(html,/Épique — niveau 58 à 60/);assert.match(html,/11 % Mythique/);assert.match(html,/21 % Légendaire/);assert.match(html,/\+65 % PV et \+40 % dégâts calculés/);

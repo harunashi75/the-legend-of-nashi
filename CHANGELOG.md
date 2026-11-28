@@ -31,6 +31,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - `economy.js` (36 lignes : butin des coffres de boss, tirage de prestige) rejoint `progression-economy.js`, son seul appelant direct pour le butin.
 - **Côtes et détails des biomes** : `world-coasts.js` devient `client/art/world-coasts.js` (`CANAAN_COASTS`), branché par `world-generation.js` ; son hasard par case est celui du kit (`sinNoise`, même formule). Comparé au pixel près sur cinq zones de l’île : identique.
 - **Camp de l’Aurore** : `world-settlements.js` devient `client/art/world-settlements.js` (`CANAAN_SETTLEMENTS` : dessin et emprise des objets), branché par `world-entities.js`. Dessin et collisions comparés à l’ancien build : identiques.
+- **Panneau des portails** : `portals.js` devient `client/ui/portals.js` (`CANAAN_PORTALS`), branché par `game-core.js`. Les panneaux des quatorze instances à trois niveaux, et les messages en instance, sont identiques. Les liens de tous les modules démarrés aujourd’hui relisent désormais `toast` et `hideGearTooltip` à chaque appel.
 
 ### Outillage (suite)
 - **Lint à zéro** : les 26 avertissements (variables, import et dessin d’icône jamais utilisés, dans le jeu et les tests) sont corrigés, et `npm run lint` (CI comprise) comme `npm run check` échouent désormais au premier avertissement (`--max-warnings 0`).

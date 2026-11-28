@@ -150,7 +150,7 @@ test('Interface générée : actions autorisées, catalogue officiel, musique et
  assert.equal(errors.length,0,errors.join('\n'));
  const report=g.CANAAN_DEV.selfTest();assert.equal(report.passed,report.total);
  const panels=[];g.capture=h=>panels.push(h);
- run('showPanel=capture;modernPanel=capture;started=true;paused=false;inventory=[...inventory,{id:"reserve-test",slot:"weapon",rarity:"Rare",ilvl:15,weaponType:"bow"}];renderInventory();renderCharacter();renderTalents();game.hero.classe={id:"paladin",talents:[1]};game.hero.level=20;renderTalents();openPortal({instance:0});openShop({name:"Test",village:"Solaria"})');
+ run('showPanel=capture;modernPanel=capture;started=true;paused=false;inventory=[...inventory,{id:"reserve-test",slot:"weapon",rarity:"Rare",ilvl:15,weaponType:"bow"}];renderInventory();renderCharacter();renderTalents();game.hero.classe={id:"paladin",talents:[1]};game.hero.level=20;renderTalents();CANAAN_PORTALS.open({instance:0});openShop({name:"Test",village:"Solaria"})');
 
  // Exécuter chaque action réelle avec ses attributs, sur des doublures des fonctions du jeu.
  const actionCalls=[];g.actionCalls=actionCalls;

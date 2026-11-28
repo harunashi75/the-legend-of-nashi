@@ -74,6 +74,7 @@ import { CANAAN_KEYS, keybindCapture, keybindReset } from './client/ui/keybinds.
 import { openSettings, closeSettings, settingsToggle, settingsStep, settingsRestart, settingsTab, settingsTabStep, quitGame, CANAAN_SETTINGS } from './client/ui/settings.js';
 import { CANAAN_COASTS } from './client/art/world-coasts.js';
 import { CANAAN_SETTLEMENTS } from './client/art/world-settlements.js';
+import { CANAAN_PORTALS } from './client/ui/portals.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -159,6 +160,7 @@ Object.assign(
   { CANAAN_SETTINGS },
   { CANAAN_COASTS },
   { CANAAN_SETTLEMENTS },
+  { CANAAN_PORTALS },
   preferences,
   music,
   gamepad,

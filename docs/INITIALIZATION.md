@@ -27,7 +27,6 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-combat` | `hit`, `monsterDamage`, `canaanHurtPlayer`, `canaanDodge` |
 | `canaan-artefacts` | `CANAAN_ARTEFACTS`, `CANAAN_ARTEFACTS_STATE`, `equipArtefact`, `unequipArtefact`, `toggleArtefact`, `showArtefactTooltip`, `drawArtefact` |
 | `canaan-arena` | `CANAAN_ARENA`, `CANAAN_ARENA_STATE`, `enterArena`, `openArenaPortal` |
-| `canaan-portals` | `openPortal` |
 | `canaan-map-panel` | `toggleMap` |
 | `canaan-sprite-kit` | `canaanOutline`, `canaanPolish`, `canaanActorSprite`, `drawCanaanActor`, `canaanLight`, `resetCanaanLights`, `drawCanaanLighting`, `drawCanaanBossFrame` |
 | `canaan-dungeons` | `makeDungeon`, `spawnInstanceBoss`, `onInstanceBossDown`, `dungeonChestSpot`, `drawDungeonTile`, `drawDungeonGround`, `drawDungeonDecor`, `dungeonAmbience`, `dungeonMinimapColor`, `arenaLayout` |

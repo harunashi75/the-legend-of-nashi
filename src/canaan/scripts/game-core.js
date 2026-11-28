@@ -391,7 +391,18 @@ function toast(m) {
   game.view.notify(m);
 }
 // Outils de disposition de l'interface (client/ui/layout.js), avec leur message de réinitialisation.
-CANAAN_LAYOUT.start({ toast });
+CANAAN_LAYOUT.start({ toast: text => toast(text) });
+// Panneau des portails des donjons et raids (client/ui/portals.js).
+CANAAN_PORTALS.connect({
+  instances: () => instances,
+  currentInstance: () => game.world.instance?.index ?? null,
+  leaveInstance: () => leaveInstance(),
+  prewarm: index => window.prewarmInstance?.(index),
+  heroLevel: () => heroLevel(),
+  showPanel: html => showPanel(html),
+  toast: text => toast(text),
+  escape: text => safeGearText(text)
+});
 // Marchands en pixel art (client/art/merchants.js) : horloge, camp et villages.
 CANAAN_MERCHANT_ART.connect({
   clock: () => time,
@@ -557,7 +568,7 @@ function interact() {
   else if (!game.world.instance) CANAAN_DIG.interact();
 }
 function openDialog(npc) {
-  if (npc.type === 'portal') return openPortal(npc);
+  if (npc.type === 'portal') return CANAAN_PORTALS.open(npc);
   if (npc.type === 'arena') return openArenaPortal();
   // Marchand et banquier saluent le héros (un babillage, voir audio.js).
   if (npc.type === 'shop' || npc.type === 'bank')
@@ -585,11 +596,11 @@ const canaanDisplay = {
 // Touches réglables (client/ui/keybinds.js), avec les actions des extensions, puis les Paramètres
 // (client/ui/settings.js), qui appliquent à canaanDisplay les réglages gardés.
 CANAAN_KEYS.start({
-  toast,
+  toast: text => toast(text),
   extensionKeys: () => canaanExtensionIds().flatMap(id => canaanExtension(id).keys || [])
 });
 CANAAN_SETTINGS.start({
-  toast,
+  toast: text => toast(text),
   display: canaanDisplay,
   started: () => started,
   save: () => saveGame(),

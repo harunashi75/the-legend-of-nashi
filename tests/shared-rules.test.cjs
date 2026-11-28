@@ -45,8 +45,7 @@ test('Version 1.9.0 : fonctions partagées définies une fois dans leur module, 
   'canaan-equipment':['equipItem','unequip'],
   'canaan-modules':['applyItemName'],'canaan-gear-engine':['giveGear'],'canaan-item-rules':['rarityRoll'],
   'canaan-progression-economy':['dropTierGear'],'canaan-combat':['hit','monsterDamage'],'canaan-weapon-actions':['useSkill'],
-  'canaan-class-talents':['renderTalents'],'canaan-world-map':['drawBigMap'],'canaan-map-panel':['toggleMap'],
-  'canaan-portals':['openPortal']
+  'canaan-class-talents':['renderTalents'],'canaan-world-map':['drawBigMap'],'canaan-map-panel':['toggleMap']
  };
  assert.doesNotMatch(source,/pendingCanaanEntryPoint|canaanPending|Appel prématuré/);
  const bindings=script('canaan-bootstrap').slice(script('canaan-bootstrap').indexOf('CANAAN_REQUIRED_BINDINGS'));
