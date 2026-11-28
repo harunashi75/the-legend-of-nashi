@@ -15,7 +15,7 @@ import { CANAAN_VFX_EFFECTS } from './vfx-effects.js';
 
 const TAU = Math.PI * 2;
 const MAX_PARTICLES = 900;
-// Branchements des scripts chargés après : dessin des projectiles (weapon-look.js) et effet de compétence
+// Branchements : dessin des projectiles (client/art/weapon-look.js, branché par game-core.js) et effet de compétence
 // (weapon-actions.js), posés par CANAAN_VFX.connect().
 const hooks = {
   drawProjectile: (c, p) => {},

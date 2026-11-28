@@ -19,7 +19,6 @@
     "scripts/progression-economy.js",
     "scripts/audio.js",
     "scripts/item-rules.js",
-    "scripts/weapon-look.js",
     "scripts/weapon-state.js",
     "scripts/monster-scaling.js",
     "scripts/weapon-actions.js",

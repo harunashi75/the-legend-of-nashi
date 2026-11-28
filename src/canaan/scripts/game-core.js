@@ -403,6 +403,19 @@ CANAAN_PORTALS.connect({
   toast: text => toast(text),
   escape: text => safeGearText(text)
 });
+// Armes tenues en main (client/art/weapon-look.js) : horloge, particules, héros, travail, visée et bruitages.
+CANAAN_WEAPON_LOOK.connect({
+  clock: () => time,
+  particles: () => particles,
+  hero: () => game.hero,
+  workOf: hero => (typeof CANAAN_GATHER === 'object' ? CANAAN_GATHER.workOf(hero) : null),
+  facing: () => (typeof facingAngleCore === 'function' ? facingAngleCore() : 0),
+  cue: name => {
+    if (typeof CANAAN_SOUND === 'object') CANAAN_SOUND.cue?.(name);
+  }
+});
+// Les flèches des effets (client/art/vfx-art.js) sont dessinées comme les projectiles des armes.
+CANAAN_VFX.connect({ drawProjectile: (c, p) => canaanDrawProjectile(c, p) });
 // Marchands en pixel art (client/art/merchants.js) : horloge, camp et villages.
 CANAAN_MERCHANT_ART.connect({
   clock: () => time,

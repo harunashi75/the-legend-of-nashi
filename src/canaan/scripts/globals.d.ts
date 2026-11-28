@@ -79,10 +79,12 @@ declare global {
   var CANAAN_VFX: typeof import('../client/art/vfx-art.js').CANAAN_VFX;
   var CANAAN_VFX_BOSS: typeof import('../client/art/vfx-boss.js').CANAAN_VFX_BOSS;
   var CANAAN_VFX_EFFECTS: typeof import('../client/art/vfx-effects.js').CANAAN_VFX_EFFECTS;
+  var CANAAN_WEAPON_LOOK: typeof import('../client/art/weapon-look.js').CANAAN_WEAPON_LOOK;
   var canaanBody: typeof import('../shared/rules/combat.js').canaanBody;
   var canaanBodyGap: typeof import('../shared/rules/combat.js').canaanBodyGap;
   var canaanBodyPoints: typeof import('../shared/rules/combat.js').canaanBodyPoints;
   var canaanConfirm: typeof import('../client/ui/overlay.js').canaanConfirm;
+  var canaanDrawProjectile: typeof import('../client/art/weapon-look.js').canaanDrawProjectile;
   var canaanMobScale: typeof import('../shared/rules/combat.js').canaanMobScale;
   var canaanSetTextScale: typeof import('../client/icons/icons.js').canaanSetTextScale;
   var canaanTextScale: typeof import('../client/icons/icons.js').canaanTextScale;
@@ -539,7 +541,6 @@ declare global {
   var CANAAN_VERSION: any;
   var CANAAN_WARDROBE: any;
   var CANAAN_WEAPON_DEFENSE: any;
-  var CANAAN_WEAPON_LOOK: any;
   var CANAAN_WORLD_AUDIT: any;
   var CANAAN_WORLD_TOOLS: any;
   var CanaanStages: any;
@@ -567,7 +568,6 @@ declare global {
   var canaanDamageMonster: any;
   var canaanDamageTaken: any;
   var canaanDodge: any;
-  var canaanDrawProjectile: any;
   var canaanFont: any;
   var canaanGlyphFont: any;
   var canaanGrantXp: any;

@@ -119,11 +119,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-weapon-look",
-      "file": "scripts/weapon-look.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-weapon-state",
       "file": "scripts/weapon-state.js"
     },
