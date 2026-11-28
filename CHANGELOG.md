@@ -19,6 +19,9 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - Les clés `__proto__` sont retirées des messages dès leur lecture ; le relais limite les connexions (32), le temps pour se présenter (10 s) et les codes de salon faux (5 par connexion).
 - Politique de sécurité du contenu : seuls les scripts du jeu s’exécutent (empreinte de chacun, calculée à l’assemblage), rien n’est chargé du dehors.
 
+### Migration en modules (suite)
+- **Données pures des gros scripts dans `shared/`** : le catalogue des 96 succès (`shared/data/achievements.js`, sorti de `achievements.js`, qui passe de 1 800 à 980 lignes et ne garde que ce que le jeu compte pour chacun) et les tables des talents (nom court de chaque talent, talents des info-bulles, ordre conseillé des compagnons, réglages de la Peste et de la Soif de sang, sortis de `class-talents.js` vers `shared/data/classes.js`). Liste, objectifs, récompenses et progression identiques à la version précédente.
+
 ### Outillage (suite)
 - **Lint à zéro** : les 26 avertissements (variables, import et dessin d’icône jamais utilisés, dans le jeu et les tests) sont corrigés, et `npm run lint` (CI comprise) comme `npm run check` échouent désormais au premier avertissement (`--max-warnings 0`).
 - **Dossier de travail allégé** : `npm run build` retire les HTML des versions précédentes à la racine, et `npm run clean` supprime les paquets d’electron-builder (`dist/`, `release/`, `out/`) et ces anciens HTML. Le dépôt git, jamais compacté, passe de 230 Mo à 7 Mo (`git gc`) ; son historique ne contient aucun binaire à purger (cinq anciens HTML de 2 Mo, du temps où il était versionné).

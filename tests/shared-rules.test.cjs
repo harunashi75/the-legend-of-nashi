@@ -123,6 +123,20 @@ test('Catalogues partagés gelés : donjons copiés pour chaque partie, monstres
  assert.equal(world.BOSS_RESPAWN_MS,720000);assert.equal(economy.BAG_PRICES.length,9);assert.equal(classes.CLASSES.length,9);assert.deepEqual(classes.TALENT_SLOT_LEVELS,[1,10,20,30,40]);
  assert.equal(stats.PRIMARY_KEYS.length,3);assert.equal(stats.SECONDARY_KEYS.length,6);assert.equal(stats.MAX_LEVEL,60);
  assert.deepEqual(stats.ZONE_LEVELS.map(z=>z.join('-')),['1-10','10-20','20-30','30-40','40-50','50-60','60-60']);assert.equal(rules.xpToNext(60),0);
+ // Talents : un nom court par talent de chaque classe, ordre conseillé des compagnons complet, info-bulles valides.
+ const range=[0,1,2,3,4,5,6,7,8,9].join();
+ for(const c of classes.CLASSES){
+  assert.equal(Object.values(classes.TALENT_KEYS[c.id]).sort((x,y)=>x-y).join(),range,c.id);
+  assert.equal([...classes.COMPANION_TALENTS[c.id]].sort((x,y)=>x-y).join(),range,c.id);
+  for(const keys of classes.SPELL_TALENTS[c.weapon]||[])for(const k of keys)assert.ok(k in classes.TALENT_KEYS[c.id],c.id+' : '+k);
+ }
+ assert.ok(Object.isFrozen(classes.SPELL_TALENTS.bow[0]));assert.ok(Object.isFrozen(classes.PLAGUE_RULES));
+ // Succès : catalogue gelé, identifiants uniques, catégories connues, objectif fixe sauf ceux que compte le jeu.
+ const ach=await import(url('data/achievements.js'));
+ assert.equal(ach.ACHIEVEMENTS.length,96);assert.equal(new Set(ach.ACHIEVEMENTS.map(a=>a.id)).size,96);
+ assert.ok(Object.isFrozen(ach.ACHIEVEMENTS[1].reward.stack));
+ const cats=new Set(ach.ACHIEVEMENT_CATEGORIES.map(c=>c.id));
+ for(const a of ach.ACHIEVEMENTS)assert.ok(cats.has(a.cat)&&(a.goal===null?['e7','d18'].includes(a.id):a.goal>0),a.id);
  // Dans le jeu, les portails sont placés sur la copie, jamais sur le catalogue.
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  assert.ok(run('instances.every(d=>d.x>0&&d.y>0)'));assert.ok(run('INSTANCE_DEFS.every(d=>d.x===0&&d.y===0)'));

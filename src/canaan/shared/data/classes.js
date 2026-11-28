@@ -658,3 +658,144 @@ export const UTILITY_SKILLS = Object.freeze([
   'greataxe:2',
   'bow:1'
 ]);
+// Numéro de chaque talent dans sa classe (son rang dans talents ci-dessus), par nom court.
+export const TALENT_KEYS = deepFreeze({
+  druide: {
+    thornlash: 0,
+    bloom: 1,
+    spores: 2,
+    wrath: 3,
+    instinct: 4,
+    bleeds: 5,
+    predator: 6,
+    symbiosis: 7,
+    bark: 8,
+    balance: 9
+  },
+  paladin: {
+    crusade: 0,
+    bastion: 1,
+    radiantSeal: 2,
+    sentence: 3,
+    holyground: 4,
+    zeal: 5,
+    orbit: 6,
+    martyr: 7,
+    radiant: 8,
+    intervention: 9
+  },
+  assassin: {
+    venom: 0,
+    fan: 1,
+    assassinate: 2,
+    hemorrhage: 3,
+    rending: 4,
+    precision: 5,
+    dance: 6,
+    phantom: 7,
+    crippling: 8,
+    shadow: 9
+  },
+  elementaliste: {
+    combustion: 0,
+    twin: 1,
+    winter: 2,
+    shatter: 3,
+    conductor: 4,
+    static: 5,
+    fusion: 6,
+    frost: 7,
+    blaze: 8,
+    primordial: 9
+  },
+  invocateur: {
+    virulence: 0,
+    necrosis: 1,
+    eternal: 2,
+    legion: 3,
+    corpse: 4,
+    siphon: 5,
+    carapace: 6,
+    pandemic: 7,
+    bloodPact: 8,
+    harvest: 9
+  },
+  barde: {
+    crescendo: 0,
+    ballad: 1,
+    counter: 2,
+    vivify: 3,
+    dissonance: 4,
+    choir: 5,
+    piercing: 6,
+    tempo: 7,
+    refrain: 8,
+    finale: 9
+  },
+  berserker: {
+    frenzy: 0,
+    scars: 1,
+    lastStand: 2,
+    ironSkin: 3,
+    bloodletting: 4,
+    hunger: 5,
+    boiling: 6,
+    butcher: 7,
+    carnage: 8,
+    undying: 9
+  },
+  chasseur: {
+    aimed: 0,
+    torrent: 1,
+    falconer: 2,
+    prey: 3,
+    disengage: 4,
+    barbed: 5,
+    multishot: 6,
+    frosttrap: 7,
+    survival: 8,
+    apex: 9
+  },
+  guerrier: {
+    honed: 0,
+    cyclone: 1,
+    unstoppable: 2,
+    coupdegrace: 3,
+    ambidextrous: 4,
+    secondwind: 5,
+    fury: 6,
+    riposte: 7,
+    rally: 8,
+    warlord: 9
+  }
+});
+// Talents affichés dans l'info-bulle des compétences qu'ils modifient directement.
+export const SPELL_TALENTS = deepFreeze({
+  wildstaff: [['thornlash'], ['bloom', 'bark'], ['spores'], ['wrath']],
+  feline: [['bleeds'], ['predator'], ['bark'], ['bleeds']],
+  aegis: [['crusade'], ['radiantSeal'], ['bastion', 'orbit'], ['sentence', 'holyground']],
+  dualdagger: [['crippling', 'phantom'], ['assassinate'], ['fan', 'crippling'], ['rending', 'phantom']],
+  staff: [['combustion'], ['winter', 'frost'], ['conductor', 'static'], ['twin']],
+  lute: [['piercing'], ['counter'], ['ballad'], ['finale']],
+  bow: [['aimed', 'disengage'], ['prey'], ['torrent'], ['falconer']],
+  dualsword: [['honed'], ['cyclone'], ['unstoppable'], ['coupdegrace']],
+  greataxe: [[], ['butcher'], ['lastStand', 'bloodletting'], ['hunger']]
+});
+// Talents d'un compagnon local : ordre conseillé pour sa classe, le premier talent libre prend chaque nouvel
+// emplacement.
+export const COMPANION_TALENTS = deepFreeze({
+  druide: [0, 3, 2, 7, 8, 1, 9, 4, 5, 6],
+  paladin: [6, 0, 3, 9, 4, 1, 7, 8, 2, 5],
+  assassin: [5, 3, 0, 4, 9, 7, 2, 8, 1, 6],
+  elementaliste: [0, 1, 3, 4, 8, 2, 5, 6, 7, 9],
+  invocateur: [1, 3, 0, 5, 9, 2, 4, 7, 6, 8],
+  barde: [5, 1, 8, 0, 9, 3, 4, 6, 2, 7],
+  berserker: [4, 5, 0, 9, 3, 7, 1, 8, 2, 6],
+  chasseur: [0, 3, 5, 1, 2, 6, 8, 4, 7, 9],
+  guerrier: [0, 4, 9, 6, 3, 1, 2, 5, 7, 8]
+});
+// Peste de l'Invocateur : charges par monstre (12 avec Virulence), durée en secondes (renouvelée à chaque charge),
+// part de l'Attaque par charge et par seconde, charges de Moisson d'âmes.
+export const PLAGUE_RULES = deepFreeze({ stacks: 8, seconds: 5, perStack: 0.08, harvest: 12 });
+// Soif de sang du Berserker : Sang bouillant tous les 20 % des PV max dépensés ; un compagnon garde 25 % de ses PV.
+export const BLOOD_RULES = deepFreeze({ boil: 0.2, companionFloor: 0.25 });

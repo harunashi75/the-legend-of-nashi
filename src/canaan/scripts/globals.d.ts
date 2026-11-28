@@ -5,6 +5,8 @@ export {};
 
 declare global {
   // Modules ES exposés par le pont (bridge.js), avec leur type ; posés sur globalThis (var : aussi lus par window.X).
+  var ACHIEVEMENT_CATEGORIES: typeof import('../shared/data/achievements.js').ACHIEVEMENT_CATEGORIES;
+  var ACHIEVEMENTS: typeof import('../shared/data/achievements.js').ACHIEVEMENTS;
   var ACTIVE_GEAR_SLOTS: typeof import('../shared/data/equipment.js').ACTIVE_GEAR_SLOTS;
   var activeContract: typeof import('../shared/rules/quests.js').activeContract;
   var addXp: typeof import('../shared/rules/stats.js').addXp;
@@ -32,6 +34,7 @@ declare global {
   var BAG_STEP: typeof import('../shared/data/economy.js').BAG_STEP;
   var bagSlots: typeof import('../shared/rules/economy.js').bagSlots;
   var BASE_MOUNTS: typeof import('../shared/data/mounts.js').BASE_MOUNTS;
+  var BLOOD_RULES: typeof import('../shared/data/classes.js').BLOOD_RULES;
   var bloodPerMana: typeof import('../shared/rules/resources.js').bloodPerMana;
   var BOSS_RESPAWN_MS: typeof import('../shared/data/world.js').BOSS_RESPAWN_MS;
   var bossDamage: typeof import('../shared/rules/stats.js').bossDamage;
@@ -87,6 +90,7 @@ declare global {
   var cleanHeroName: typeof import('../shared/save/schema.js').cleanHeroName;
   var cleanPseudo: typeof import('../shared/net/messages.js').cleanPseudo;
   var clearXp: typeof import('../shared/rules/stats.js').clearXp;
+  var COMPANION_TALENTS: typeof import('../shared/data/classes.js').COMPANION_TALENTS;
   var composeMusic: typeof import('../client/audio/music.js').composeMusic;
   var CONTRACT_RANKS: typeof import('../shared/data/guild.js').CONTRACT_RANKS;
   var contractFame: typeof import('../shared/rules/quests.js').contractFame;
@@ -249,6 +253,7 @@ declare global {
   var padStick: typeof import('../client/input/gamepad.js').padStick;
   var parseInvitation: typeof import('../shared/net/messages.js').parseInvitation;
   var parseMessage: typeof import('../shared/net/messages.js').parseMessage;
+  var PLAGUE_RULES: typeof import('../shared/data/classes.js').PLAGUE_RULES;
   var pointsPerPercent: typeof import('../shared/rules/stats.js').pointsPerPercent;
   var PRESTIGE_DROPS: typeof import('../shared/data/equipment.js').PRESTIGE_DROPS;
   var PRIMARY_KEYS: typeof import('../shared/data/stats.js').PRIMARY_KEYS;
@@ -367,12 +372,14 @@ declare global {
   var SLOT_PROFILE: typeof import('../shared/data/stats.js').SLOT_PROFILE;
   var SOURCE_REWARDS: typeof import('../shared/data/economy.js').SOURCE_REWARDS;
   var sourceDrop: typeof import('../shared/rules/economy.js').sourceDrop;
+  var SPELL_TALENTS: typeof import('../shared/data/classes.js').SPELL_TALENTS;
   var STACK_TOKEN: typeof import('../shared/net/messages.js').STACK_TOKEN;
   var starCount: typeof import('../shared/rules/quests.js').starCount;
   var statBase: typeof import('../shared/rules/stats.js').statBase;
   var STORY_INTRO: typeof import('../shared/data/quests.js').STORY_INTRO;
   var STORY_TITLE: typeof import('../shared/data/quests.js').STORY_TITLE;
   var summarizeSave: typeof import('../shared/save/schema.js').summarizeSave;
+  var TALENT_KEYS: typeof import('../shared/data/classes.js').TALENT_KEYS;
   var TALENT_SLOT_LEVELS: typeof import('../shared/data/classes.js').TALENT_SLOT_LEVELS;
   var TALENTS_PER_CLASS: typeof import('../shared/data/classes.js').TALENTS_PER_CLASS;
   var talentSlotsAt: typeof import('../shared/rules/classes.js').talentSlotsAt;

@@ -150,948 +150,129 @@
     catalog().filter(b => b.group === 'mob' || b.group === 'dungeon' || b.group === 'under');
 
   // ---------------------------------------------------------------- Catalogue des succès
-  // Récompenses : gold (or), exp (part d'un niveau d'XP), gear (qualité, au niveau du héros),
-  // stack ([genre, id, qualité, nombre] dans le sac), title (titre affichable), aura (aura dorée).
-  const CATS = [
-    { id: 'combat', icon: '⚔️', name: 'Combat & armes' },
-    { id: 'explore', icon: '🗺️', name: 'Exploration & aventure' },
-    { id: 'eco', icon: '💰', name: 'Économie & métiers' },
-    { id: 'magic', icon: '🔮', name: 'Magie, artéfacts & progression' },
-    { id: 'defi', icon: '🏆', name: 'Défis & Arène' }
-  ];
-  const A = (cat, id, icon, name, desc, goal, val, reward = {}, pts = 10) => ({
-    cat,
-    id,
-    icon,
-    name,
-    desc,
-    goal,
-    val,
-    reward,
-    pts
-  });
-  // Succès « 200 ennemis avec telle arme » (ne pas appeler W : la largeur de l'écran est lue plus bas).
-  const weaponFeat = (id, type, name, reward) =>
-    A(
-      'combat',
-      id,
-      WEAPON_TYPES[type].icon,
-      name,
-      'Vaincre 200 ennemis avec l’arme ' + WEAPON_TYPES[type].name + '.',
-      200,
-      S('w_' + type),
-      reward,
-      15
-    );
-  const LIST = [
-    // ---------------------------------------------------------------- Combat & armes
-    A(
-      'combat',
-      'c1',
-      '🩸',
-      'Premiers pas ensanglantés',
-      'Vaincre ton tout premier monstre.',
-      1,
-      h => Math.max(S('kills')(h), h.kills || 0),
-      { gold: 50 },
-      5
-    ),
-    A(
-      'combat',
-      'c2',
-      '⚔️',
-      'Le massacre des Plaines',
-      'Vaincre 100 monstres.',
-      100,
-      h => Math.max(S('kills')(h), h.kills || 0),
-      { gold: 300, stack: ['meal', 'soupe', 1, 5] }
-    ),
-    A(
-      'combat',
-      'c3',
-      '🗡️',
-      'Fléau des ténèbres',
-      'Vaincre 1 000 monstres.',
-      1000,
-      h => Math.max(S('kills')(h), h.kills || 0),
-      { title: 'Le Pourfendeur', gold: 1000 },
-      25
-    ),
-    A(
-      'combat',
-      'c4',
-      '💀',
-      'Génocide légendaire',
-      'Vaincre 10 000 monstres.',
-      10000,
-      h => Math.max(S('kills')(h), h.kills || 0),
-      { title: 'Dieu de la guerre', gold: 10000 },
-      50
-    ),
-    A('combat', 'c5', '⭐', 'Chasseur d’élites', 'Vaincre 25 monstres élites.', 25, S('elites'), {
-      gear: 'Rare'
-    }),
-    A(
-      'combat',
-      'c6',
-      '🌟',
-      'Fléau des élites',
-      'Vaincre 250 monstres élites.',
-      250,
-      S('elites'),
-      { gear: 'Épique', title: 'Briseur d’élites' },
-      25
-    ),
-    A('combat', 'c7', '🎯', 'Œil du tigre', 'Réussir 500 coups critiques.', 500, S('crits'), { gold: 800 }),
-    A(
-      'combat',
-      'c8',
-      '💥',
-      'Frappe dévastatrice',
-      'Infliger 1 000 dégâts en un seul coup.',
-      1000,
-      S('maxHit'),
-      { gold: 500 }
-    ),
-    A(
-      'combat',
-      'c9',
-      '💥',
-      'Le Dévastateur',
-      'Infliger 5 000 dégâts en un seul coup.',
-      5000,
-      S('maxHit'),
-      { title: 'Le Dévastateur' },
-      25
-    ),
-    A('combat', 'c10', '🏃', 'Artiste de l’esquive', 'Faire 500 roulades d’esquive.', 500, S('dodges'), {
-      title: 'L’Insaisissable',
-      gear: 'Rare'
-    }),
-    A('combat', 'c11', '🌀', 'Tempête d’acier', 'Lancer 1 000 compétences d’arme.', 1000, S('skills'), {
-      exp: 0.5
-    }),
-    A(
-      'combat',
-      'c12',
-      '✨',
-      'Pouvoir de classe',
-      'Lancer 100 fois le sort de ta classe (touche F).',
-      100,
-      S('specials'),
-      { exp: 0.5 }
-    ),
-    A(
-      'combat',
-      'c13',
-      '⚔️',
-      'Maître d’armes',
-      'Vaincre 50 ennemis avec l’arme de chacune des neuf classes.',
-      9,
-      weaponKills,
-      { title: 'Maître d’armes', gear: 'Épique' },
-      50
-    ),
-    weaponFeat('c14', 'bow', 'Tireur d’élite', { gear: 'Rare' }),
-    weaponFeat('c15', 'dualdagger', 'Exécuteur silencieux', { gear: 'Rare' }),
-    weaponFeat('c16', 'dualsword', 'Danse des lames', { gear: 'Rare' }),
-    weaponFeat('c17', 'aegis', 'Rempart inébranlable', { gear: 'Rare' }),
-    weaponFeat('c18', 'staff', 'Surcharge arcanique', { gear: 'Rare' }),
-    A(
-      'combat',
-      'c19',
-      '⟦artefact_couronne_souverain⟧',
-      'Résilience du Souverain',
-      'Survivre à un coup fatal grâce à la Couronne du Souverain.',
-      1,
-      S('phoenix'),
-      { gold: 500 }
-    ),
-    A(
-      'combat',
-      'c20',
-      '🩸',
-      'Bourreau des cœurs',
-      'Vaincre un boss mondial moins de 30 secondes après le premier coup.',
-      1,
-      S('fastWb'),
-      { gear: 'Épique' },
-      25
-    ),
-    // ---------------------------------------------------------------- Exploration & aventure
-    A(
-      'explore',
-      'e1',
-      '🌅',
-      'Le grand départ',
-      'Quitter le Camp de l’Aurore pour la première fois.',
-      1,
-      S('leftCamp'),
-      { gold: 50 },
-      5
-    ),
-    A(
-      'explore',
-      'e2',
-      '🥾',
-      'Promeneur solitaire',
-      'Marcher 10 km dans le monde ouvert (une case = 1 m).',
-      10000,
-      S('dist'),
-      { gold: 500 }
-    ),
-    A(
-      'explore',
-      'e3',
-      '🥾',
-      'Globe-trotteur',
-      'Marcher 50 km dans le monde ouvert.',
-      50000,
-      S('dist'),
-      { title: 'Le Vagabond' },
-      25
-    ),
-    A('explore', 'e4', '🌍', 'Touriste des biomes', 'Visiter les six régions de l’île.', 6, SET('biomes'), {
-      title: 'Voyageur intrépide',
-      gold: 600
-    }),
-    A(
-      'explore',
-      'e5',
-      '🎁',
-      'Chasseur de trésors',
-      'Ouvrir ton premier coffre secret.',
-      1,
-      h => Math.max(S('chests')(h), h === game.hero ? game.world.openedChests.length : 0),
-      { gold: 200 },
-      5
-    ),
-    A(
-      'explore',
-      'e6',
-      '🎁',
-      'Pilleur de tombes',
-      'Ouvrir 25 coffres secrets.',
-      25,
-      h => Math.max(S('chests')(h), h === game.hero ? game.world.openedChests.length : 0),
-      { gear: 'Rare' }
-    ),
-    A(
-      'explore',
-      'e7',
-      '🧭',
-      'Cartographe royal',
-      'Ouvrir tous les coffres secrets de l’île.',
-      () => hiddenChestSpots.length,
-      h => Math.max(S('chests')(h), h === game.hero ? game.world.openedChests.length : 0),
-      { title: 'Cartographe royal', gear: 'Épique' },
-      50
-    ),
-    A(
-      'explore',
-      'e8',
-      '🏛️',
-      'Premier portail',
-      'Entrer dans un donjon ou un raid.',
-      1,
-      SET('visited'),
-      { gold: 100 },
-      5
-    ),
-    A(
-      'explore',
-      'e9',
-      '🌌',
-      'Collectionneur de portails',
-      'Entrer dans tous les donjons et raids, sur l’île et dans les Tréfonds.',
-      () => instances.length,
-      SET('visited'),
-      { gold: 2000 },
-      25
-    ),
-    A(
-      'explore',
-      'e10',
-      '🌋',
-      'Promenade en enfer',
-      'Entrer dans la Forge d’Écaille-Ardente.',
-      1,
-      h => ((stateOf(h).sets.visited || []).includes(4) ? 1 : 0),
-      { gold: 400 }
-    ),
-    A(
-      'explore',
-      'e11',
-      '🌌',
-      'Pèlerinage céleste',
-      'Atteindre l’Aiguille du Continuum.',
-      1,
-      h => ((stateOf(h).sets.visited || []).includes(7) ? 1 : 0),
-      { gold: 800 }
-    ),
-    A(
-      'explore',
-      'e12',
-      '💀',
-      'Au cœur des ténèbres',
-      'Rester 5 minutes d’affilée dans une région plus forte que toi, sans tomber.',
-      300,
-      S('highZone'),
-      { gear: 'Rare' }
-    ),
-    A(
-      'explore',
-      'e13',
-      '❓',
-      'Touriste égaré',
-      'Tomber dans la Forêt enchantée (niveau 50+) en étant niveau 10 ou moins.',
-      1,
-      S('reckless'),
-      { title: 'Téméraire inconscient' },
-      15
-    ),
-    A(
-      'explore',
-      'e14',
-      '💫',
-      'Première chute',
-      'Tomber au combat pour la première fois.',
-      1,
-      S('deaths'),
-      { gold: 50 },
-      5
-    ),
-    A(
-      'explore',
-      'e15',
-      '☠️',
-      'Increvable',
-      'Tomber 100 fois et te relever à chaque fois.',
-      100,
-      S('deaths'),
-      { title: 'L’Increvable' },
-      15
-    ),
-    A(
-      'explore',
-      'e16',
-      '🐉',
-      'Chasseur de légendes',
-      'Découvrir les huit boss mondiaux.',
-      8,
-      h => WORLD_BOSS_DEFS.filter(b => stateOf(h).best['w:' + b.id]?.[0]).length,
-      { gold: 1500 },
-      15
-    ),
-    A(
-      'explore',
-      'e17',
-      '📜',
-      'Premier chapitre',
-      'Terminer une quête.',
-      1,
-      h => Object.keys(h.quetes?.done || {}).length,
-      { gold: 100 },
-      5
-    ),
-    A(
-      'explore',
-      'e18',
-      '📖',
-      'Aventurier aguerri',
-      'Terminer 15 quêtes.',
-      15,
-      h => Object.keys(h.quetes?.done || {}).length,
-      { gear: 'Rare' }
-    ),
-    A(
-      'explore',
-      'e19',
-      '📚',
-      'Chroniqueur de l’Aurore',
-      'Terminer toutes les quêtes.',
-      () => QUESTS.length,
-      h => Object.keys(h.quetes?.done || {}).length,
-      { title: 'Chroniqueur', gear: 'Épique' },
-      25
-    ),
-    A(
-      'explore',
-      'e20',
-      '👑',
-      'Légende vivante',
-      'Terminer l’histoire « Les Échos de l’Aurore ».',
-      1,
-      h => (h.quetes?.flags?.title ? 1 : 0),
-      { title: 'Sauveur de Canaan', gold: 3000 },
-      50
-    ),
-    // ---------------------------------------------------------------- Économie & métiers
-    A(
-      'eco',
-      'p1',
-      '🪙',
-      'Premier pécule',
-      'Gagner tes 100 premières pièces d’or.',
-      100,
-      S('goldEarned'),
-      { gold: 50 },
-      5
-    ),
-    A(
-      'eco',
-      'p2',
-      '💰',
-      'Magnat de l’or',
-      'Gagner 100 000 pièces d’or au total.',
-      100000,
-      S('goldEarned'),
-      { title: 'Le Magnat' },
-      25
-    ),
-    A(
-      'eco',
-      'p3',
-      '🎒',
-      'Gros portefeuille',
-      'Agrandir ton sac jusqu’à 100 places.',
-      100,
-      h => canaanBagLimit(h),
-      { gold: 2000 }
-    ),
-    A(
-      'eco',
-      'p4',
-      '⭐',
-      'Maître artisan',
-      'Atteindre le niveau 40 dans un métier.',
-      40,
-      h =>
-        Math.max(
-          ...['fishing', 'cooking', 'hunting', 'herbalism', 'leatherworking'].map(
-            k => profOf(h)[k]?.level || 1
-          )
-        ),
-      { title: 'Maître artisan' },
-      25
-    ),
-    A(
-      'eco',
-      'p5',
-      '⚖️',
-      'Commerçant malin',
-      'Gagner 10 000 pièces d’or en vendant aux marchands.',
-      10000,
-      S('sold'),
-      { title: 'Le Marchand' },
-      15
-    ),
-    A('eco', 'p6', '🏦', 'Coffre-fort', 'Ranger 50 cases à la banque.', 50, h => CANAAN_BANK.used(h), {
-      gold: 500
-    }),
-    A('eco', 'p9', '⟦prof_herbalism⟧', 'Herboriste des bois', 'Cueillir 100 herbes.', 100, S('herbs'), {
-      stack: ['herb', 'sauge', 2, 10]
-    }),
-    A('eco', 'p10', '⟦herb_lys⟧', 'La main verte', 'Cueillir un aloès ou un lys étoilé.', 1, S('herbRare'), {
-      gold: 400
-    }),
-    A(
-      'eco',
-      'p11',
-      '⟦prof_cooking⟧',
-      'Apprenti cuisinier',
-      'Cuisiner 10 recettes différentes.',
-      10,
-      SET('recipes'),
-      { gold: 400 }
-    ),
-    A(
-      'eco',
-      'p12',
-      '⟦prof_cooking⟧',
-      'Maître cuisinier',
-      'Cuisiner toutes les recettes du jeu.',
-      () => Object.keys(CANAAN_PROF.RECIPES).length,
-      SET('recipes'),
-      { title: 'Chef étoilé' },
-      25
-    ),
-    A(
-      'eco',
-      'p13',
-      '🍳',
-      'Festin royal',
-      'Cuisiner un repas de qualité Mythique.',
-      1,
-      S('mealMythic'),
-      { gear: 'Épique' },
-      25
-    ),
-    A(
-      'eco',
-      'p14',
-      '🎣',
-      'Pêcheur du dimanche',
-      'Pêcher ton tout premier poisson.',
-      1,
-      h =>
-        Math.max(
-          S('fish')(h),
-          Object.keys(CANAAN_PROF.FISH).reduce((n, k) => n + (codex(h)[k]?.n || 0), 0)
-        ),
-      { gold: 50 },
-      5
-    ),
-    A(
-      'eco',
-      'p15',
-      '⟦fish_espadon⟧',
-      'Gros poisson',
-      'Pêcher un espadon ou un poisson-lune astral.',
-      1,
-      h => (codex(h).espadon || codex(h).lune ? 1 : 0),
-      { gold: 600 }
-    ),
-    A(
-      'eco',
-      'p16',
-      '⟦fish_lune⟧',
-      'Maître des profondeurs',
-      'Compléter la collection des poissons.',
-      () => Object.keys(CANAAN_PROF.FISH).length,
-      h => Object.keys(CANAAN_PROF.FISH).filter(k => codex(h)[k]).length,
-      { title: 'Vieux Loup de Mer', gear: 'Épique' },
-      25
-    ),
-    A(
-      'eco',
-      'p19',
-      '⟦prof_hunting⟧',
-      'Chasseur de viande',
-      'Chasser 50 animaux.',
-      50,
-      h =>
-        Math.max(
-          S('hunts')(h),
-          Object.keys(CANAAN_PROF.GAME).reduce((n, k) => n + (codex(h)[k]?.n || 0), 0)
-        ),
-      { stack: ['meal', 'roti', 2, 5] }
-    ),
-    A('eco', 'p20', '🤝', 'Le Philanthrope', 'Faire un échange avec un autre joueur.', 1, S('trades'), {
-      title: 'Le Philanthrope'
-    }),
-    // ---------------------------------------------------------------- Magie, artéfacts & progression
-    A('magic', 'm1', '⭐', 'Éveil des pouvoirs', 'Atteindre le niveau 10.', 10, lvl, { gold: 300 }, 5),
-    A('magic', 'm2', '⭐', 'Force de l’âge', 'Atteindre le niveau 30.', 30, lvl, {
-      gear: 'Rare',
-      gold: 1000
-    }),
-    A(
-      'magic',
-      'm3',
-      '🌟',
-      'Transcendance totale',
-      'Atteindre le niveau maximum (60).',
-      60,
-      lvl,
-      { title: 'L’Immortel', gear: 'Épique' },
-      50
-    ),
-    A(
-      'magic',
-      'm4',
-      '🔮',
-      'Premier artéfact',
-      'Équiper ton premier artéfact de l’Arène.',
-      1,
-      h => (h.artefacts?.equipped || []).filter(Boolean).length,
-      { gold: 100 },
-      5
-    ),
-    A(
-      'magic',
-      'm5',
-      '🔮',
-      'Collectionneur d’artéfacts',
-      'Posséder 6 artéfacts différents.',
-      6,
-      artefactCount,
-      { gold: 1500 },
-      15
-    ),
-    A(
-      'magic',
-      'm6',
-      '🔮',
-      'Maître des artéfacts',
-      'Posséder les 12 artéfacts de l’Arène.',
-      () => ARTEFACTS.length,
-      artefactCount,
-      { title: 'Le Maître des artéfacts' },
-      50
-    ),
-    A(
-      'magic',
-      'm7',
-      '◆',
-      'Artéfact parfait',
-      'Faire monter un artéfact au rang 5.',
-      1,
-      h => artefactsAtMax(h),
-      { gold: 800 }
-    ),
-    A(
-      'magic',
-      'm8',
-      '🔮',
-      'Quatre reliques',
-      'Remplir tes quatre emplacements d’artéfacts.',
-      ARTEFACT_SLOTS,
-      h => (h.artefacts?.equipped || []).filter(Boolean).length,
-      { gold: 800 }
-    ),
-    A(
-      'magic',
-      'm9',
-      '◆',
-      'Arsenal du Souverain',
-      'Faire monter quatre artéfacts au rang 5.',
-      4,
-      h => artefactsAtMax(h),
-      { gold: 800 }
-    ),
-    A(
-      'magic',
-      'm10',
-      '⟦artefact_couronne_souverain⟧',
-      'Immortalité du Souverain',
-      'Être sauvé par la Couronne du Souverain en plein combat de boss.',
-      1,
-      S('phoenixBoss'),
-      { gold: 1500 },
-      25
-    ),
-    A(
-      'magic',
-      'm11',
-      '⟦menu_talents⟧',
-      'Spécialisation de classe',
-      'Choisir ta classe.',
-      1,
-      h => (h.classe?.id ? 1 : 0),
-      { gold: 100 },
-      5
-    ),
-    A(
-      'magic',
-      'm12',
-      '⟦cls_druide⟧',
-      'Maître Druide',
-      'Remplir les cinq emplacements de talents en Druide.',
-      1,
-      talentsFull('druide'),
-      { gear: 'Épique' },
-      15
-    ),
-    A(
-      'magic',
-      'm13',
-      '⟦cls_paladin⟧',
-      'Paladin éternel',
-      'Remplir les cinq emplacements de talents en Paladin.',
-      1,
-      talentsFull('paladin'),
-      { gear: 'Épique' },
-      15
-    ),
-    A(
-      'magic',
-      'm14',
-      '⟦cls_assassin⟧',
-      'Ombre mortelle',
-      'Remplir les cinq emplacements de talents en Assassin.',
-      1,
-      talentsFull('assassin'),
-      { gear: 'Épique' },
-      15
-    ),
-    A(
-      'magic',
-      'm15',
-      '⟦cls_elementaliste⟧',
-      'Seigneur des Éléments',
-      'Remplir les cinq emplacements de talents en Élémentaliste.',
-      1,
-      talentsFull('elementaliste'),
-      { gear: 'Épique' },
-      15
-    ),
-    A(
-      'magic',
-      'm16',
-      '⟦menu_talents⟧',
-      'Toutes les voies',
-      'Jouer les quatre classes.',
-      4,
-      SET('classes'),
-      { title: 'L’Éclectique' },
-      15
-    ),
-    A(
-      'magic',
-      'm17',
-      '🌟',
-      'Éclat légendaire',
-      'Obtenir un objet Légendaire.',
-      1,
-      h => (allItems(h).some(it => rank(it) >= 4) ? 1 : 0),
-      { gold: 2000 },
-      25
-    ),
-    A(
-      'magic',
-      'm18',
-      '🌟',
-      'Mythe vivant',
-      'Obtenir un objet Mythique.',
-      1,
-      h => (allItems(h).some(it => rank(it) >= 5) ? 1 : 0),
-      { title: 'Porteur de mythe' },
-      50
-    ),
-    A(
-      'magic',
-      'm19',
-      '🛡️',
-      'Panoplie épique',
-      'Porter huit pièces Épiques ou mieux.',
-      8,
-      h => worn(h).filter(it => rank(it) >= 3).length,
-      { gold: 3000 },
-      25
-    ),
-    A(
-      'magic',
-      'm20',
-      '👑',
-      'Collectionneur mythique',
-      'Porter huit pièces Mythiques.',
-      8,
-      h => worn(h).filter(it => rank(it) >= 5).length,
-      { title: 'Élu des Dieux' },
-      50
-    ),
-    // ---------------------------------------------------------------- Défis & Arène
-    A(
-      'defi',
-      'd1',
-      '⚔️',
-      'Entrée dans l’Arène',
-      'Tenter l’Arène des Épreuves.',
-      1,
-      h => h.arena?.attempts || 0,
-      { gold: 100 },
-      5
-    ),
-    A('defi', 'd2', '🛡️', 'Gladiateur', 'Atteindre la vague 6 de l’Arène.', 6, h => h.arena?.best || 0, {
-      gear: 'Rare'
-    }),
-    A(
-      'defi',
-      'd3',
-      '🏆',
-      'Champion des champions',
-      'Vaincre les 12 vagues de l’Arène.',
-      1,
-      h => (h.arena?.completed ? 1 : 0),
-      { title: 'Champion de l’Arène' },
-      50
-    ),
-    A(
-      'defi',
-      'd4',
-      '⟦mode_heroic⟧',
-      'Le triomphe de l’Héroïque',
-      'Terminer le Jugement de Célestia en mode Héroïque.',
-      1,
-      S('raid4h'),
-      { title: 'Dominateur des Mondes' },
-      50
-    ),
-    A(
-      'defi',
-      'd5',
-      '⚖️',
-      'Chasseur de divinités',
-      'Vaincre L’Avatar du Jugement.',
-      1,
-      h => (killed(h, 'b:L’Avatar du Jugement') ? 1 : 0),
-      { gear: 'Épique' },
-      25
-    ),
-    A(
-      'defi',
-      'd6',
-      '🐉',
-      'Premier boss mondial',
-      'Vaincre un boss mondial.',
-      1,
-      h => WORLD_BOSS_DEFS.filter(b => killed(h, 'w:' + b.id)).length,
-      { gold: 500 }
-    ),
-    A(
-      'defi',
-      'd7',
-      '🐉',
-      'Tueur de dieux anciens',
-      'Vaincre les huit boss mondiaux.',
-      8,
-      h => WORLD_BOSS_DEFS.filter(b => killed(h, 'w:' + b.id)).length,
-      { title: 'Titanomache', gear: 'Épique' },
-      50
-    ),
-    A(
-      'defi',
-      'd8',
-      '🔥',
-      'Le réveil du dragon',
-      'Vaincre Pyrrhax, Wyrm d’Écaille-Ardente.',
-      1,
-      h => (killed(h, 'b:Pyrrhax, Wyrm d’Écaille-Ardente') ? 1 : 0),
-      { gold: 1000 }
-    ),
-    A(
-      'defi',
-      'd9',
-      '👑',
-      'Cauchemar d’argent',
-      'Vaincre le Roi Sanglant dans le Bastion.',
-      1,
-      h => (killed(h, 'b:Le Roi Sanglant') ? 1 : 0),
-      { gold: 1500 }
-    ),
-    A(
-      'defi',
-      'd10',
-      '🌌',
-      'Voyageur temporel',
-      'Vaincre le Dévoreur Stellaire dans l’Aiguille du Continuum.',
-      1,
-      h => (killed(h, 'b:Le Dévoreur Stellaire') ? 1 : 0),
-      { gold: 2000 }
-    ),
-    A(
-      'defi',
-      'd11',
-      '⚖️',
-      'Jugement dernier',
-      'Vaincre L’Avatar du Jugement moins de 3 minutes après le premier coup.',
-      1,
-      S('fastAvatar'),
-      { gear: 'Épique' },
-      50
-    ),
-    A(
-      'defi',
-      'd12',
-      '🗡️',
-      'Défi en solitaire',
-      'Terminer un donjon ou un raid seul, sans tomber.',
-      1,
-      S('solo'),
-      { title: 'Loup solitaire' },
-      25
-    ),
-    A(
-      'defi',
-      'd13',
-      '🩸',
-      'Le prix du sang',
-      'Vaincre un boss en ayant moins de 5 % de tes PV.',
-      1,
-      S('lowBoss'),
-      { gold: 1500 },
-      25
-    ),
-    A(
-      'defi',
-      'd14',
-      '⚡',
-      'Vitesse éclair',
-      'Terminer un donjon ou un raid en moins de 5 minutes.',
-      1,
-      S('fastClear'),
-      { gear: 'Rare' }
-    ),
-    A(
-      'defi',
-      'd15',
-      '🏰',
-      'Conquérant des donjons',
-      'Terminer les six donjons de l’île.',
-      6,
-      h =>
-        (stateOf(h).sets.cleared || []).filter(i => instances[i] && !instances[i].raid && !instances[i].under)
-          .length,
-      { gear: 'Épique' },
-      25
-    ),
-    A(
-      'defi',
-      'd16',
-      '🏰',
-      'Fléau des raids',
-      'Terminer les quatre raids.',
-      4,
-      h => (stateOf(h).sets.cleared || []).filter(i => instances[i]?.raid).length,
-      { title: 'Fléau des raids' },
-      50
-    ),
-    A(
-      'defi',
-      'd17',
-      '🛡️',
-      'Résistant suprême',
-      'Subir 1 000 000 de dégâts au total.',
-      1000000,
-      S('hurt'),
-      { title: 'Le Roc' },
-      25
-    ),
-    A(
-      'defi',
-      'd18',
-      '📖',
-      'Bestiaire complet',
-      'Vaincre chaque espèce du monde, des donjons et des raids.',
-      () => bestiary().length,
-      h => bestiary().filter(b => killed(h, b.key)).length,
-      { title: 'Le Naturaliste' },
-      50
-    ),
-    A(
-      'defi',
-      'd19',
-      '🌟',
-      'Perfectionniste absolu',
-      'Débloquer 95 succès.',
-      94,
-      h => Object.keys(stateOf(h).done).filter(id => BY_ID[id] && id !== 'd19' && id !== 'd20').length,
-      { gold: 10000 },
-      50
-    ),
-    A(
-      'defi',
-      'd20',
-      '👑',
-      'La Légende de Nashi',
-      'Débloquer tous les autres succès.',
-      95,
-      h => Object.keys(stateOf(h).done).filter(id => BY_ID[id] && id !== 'd20').length,
-      { title: 'La Légende Vivante', aura: true },
-      100
-    )
-  ];
+  // Catalogue (textes, objectifs, récompenses, points) : shared/data/achievements.js. Ici, ce que le jeu compte
+  // pour chacun : sa progression (val), et les objectifs qui dépendent de la partie.
+  const CATS = ACHIEVEMENT_CATEGORIES;
+  const GOALS = {
+    e7: () => hiddenChestSpots.length,
+    d18: () => bestiary().length
+  };
+  const VALUES = {
+    // Combat & armes
+    c1: h => Math.max(S('kills')(h), h.kills || 0),
+    c2: h => Math.max(S('kills')(h), h.kills || 0),
+    c3: h => Math.max(S('kills')(h), h.kills || 0),
+    c4: h => Math.max(S('kills')(h), h.kills || 0),
+    c5: S('elites'),
+    c6: S('elites'),
+    c7: S('crits'),
+    c8: S('maxHit'),
+    c9: S('maxHit'),
+    c10: S('dodges'),
+    c11: S('skills'),
+    c12: S('specials'),
+    c13: weaponKills,
+    c19: S('phoenix'),
+    c20: S('fastWb'),
+    // Exploration & aventure
+    e1: S('leftCamp'),
+    e2: S('dist'),
+    e3: S('dist'),
+    e4: SET('biomes'),
+    e5: h => Math.max(S('chests')(h), h === game.hero ? game.world.openedChests.length : 0),
+    e6: h => Math.max(S('chests')(h), h === game.hero ? game.world.openedChests.length : 0),
+    e7: h => Math.max(S('chests')(h), h === game.hero ? game.world.openedChests.length : 0),
+    e8: SET('visited'),
+    e9: SET('visited'),
+    e10: h => ((stateOf(h).sets.visited || []).includes(4) ? 1 : 0),
+    e11: h => ((stateOf(h).sets.visited || []).includes(7) ? 1 : 0),
+    e12: S('highZone'),
+    e13: S('reckless'),
+    e14: S('deaths'),
+    e15: S('deaths'),
+    e16: h => WORLD_BOSS_DEFS.filter(b => stateOf(h).best['w:' + b.id]?.[0]).length,
+    e17: h => Object.keys(h.quetes?.done || {}).length,
+    e18: h => Object.keys(h.quetes?.done || {}).length,
+    e19: h => Object.keys(h.quetes?.done || {}).length,
+    e20: h => (h.quetes?.flags?.title ? 1 : 0),
+    // Économie & métiers
+    p1: S('goldEarned'),
+    p2: S('goldEarned'),
+    p3: h => canaanBagLimit(h),
+    p4: h =>
+      Math.max(
+        ...['fishing', 'cooking', 'hunting', 'herbalism', 'leatherworking'].map(k => profOf(h)[k]?.level || 1)
+      ),
+    p5: S('sold'),
+    p6: h => CANAAN_BANK.used(h),
+    p9: S('herbs'),
+    p10: S('herbRare'),
+    p11: SET('recipes'),
+    p12: SET('recipes'),
+    p13: S('mealMythic'),
+    p14: h =>
+      Math.max(
+        S('fish')(h),
+        Object.keys(CANAAN_PROF.FISH).reduce((n, k) => n + (codex(h)[k]?.n || 0), 0)
+      ),
+    p15: h => (codex(h).espadon || codex(h).lune ? 1 : 0),
+    p16: h => Object.keys(CANAAN_PROF.FISH).filter(k => codex(h)[k]).length,
+    p19: h =>
+      Math.max(
+        S('hunts')(h),
+        Object.keys(CANAAN_PROF.GAME).reduce((n, k) => n + (codex(h)[k]?.n || 0), 0)
+      ),
+    p20: S('trades'),
+    // Magie, artéfacts & progression
+    m1: lvl,
+    m2: lvl,
+    m3: lvl,
+    m4: h => (h.artefacts?.equipped || []).filter(Boolean).length,
+    m5: artefactCount,
+    m6: artefactCount,
+    m7: h => artefactsAtMax(h),
+    m8: h => (h.artefacts?.equipped || []).filter(Boolean).length,
+    m9: h => artefactsAtMax(h),
+    m10: S('phoenixBoss'),
+    m11: h => (h.classe?.id ? 1 : 0),
+    m12: talentsFull('druide'),
+    m13: talentsFull('paladin'),
+    m14: talentsFull('assassin'),
+    m15: talentsFull('elementaliste'),
+    m16: SET('classes'),
+    m17: h => (allItems(h).some(it => rank(it) >= 4) ? 1 : 0),
+    m18: h => (allItems(h).some(it => rank(it) >= 5) ? 1 : 0),
+    m19: h => worn(h).filter(it => rank(it) >= 3).length,
+    m20: h => worn(h).filter(it => rank(it) >= 5).length,
+    // Défis & Arène
+    d1: h => h.arena?.attempts || 0,
+    d2: h => h.arena?.best || 0,
+    d3: h => (h.arena?.completed ? 1 : 0),
+    d4: S('raid4h'),
+    d5: h => (killed(h, 'b:L’Avatar du Jugement') ? 1 : 0),
+    d6: h => WORLD_BOSS_DEFS.filter(b => killed(h, 'w:' + b.id)).length,
+    d7: h => WORLD_BOSS_DEFS.filter(b => killed(h, 'w:' + b.id)).length,
+    d8: h => (killed(h, 'b:Pyrrhax, Wyrm d’Écaille-Ardente') ? 1 : 0),
+    d9: h => (killed(h, 'b:Le Roi Sanglant') ? 1 : 0),
+    d10: h => (killed(h, 'b:Le Dévoreur Stellaire') ? 1 : 0),
+    d11: S('fastAvatar'),
+    d12: S('solo'),
+    d13: S('lowBoss'),
+    d14: S('fastClear'),
+    d15: h =>
+      (stateOf(h).sets.cleared || []).filter(i => instances[i] && !instances[i].raid && !instances[i].under)
+        .length,
+    d16: h => (stateOf(h).sets.cleared || []).filter(i => instances[i]?.raid).length,
+    d17: S('hurt'),
+    d18: h => bestiary().filter(b => killed(h, b.key)).length,
+    d19: h => Object.keys(stateOf(h).done).filter(id => BY_ID[id] && id !== 'd19' && id !== 'd20').length,
+    d20: h => Object.keys(stateOf(h).done).filter(id => BY_ID[id] && id !== 'd20').length
+  };
+  const LIST = ACHIEVEMENTS.map(a => ({
+    ...a,
+    goal: GOALS[a.id] || a.goal,
+    val: a.weapon ? S('w_' + a.weapon) : VALUES[a.id]
+  }));
   const BY_ID = Object.fromEntries(LIST.map(a => [a.id, a]));
   const goalOf = a => (typeof a.goal === 'function' ? a.goal() : a.goal);
   const progress = (h, a) => {

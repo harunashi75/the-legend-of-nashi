@@ -116,119 +116,10 @@
     (fn, at) =>
     (...args) =>
       within(args[at] && args[at].player ? args[at] : game.hero, () => fn(...args));
-  // Numéro de chaque talent dans sa classe (voir shared/data/classes.js).
-  const T = Object.freeze({
-    druide: {
-      thornlash: 0,
-      bloom: 1,
-      spores: 2,
-      wrath: 3,
-      instinct: 4,
-      bleeds: 5,
-      predator: 6,
-      symbiosis: 7,
-      bark: 8,
-      balance: 9
-    },
-    paladin: {
-      crusade: 0,
-      bastion: 1,
-      radiantSeal: 2,
-      sentence: 3,
-      holyground: 4,
-      zeal: 5,
-      orbit: 6,
-      martyr: 7,
-      radiant: 8,
-      intervention: 9
-    },
-    assassin: {
-      venom: 0,
-      fan: 1,
-      assassinate: 2,
-      hemorrhage: 3,
-      rending: 4,
-      precision: 5,
-      dance: 6,
-      phantom: 7,
-      crippling: 8,
-      shadow: 9
-    },
-    elementaliste: {
-      combustion: 0,
-      twin: 1,
-      winter: 2,
-      shatter: 3,
-      conductor: 4,
-      static: 5,
-      fusion: 6,
-      frost: 7,
-      blaze: 8,
-      primordial: 9
-    },
-    invocateur: {
-      virulence: 0,
-      necrosis: 1,
-      eternal: 2,
-      legion: 3,
-      corpse: 4,
-      siphon: 5,
-      carapace: 6,
-      pandemic: 7,
-      bloodPact: 8,
-      harvest: 9
-    },
-    barde: {
-      crescendo: 0,
-      ballad: 1,
-      counter: 2,
-      vivify: 3,
-      dissonance: 4,
-      choir: 5,
-      piercing: 6,
-      tempo: 7,
-      refrain: 8,
-      finale: 9
-    },
-    berserker: {
-      frenzy: 0,
-      scars: 1,
-      lastStand: 2,
-      ironSkin: 3,
-      bloodletting: 4,
-      hunger: 5,
-      boiling: 6,
-      butcher: 7,
-      carnage: 8,
-      undying: 9
-    },
-    chasseur: {
-      aimed: 0,
-      torrent: 1,
-      falconer: 2,
-      prey: 3,
-      disengage: 4,
-      barbed: 5,
-      multishot: 6,
-      frosttrap: 7,
-      survival: 8,
-      apex: 9
-    },
-    guerrier: {
-      honed: 0,
-      cyclone: 1,
-      unstoppable: 2,
-      coupdegrace: 3,
-      ambidextrous: 4,
-      secondwind: 5,
-      fury: 6,
-      riposte: 7,
-      rally: 8,
-      warlord: 9
-    }
-  });
   const on = (cls, key, hero = me()) =>
-    classe(hero).id === cls && T[cls]?.[key] !== undefined && classe(hero).talents.includes(T[cls][key]);
+    classe(hero).id === cls &&
+    TALENT_KEYS[cls]?.[key] !== undefined &&
+    classe(hero).talents.includes(TALENT_KEYS[cls][key]);
   const isClass = (cls, hero = me()) => classe(hero).id === cls;
   // Même horloge que la simulation : pauses et onglets suspendus ne consomment pas les durées.
   const now = () => time / 60;
@@ -482,7 +373,6 @@
   // Charges cumulables d'un même héros sur un monstre : 8 au maximum (12 avec Virulence), 5 s (7 s) renouvelées à
   // chaque charge ; chaque charge inflige 8 % de l'Attaque du héros par seconde. Plusieurs Invocateurs ont chacun
   // leur Peste.
-  const PLAGUE = Object.freeze({ stacks: 8, seconds: 5, perStack: 0.08, harvest: 12 });
   const plagueOf = (m, hero = me()) => (m?._plague || []).find(p => p.by === hero && p.until > now()) || null;
   const plagueStacks = (m, hero = me()) => plagueOf(m, hero)?.stacks || 0;
   function addPlague(m, n) {
@@ -490,7 +380,7 @@
     const t = now(),
       list = (m._plague ??= []),
       virulent = on('invocateur', 'virulence'),
-      cap = virulent ? 12 : PLAGUE.stacks;
+      cap = virulent ? 12 : PLAGUE_RULES.stacks;
     let p = list.find(x => x.by === me());
     if (p && p.until <= t) {
       list.splice(list.indexOf(p), 1);
@@ -499,12 +389,12 @@
     if (!p) list.push((p = { by: me(), stacks: 0, until: 0, tick: t + 1 }));
     const before = p.stacks;
     p.stacks = Math.min(cap, p.stacks + n);
-    p.until = t + PLAGUE.seconds + (virulent ? 2 : 0);
+    p.until = t + PLAGUE_RULES.seconds + (virulent ? 2 : 0);
     if (p.stacks !== before) float(m.x, m.y - 50, '☠️ ' + p.stacks, '#a4e83c');
     // Moisson d'âmes : toutes les 12 charges posées, un squelette gratuit (recharge 10 s).
     if (on('invocateur', 'harvest')) {
-      w.harvest = Math.min(PLAGUE.harvest, w.harvest + n);
-      if (w.harvest >= PLAGUE.harvest && t >= w.harvestReady) {
+      w.harvest = Math.min(PLAGUE_RULES.harvest, w.harvest + n);
+      if (w.harvest >= PLAGUE_RULES.harvest && t >= w.harvestReady) {
         w.harvest = 0;
         w.harvestReady = t + 10;
         if (CANAAN_SUMMONS.free(me(), 0)) float(HP.x, HP.y - 66, '💀 MOISSON D’ÂMES', '#a4e83c');
@@ -589,19 +479,18 @@
   // Le Berserker paie ses compétences en PV : chaque point de mana vaut 0,6 % de ses PV max au niveau 1, jusqu'à 1 %
   // au niveau 60 (shared/rules/resources.js). Une compétence ne peut jamais le tuer (il lui faut garder au moins
   // 1 PV) ; un compagnon garde 25 % de ses PV.
-  const BLOOD = Object.freeze({ boil: 0.2, companionFloor: 0.25 });
   const bloodPrice = (hero, mana) =>
     resourceBloodCost(hero.player.mhp, mana * (on('berserker', 'ironSkin', hero) ? 0.8 : 1), hero.level);
   function canBleed(price) {
-    const floor = me() !== game.hero && me().local ? HP.mhp * BLOOD.companionFloor : 0;
+    const floor = me() !== game.hero && me().local ? HP.mhp * BLOOD_RULES.companionFloor : 0;
     return HP.hp - price >= Math.max(1, floor);
   }
   // Sang bouillant : tous les 20 % des PV max dépensés, une explosion de sang autour du Berserker.
   function boil(price) {
     if (!on('berserker', 'boiling')) return;
     w.spent += price;
-    while (w.spent >= HP.mhp * BLOOD.boil) {
-      w.spent -= HP.mhp * BLOOD.boil;
+    while (w.spent >= HP.mhp * BLOOD_RULES.boil) {
+      w.spent -= HP.mhp * BLOOD_RULES.boil;
       float(HP.x, HP.y - 70, '🩸 SANG BOUILLANT', '#e0404f');
       blast(HP.x, HP.y, 3, characterStats(me()).attack * 2, 'blood');
     }
@@ -855,23 +744,11 @@
     if (el.name === 'Glace') return '❄️ Glace : ralentit les cibles de 30 % pendant 2,5 s.';
     return '⚡ Foudre : chaque coup rebondit sur 2 ennemis proches (35 % des dégâts).';
   }
-  // Talents affichés dans l'info-bulle des compétences qu'ils modifient directement.
-  const SPELL_TALENTS = {
-    wildstaff: [['thornlash'], ['bloom', 'bark'], ['spores'], ['wrath']],
-    feline: [['bleeds'], ['predator'], ['bark'], ['bleeds']],
-    aegis: [['crusade'], ['radiantSeal'], ['bastion', 'orbit'], ['sentence', 'holyground']],
-    dualdagger: [['crippling', 'phantom'], ['assassinate'], ['fan', 'crippling'], ['rending', 'phantom']],
-    staff: [['combustion'], ['winter', 'frost'], ['conductor', 'static'], ['twin']],
-    lute: [['piercing'], ['counter'], ['ballad'], ['finale']],
-    bow: [['aimed', 'disengage'], ['prey'], ['torrent'], ['falconer']],
-    dualsword: [['honed'], ['cyclone'], ['unstoppable'], ['coupdegrace']],
-    greataxe: [[], ['butcher'], ['lastStand', 'bloodletting'], ['hunger']]
-  };
   function skillTalents(type, i, hero = game.hero) {
     const c = def(hero);
     if (!c) return [];
     const keys = SPELL_TALENTS[type]?.[i] || [];
-    return keys.filter(key => on(c.id, key, hero)).map(key => c.talents[T[c.id][key]]);
+    return keys.filter(key => on(c.id, key, hero)).map(key => c.talents[TALENT_KEYS[c.id][key]]);
   }
   // Attaques de base plus rapides : forme féline, Rage écarlate, Frénésie, Œil du faucon, Élan.
   window.CANAAN_CLASS_BASIC_LOCK = forHero(() => {
@@ -1412,7 +1289,7 @@
       if (!p) continue;
       if (t + 1e-9 >= p.tick && p.tick <= p.until + 1e-9 && alive(m)) {
         p.tick += 1;
-        const done = effectHit(m, characterStats(me()).attack * PLAGUE.perStack * p.stacks, 'poison');
+        const done = effectHit(m, characterStats(me()).attack * PLAGUE_RULES.perStack * p.stacks, 'poison');
         if (done > 0 && on('invocateur', 'siphon')) applyHeal(done * 0.1, true, me(), me());
       }
       if (t >= p.until && m._plague.includes(p)) m._plague.splice(m._plague.indexOf(p), 1);
@@ -1527,22 +1404,10 @@
     recompute();
     return true;
   }, 1);
-  // Talents d'un compagnon local : un ensemble conseillé pour sa classe, selon ses emplacements.
-  const BUILDS = Object.freeze({
-    druide: [0, 3, 2, 7, 8, 1, 9, 4, 5, 6],
-    paladin: [6, 0, 3, 9, 4, 1, 7, 8, 2, 5],
-    assassin: [5, 3, 0, 4, 9, 7, 2, 8, 1, 6],
-    elementaliste: [0, 1, 3, 4, 8, 2, 5, 6, 7, 9],
-    invocateur: [1, 3, 0, 5, 9, 2, 4, 7, 6, 8],
-    barde: [5, 1, 8, 0, 9, 3, 4, 6, 2, 7],
-    berserker: [4, 5, 0, 9, 3, 7, 1, 8, 2, 6],
-    chasseur: [0, 3, 5, 1, 2, 6, 8, 4, 7, 9],
-    guerrier: [0, 4, 9, 6, 3, 1, 2, 5, 7, 8]
-  });
   function autoTalents(hero) {
     const k = classe(hero);
     if (!k.id) return;
-    for (const i of BUILDS[k.id])
+    for (const i of COMPANION_TALENTS[k.id])
       if (k.talents.length < talentSlotsAt(clampLevel(hero.level)) && !k.talents.includes(i))
         k.talents.push(i);
   }
