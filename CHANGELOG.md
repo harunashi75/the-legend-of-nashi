@@ -33,6 +33,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Camp de l’Aurore** : `world-settlements.js` devient `client/art/world-settlements.js` (`CANAAN_SETTLEMENTS` : dessin et emprise des objets), branché par `world-entities.js`. Dessin et collisions comparés à l’ancien build : identiques.
 - **Panneau des portails** : `portals.js` devient `client/ui/portals.js` (`CANAAN_PORTALS`), branché par `game-core.js`. Les panneaux des quatorze instances à trois niveaux, et les messages en instance, sont identiques. Les liens de tous les modules démarrés aujourd’hui relisent désormais `toast` et `hideGearTooltip` à chaque appel.
 - `inventory-capacity.js` (78 lignes : capacité et agrandissements du sac) rejoint `interface-foundation.js`, qui possède `BAG_LIMIT` qu’il réécrit.
+- **Construction des instances** : `dungeons/build.js` (705 lignes) devient `client/world/dungeon-build.js`, en strict complet ; la taille de la carte et les instances lui arrivent par la scène de `create()`. Plans, énigmes, pièges et décor des quatorze instances et de l’Arène comparés à l’ancien build (hasard fixé) : identiques.
 
 ### Outillage (suite)
 - **Lint à zéro** : les 26 avertissements (variables, import et dessin d’icône jamais utilisés, dans le jeu et les tests) sont corrigés, et `npm run lint` (CI comprise) comme `npm run check` échouent désormais au premier avertissement (`--max-warnings 0`).

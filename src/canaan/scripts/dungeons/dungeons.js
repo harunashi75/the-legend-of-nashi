@@ -108,7 +108,11 @@
     TRAP_CYCLE,
     eachPathCell,
     doorCells,
-    planDungeon
+    planDungeon,
+    mapW: MAPW,
+    mapH: MAPH,
+    tile: TS,
+    instances: () => instances
   });
   // Dessin (scripts/dungeons/render.js) : la scène donne les cases, les plans, l'état de l'exploration et les sorties.
   const ART = CANAAN_DUNGEON_RENDER.create({

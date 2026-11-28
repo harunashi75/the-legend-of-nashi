@@ -79,11 +79,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-dungeons-build",
-      "file": "scripts/dungeons/build.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-dungeons",
       "file": "scripts/dungeons/dungeons.js"
     },
