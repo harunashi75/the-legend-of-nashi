@@ -5,7 +5,7 @@
 // (boutique commune de shop.js : équipement elfique de niveau 60 à choisir), l'atelier de la Tisseuse (apparences elfiques), la demeure de la Reine Elwë,
 // des jardins (massifs, statues, nichoirs, étangs aux cygnes), des elfes qui flânent, des cerfs blancs, une licorne,
 // des renards sylvestres, des paons blancs, des lapins, des chouettes, des colibris, des fées et des lucioles.
-// L'art de la cité est peint par elven-art.js.
+// L'art de la cité est peint par client/art/elven-art.js.
 (() => {
   'use strict';
   const U = 2;
@@ -577,9 +577,12 @@
   }
 
   // ---------------------------------------------------------------- Dessins
-  // L'art de la cité (Grand Arbre, fontaine-arbre, jardins, animaux) est peint par elven-art.js ; ici la porte, les
-  // lanternes et la mise en scène.
-  const ART = () => window.CANAAN_ELVEN_ART || null;
+  // L'art de la cité (Grand Arbre, fontaine-arbre, jardins, animaux) est peint par client/art/elven-art.js ; ici la
+  // porte, les lanternes et la mise en scène. Ses arbres rejoignent les décors de l'île, ses animations suivent
+  // l'horloge du jeu.
+  const ART = () => CANAAN_ELVEN_ART;
+  CANAAN_ELVEN_ART.registerTrees(PIXEL_DECOR);
+  CANAAN_ELVEN_ART.connect({ clock: () => time });
   let gateArt = null,
     lampArt = null;
   // Le Grand Arbre est dessiné en pixels de 3 px : il domine la cité.

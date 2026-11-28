@@ -294,11 +294,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-elven-art",
-      "file": "scripts/elven-art.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-elven-city",
       "file": "scripts/elven-city.js"
     },

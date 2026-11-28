@@ -126,7 +126,7 @@ Chaque race a son décor peint, un biome de l'île, derrière l'écran de créat
 
 ## Sylvaëlle, la Cité des Elfes (niveau 60)
 
-Au cœur de l’île, à la place de l’ancien massif de roche : une grande cité elfique sûre, réservée aux héros de niveau 60 (`world-generation.js`, `cityLayout`, plan `CANAAN_CITY_PLAN` ; `scripts/elven-city.js`, `CANAAN_CITY` ; art de la cité : `scripts/elven-art.js`, `CANAAN_ELVEN_ART`).
+Au cœur de l’île, à la place de l’ancien massif de roche : une grande cité elfique sûre, réservée aux héros de niveau 60 (`world-generation.js`, `cityLayout`, plan `CANAAN_CITY_PLAN` ; `scripts/elven-city.js`, `CANAAN_CITY` ; art de la cité : `client/art/elven-art.js`, `CANAAN_ELVEN_ART`).
 
 - **Palissade de troncs** : la roche du centre et la crête qui séparait les Plaines de la Forêt enchantée sont remplacées par une palissade (case `CANAAN_WOOD_TILE` = 37, solide), peinte sur le sol de son biome (`CANAAN_WOOD_GROUND`) avec trois dessins de troncs taillés en pointe, cordages, mousse, lierre ou feuille d’or (décors `palisade`, on passe devant ou derrière). Une passe de scellage garantit qu’aucun trou ne laisse entrer à pied.
 - **Porte cachée** : au sud-ouest, côté Forêt enchantée, derrière le lac. Arche de marbre et d’or, battants de bois clair, un garde dehors et un dedans : « [E] Demander à entrer » ne fait passer que les héros de niveau 60 (tout le groupe pour l’hôte) ; « [E] Sortir » ramène dehors.

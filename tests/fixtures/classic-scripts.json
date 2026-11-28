@@ -50,7 +50,6 @@
     "scripts/professions.js",
     "scripts/portal-art.js",
     "scripts/wardrobe.js",
-    "scripts/elven-art.js",
     "scripts/elven-city.js",
     "scripts/buff-bar.js",
     "scripts/house/facades.js",

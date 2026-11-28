@@ -4,7 +4,6 @@
     "scripts/barber.js",
     "scripts/camp/camp-life.js",
     "scripts/camp/ground.js",
-    "scripts/elven-art.js",
     "scripts/game-core.js",
     "scripts/gathering.js",
     "scripts/group.js",
