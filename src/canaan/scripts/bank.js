@@ -104,7 +104,10 @@
   const validItem = isGearItem;
   // Banque valide : équipements reconnus, piles connues en quantités entières, 500 cases au plus.
   function sanitize(raw) {
-    const out = { items: [], stacks: {} };
+    const out = {
+      items: /** @type {CanaanItem[]} */ ([]),
+      stacks: /** @type {Record<string, number>} */ ({})
+    };
     if (!raw || typeof raw !== 'object') return out;
     if (Array.isArray(raw.items))
       for (const it of raw.items)

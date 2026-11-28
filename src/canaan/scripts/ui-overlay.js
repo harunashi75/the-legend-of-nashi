@@ -140,10 +140,11 @@
     '<div class="ui-confirm-box"><h3></h3><p></p><div class="ui-confirm-actions">' +
     '<button type="button" class="ui-confirm-no"></button><button type="button" class="ui-confirm-yes"></button></div></div>';
   document.body.appendChild(box);
-  const head = box.querySelector('h3'),
-    body = box.querySelector('p'),
+  // Éléments de la boîte, posés juste au-dessus (innerHTML) : toujours présents.
+  const head = /** @type {HTMLElement} */ (box.querySelector('h3')),
+    body = /** @type {HTMLElement} */ (box.querySelector('p')),
     yesButton = /** @type {HTMLElement} */ (box.querySelector('.ui-confirm-yes')),
-    noButton = box.querySelector('.ui-confirm-no');
+    noButton = /** @type {HTMLElement} */ (box.querySelector('.ui-confirm-no'));
   let pending = null;
   function close(ok) {
     if (!pending) return;

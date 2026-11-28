@@ -473,7 +473,7 @@
       if (m.boss && !m._questIntro && GUARDIAN_NAMES.has(m.t) && Math.hypot(m.x - P.x, m.y - P.y) < 16 * T) {
         m._questIntro = true;
         const g = Object.values(GUARDIANS).find(g => g.name === m.t);
-        fanfare('⚔️', g.name, g.title, 'boss');
+        if (g) fanfare('⚔️', g.name, g.title, 'boss');
       }
     if (time < fanfareUntil || !fanfares.length) {
       if (time >= fanfareUntil && !fanfareEl.hidden) fanfareEl.hidden = true;
@@ -609,7 +609,7 @@
       if (r.fishXp || r.goldenFish)
         CANAAN_PROF.questReward(hero, { fishXp: r.fishXp || 0, goldenFish: r.goldenFish || 0 });
     }
-    giveGear(level, 'quest', rank.better && Math.random() < rank.better ? 'Légendaire' : rank.item, hero);
+    giveGear(level, 'quest', rank?.better && Math.random() < rank.better ? 'Légendaire' : rank?.item, hero);
     canaanGrantXp(hero, questXp(q, level), hero.player);
     tell(
       hero,
@@ -783,6 +783,7 @@
       case 'witness': {
         const c = GHOST_CLUES.find(c => c.id === o.clue),
           st = at(hero, q, 'clues');
+        if (!c) return false;
         if (st && !st.got.includes(c.id)) {
           st.got.push(c.id);
           if (st.got.length >= 4) advance(hero, q);
@@ -834,8 +835,9 @@
   }
   function visitShrine(hero, o) {
     if (!qworld.flags['sanct_' + o.sanct]) return false;
-    const s = SANCTUARIES.find(s => s.id === o.sanct),
-      st = stateOf(hero),
+    const s = SANCTUARIES.find(s => s.id === o.sanct);
+    if (!s) return false;
+    const st = stateOf(hero),
       first = !st.flags['visit_' + s.id];
     if (first) {
       st.flags['visit_' + s.id] = true;
@@ -1135,7 +1137,8 @@
     for (const id of Object.keys(stateOf(hero).active)) {
       const q = quest(Number(id)),
         step = q?.steps[stateOf(hero).active[id].step];
-      if ((step?.k === 'talk' || step?.k === 'choice') && (step.npc || q.npc) === npc.id) return { q, step };
+      if (q && (step?.k === 'talk' || step?.k === 'choice') && (step.npc || q.npc) === npc.id)
+        return { q, step };
     }
     return null;
   }

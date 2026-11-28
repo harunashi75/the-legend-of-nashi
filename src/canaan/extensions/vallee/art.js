@@ -16,7 +16,7 @@
     let out = null;
     if (typeof document !== 'undefined') {
       const k = brush(w, h);
-      if (k.g && k.g.getImageData) {
+      if (typeof k.g?.getImageData === 'function') {
         fn(k);
         if (shine) polish(k.cv, 1, key.length * 7);
         if (ink) outline(k);

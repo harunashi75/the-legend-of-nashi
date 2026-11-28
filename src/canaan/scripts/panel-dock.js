@@ -13,9 +13,12 @@
 //   quand le héros s'en éloigne.
 (() => {
   'use strict';
-  const overlay = document.getElementById('overlay'),
-    win = document.getElementById('window');
-  if (!overlay || !win) return;
+  const overlayEl = document.getElementById('overlay'),
+    winEl = document.getElementById('window');
+  if (!overlayEl || !winEl) return;
+  // Vérifiés une fois : les fonctions ci-dessous les reçoivent non nuls.
+  const overlay = overlayEl,
+    win = winEl;
   const MARGIN = 8,
     GAP = 10,
     MIN_W = 340,
@@ -118,7 +121,7 @@
     // Sinon c'est la fenêtre affichée qui se redessine (onglet, objet équipé, butin ramassé…) : elle garde sa place.
     if (opening) {
       // I ou C peut afficher le sac, la fiche ou les deux : chacun garde sa propre place et sa propre taille.
-      owner = GEAR_OWNERS[opening] ? GEAR_OWNERS[opening][win.dataset.size] || opening : opening;
+      owner = GEAR_OWNERS[opening] ? GEAR_OWNERS[opening][win.dataset.size ?? ''] || opening : opening;
       leash = null;
     } else if (!was || (fromWorld && !same)) {
       owner = 'free:' + sig;

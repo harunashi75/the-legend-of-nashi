@@ -24,7 +24,7 @@
   // ses talents de classe et ses artéfacts de l'Arène.
   function characterStats(hero = game.hero) {
     const gear = hero.equipment,
-      pieces = Object.values(gear).filter(Boolean);
+      pieces = Object.values(gear).filter(item => item != null);
     for (const item of pieces) prepare(item);
     // Ressource de la classe (shared/rules/resources.js) : le mana grandit avec le niveau, le Berserker n'en a pas.
     const result = heroStats(
@@ -115,11 +115,15 @@
   // Dégâts reçus par un héros (l'hôte par défaut) : Défense (contre le niveau de l'ennemi), Résistance, déviation
   // et critique ennemi (shared/rules/combat.js) ; une déviation peut déclencher ses talents.
   // rawOverride : dégâts bruts imposés par une mécanique (Arène), comptés au niveau du héros.
+  /**
+   * @param {CanaanMonster | null} m
+   * @param {number | null} [rawOverride]
+   */
   window.CANAAN_STATS_INCOMING = function (m, rawOverride = null, hero = game.hero) {
     if (!m) return 0;
     const p = hero.player,
-      override = Number.isFinite(rawOverride),
-      raw = override ? rawOverride : enemyRawDamage(m),
+      override = typeof rawOverride === 'number' && Number.isFinite(rawOverride),
+      raw = typeof rawOverride === 'number' && override ? rawOverride : enemyRawDamage(m),
       blow = mitigateIncoming(
         raw,
         characterStats(hero),

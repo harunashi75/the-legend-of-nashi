@@ -527,7 +527,7 @@
     if (!any) return null;
     const c = document.createElement('canvas');
     c.width = c.height = S;
-    const g = c.getContext('2d'),
+    const g = CANAAN_PIXEL_KIT.context2d(c),
       img = g.createImageData(S, S),
       out = img.data,
       base = dominant(tx, ty);

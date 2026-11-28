@@ -45,7 +45,7 @@
       phase: 'enter',
       timer: PREP_FIRST,
       clock: 0,
-      boss: null,
+      boss: /** @type {CanaanMonster | null} */ (null),
       fx: [],
       rings: [],
       hazards: [],
@@ -763,7 +763,8 @@
   function spawnBoss() {
     const def = BOSSES[run.wave - 1],
       L = layout(),
-      group = GROUP[players()] || GROUP[1],
+      // ARENA_GROUP[0] est vide : un groupe compte au moins un héros.
+      group = GROUP[players()] || GROUP[1] || { hp: 1, dmg: 1 },
       hp = Math.round(BASE.hp * HP_MULT[run.wave - 1] * group.hp);
     run.dmgMult = DMG_PCT[run.wave - 1] * group.dmg;
     const b = {
@@ -1107,7 +1108,7 @@
       const helper = standing.find(o => Math.hypot(o.player.x - p.x, o.player.y - p.y) <= REVIVE.range);
       const progress = helper ? (run.revives.get(hero) || 0) + dt : 0;
       run.revives.set(hero, progress);
-      if (progress >= REVIVE.seconds) {
+      if (helper && progress >= REVIVE.seconds) {
         run.revives.delete(hero);
         p.dead = false;
         p.hp = Math.max(1, Math.round(p.mhp * REVIVE.hp));
@@ -1227,7 +1228,7 @@
                 Math.hypot(a.player.x - hz.x, a.player.y - hz.y)
                 ? o
                 : a,
-            null
+            /** @type {CanaanHero | null} */ (null)
           );
           if (prey) {
             const q = prey.player,
@@ -1628,7 +1629,7 @@
       banner: (v.banners && v.banners[myId]) || v.banner || null,
       mine: v.status && v.status[myId] ? v.status[myId] : { curse: 0, dots: [] },
       downs: list('downs'),
-      boss: null
+      boss: /** @type {CanaanMonster | null} */ (null)
     };
     if (v.boss) {
       const b = game.world.monsters.find(m => m.k === v.boss.k);

@@ -569,7 +569,7 @@
       cv = document.createElement('canvas');
     cv.width = art.w * 2 + 4;
     cv.height = art.h * 2 + 4;
-    const g = cv.getContext('2d');
+    const g = CANAAN_PIXEL_KIT.context2d(cv);
     g.imageSmoothingEnabled = false;
     g.translate(2, 2);
     g.scale(2, 2);
@@ -618,11 +618,8 @@
         )
           best = { x, y };
       }
-      if (
-        best &&
-        !(coastPath.length && Math.hypot(coastPath.at(-1).x - best.x, coastPath.at(-1).y - best.y) < 6)
-      )
-        coastPath.push(best);
+      const last = coastPath.at(-1);
+      if (best && !(last && Math.hypot(last.x - best.x, last.y - best.y) < 6)) coastPath.push(best);
     }
     return coastPath;
   }

@@ -177,7 +177,7 @@ export function nextWeaponUpgrade(tier) {
  * @param {unknown} level niveau du héros
  * @param {string} [rarity] qualité (Relique par défaut)
  * @param {readonly string[]} [stats] deux statistiques secondaires
- * @returns {Item & { bound: string }}
+ * @returns {Item & { bound: string, name: string, rarity: string }}
  */
 export function makeBoundWeapon(
   classId,

@@ -644,7 +644,7 @@
         cv = document.createElement('canvas');
       cv.width = 66;
       cv.height = 36;
-      const g = cv.getContext('2d');
+      const g = CANAAN_PIXEL_KIT.context2d(cv);
       g.imageSmoothingEnabled = false;
       g.scale(3, 3);
       const R = (x, y, w, h, col) => {

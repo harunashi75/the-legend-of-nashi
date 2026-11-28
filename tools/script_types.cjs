@@ -116,6 +116,12 @@ function scriptNames() {
   return { topLevel, onWindow };
 }
 
+// Identifiants posés dans template.html (attribut id), triés.
+function templateIds() {
+  const html = fs.readFileSync(path.join(ROOT, 'template.html'), 'utf8');
+  return [...new Set([...html.matchAll(/\sid="([A-Za-z][\w-]*)"/g)].map(m => m[1]))].sort();
+}
+
 function render() {
   const bridge = bridgeGlobals();
   const { topLevel, onWindow } = scriptNames();
@@ -137,6 +143,14 @@ function render() {
   lines.push(
     '  // Application de bureau (app/preload.js, contextBridge).',
     '  var canaanDesktop: any;',
+    '  // Éléments de template.html : toujours présents, getElementById les rend non nuls (les autres restent | null).',
+    '  type CanaanTemplateId =',
+    templateIds()
+      .map(id => "    | '" + id + "'")
+      .join('\n') + ';',
+    '  interface Document {',
+    '    getElementById(elementId: CanaanTemplateId): HTMLElement;',
+    '  }',
     '}',
     ''
   );

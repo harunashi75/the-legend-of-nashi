@@ -332,7 +332,7 @@
 
   // ---------------------------------------------------------------- Lecture
   function firstPad() {
-    const pads = [...(navigator.getGamepads?.() || [])].filter(Boolean);
+    const pads = [...(navigator.getGamepads?.() || [])].filter(gp => gp != null);
     return pads.find(gp => gp.mapping === 'standard') || pads[0] || null;
   }
   // Une lecture de la manette : appelée à chaque image (et directement par les tests).

@@ -394,7 +394,7 @@
       const art = ART[kind],
         P = pal == null ? null : ({ leaf: LEAVES, dragonfly: DRAGONFLY, jelly: JELLY }[kind] || FISH)[pal],
         k = K.brush(art.w, art.h);
-      if (k.g?.getImageData) {
+      if (typeof k.g?.getImageData === 'function') {
         art.draw(k, frame, P);
         const D = Math.ceil(Math.hypot(art.w, art.h)) + 2,
           r = K.brush(D, D);
@@ -429,7 +429,7 @@
           r.g.putImageData(im, 0, 0);
         }
         out = K.makeCanvas(D * 2, D * 2);
-        const g = out.getContext('2d');
+        const g = CANAAN_PIXEL_KIT.context2d(out);
         g.imageSmoothingEnabled = false;
         g.drawImage(r.cv, 0, 0, D * 2, D * 2);
       }

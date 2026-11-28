@@ -1785,7 +1785,8 @@
       ui.cat = id;
       const box = document.querySelector('#window .ach-scroll');
       render();
-      if (box) document.querySelector('#window .ach-scroll').scrollTop = 0;
+      const scroll = box && document.querySelector('#window .ach-scroll');
+      if (scroll) scroll.scrollTop = 0;
       return true;
     },
     title(id) {

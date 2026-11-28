@@ -14,6 +14,14 @@ export function makeCanvas(w, h) {
   c.height = h;
   return c;
 }
+/**
+ * Contexte 2D d'une toile. Le jeu ne demande jamais d'autre contexte à ses toiles : le navigateur donne donc toujours
+ * celui-ci (null seulement pour une toile déjà prise par un autre type de contexte).
+ * @param {HTMLCanvasElement} canvas
+ */
+export function context2d(canvas) {
+  return /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+}
 /** Rectangle plein aux coordonnées arrondies au pixel. */
 export function rect(g, x, y, w, h, col) {
   g.fillStyle = col;
@@ -326,6 +334,7 @@ export const bayer = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
 
 export const CANAAN_PIXEL_KIT = Object.freeze({
   makeCanvas,
+  context2d,
   rect,
   brush,
   painter,

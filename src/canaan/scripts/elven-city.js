@@ -400,7 +400,7 @@
   const shopSkins = () => SKINS.filter(s => s.shop);
   function buySkin(hero, id) {
     const sk = shopSkins().find(s => s.id === id);
-    if (!sk) return false;
+    if (!sk?.shop) return false;
     if (!nearKind(hero.player, 'tisseuse'))
       return (canaanLootNotice(hero, '👗 Parle à Elwyn, dans la cité, pour acheter.'), false);
     if (CANAAN_WARDROBE.has(hero, id))

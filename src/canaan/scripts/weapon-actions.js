@@ -173,6 +173,11 @@
     S.shadow = 0;
   }
   // Dégâts d'un coup du lanceur courant ; mult : part de la Puissance (magique si mag).
+  /**
+   * @param {CanaanMonster | null | undefined} m
+   * @param {number} mult
+   * @param {{ periodic?: boolean, forceCrit?: boolean, [key: string]: any } | null} [extra] options du coup
+   */
   function dmg(m, mult, mag = false, extra = null) {
     if (!m || m.hp <= 0) return 0;
     const before = m.hp,
@@ -243,6 +248,12 @@
   // Monstres vivants à moins de r px d'un point.
   const around = (x, y, r) => game.world.monsters.slice().filter(m => m.hp > 0 && canaanBodyGap(m, x, y) < r);
   // Monstre vivant le plus proche d'un point, à moins de max px du lanceur (sauf ceux de skip).
+  /**
+   * @param {number} x
+   * @param {number} y
+   * @param {number} max
+   * @param {Set<CanaanMonster> | null} [skip]
+   */
   function nearestTo(x, y, max, skip = null) {
     let best = null,
       bd = Infinity;
@@ -407,6 +418,7 @@
     AP.atk = 0.28;
   }
   // Sol persistant du lanceur : il agit toutes les every secondes pendant t secondes (onTick), puis onEnd.
+  /** @param {((z: any) => void) | null} [onEnd] */
   function addZone(kind, x, y, r, t, every, onTick, onEnd = null, c = fxColor()) {
     const z = {
       kind,
@@ -949,8 +961,9 @@
   function heroUseSkill(hero, i) {
     if (hero === game.hero) return useSkill(i);
     if (!started || paused || !skillReady(hero, i)) return false;
-    const spec = skillSpec(hero, i),
-      recovery = Math.max(0, Math.min(80, characterStats(hero).cooldownReduction || 0));
+    const spec = skillSpec(hero, i);
+    if (!spec) return false;
+    const recovery = Math.max(0, Math.min(80, characterStats(hero).cooldownReduction || 0));
     const needsTarget = targetsHolySeal(spec.type, i),
       target = needsTarget ? withActor(hero, holySealTarget) : null;
     if (needsTarget && !target) {

@@ -393,7 +393,7 @@
       if (PATTERNS.has(key)) return PATTERNS.get(key);
       const cv = document.createElement('canvas');
       cv.width = cv.height = P;
-      const g = cv.getContext('2d'),
+      const g = CANAAN_PIXEL_KIT.context2d(cv),
         img = g.createImageData(P, P),
         d = img.data,
         p = { a: rgb(pal.a), b: rgb(pal.b), c: rgb(pal.c) },
@@ -556,7 +556,7 @@
         Y0 = cy * CH,
         cv = document.createElement('canvas');
       cv.width = cv.height = N;
-      const g = cv.getContext('2d');
+      const g = CANAAN_PIXEL_KIT.context2d(cv);
       if (!g?.createImageData) return null;
       const img = g.createImageData(N, N),
         out = img.data;
@@ -997,7 +997,7 @@
       const Pm = 384,
         cv = document.createElement('canvas');
       cv.width = cv.height = Pm;
-      const mg = cv.getContext('2d'),
+      const mg = CANAAN_PIXEL_KIT.context2d(cv),
         img = mg.createImageData(Pm, Pm),
         d = img.data,
         n = (x, y, c, s) => pv((x * P) / Pm, (y * P) / Pm, c, s);
@@ -1119,8 +1119,8 @@
         base = document.createElement('canvas'),
         glint = document.createElement('canvas');
       base.width = base.height = glint.width = glint.height = Pw;
-      const bg = base.getContext('2d'),
-        gg = glint.getContext('2d'),
+      const bg = CANAAN_PIXEL_KIT.context2d(base),
+        gg = CANAAN_PIXEL_KIT.context2d(glint),
         img = bg.createImageData(Pw, Pw),
         d = img.data;
       let tones, glints, speed, streak;
@@ -1188,7 +1188,8 @@
     const MAT = typeof DOMMatrix !== 'undefined' ? new DOMMatrix() : null;
     function fillLiquid(c, w, b, X, Y, wd, hg) {
       const pat = liquidPatterns(c, w, b);
-      if (!pat) return;
+      // Sans DOMMatrix (navigateur ancien), pas de liquide qui s'écoule.
+      if (!pat || !MAT) return;
       const k = pat.speed;
       MAT.e = Math.round(time * 0.05 * k);
       MAT.f = Math.round(Math.sin(time * 0.004) * 6);

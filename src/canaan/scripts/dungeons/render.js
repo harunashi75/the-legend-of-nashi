@@ -1375,7 +1375,7 @@
           window.canaanLight = keep;
         }
         const small = canvas(48, 48),
-          sg = small.getContext('2d');
+          sg = CANAAN_PIXEL_KIT.context2d(small);
         sg.imageSmoothingEnabled = false;
         sg.drawImage(big, 0, 0, 48, 48);
         e = { img: canaanOutline(small, 1), lights };

@@ -11,7 +11,7 @@
       panels
         .map(id => {
           const el = document.getElementById(id);
-          return [id, el.dataset.position ? JSON.parse(el.dataset.position) : null];
+          return [id, el?.dataset.position ? JSON.parse(el.dataset.position) : null];
         })
         .filter(v => v[1])
     );

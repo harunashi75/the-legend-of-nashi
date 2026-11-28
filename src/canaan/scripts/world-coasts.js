@@ -11,6 +11,7 @@ const COAST_DX = [0, 1, 0, -1],
 // Détails animés : le genre de chaque case est calculé une fois pour toute l'île (biome, côtés au bord de la mer,
 // hasard), puis chaque image ne fait que lire un octet ; les transparences passent par globalAlpha (aucune chaîne de
 // couleur créée à chaque image).
+/** @type {{ codes: Uint8Array | null, tiles: number[][] | null, bridges: number }} */
 const COAST_LIVE = { codes: null, tiles: null, bridges: -1 };
 function coastCode(x, y) {
   const t = game.world.tiles[y][x],
@@ -52,14 +53,15 @@ function coastCode(x, y) {
 }
 // pass : 0 tout, 1 seulement l'eau (dessinée sous le sol quand les transitions sont organiques), 2 seulement la terre.
 function coastLive(c, x, y, pass = 0) {
-  if (COAST_LIVE.tiles !== game.world.tiles || COAST_LIVE.bridges !== BRIDGE_TILES.size) {
-    COAST_LIVE.codes = new Uint8Array(MAPW * MAPH).fill(255);
+  let codes = COAST_LIVE.codes;
+  if (!codes || COAST_LIVE.tiles !== game.world.tiles || COAST_LIVE.bridges !== BRIDGE_TILES.size) {
+    codes = COAST_LIVE.codes = new Uint8Array(MAPW * MAPH).fill(255);
     COAST_LIVE.tiles = game.world.tiles;
     COAST_LIVE.bridges = BRIDGE_TILES.size;
   }
   const k = y * MAPW + x;
-  let code = COAST_LIVE.codes[k];
-  if (code === 255) code = COAST_LIVE.codes[k] = coastCode(x, y);
+  let code = codes[k];
+  if (code === 255) code = codes[k] = coastCode(x, y);
   if (!code) return;
   const px = x * TS,
     py = y * TS,
@@ -167,9 +169,9 @@ const COAST_LAND = new Set([1, 3, 5, 10, 11, 16, 17]);
 // Taches douces (dégradés radiaux peints une fois) : ombre du sous-bois et nappe de brume.
 let COAST_BLOB, COAST_MIST;
 function coastSprite(w, h, stops) {
-  const cv = typeof document !== 'undefined' && document.createElement('canvas');
+  const cv = typeof document !== 'undefined' ? document.createElement('canvas') : null;
   const g = cv?.getContext?.('2d');
-  if (!g?.createRadialGradient) return null;
+  if (!cv || !g?.createRadialGradient) return null;
   cv.width = w;
   cv.height = h;
   g.translate(w / 2, h / 2);

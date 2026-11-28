@@ -143,8 +143,8 @@
           else if (T[y][x] === 4 && d < 3) rocks.push([x, y]);
           else if (T[y][x] === 51 && d < 1.2 + hash(x, y, 93) * 1.8) set(x, y, 50);
         }
-      while (rocks.length) {
-        const [x, y] = rocks.pop();
+      for (let rock = rocks.pop(); rock; rock = rocks.pop()) {
+        const [x, y] = rock;
         if (!mine(x, y) || T[y][x] !== 4) continue;
         set(x, y, 50);
         rocks.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
@@ -760,7 +760,7 @@
     const r = reach(P);
     if (r?.kind === 'statue')
       drawCanaanPrompt(c, '[E] ' + tt('Lire la plaque'), (r.s.x + 0.5) * TS, (r.s.y + 1) * TS - 120);
-    if (r?.kind === 'seal' && BOSS().canSeal(r.i))
+    if (r?.kind === 'seal' && r.i !== undefined && BOSS().canSeal(r.i))
       drawCanaanPrompt(
         c,
         '[E] ' + tt('Activer le sceau'),

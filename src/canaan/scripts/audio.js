@@ -12,7 +12,8 @@
 (() => {
   'use strict';
   const AudioCtx = window.AudioContext || /** @type {any} */ (window).webkitAudioContext;
-  const toggle = document.getElementById('soundToggle');
+  // Bouton du son (template.html).
+  const toggle = /** @type {HTMLElement} */ (document.getElementById('soundToggle'));
   // Un curseur par famille de sons (Paramètres → Audio). fx garde son nom d'origine : c'est le volume du combat.
   // Les familles ajoutées après coup reprennent l'ancien volume des effets d'une sauvegarde qui ne les connaît pas.
   const saved = CANAAN_PREFERENCES.read('audio', {}),
@@ -102,7 +103,7 @@
         waterBus = ac.createGain();
         ambBus = ac.createGain();
         // Envois vers la réverbération : beaucoup pour la musique, un peu pour les bruitages.
-        for (const [bus, amount] of [
+        for (const [bus, amount] of /** @type {[GainNode, number][]} */ ([
           [musicBus, 0.55],
           [fxBus, 0.18],
           [uiBus, 0.1],
@@ -111,7 +112,7 @@
           [windBus, 0.2],
           [waterBus, 0.25],
           [ambBus, 0.25]
-        ]) {
+        ])) {
           bus.connect(out);
           const g = ac.createGain();
           g.gain.value = amount;
@@ -475,6 +476,12 @@
     }
   }
   // Lecteur : programme les notes un peu en avance, et enchaîne d'un lieu à l'autre en fondu.
+  /**
+   * Pièce en cours : thème, événements composés, bus de mixage, départ et position de lecture.
+   * @typedef {{ key: string, theme: any, events: import('../client/audio/music.js').MusicEvent[], bus: GainNode, start: number, next: number,
+   *   loop: number }} MusicPlay
+   */
+  /** @type {{ current: MusicPlay | null, timer: any }} */
   const music = { current: null, timer: null };
   function startTheme(key) {
     const parts = key.split(':'),
@@ -1318,9 +1325,9 @@
 
   // ---------------------------------------------------------------- Observation de l'état du jeu
   const watch = {
-    hp: null,
-    gold: null,
-    bag: null,
+    hp: /** @type {number | null} */ (null),
+    gold: /** @type {number | null} */ (null),
+    bag: /** @type {number | null} */ (null),
     atk: new WeakMap(),
     step: 0,
     chests: 0,

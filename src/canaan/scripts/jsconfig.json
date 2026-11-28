@@ -3,16 +3,16 @@
   // Les scripts partagent un seul espace global : TypeScript voit d'un fichier à l'autre leurs déclarations de
   // premier niveau ; globals.d.ts (généré par tools/script_types.cjs) déclare ce qui leur vient du pont et de window,
   // types.d.ts l'état de la partie (CanaanGame, CanaanHero…).
-  // Mode strict sauf noImplicitAny et strictNullChecks : le DOM du jeu suppose les éléments de template.html et un
-  // canevas 2D ; client/ et shared/ vérifient null. Un script pas encore propre commence par // @ts-nocheck
-  // (liste dans tests/fixtures/unchecked-scripts.json, qui ne peut que raccourcir).
+  // Mode strict sauf noImplicitAny : null est vérifié (les éléments de template.html sont non nuls par
+  // globals.d.ts, les contextes 2D par CANAAN_PIXEL_KIT.context2d) ; un paramètre sans JSDoc reste permis. Un script
+  // pas encore propre commence par // @ts-nocheck (liste dans tests/fixtures/unchecked-scripts.json, qui ne peut que
+  // raccourcir).
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
     "strict": true,
     "noImplicitAny": false,
-    "strictNullChecks": false,
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",

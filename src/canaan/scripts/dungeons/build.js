@@ -171,7 +171,13 @@
         const hall = plan.rooms.find(r => r.kind === 'hall' && r.stage === s),
           sides = plan.rooms.filter(r => r.kind === 'side' && r.stage === s),
           type = d.wings[s],
-          lock = { type, items: [], order: [], stele: null, room: hall.index };
+          lock = {
+            type,
+            /** @type {{ x: number, y: number, id: number, decoy?: boolean }[]} */ items: [],
+            /** @type {number[]} */ order: [],
+            /** @type {any} */ stele: null,
+            room: hall.index
+          };
         plan.locks[s] = lock;
         if (type === 'braziers') {
           // Braseros minutés : une fois le premier allumé, les autres doivent suivre avant qu'il ne s'éteigne.
@@ -604,6 +610,7 @@
         { cx, cy, r, gateY } = DUNGEON_ARENA,
         grid = Array.from({ length: MAPH }, () => Array(MAPW).fill(WALL)),
         solid = new Set(),
+        /** @type {CanaanInstancePlan} */
         plan = {
           index: 'arena',
           arena: true,

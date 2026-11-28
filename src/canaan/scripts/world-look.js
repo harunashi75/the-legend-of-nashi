@@ -169,7 +169,7 @@
     for (const key of Object.keys(PAL)) {
       const t = Number(key),
         strip = canvas(192, 48),
-        g = strip.getContext('2d');
+        g = CANAAN_PIXEL_KIT.context2d(strip);
       for (let v = 0; v < 4; v++) {
         const tile = canvas(48, 48);
         paintTile(tile.getContext('2d'), t, v);
@@ -189,10 +189,10 @@
     const key = t + ':' + dir;
     if (FRINGE[key]) return FRINGE[key];
     const c = canvas(48, 48),
-      g = c.getContext('2d');
+      g = CANAAN_PIXEL_KIT.context2d(c);
     // Masque peint à part puis appliqué d'un coup (destination-in effacerait tout hors du dernier bloc).
     const mask = canvas(48, 48),
-      mg = mask.getContext('2d');
+      mg = CANAAN_PIXEL_KIT.context2d(mask);
     mg.fillStyle = '#000';
     for (let k = 0; k < 48; k += 3) {
       const depth = 4 + Math.floor(h(k, t, dir) * 6) + Math.floor(Math.sin(k * 0.3 + t) * 2 + 2);
@@ -216,10 +216,10 @@
   function maskedTile(key, t, v, inside, band) {
     if (ROAD_EDGE[key]) return ROAD_EDGE[key];
     const c = canvas(48, 48),
-      g = c.getContext('2d');
+      g = CANAAN_PIXEL_KIT.context2d(c);
     // Le masque est peint à part, puis appliqué d'un coup (destination-in effacerait tout hors du dernier bloc).
     const mask = canvas(48, 48),
-      mg = mask.getContext('2d');
+      mg = CANAAN_PIXEL_KIT.context2d(mask);
     mg.fillStyle = '#000';
     for (let by = 0; by < 48; by += 2)
       for (let bx = 0; bx < 48; bx += 2) if (inside(bx + 1, by + 1)) mg.fillRect(bx, by, 2, 2);
@@ -392,7 +392,7 @@
     if (cliffFace) return cliffFace;
     cliffFace = [0, 1].map(v => {
       const c = canvas(48, 48),
-        g = c.getContext('2d'),
+        g = CANAAN_PIXEL_KIT.context2d(c),
         p = PAL[4];
       rect(g, 0, 0, 48, 48, '#5a6268');
       for (let k = 0; k < 7; k++) {
@@ -421,7 +421,7 @@
     let roll = rolls[v];
     if (roll === undefined) {
       roll = canvas(96, 48);
-      const g = roll.getContext('2d');
+      const g = CANAAN_PIXEL_KIT.context2d(roll);
       if (g?.drawImage) {
         g.drawImage(img, sx, 0, 48, 48, 0, 0, 48, 48);
         g.drawImage(img, sx, 0, 48, 48, 48, 0, 48, 48);
@@ -659,7 +659,7 @@
     if (!look || !c.createPattern || typeof DOMMatrix === 'undefined') return null;
     const base = canvas(P, P),
       glint = canvas(P, P),
-      bg = base.getContext('2d'),
+      bg = CANAAN_PIXEL_KIT.context2d(base),
       gg = glint.getContext('2d'),
       img = bg?.createImageData?.(P, P),
       d = img?.data;
@@ -709,7 +709,8 @@
   const WATER_M = typeof DOMMatrix !== 'undefined' ? new DOMMatrix() : null;
   function fillWater(c, t, X, Y, w, hgt) {
     const pat = waterPatterns(c, t);
-    if (!pat) return false;
+    // Sans DOMMatrix (navigateur ancien), pas de motif qui défile : rendu d'avant.
+    if (!pat || !WATER_M) return false;
     const k = pat.speed;
     WATER_M.e = Math.round(time * 0.05 * k);
     WATER_M.f = Math.round(Math.sin(time * 0.004) * 6);
@@ -732,7 +733,7 @@
     MACRO = null;
     const P = 384,
       cv = canvas(P, P),
-      mg = cv.getContext('2d');
+      mg = CANAAN_PIXEL_KIT.context2d(cv);
     if (!mg?.createImageData || !g.createPattern) return MACRO;
     const img = mg.createImageData(P, P),
       d = img?.data,
@@ -801,7 +802,7 @@
     if (!paint) return undefined;
     img = canvas(CH * TS, CH * TS);
     img.addEventListener?.('contextlost', forgetWorldGround);
-    const g = img.getContext('2d');
+    const g = CANAAN_PIXEL_KIT.context2d(img);
     if (!g?.translate) return null;
     g.imageSmoothingEnabled = false;
     g.translate(-cx * CH * TS, -cy * CH * TS);

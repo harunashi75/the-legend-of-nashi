@@ -585,7 +585,7 @@
         for (const id of Object.keys(stateOf(hero).active)) {
           const q = questById(Number(id)),
             s = q && currentStep(hero, q);
-          if (s?.k !== 'race') continue;
+          if (!q || s?.k !== 'race') continue;
           const a = stateOf(hero).active[q.id],
             key = q.id + '_' + a.step;
           if (!race || race.key !== key) {

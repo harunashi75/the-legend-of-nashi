@@ -25,6 +25,7 @@
     if (!state(hero).equipped.includes(id)) return null;
     const a = BY_ID.get(id),
       k = Math.max(1, rankOf(id, hero)) - 1;
+    if (!a) return null;
     return { n: a.n[k], m: a.m[k] ?? 0 };
   }
   // Collection propre, d'après des données non fiables (sauvegarde, invité).
@@ -326,7 +327,7 @@
       out = [],
       add = (id, left, text, stacks = 0) => {
         const a = BY_ID.get(id);
-        if (left > 0) out.push({ id, icon: a.icon, name: a.name, text, left, stacks });
+        if (a && left > 0) out.push({ id, icon: a.icon, name: a.name, text, left, stacks });
       };
     let v;
     if (r.shield > 0 && worn(hero, 'prisme_cristal'))
@@ -489,7 +490,7 @@
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
   // Les quatre emplacements, sous le héros : l'artéfact porté (clic : le retirer) ou un socle vide.
   function slotHtml(k) {
-    const a = BY_ID.get(state().equipped[k]);
+    const a = BY_ID.get(state().equipped[k] ?? '');
     if (!a)
       return '<button type="button" class="art-slot empty" data-action="toggleInventory" title="Emplacement d’artéfact libre : équipe un artéfact depuis le sac (I)"><span>＋</span></button>';
     const rank = rankOf(a.id);

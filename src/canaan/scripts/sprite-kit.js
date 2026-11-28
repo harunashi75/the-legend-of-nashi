@@ -130,7 +130,7 @@
     let wcv = WHITE.get(spr);
     if (wcv) return wcv;
     wcv = makeCanvas(spr.width, spr.height);
-    const g = wcv.getContext('2d');
+    const g = CANAAN_PIXEL_KIT.context2d(wcv);
     g.drawImage(spr, 0, 0);
     g.globalCompositeOperation = 'source-in';
     rect(g, 0, 0, spr.width, spr.height, '#ffffff');
@@ -261,7 +261,7 @@
     const key = col || 'hole';
     if (PUFFS[key]) return PUFFS[key];
     const c = makeCanvas(128, 128),
-      g = c.getContext('2d'),
+      g = CANAAN_PIXEL_KIT.context2d(c),
       grad = g.createRadialGradient(64, 64, 6, 64, 64, 64);
     grad.addColorStop(0, col ? rgba(col, 1) : 'rgba(0,0,0,1)');
     grad.addColorStop(col ? 1 : 1, col ? rgba(col, 0) : 'rgba(0,0,0,0)');
@@ -284,7 +284,7 @@
         lightCanvas.width = W;
         lightCanvas.height = H;
       }
-      const g = lightCanvas.getContext('2d'),
+      const g = CANAAN_PIXEL_KIT.context2d(lightCanvas),
         hole = puff(null);
       g.globalCompositeOperation = 'source-over';
       g.clearRect(0, 0, W, H);
@@ -354,7 +354,7 @@
     let cv = null;
     if (typeof col === 'string' && col[0] === '#') {
       cv = makeCanvas(64, 32);
-      const g = cv.getContext('2d'),
+      const g = CANAAN_PIXEL_KIT.context2d(cv),
         grad = g?.createRadialGradient?.(32, 16, 2, 32, 16, 32);
       if (grad && g.setTransform) {
         grad.addColorStop(0, col);
@@ -373,7 +373,7 @@
     if (CHESTS[kind]) return CHESTS[kind];
     const boss = kind === 'boss',
       cv = makeCanvas(24, 20),
-      g = cv.getContext('2d'),
+      g = CANAAN_PIXEL_KIT.context2d(cv),
       r = (x, y, w, h, col) => rect(g, x, y, w, h, col),
       wood = boss ? '#5a1a2a' : '#7a5232',
       woodLight = boss ? '#8a2a40' : '#a07040',

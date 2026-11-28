@@ -312,7 +312,7 @@
         case 'shrine': {
           const open = LIVE.qworld.flags['sanct_' + o.sanct],
             s = SANCTUARIES.find(s => s.id === o.sanct),
-            lit = st.flags[s.star];
+            lit = s && st.flags[s.star];
           shadowAt(c, x, y + 14, 26, 6);
           block(c, x - 22, y - 8, 44, 22, PAL.stone);
           block(c, x - 26, y - 13, 52, 7, PAL.stone);
@@ -389,7 +389,7 @@
             },
             o.clue === 'pecheur' ? 'rod' : 'none'
           );
-          if (Math.hypot(P.x - x, P.y - y) < 4 * T) nameTag(c, x, y - 48, w.who);
+          if (w && Math.hypot(P.x - x, P.y - y) < 4 * T) nameTag(c, x, y - 48, w.who);
           return;
         }
         case 'islechest':

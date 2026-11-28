@@ -283,6 +283,8 @@
       curBy = 0;
     const below = k => {
       const m = (curBy + k) * B + curBx;
+      // below n'est appelé que près de la roche (nearRock), où rockMemo existe.
+      if (!rockMemo) return false;
       if (rockMemo[m] < 0) {
         const keep = { ...rk };
         rockMemo[m] = rockField(tx * B + curBx, ty * B + curBy + k) ? 1 : 0;
@@ -319,7 +321,7 @@
     c.width = c.height = S;
     // Image perdue par Chromium (mémoire graphique saturée) : tout le cache est repeint.
     c.addEventListener?.('contextlost', () => (cacheFor = null));
-    const g = c.getContext('2d'),
+    const g = CANAAN_PIXEL_KIT.context2d(c),
       img = g.createImageData(S, S),
       out = img.data,
       f = new Float32Array(n),

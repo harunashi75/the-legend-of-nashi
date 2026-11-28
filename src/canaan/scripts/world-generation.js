@@ -510,7 +510,7 @@
     for (let y = y0 - 8; y <= y1 + 8; y++)
       for (let x = x0 - 8; x <= x1 + 8; x++) {
         if (!valid(x, y) || game.world.tiles[y][x] !== 3) continue;
-        if (!canaanExtLandMask[y * MAPW + x] && !(isthmusAt(x, y)?.d < 5)) continue;
+        if (!canaanExtLandMask[y * MAPW + x] && !((isthmusAt(x, y)?.d ?? Infinity) < 5)) continue;
         game.world.decor[y][x] = hash(x, y, 64) < 0.03 ? 'rock' : null;
       }
     // Arbres aux feuilles d'or : jamais collés l'un à l'autre, jamais sur l'isthme.
@@ -525,7 +525,7 @@
           [-2, 0],
           [0, -2]
         ].some(([dx, dy]) => CANAAN_BIG_TREES.has(game.world.decor[y + dy][x + dx]));
-        if (crowded || isthmusAt(x, y)?.d < 5)
+        if (crowded || (isthmusAt(x, y)?.d ?? Infinity) < 5)
           game.world.decor[y][x] = hash(x, y, 63) < 0.4 ? 'flower' : null;
       }
   }

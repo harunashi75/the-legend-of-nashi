@@ -33,6 +33,12 @@
     const px = (site, dx) => (site.x + dx + 0.5) * T;
     const py = (site, dy) => (site.y + dy + 0.5) * T;
     // Pose une case du lieu ; une route ou un pont de l'île ne sont jamais recouverts (renvoie false).
+    /**
+     * @param {number} x
+     * @param {number} y
+     * @param {number} t
+     * @param {string | null} [deco]
+     */
     function setTile(x, y, t, deco = null) {
       if (x < 3 || y < 3 || x >= MAPW - 3 || y >= MAPH - 3) return false;
       // Ni route, ni pont, ni palissade de troncs (cité elfique, Plaines | Forêt enchantée).
@@ -45,6 +51,7 @@
     // Haie du labyrinthe.
     const hedge = (site, dx, dy) => wall(site, dx, dy, ZONES[1].t, 'bush');
     // Mur, arbre ou rocher qui bloque le passage, sauf s'il tombe sur une route.
+    /** @param {string | null} [deco] */
     function wall(site, dx, dy, t, deco = null) {
       if (setTile(site.x + dx, site.y + dy, t, deco)) solid(site, dx, dy);
     }
@@ -278,6 +285,7 @@
               return [x + dx, y + dy];
       return [x, y];
     }
+    /** @type {{ camp: { x: number, y: number } | null, forest: { x: number, y: number } | null }} */
     const WAYSTONE = { camp: null, forest: null };
     // Sceaux des gardiens (au bord de leur clairière, loin des objets et des PNJ) et coquillages chantants (cachés
     // juste hors du lieu, sur une case qu'on peut atteindre depuis le camp). Mêmes cases chez chacun.
@@ -429,10 +437,11 @@
             } else setTile(site.x + dx, site.y + dy, 2);
           }
         // Chemin des lucioles (largeur d'abord, de l'entrée à la sortie) et panneaux trompeurs aux carrefours.
+        /** @type {Map<string, number[] | null>} */
         const prev = new Map([['7,14', null]]),
           queue = [[7, 14]];
-        while (queue.length) {
-          const [u, v] = queue.shift();
+        for (let cell = queue.shift(); cell; cell = queue.shift()) {
+          const [u, v] = cell;
           if (u === 7 && v === 0) break;
           for (const [du, dv] of [
             [1, 0],
@@ -448,7 +457,8 @@
           }
         }
         const path = [];
-        for (let p = [7, 0]; p; p = prev.get(p[0] + ',' + p[1])) path.unshift(p);
+        for (let p = /** @type {number[] | null | undefined} */ ([7, 0]); p; p = prev.get(p[0] + ',' + p[1]))
+          path.unshift(p);
         site.fireflies = path.filter((_, i) => i % 2 === 0).map(([u, v]) => [u - 7, v - 7]);
         const onPath = new Set(path.map(p => p.join(',')));
         site.signs = [];
@@ -536,7 +546,7 @@
         wall(site, dx, dy, ZONES[site.zone].t, 'rock');
       }
       addObj(site, 'door', 'door', 0, -4, { solid: () => !!LIVE.qworld.flags['sanct_' + id], sanct: id });
-      addObj(site, 'shrine', 'shrine', 0, -6, { solid: true, sanct: id, name: s.name });
+      addObj(site, 'shrine', 'shrine', 0, -6, { solid: true, sanct: id, name: s?.name });
     }
 
     // under : couche à interroger (celle du groupe par défaut).
@@ -731,7 +741,7 @@
         }
         case 'archive':
           return LIVE.qworld.flags.archives
-            ? panel(hero, '📚 Archives anciennes', questById(17).memory)
+            ? panel(hero, '📚 Archives anciennes', questById(17)?.memory)
             : tell(hero, '📚 Une bibliothèque scellée par les esprits des saisons.');
         case 'vane':
           return tell(

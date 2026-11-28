@@ -30,7 +30,7 @@
     'heavyArrow'
   ]);
   const net = {
-    socket: null,
+    /** @type {WebSocket | null} */ socket: null,
     relay: DEFAULT_RELAY,
     status: '',
     code: null,
@@ -39,11 +39,15 @@
     heroId: null,
     remote: new Map(),
     targets: new Map(),
-    pending: { attack: null, skill: null, dodge: null },
-    lastMap: undefined,
+    pending: {
+      /** @type {'quick' | 'heavy' | null} */ attack: null,
+      /** @type {number | null} */ skill: null,
+      /** @type {{ dx: number, dy: number } | null} */ dodge: null
+    },
+    /** @type {string | undefined} */ lastMap: undefined,
     monsterCounter: 0,
     // Hôte : effets de combat depuis le dernier instantané.
-    fx: [],
+    /** @type {any[][]} */ fx: [],
     // Invité : prédiction de son mouvement (vitesse donnée par l'hôte, positions passées, séquence des intentions).
     speed: 0,
     inCombat: false,
@@ -52,7 +56,7 @@
     history: new Map(),
     snapSelf: true,
     lastIntent: '',
-    lastWeapon: undefined,
+    /** @type {string | number | undefined} */ lastWeapon: undefined,
     lastBosses: 0,
     corrections: 0
   };

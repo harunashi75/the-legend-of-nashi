@@ -194,7 +194,7 @@
     const g = cv.getContext?.('2d'),
       img = g?.createImageData?.(MAPW, MAPH),
       px = img?.data;
-    if (!px || px.length !== MAPW * MAPH * 4) return overlay;
+    if (!g || !img || !px || px.length !== MAPW * MAPH * 4) return overlay;
     for (let i = 0; i < MAPW * MAPH; i++) {
       const [r, gr, b, a] = tint(d[i], coast[i]);
       px[i * 4] = r;

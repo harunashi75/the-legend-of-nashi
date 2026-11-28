@@ -121,10 +121,19 @@ function safeGearText(v) {
 }
 // Fabrique de l'objet brut. giveGear, installée par canaan-gear-engine, le normalise puis le dépose.
 // forcedSlot : pièce choisie (armurerie de la cité elfique), sinon au hasard.
+/**
+ * @param {number} level
+ * @param {string} [source]
+ * @param {string | null} [guaranteed] qualité imposée
+ * @param {string | null} [forcedSlot]
+ */
 function createRawGear(level, source = 'normal', guaranteed = null, forcedSlot = null) {
   // Plus d'armes au butin : chaque classe a la sienne.
   const slots = Object.keys(gearSlots).filter(k => !SECOND_SLOT_OF[k] && k !== 'weapon'),
-    slot = slots.includes(forcedSlot) ? forcedSlot : slots[Math.floor(rnd() * slots.length)];
+    slot =
+      forcedSlot !== null && slots.includes(forcedSlot)
+        ? forcedSlot
+        : slots[Math.floor(rnd() * slots.length)];
   const rarity = guaranteed
     ? GEAR_RARITIES.find(r => r.name === guaranteed) || rarityRoll(level)
     : lootRarity(source);
@@ -320,6 +329,10 @@ function sellAllCommon() {
   saveGame();
 }
 // slot : emplacement choisi pour une bague (ring ou ring2) ; sinon le premier libre (equipSlotFor).
+/**
+ * @param {number} index
+ * @param {string | null} [slot] emplacement visé (ring ou ring2 pour une bague)
+ */
 function equipBagIndex(index, slot = null) {
   if (game.hero.inventory[index]) equipItem(game.hero.inventory[index].id, game.hero, slot);
 }
@@ -364,10 +377,14 @@ function placeGroup(x, y) {
     }
   });
 }
+/**
+ * @param {number} i
+ * @param {string | null} [difficulty]
+ */
 function enterInstance(i, difficulty = null) {
   const d = instances[i];
   if (!d) return;
-  const mode = d.difficulties ? d.difficulties[difficulty] : null;
+  const mode = d.difficulties && difficulty !== null ? d.difficulties[difficulty] : null;
   if (d.difficulties && !mode) {
     toast('Choisis une difficulté');
     return;

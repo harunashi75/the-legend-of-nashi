@@ -3,13 +3,17 @@
 // game.hero est le héros de l'hôte. Les invités rejoindront game plus tard, chacun avec le même format de héros.
 // Métiers d'un héros neuf : profFresh (shared/rules/professions.js).
 // Types : CanaanGame, CanaanHero, CanaanWorld… (scripts/types.d.ts).
+// Valeur d'attente d'un champ posé avant toute lecture (P à sa création, cartes à la génération) : ses lecteurs le
+// trouvent toujours rempli, d'où son type non nul dans types.d.ts.
+/** @type {any} */
+const NOT_YET_SET = null;
 /** @type {CanaanGame} */
 const game = {
   // solo, host (salon ouvert à des invités) ou guest (connecté au monde d'un hôte, sans simulation locale).
   mode: 'solo',
   hero: {
     // Position, PV, mana, or : l'objet P de canaan-game-core y est rattaché à sa création.
-    player: null,
+    player: NOT_YET_SET,
     // Niveau du personnage (1 à 60) et expérience vers le niveau suivant (progression.js).
     level: 1,
     exp: 0,
@@ -50,11 +54,11 @@ const game = {
     tiles: [],
     decor: [],
     // Carte extérieure, gardée pendant une instance pour y revenir.
-    overworld: null,
-    overdecor: null,
+    overworld: NOT_YET_SET,
+    overdecor: NOT_YET_SET,
     // Les Tréfonds, sous l'île (underground.js) : même taille et mêmes coordonnées que l'île.
-    underworld: null,
-    underdecor: null,
+    underworld: NOT_YET_SET,
+    underdecor: NOT_YET_SET,
     // Couche affichée : 'surface' (l'île) ou 'under' (les Tréfonds) ; couche de retour d'une instance.
     layer: 'surface',
     returnLayer: 'surface',
@@ -84,10 +88,10 @@ game.heroes.push(game.hero);
 // Crée un héros au format de game.hero : équipement vide, sac vide, aucun talent ni artéfact.
 // Ses PV maximum viennent de son équipement ; il n'est ajouté à game.heroes que par l'appelant.
 /**
- * @param {{ name?: string, x?: number, y?: number, equipment?: Record<string, CanaanItem | null> }} [options]
+ * @param {{ name?: string, x: number, y: number, equipment?: Record<string, CanaanItem | null> }} options
  * @returns {CanaanHero}
  */
-function canaanCreateHero({ name = 'Allié', x, y, equipment = {} } = {}) {
+function canaanCreateHero({ name = 'Allié', x, y, equipment = {} }) {
   const hero = {
     name,
     player: {

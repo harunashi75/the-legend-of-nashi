@@ -29,7 +29,7 @@
     const spr = document.createElement('canvas');
     spr.width = 52;
     spr.height = 70;
-    const a = spr.getContext('2d');
+    const a = CANAAN_PIXEL_KIT.context2d(spr);
     a.imageSmoothingEnabled = false;
     // Deux rangées de marge en haut pour la plume.
     a.scale(2, 2);

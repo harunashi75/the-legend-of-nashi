@@ -727,7 +727,7 @@
         w.fusionReady = false;
         context.multiplier *= 1.5;
         float(HP.x, HP.y - 74, '🌈 FUSION +50 %', '#ffe08a');
-      } else if (on('elementaliste', 'fusion') && ELEMENTAL.includes(element)) {
+      } else if (on('elementaliste', 'fusion') && element && ELEMENTAL.includes(element)) {
         w.fusion[element] = t;
         if (ELEMENTAL.every(el => t - w.fusion[el] <= 8)) {
           w.fusionReady = true;
@@ -850,7 +850,7 @@
         : '🏹 Chasseur : ta proie subit plus de dégâts de toi et de ton groupe.';
     if (id === 'guerrier')
       return '⚔️ Guerrier : chaque coup qui touche te donne un Élan (+3 % de dégâts et attaques de base 4 % plus rapides, 5 au maximum).';
-    const el = ELEMENTS[skillElement(id, i)];
+    const el = ELEMENTS[skillElement(id, i) ?? ''];
     if (el.name === 'Feu') return '🔥 Feu : brûle les cibles (30 % des dégâts infligés, en plus, sur 4 s).';
     if (el.name === 'Glace') return '❄️ Glace : ralentit les cibles de 30 % pendant 2,5 s.';
     return '⚡ Foudre : chaque coup rebondit sur 2 ennemis proches (35 % des dégâts).';
@@ -1826,7 +1826,7 @@
     const k = classe(game.hero),
       c = def(game.hero);
     bar.querySelectorAll('.skill').forEach((el, i) => {
-      const element = ELEMENTS[skillElement(k.id, i)];
+      const element = ELEMENTS[skillElement(k.id, i) ?? ''];
       if (!element) return;
       el.style.setProperty('--skill-element', element.color);
       el.classList.add('elemental');

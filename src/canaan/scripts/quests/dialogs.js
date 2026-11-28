@@ -52,7 +52,7 @@
           ' or · +' +
           contractFame(q) +
           ' renommée · équipement ' +
-          rank.item +
+          rank?.item +
           (special ? ' · la première fois : ' + r.text : '')
         );
       }
@@ -175,7 +175,8 @@
           esc(tt('Demande affichée parfois au tableau de la guilde (rang {rang}).', { rang: q.contract })) +
           '</p>';
       else if (mode === 'locked') {
-        const before = missingQuest(st, q);
+        // Verrouillée : une quête précédente manque forcément.
+        const before = /** @type {NonNullable<ReturnType<typeof missingQuest>>} */ (missingQuest(st, q));
         body =
           '<p class="quest-text">« Bonjour, voyageur. Le vent tourne, ces temps-ci… »</p><p class="quest-note">Cette partie de l’histoire commence plus tard : termine d’abord « ' +
           esc(before.title) +
@@ -406,7 +407,7 @@
             ' <small>· ' +
             (c.under
               ? 'Les Tréfonds, à ton niveau'
-              : esc(ZONES[c.zone].name) + ', niveaux ' + c.levels.join(' à ')) +
+              : esc(ZONES[c.zone ?? 0].name) + ', niveaux ' + (c.levels ?? []).join(' à ')) +
             '</small></h3><p class="quest-note">' +
             esc(c.intro) +
             '</p>';

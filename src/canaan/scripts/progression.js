@@ -14,6 +14,11 @@
     );
   }
   // Donne de l'XP à un héros ; une montée de niveau rend tous les PV et le mana et est annoncée.
+  /**
+   * @param {CanaanHero} hero
+   * @param {number} amount
+   * @param {{ x: number, y: number } | null} [at] lieu du gain affiché
+   */
   function grantXp(hero, amount, at = null) {
     if (!hero || amount <= 0 || clampLevel(hero.level) >= MAX_LEVEL) return 0;
     const gained = addXp(hero, amount);

@@ -311,7 +311,8 @@
       if (typeof requestIdleCallback === 'function') requestIdleCallback(next, { timeout: 1500 });
       else setTimeout(next, 40);
     };
-    if (typeof document !== 'undefined' && document.createElement) setTimeout(next, 200);
+    if (typeof document !== 'undefined' && typeof document.createElement === 'function')
+      setTimeout(next, 200);
   }
   function restamp() {
     stamp();

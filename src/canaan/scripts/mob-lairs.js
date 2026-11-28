@@ -125,7 +125,7 @@
             y: spot.y,
             r: RADIUS,
             seed: LAIRS.length * 3 + 1,
-            spots: [],
+            /** @type {number[][]} */ spots: [],
             awake: false,
             next: 0
           };
@@ -236,6 +236,7 @@
           Math.min(...out.map(o => Math.hypot(o[0] - c[0], o[1] - c[1]))) + hash(c[0], c[1], 677) * 0.4;
         if (d > bd) [best, bd] = [c, d];
       }
+      if (!best) break;
       out.push(best);
     }
     return out;

@@ -397,7 +397,7 @@
       cv = document.createElement('canvas');
     cv.width = a.w + 2;
     cv.height = a.h + 2;
-    const g = cv.getContext('2d');
+    const g = CANAAN_PIXEL_KIT.context2d(cv);
     a.draw((x, y, w, h, col) => {
       g.fillStyle = col;
       g.fillRect(x + 1, y + 1, w, h);

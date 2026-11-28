@@ -156,10 +156,13 @@
     '<i class="lumi-orb" aria-hidden="true"></i><div><b></b><p></p><button type="button" class="lumi-next"></button></div>' +
     '<button type="button" class="lumi-close" aria-label="Fermer">✕</button>';
   document.body.appendChild(card);
-  const cardName = card.querySelector('b'),
-    cardText = card.querySelector('p'),
-    nextButton = card.querySelector('.lumi-next');
-  card.querySelector('.lumi-close').addEventListener('click', () => hide());
+  // Éléments de la carte, posés juste au-dessus (innerHTML) : toujours présents.
+  const cardName = /** @type {HTMLElement} */ (card.querySelector('b')),
+    cardText = /** @type {HTMLElement} */ (card.querySelector('p')),
+    nextButton = /** @type {HTMLButtonElement} */ (card.querySelector('.lumi-next'));
+  /** @type {HTMLButtonElement} */ (card.querySelector('.lumi-close')).addEventListener('click', () =>
+    hide()
+  );
   // Suivant : le conseil suivant tout de suite, sans attendre ; « Compris » ferme la carte quand il n'y en a pas.
   nextButton.addEventListener('click', () => skip());
   function skip() {

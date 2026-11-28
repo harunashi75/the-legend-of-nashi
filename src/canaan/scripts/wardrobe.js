@@ -154,7 +154,7 @@
           '</span></button>'
         );
       };
-    const sk = picked ? skinById(picked) : ORIGIN,
+    const sk = (picked && skinById(picked)) || ORIGIN,
       r = rarityOf(sk),
       ok = mine(sk),
       col = sk === ORIGIN ? '#d8d0c0' : r.color,

@@ -317,6 +317,7 @@
         .filter(l => l.from === room.index || l.to === room.index)
         .map(l => (l.from === room.index ? l.dir : OPPOSITE[l.dir]));
     const B = d.raid ? 6 : 3,
+      /** @type {CanaanDungeonPlan} */
       plan = {
         index: i,
         theme: th,
@@ -355,8 +356,8 @@
     const grid = plan.grid,
       seen = new Set([DUNGEON_ENTRY.y * MAPW + DUNGEON_ENTRY.x]),
       queue = [[DUNGEON_ENTRY.x, DUNGEON_ENTRY.y]];
-    while (queue.length) {
-      const [x, y] = queue.pop();
+    for (let next = queue.pop(); next; next = queue.pop()) {
+      const [x, y] = next;
       for (const [dx, dy] of D4) {
         const nx = x + dx,
           ny = y + dy,
@@ -1109,6 +1110,8 @@
       canaanLootNotice(hero, lockHint(i, what.s));
       return true;
     }
+    // Les autres mécanismes appartiennent tous à une serrure (indice s).
+    if (what.s === undefined) return false;
     const lock = plan.locks[what.s],
       ls = st.locks[what.s];
     if (what.kind === 'stele') {
@@ -1437,7 +1440,7 @@
   }
   // Brouillard de la carte : une case est connue si elle appartient à une salle visitée (ou à ses abords), ou à un
   // couloir qui en part (sauf un passage secret encore fermé). La version change quand le connu grandit.
-  let knownCache = { key: '', set: null };
+  let knownCache = { key: '', set: /** @type {Set<number> | null} */ (null) };
   function knownKey() {
     const st = dunState();
     return st ? game.world.instance.index + ':' + st.seen + ':' + st.secrets : '';
@@ -1476,7 +1479,9 @@
   function known(x, y) {
     const inst = game.world.instance;
     if (!inst || inst.arena) return true;
-    return knownSet().has(Math.floor(y) * MAPW + Math.floor(x));
+    // Sans état d'instance (pas encore créé), rien n'est caché.
+    const set = knownSet();
+    return !set || set.has(Math.floor(y) * MAPW + Math.floor(x));
   }
   // Vérification d'une instance (tests et outils) : nombre de boss, de boss cachés, mécanismes des portes, et plan
   // jouable (énigmes faisables avant leur porte, boss scellés, salles cachées fermées tant que le passage tient).

@@ -118,6 +118,51 @@ interface CanaanGame {
   [key: string]: any;
 }
 
+/** Objet posé dans une instance : décor, lumière, plaque, piège, monstre prévu… (cases de la grille). */
+interface CanaanDungeonSpot {
+  x: number;
+  y: number;
+  [key: string]: any;
+}
+/** Passage d'une instance : herse, porte ou mur secret (cases qu'il occupe et orientation). */
+interface CanaanDungeonPassage {
+  cells: number[][];
+  dir: string;
+  room?: number;
+  under?: number[];
+  link?: any;
+}
+/** Plan d'une instance (donjon, raid ou colisée) : ce que le rendu et la partie lisent. */
+interface CanaanInstancePlan {
+  index: number | string;
+  theme: any;
+  rooms: any[];
+  links: any[];
+  gates: CanaanDungeonPassage[];
+  traps: CanaanDungeonSpot[];
+  puffs: CanaanDungeonSpot[];
+  bossCount: number;
+  props: CanaanDungeonSpot[];
+  decals: CanaanDungeonSpot[];
+  lights: CanaanDungeonSpot[];
+  trash: CanaanDungeonSpot[];
+  solid?: Set<any>;
+  arena?: boolean;
+  grid?: number[][] | null;
+  [key: string]: any;
+}
+/** Plan d'un donjon ou d'un raid (dungeons/dungeons.js) : portes, murs secrets, énigmes et gardiens en plus. */
+interface CanaanDungeonPlan extends CanaanInstancePlan {
+  doors: CanaanDungeonPassage[];
+  secretWalls: CanaanDungeonPassage[];
+  masks: any[];
+  locks: any[];
+  plates: CanaanDungeonSpot[];
+  guardians: CanaanDungeonSpot[];
+  secretCount: number;
+  reserved: Set<any>;
+}
+
 // Champs ajoutés par le jeu à des objets du navigateur.
 interface HTMLCanvasElement {
   /** Grain des décors déjà appliqué (canaanPolish) : la toile n'est pas repeinte deux fois. */
