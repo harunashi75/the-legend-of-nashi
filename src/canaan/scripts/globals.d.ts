@@ -45,6 +45,8 @@ declare global {
   var CAMP_PLAN: typeof import('../shared/data/camp.js').CAMP_PLAN;
   var CANAAN_BLEND: typeof import('../client/art/world-blend.js').CANAAN_BLEND;
   var CANAAN_BUILDING_ART: typeof import('../client/art/building-art.js').CANAAN_BUILDING_ART;
+  var CANAAN_CAMP_GROUND: typeof import('../client/art/camp-ground.js').CANAAN_CAMP_GROUND;
+  var CANAAN_CAMP_RENDER: typeof import('../client/art/camp-render.js').CANAAN_CAMP_RENDER;
   var CANAAN_CAMP_SPRITES: typeof import('../client/art/camp-sprites.js').CANAAN_CAMP_SPRITES;
   var CANAAN_COASTS: typeof import('../client/art/world-coasts.js').CANAAN_COASTS;
   var CANAAN_CREATURE_ART: typeof import('../client/art/creature-art.js').CANAAN_CREATURE_ART;
@@ -456,9 +458,7 @@ declare global {
   var CANAAN_BOSS_DROP_CHANCE: any;
   var CANAAN_BOSS_MECHANICS: any;
   var CANAAN_BUFF_BAR: any;
-  var CANAAN_CAMP_GROUND: any;
   var CANAAN_CAMP_LIFE: any;
-  var CANAAN_CAMP_RENDER: any;
   var CANAAN_CITY: any;
   var CANAAN_CITY_PLAN: any;
   var CANAAN_CLASS: any;

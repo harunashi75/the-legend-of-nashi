@@ -440,7 +440,27 @@
   }
 
   // ---------------------------------------------------------------- Dessin (scripts/camp/render.js)
-  const RENDER = CANAAN_CAMP_RENDER.create({ key, hash });
+  // La scène donne aussi ce que le dessin lit de la partie (client/art/camp-render.js et camp-ground.js).
+  const RENDER = CANAAN_CAMP_RENDER.create({
+    key,
+    hash,
+    tile: TS,
+    mapW: MAPW,
+    mapH: MAPH,
+    clock: () => time,
+    view: () => ({ x: camX, y: camY, w: W, h: H }),
+    hero: () => P,
+    heroInHouse: () => canaanInHouse(P.x / TS, P.y / TS),
+    inInstance: () => !!game.world.instance,
+    overworld: () => game.world.overworld,
+    bridges: () => BRIDGE_TILES,
+    wind: (x, y) => (typeof windAt === 'function' ? windAt(x, y) : 0),
+    light: (...args) => {
+      if (typeof canaanLight === 'function') canaanLight(...args);
+    },
+    name: (...args) => drawCanaanName(...args),
+    buildings: () => CANAAN_HOUSE.buildings()
+  });
 
   // ---------------------------------------------------------------- Contrôle
   function audit() {

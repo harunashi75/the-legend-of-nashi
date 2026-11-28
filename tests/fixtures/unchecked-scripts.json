@@ -3,7 +3,6 @@
   "scripts": [
     "scripts/barber.js",
     "scripts/camp/camp-life.js",
-    "scripts/camp/ground.js",
     "scripts/game-core.js",
     "scripts/gathering.js",
     "scripts/group.js",

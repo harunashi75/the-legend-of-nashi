@@ -101,7 +101,10 @@ const bridge = espree.parse(fs.readFileSync(path.join(ROOT, 'bridge.js'), 'utf8'
 });
 for (const imp of bridge.body.filter(st => st.type === 'ImportDeclaration')) {
   const file = path.resolve(ROOT, imp.source.value);
-  if (!file.includes(path.sep + 'shared' + path.sep)) continue;
+  // Modules partagés et modules client déjà convertis (exposés par le pont).
+  if (!file.includes(path.sep + 'shared' + path.sep) && !file.includes(path.sep + 'client' + path.sep))
+    continue;
+  if (path.resolve(file) === path.resolve(path.join(ROOT, 'client', target))) continue;
   const mod = espree.parse(fs.readFileSync(file, 'utf8'), { ecmaVersion: 2024, sourceType: 'module' });
   for (const st of mod.body.filter(x => x.type === 'ExportNamedDeclaration')) {
     const d = st.declaration;

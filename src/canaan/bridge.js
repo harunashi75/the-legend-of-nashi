@@ -78,6 +78,8 @@ import { CANAAN_PORTALS } from './client/ui/portals.js';
 import { CANAAN_DUNGEON_BUILD } from './client/world/dungeon-build.js';
 import { canaanDrawProjectile, CANAAN_WEAPON_LOOK } from './client/art/weapon-look.js';
 import { CANAAN_SEA } from './client/art/sea-life.js';
+import { CANAAN_CAMP_GROUND } from './client/art/camp-ground.js';
+import { CANAAN_CAMP_RENDER } from './client/art/camp-render.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -168,6 +170,8 @@ Object.assign(
   { canaanDrawProjectile },
   { CANAAN_WEAPON_LOOK },
   { CANAAN_SEA },
+  { CANAAN_CAMP_GROUND },
+  { CANAAN_CAMP_RENDER },
   preferences,
   music,
   gamepad,

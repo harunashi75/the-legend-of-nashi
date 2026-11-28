@@ -45,8 +45,6 @@
     "scripts/quests/render.js",
     "scripts/quests/quests.js",
     "scripts/guild.js",
-    "scripts/camp/ground.js",
-    "scripts/camp/render.js",
     "scripts/camp/camp-life.js",
     "scripts/barber.js",
     "scripts/pipeline.js",

@@ -269,16 +269,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-camp-ground",
-      "file": "scripts/camp/ground.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-camp-render",
-      "file": "scripts/camp/render.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-camp-life",
       "file": "scripts/camp/camp-life.js"
     },
