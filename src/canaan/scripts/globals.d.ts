@@ -58,6 +58,7 @@ declare global {
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
   var CANAAN_UNDER_ART: typeof import('../client/art/under-art.js').CANAAN_UNDER_ART;
+  var CANAAN_VFX: typeof import('../client/art/vfx-art.js').CANAAN_VFX;
   var CANAAN_VFX_BOSS: typeof import('../client/art/vfx-boss.js').CANAAN_VFX_BOSS;
   var CANAAN_VFX_EFFECTS: typeof import('../client/art/vfx-effects.js').CANAAN_VFX_EFFECTS;
   var canaanBody: typeof import('../shared/rules/combat.js').canaanBody;
@@ -522,7 +523,6 @@ declare global {
   var CANAAN_VALLEY_ART: any;
   var CANAAN_VALLEY_BOSS: any;
   var CANAAN_VERSION: any;
-  var CANAAN_VFX: any;
   var CANAAN_WARDROBE: any;
   var CANAAN_WEAPON_DEFENSE: any;
   var CANAAN_WEAPON_LOOK: any;

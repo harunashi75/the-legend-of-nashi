@@ -1019,6 +1019,8 @@
     c.restore();
   }
   window.canaanDrawProjectile = drawProjectile;
+  // Les flèches des effets (client/art/vfx-art.js) sont dessinées ici.
+  CANAAN_VFX.connect({ drawProjectile });
   window.CANAAN_WEAPON_LOOK = Object.freeze({
     draw,
     faceFromAim,

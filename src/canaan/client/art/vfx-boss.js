@@ -1,7 +1,7 @@
 // @ts-check
 // Effets visuels des boss : matière d'après la couleur du boss (feu, glace, foudre, ombre, poison, sacré, roche),
 // impacts, annonces au sol (cercle, cône, anneau, ligne, marque, zone sûre, partage), sols dangereux, orbes, rayons
-// et chutes de pierres ou de cristaux. scripts/vfx/vfx-art.js appelle CANAAN_VFX_BOSS.create(outils) une fois.
+// et chutes de pierres ou de cristaux. client/art/vfx-art.js appelle CANAAN_VFX_BOSS.create(outils) une fois.
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
 
 function create(scene) {

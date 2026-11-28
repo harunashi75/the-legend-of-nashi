@@ -1,7 +1,7 @@
 // @ts-check
 // Dessin de chaque effet visuel d'après sa forme (shape) : entailles, éclairs, piliers sacrés, météores, lianes, sols
 // brûlants ou gelés, flaques, annonces au sol… Les particules (naissance et vie des effets), les marques, boucliers,
-// auras, projectiles et matières des boss sont dans scripts/vfx/vfx-art.js et client/art/vfx-boss.js.
+// auras, projectiles et matières des boss sont dans client/art/vfx-art.js et vfx-boss.js.
 // vfx-art.js appelle CANAAN_VFX_EFFECTS.create(outils) une fois.
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
 

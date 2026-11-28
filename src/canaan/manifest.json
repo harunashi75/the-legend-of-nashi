@@ -159,11 +159,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-vfx-art",
-      "file": "scripts/vfx/vfx-art.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-weapon-look",
       "file": "scripts/weapon-look.js"
     },

@@ -1741,4 +1741,6 @@
       aimAt: aimBasicAttack
     })
   });
+  // Effets des boss qui reprennent une forme de compétence (client/art/vfx-boss.js, par client/art/vfx-art.js).
+  CANAAN_VFX.connect({ skillFx: effect });
 })();

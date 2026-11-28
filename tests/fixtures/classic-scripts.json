@@ -27,7 +27,6 @@
     "scripts/keybinds.js",
     "scripts/settings.js",
     "scripts/item-rules.js",
-    "scripts/vfx/vfx-art.js",
     "scripts/weapon-look.js",
     "scripts/weapon-state.js",
     "scripts/portals.js",
