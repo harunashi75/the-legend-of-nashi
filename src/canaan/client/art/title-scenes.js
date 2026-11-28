@@ -1,15 +1,19 @@
+// @ts-check
 // Décors peints de l'écran titre, en pixel art : chaque race a un biome de l'île (Plaines verdoyantes et Camp de
 // l'Aurore, Bois d'automne, Forêt enchantée, Désert oublié, Forêt ancienne de nuit) et le Marais brumeux s'affiche
 // sans héros. Le canevas est en basse résolution (environ 360 pixels de haut) et agrandi sans lissage. Les plans du
 // fond sont dessinés une fois par scène et par taille ; le sol, avec le chemin du biome, est dessiné sous les pieds
 // du héros (repérés sur son aperçu). Par-dessus : nuages,
 // fumées, feu de camp, moutons, feuilles qui tombent, caravane, aurore, lucioles, hibou, feux follets…
-// Sans canevas utilisable, le fond CSS de styles/slot-menu.css reste affiché.
-(() => {
-  'use strict';
-  const title = document.getElementById('title');
-  const canvas = document.createElement('canvas');
-  if (!title || !canvas || typeof canvas.getContext !== 'function') return;
+// Sans canevas utilisable, le fond CSS de styles/slot-menu.css reste affiché (CANAAN_TITLE_SCENE vaut alors null).
+// Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
+import { makeCanvas } from './pixel-kit.js';
+
+function mountTitleScene() {
+  const titleBox = document.getElementById('title');
+  const canvas = makeCanvas(0, 0);
+  if (!titleBox || !canvas || typeof canvas.getContext !== 'function') return null;
+  const title = titleBox;
   canvas.id = 'titleScene';
   canvas.setAttribute('aria-hidden', 'true');
   title.insertBefore(canvas, title.firstChild || null);
@@ -29,12 +33,10 @@
   // Tramage ordonné 4 × 4 : les dégradés deviennent des bandes de pixels, comme en pixel art.
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - 0.5);
   const dither = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
-  function layer(w, h) {
-    const c = document.createElement('canvas');
-    c.width = w;
-    c.height = h;
-    return c;
-  }
+  // Contexte 2D d'une toile (toujours disponible ici : la toile principale a été vérifiée).
+  const ctx = (/** @type {HTMLCanvasElement} */ c) =>
+    /** @type {CanvasRenderingContext2D} */ (c.getContext('2d'));
+  const layer = makeCanvas;
   // Couleur d'un dégradé à plusieurs arrêts ([position, '#hex']…).
   function sample(stops, t) {
     for (let i = 1; i < stops.length; i++)
@@ -72,7 +74,18 @@
   }
   // Ligne d'horizon : hauteur (y de la surface) par colonne. bumps : bosses imposées (butte du château, rocher
   // du loup…) : { x, y, slope } garantit un sommet en (x, y) avec des flancs de pente slope.
-  function ridge(r, w, { base, amp, scale, octaves = 4, ridged = false, bumps = [] }) {
+  function ridge(
+    r,
+    w,
+    {
+      base,
+      amp,
+      scale,
+      octaves = 4,
+      ridged = false,
+      bumps = /** @type {{ x: number, y: number, slope: number, slopeR: number, flat: number, pow?: number, blend?: number }[]} */ ([])
+    }
+  ) {
     const n = noise(r),
       hs = new Float32Array(w);
     for (let x = 0; x < w; x++) hs[x] = base - n(x / scale, octaves, ridged) * amp;
@@ -88,7 +101,7 @@
   }
   // Remplit un plan sous la ligne d'horizon, pixel par pixel : paint(x, y, profondeur, pente, sommet) → couleur ou null.
   function terrain(c, hs, paint) {
-    const g = c.getContext('2d'),
+    const g = ctx(c),
       w = c.width,
       h = c.height,
       img = g.createImageData(w, h),
@@ -195,7 +208,7 @@
   }
   // Ciel tramé, de haut en bas.
   function sky(c, stops) {
-    const g = c.getContext('2d'),
+    const g = ctx(c),
       w = c.width,
       h = c.height,
       img = g.createImageData(w, h),
@@ -255,7 +268,7 @@
   // Nuage : disques fusionnés, base plate, ombre dessous et lumière dessus.
   function cloud(r, w, h, { base, shade, lit }, light = 1) {
     const c = layer(w, h),
-      g = c.getContext('2d'),
+      g = ctx(c),
       blobs = [];
     for (let i = 0; i < 7; i++)
       blobs.push([w * (0.15 + r() * 0.7), h * (0.55 - r() * 0.25), h * (0.18 + r() * 0.2)]);
@@ -273,7 +286,7 @@
   // Bande de brume douce qui dérive (dessinée deux fois pour boucler).
   function fogStrip(r, w, h, col, alpha) {
     const c = layer(w, h),
-      g = c.getContext('2d'),
+      g = ctx(c),
       base = rgb(col);
     for (let i = 0; i < w / 6; i++) {
       const x = r() * w,
@@ -416,7 +429,19 @@
 
   // ---------------------------------------------------------------- Éléments de décor
   // Canopée : arbres feuillus serrés le long d'une ligne (bois lointains ou lisière).
-  function canopy(g, r, hs, x0, x1, step, rMin, rMax, palettes, light = 1, trunk = null) {
+  function canopy(
+    g,
+    r,
+    hs,
+    x0,
+    x1,
+    step,
+    rMin,
+    rMax,
+    palettes,
+    light = 1,
+    trunk = /** @type {string | null} */ (null)
+  ) {
     const trees = [];
     for (let x = x0; x < x1; x += step * (0.6 + r() * 0.8))
       trees.push({
@@ -695,7 +720,7 @@
   function groundLayer(r, W, H, M, fx, fy, { far, near, edge, path, details, lean = 0.45, width = 0.12 }) {
     const LW = W + 2 * M,
       c = layer(LW, H),
-      g = c.getContext('2d'),
+      g = ctx(c),
       y0 = Math.round(Math.max(H * 0.52, fy - H * 0.1)),
       n = noise(r),
       edgeY = x => y0 + Math.round((n(x / 9, 3) - 0.5) * 5),
@@ -832,10 +857,10 @@
       [0.56, '#a8d0ec'],
       [0.66, '#f2e6b8']
     ]);
-    sun(skyC.getContext('2d'), W * 0.66 + M, H * 0.16, H * 0.045, '#fffbe8', '#fff0b0', '#fff4c0');
+    sun(ctx(skyC), W * 0.66 + M, H * 0.16, H * 0.045, '#fffbe8', '#fff0b0', '#fff4c0');
     // La mer à l'horizon : l'île est entourée d'eau.
     const sea = layer(LW, H),
-      gs = sea.getContext('2d');
+      gs = ctx(sea);
     rect(gs, '#3a7fae', 0, Math.round(H * 0.55), LW, Math.round(H * 0.06));
     rect(gs, '#7cc0dc', 0, Math.round(H * 0.55), LW, 1);
     const far = layer(LW, H);
@@ -853,7 +878,7 @@
         clamp(Math.floor((d / 30) * 3 + dither(x, y) + 0.5) / 3)
       )
     );
-    const gh = hills.getContext('2d'),
+    const gh = ctx(hills),
       greens = [
         ['#3d7234', '#4f8a42', '#9cc46a'],
         ['#33603a', '#467a46', '#6aa552']
@@ -868,7 +893,7 @@
     terrain(camp, campHs, (x, y, d) =>
       mix([110, 166, 78], [70, 120, 54], clamp(Math.floor((d / 26) * 3 + dither(x, y) + 0.5) / 3))
     );
-    const gc = camp.getContext('2d'),
+    const gc = ctx(camp),
       thatch = { roof: '#c8a050', lit: '#e8c878', shade: '#9a7a38', edge: '#6a5228' },
       tiles = { roof: '#a84a3a', lit: '#c86a4a', shade: '#7a3028', edge: '#4a1e18' },
       house = (x, w, h, roof) =>
@@ -1016,7 +1041,7 @@
       [0.52, '#d8704a'],
       [0.66, '#f8c070']
     ]);
-    sun(skyC.getContext('2d'), sunX, sunY, H * 0.06, '#fff0c0', '#ffc070', '#ffb060', '#f0904a');
+    sun(ctx(skyC), sunX, sunY, H * 0.06, '#fff0c0', '#ffc070', '#ffb060', '#f0904a');
     const autumn = [
       ['#6a2020', '#a83a2a', '#e0603a'],
       ['#7a3a14', '#c0682a', '#f0a040'],
@@ -1030,7 +1055,7 @@
       mountainPaint({ lit: '#b06a5a', shade: '#7a4a5a', haze: '#d89a7a', light, fade: H * 0.08, bands: 4 })
     );
     canopy(
-      far.getContext('2d'),
+      ctx(far),
       r,
       farHs,
       0,
@@ -1046,7 +1071,7 @@
     );
     // Petit lac qui reflète le couchant.
     const lake = layer(LW, H),
-      gl = lake.getContext('2d'),
+      gl = ctx(lake),
       ly = Math.round(H * 0.64),
       lh = Math.round(H * 0.07);
     for (let y = ly; y < ly + lh; y++)
@@ -1058,7 +1083,7 @@
     terrain(mid, midHs, (x, y, d) =>
       mix([170, 106, 52], [100, 56, 28], clamp(Math.floor((d / 30) * 3 + dither(x, y) + 0.5) / 3))
     );
-    const gm = mid.getContext('2d');
+    const gm = ctx(mid);
     for (let x = 0; x < LW; x += 9 + Math.floor(r() * 10)) {
       if (Math.abs(x - (M + W * 0.5)) < W * 0.12) continue;
       bigTree(
@@ -1189,7 +1214,7 @@
       [0.56, '#cfe0e0'],
       [0.64, '#f2dcb0']
     ]);
-    sun(skyC.getContext('2d'), W * 0.64 + M, H * 0.14, H * 0.05, '#ffffff', '#fff8d8', '#fff0c0');
+    sun(ctx(skyC), W * 0.64 + M, H * 0.14, H * 0.05, '#ffffff', '#fff8d8', '#fff0c0');
     const duneHaze = (lit, shade, haze, fade) => {
       [lit, shade, haze] = [lit, shade, haze].map(rgb);
       return (x, y, d, slope, top, span) => {
@@ -1210,7 +1235,7 @@
       duneHaze('#ecd6a4', '#d4b484', '#f2e2c4', H * 0.06)
     );
     // Ruines lointaines : colonnes et arche à moitié ensablées.
-    const gf = far.getContext('2d'),
+    const gf = ctx(far),
       rx = Math.round(M + W * 0.34),
       ry = Math.round(H * 0.57);
     for (const [dx, h] of [
@@ -1233,7 +1258,7 @@
     terrain(oasis, oasisHs, (x, y, d) =>
       mix([216, 187, 128], [176, 138, 80], clamp(Math.floor((d / 26) * 3 + dither(x, y) + 0.5) / 3))
     );
-    const go = oasis.getContext('2d'),
+    const go = ctx(oasis),
       ox0 = Math.round(M + W * 0.7),
       oy = Math.round(oasisHs[ox0]) + 3;
     g_pool();
@@ -1360,7 +1385,7 @@
       })
     );
     // Sylvaëlle au loin : flèches blanches et pointe lumineuse.
-    const gf = far.getContext('2d'),
+    const gf = ctx(far),
       tx = Math.round(M + W * 0.36),
       ty = Math.round(H * 0.58);
     for (const [dx, hh] of [
@@ -1380,7 +1405,7 @@
     ];
     // Lac scintillant.
     const lake = layer(LW, H),
-      gl = lake.getContext('2d'),
+      gl = ctx(lake),
       ly = Math.round(H * 0.63),
       lh = Math.round(H * 0.08);
     for (let y = ly; y < ly + lh; y++)
@@ -1391,7 +1416,7 @@
     terrain(mid, midHs, (x, y, d) =>
       mix([46, 110, 114], [24, 64, 72], clamp(Math.floor((d / 30) * 3 + dither(x, y) + 0.5) / 3))
     );
-    const gm = mid.getContext('2d');
+    const gm = ctx(mid);
     for (let x = 0; x < LW; x += 8 + Math.floor(r() * 10)) {
       if (Math.abs(x - (M + W * 0.5)) < W * 0.12) continue;
       bigTree(
@@ -1433,7 +1458,7 @@
       })
     );
     const strip = layer(1, 40),
-      gs = strip.getContext('2d'),
+      gs = ctx(strip),
       grad = gs.createLinearGradient(0, 0, 0, 40);
     grad.addColorStop(0, 'rgba(180,120,255,0)');
     grad.addColorStop(0.35, 'rgba(160,140,255,0.5)');
@@ -1523,7 +1548,7 @@
       [0.45, '#0c1630'],
       [0.7, '#1a2440']
     ]);
-    moon(skyC.getContext('2d'), mx, my, mr, '#eef0ff', '#c8cce8', '#9ab0f0');
+    moon(ctx(skyC), mx, my, mr, '#eef0ff', '#c8cce8', '#9ab0f0');
     const stars = starField(r, W, H, 90, H * 0.45);
     // Lisières de la forêt, de plus en plus proches et sombres ; un rocher où hurle un loup, devant la lune.
     const far = layer(LW, H),
@@ -1540,7 +1565,7 @@
         clamp(Math.floor((d / 40) * 3 + dither(x, y)) / 3)
       )
     );
-    const gf = far.getContext('2d');
+    const gf = ctx(far);
     for (let x = 0; x < LW; x += 3 + Math.floor(r() * 3)) {
       if (Math.abs(x - mx) < 10) continue;
       pine(gf, x, Math.round(farHs[x]) + 3, 10 + Math.floor(r() * 10), '#141c34', '#2a3a62', light);
@@ -1551,7 +1576,7 @@
     terrain(mid, midHs, (x, y, d) =>
       mix([30, 50, 46], [10, 18, 16], clamp(Math.floor((d / 30) * 3 + dither(x, y) + 0.5) / 3))
     );
-    const gm = mid.getContext('2d'),
+    const gm = ctx(mid),
       oaks = [
         ['#0c1a16', '#1a3028', '#2e4a5a'],
         ['#0e1c1a', '#1e3430', '#3a5070']
@@ -1587,7 +1612,7 @@
     }
     // Rais de lune entre les arbres.
     const shafts = layer(LW, H),
-      gsh = shafts.getContext('2d');
+      gsh = ctx(shafts);
     for (let k = 0; k < 5; k++) {
       const x = r() * LW;
       gsh.fillStyle = 'rgba(170,190,255,0.05)';
@@ -1698,12 +1723,12 @@
       [0.6, '#5a6e64'],
       [0.7, '#8a9a80']
     ]);
-    moon(skyC.getContext('2d'), W * 0.62 + M, H * 0.24, H * 0.05, '#e8f0d8', '#c0ccb0', '#a8c0a0');
+    moon(ctx(skyC), W * 0.62 + M, H * 0.24, H * 0.05, '#e8f0d8', '#c0ccb0', '#a8c0a0');
     const stars = starField(r, W, H, 50, H * 0.4);
     const far = layer(LW, H),
       farHs = ridge(r, LW, { base: H * 0.6, amp: H * 0.03, scale: 50, octaves: 3 });
     terrain(far, farHs, () => [40, 56, 52]);
-    const gf = far.getContext('2d');
+    const gf = ctx(far);
     for (let x = 0; x < LW; x += 10 + Math.floor(r() * 14))
       twistedTree(
         gf,
@@ -1717,7 +1742,7 @@
       );
     // Eau du marais, îlots, roseaux, arbres tordus ; cabane sur pilotis et petit pont.
     const water = layer(LW, H),
-      gw = water.getContext('2d'),
+      gw = ctx(water),
       wy = Math.round(H * 0.62);
     for (let y = wy; y < H; y++)
       rect(gw, css(mix([63, 138, 134], [20, 46, 46], clamp((y - wy) / (H * 0.3)))), 0, y, LW, 1);
@@ -1726,7 +1751,7 @@
     terrain(mid, midHs, (x, y, d) =>
       d > 6 + Math.sin(x * 0.3) * 2 ? null : mix([62, 106, 88], [40, 70, 60], clamp(d / 6))
     );
-    const gm = mid.getContext('2d');
+    const gm = ctx(mid);
     for (let x = 0; x < LW; x += 14 + Math.floor(r() * 16)) {
       if (Math.abs(x - (M + W * 0.5)) < W * 0.12) continue;
       twistedTree(
@@ -1824,7 +1849,7 @@
   };
 
   // ---------------------------------------------------------------- Boucle
-  const g = canvas.getContext('2d');
+  const g = ctx(canvas);
   let current = 'nuit',
     built = null,
     builtKey = '',
@@ -1833,7 +1858,8 @@
     groundY0 = 0,
     running = false,
     last = 0,
-    failed = false;
+    failed = false,
+    stopped = false;
   const cache = new Map();
   function size() {
     const px = Math.max(2, Math.round((window.innerHeight || 720) / 360));
@@ -1865,7 +1891,7 @@
   }
   function frame(now) {
     running = false;
-    if (failed || (typeof started !== 'undefined' && started)) return;
+    if (failed || stopped) return;
     if (document.hidden || title.style.display === 'none') {
       schedule();
       return;
@@ -1926,14 +1952,21 @@
     running = true;
     requestAnimationFrame(frame);
   }
-  window.CANAAN_TITLE_SCENE = Object.freeze({
+  const scene = Object.freeze({
     names: Object.freeze(Object.keys(SCENES)),
     // Scène d'une race (inconnue ou vide : le Marais brumeux, sans héros).
     set(name) {
       current = Object.hasOwn(SCENES, name) ? name : 'nuit';
       schedule();
     },
-    current: () => current
+    current: () => current,
+    // Partie lancée : le décor ne s'anime plus (startGame).
+    stop() {
+      stopped = true;
+    }
   });
   schedule();
-})();
+  return scene;
+}
+
+export const CANAAN_TITLE_SCENE = mountTitleScene();

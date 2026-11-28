@@ -54,6 +54,7 @@ declare global {
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
+  var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
   var CANAAN_VFX_EFFECTS: typeof import('../client/art/vfx-effects.js').CANAAN_VFX_EFFECTS;
   var canaanBody: typeof import('../shared/rules/combat.js').canaanBody;
   var canaanBodyGap: typeof import('../shared/rules/combat.js').canaanBodyGap;
@@ -499,7 +500,6 @@ declare global {
   var CANAAN_STATS_VIEW: any;
   var CANAAN_SUMMONS: any;
   var CANAAN_TILE_KIT: any;
-  var CANAAN_TITLE_SCENE: any;
   var CANAAN_TRADE: any;
   var CANAAN_UI: any;
   var CANAAN_UI_OVERLAY: any;

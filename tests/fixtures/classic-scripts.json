@@ -93,7 +93,6 @@
     "scripts/guide.js",
     "scripts/collections.js",
     "scripts/persistence.js",
-    "scripts/title-scenes.js",
     "scripts/slot-menu.js",
     "scripts/controls.js",
     "scripts/gamepad.js",

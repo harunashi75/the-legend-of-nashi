@@ -52,6 +52,7 @@ import { CANAAN_VFX_EFFECTS } from './client/art/vfx-effects.js';
 import { CANAAN_HOUSE_FURNITURE } from './client/art/house-furniture.js';
 import { CANAAN_DUNGEON_TILES } from './client/art/dungeon-tiles.js';
 import { CANAAN_DUNGEON_DECOR } from './client/art/dungeon-decor.js';
+import { CANAAN_TITLE_SCENE } from './client/art/title-scenes.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -104,6 +105,7 @@ Object.assign(
   { CANAAN_HOUSE_FURNITURE },
   { CANAAN_DUNGEON_TILES },
   { CANAAN_DUNGEON_DECOR },
+  { CANAAN_TITLE_SCENE },
   preferences,
   music,
   gamepad,

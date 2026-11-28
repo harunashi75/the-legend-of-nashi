@@ -595,6 +595,7 @@ function startGame() {
     P.y = CANAAN_SPAWN.y;
   }
   document.getElementById('title').style.display = 'none';
+  CANAAN_TITLE_SCENE?.stop();
   paused = false;
   document.getElementById('pauseScreen').classList.remove('visible');
   document.getElementById('pauseButton').textContent = '⏸ Pause';

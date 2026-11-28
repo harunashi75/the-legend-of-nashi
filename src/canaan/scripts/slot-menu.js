@@ -434,7 +434,7 @@
   function setScene(race) {
     const title = document.getElementById('title');
     if (title?.dataset) title.dataset.scene = race ? lookRace(race).id : '';
-    if (typeof CANAAN_TITLE_SCENE !== 'undefined') CANAAN_TITLE_SCENE.set(race ? lookRace(race).id : 'nuit');
+    CANAAN_TITLE_SCENE?.set(race ? lookRace(race).id : 'nuit');
   }
   function render() {
     const menu = document.getElementById('slotMenu');
