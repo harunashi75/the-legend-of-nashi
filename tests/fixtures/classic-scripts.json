@@ -11,7 +11,6 @@
     "scripts/game-core.js",
     "scripts/world-entities.js",
     "scripts/world-generation.js",
-    "scripts/world-shallows.js",
     "scripts/sprite-kit.js",
     "scripts/dungeons/render.js",
     "scripts/dungeons/build.js",

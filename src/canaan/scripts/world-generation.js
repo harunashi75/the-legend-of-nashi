@@ -266,6 +266,17 @@
   const CHEST_SHARE = [8, 20, 9, 10, 9, 9];
 
   const BRIDGE_TILES = new Set();
+  // Hauts-fonds (client/world/shallows.js) : carte, monde affiché, ponts et chenal.
+  CANAAN_SHALLOWS.connect({
+    mapW: MAPW,
+    mapH: MAPH,
+    tile: TS,
+    woodTile: CANAAN_WOOD_TILE,
+    clock: () => time,
+    world: () => game.world,
+    bridges: () => BRIDGE_TILES,
+    strait: (x, y) => valleyStrait(x, y)
+  });
   let BIOME_MAP = new Uint8Array(MAPW * MAPH);
   const valid = (x, y) => x >= 3 && y >= 3 && x < MAPW - 3 && y < MAPH - 3;
   const pick = (list, k) => list[Math.floor(k * list.length) % list.length];

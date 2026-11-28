@@ -63,6 +63,7 @@ declare global {
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
   var CANAAN_PORTAL_ART: typeof import('../client/art/portal-art.js').CANAAN_PORTAL_ART;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
+  var CANAAN_SHALLOWS: typeof import('../client/world/shallows.js').CANAAN_SHALLOWS;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
   var CANAAN_UI_OVERLAY: typeof import('../client/ui/overlay.js').CANAAN_UI_OVERLAY;
@@ -505,7 +506,6 @@ declare global {
   var CANAAN_SAVE_STORE: any;
   var CANAAN_SEA: any;
   var CANAAN_SETTINGS: any;
-  var CANAAN_SHALLOWS: any;
   var CANAAN_SHOP: any;
   var CANAAN_SKILLS: any;
   var CANAAN_SLOT_MENU: any;

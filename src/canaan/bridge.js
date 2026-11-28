@@ -68,6 +68,7 @@ import { CANAAN_PORTAL_ART } from './client/art/portal-art.js';
 import { CANAAN_LAYOUT } from './client/ui/layout.js';
 import { canaanConfirm, CANAAN_UI_OVERLAY } from './client/ui/overlay.js';
 import { CANAAN_MERCHANT_ART } from './client/art/merchants.js';
+import { CANAAN_SHALLOWS } from './client/world/shallows.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -137,6 +138,7 @@ Object.assign(
   { canaanConfirm },
   { CANAAN_UI_OVERLAY },
   { CANAAN_MERCHANT_ART },
+  { CANAAN_SHALLOWS },
   preferences,
   music,
   gamepad,
