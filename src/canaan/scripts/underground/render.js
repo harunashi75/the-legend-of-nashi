@@ -23,6 +23,12 @@
     } = scene;
     const { T, BIOMES, STRUCT } = UNDER_DATA;
     const K = () => CANAAN_TILE_KIT;
+    // Décors en pixel art (client/art/under-art.js) : taille des cases, horloge des flammes et lueurs du jeu.
+    const UNDER_ART = CANAAN_UNDER_ART.create({
+      TS,
+      clock: () => time,
+      light: (x, y, r, col) => canaanLight(x, y, r, col)
+    });
     const R = (c, x, y, w, h, col) => {
       c.fillStyle = col;
       c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
@@ -694,7 +700,7 @@
     // ---------------------------------------------------------------- Décor (dessin)
     // Décor en pixel art (under-art.js), aux couleurs du biome.
     function drawDecor(c, d, x, y, b) {
-      CANAAN_UNDER_ART.draw(c, d, x, y, b, themeOf(b));
+      UNDER_ART.draw(c, d, x, y, b, themeOf(b));
     }
 
     // ---------------------------------------------------------------- Sols (dessin)
@@ -899,7 +905,7 @@
     // ---------------------------------------------------------------- Entrées (dessin, île et Tréfonds)
     // À la surface : gouffre en pixel art (under-art.js), habillé de l'herbe de la région.
     function drawHole(c, e, x, y) {
-      CANAAN_UNDER_ART.hole(c, x, y, Math.max(0, ZONES.indexOf(regionAt(e.x, e.y))));
+      UNDER_ART.hole(c, x, y, Math.max(0, ZONES.indexOf(regionAt(e.x, e.y))));
     }
     function drawShaft(c, e, x, y) {
       // Dans les Tréfonds : rai de lumière du jour qui tombe du trou, échelle de corde, éboulis.

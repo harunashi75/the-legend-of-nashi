@@ -6,7 +6,7 @@
 // simulé, rien n'est envoyé) : un invité qui reçoit l'effet en fait naître les siennes.
 // CANAAN_VFX.draw(ctx, e), start(e), tick(e, dt), step(dt), drawParticles(ctx, ground), isGround(shape), drawMark, drawShield,
 // aura, telegraph (annonces des boss), projectile (formes des projectiles).
-// Le dessin de chaque forme est dans client/art/vfx-effects.js, les effets des boss (annonces, sols, orbes) dans boss.js.
+// Le dessin de chaque forme est dans client/art/vfx-effects.js, les effets des boss (annonces, sols, orbes) dans client/art/vfx-boss.js.
 (() => {
   'use strict';
   const TAU = Math.PI * 2;
@@ -1508,7 +1508,7 @@
     return true;
   }
 
-  // ---------------------------------------------------------------- Boss (scripts/vfx/boss.js)
+  // ---------------------------------------------------------------- Boss (client/art/vfx-boss.js)
   const { themeOf, bossImpact, telegraph, hazard, orb, energyBeam, falling } = CANAAN_VFX_BOSS.create({
     TAU,
     rgb,
@@ -1523,7 +1523,9 @@
     rockShape,
     soft,
     bolt,
-    runeCircle
+    runeCircle,
+    // Effet de compétence (weapon-actions.js, chargé après) : lu au moment de l'impact.
+    skillFx: (...args) => CANAAN_SKILLS.fx(...args)
   });
   window.CANAAN_VFX = Object.freeze({
     start,

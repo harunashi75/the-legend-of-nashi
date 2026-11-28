@@ -169,11 +169,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-vfx-art-boss",
-      "file": "scripts/vfx/boss.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-vfx-art",
       "file": "scripts/vfx/vfx-art.js"
     },
@@ -471,11 +466,6 @@
       "kind": "script",
       "id": "canaan-under-look",
       "file": "scripts/under-look.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-under-art",
-      "file": "scripts/under-art.js"
     },
     {
       "kind": "script",
