@@ -40,7 +40,6 @@
     "scripts/quest-field.js",
     "scripts/quests/sites.js",
     "scripts/quests/dialogs.js",
-    "scripts/quests/render.js",
     "scripts/quests/quests.js",
     "scripts/guild.js",
     "scripts/camp/camp-life.js",

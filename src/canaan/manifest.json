@@ -244,11 +244,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-quest-render",
-      "file": "scripts/quests/render.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-quests",
       "file": "scripts/quests/quests.js"
     },

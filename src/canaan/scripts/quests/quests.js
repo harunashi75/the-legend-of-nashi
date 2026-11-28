@@ -1462,7 +1462,16 @@
     errand
   });
   // ---------------------------------------------------------------- Dessin (scripts/quests/render.js)
-  const { art, drawWorld, drawBubbles } = CANAAN_QUEST_RENDER.create({
+  const { art, drawWorld, drawBubbles, drawStage } = CANAAN_QUEST_RENDER.create({
+    ...canaanSceneLinks,
+    game,
+    particles: () => particles,
+    heroSprite: (...args) => canaanHeroSprite(...args),
+    lifeIcon: kind => CANAAN_LIFE.icon(kind),
+    underground: () => canaanUnder(),
+    dwarfArt: (...args) => CANAAN_UNDER.dwarfArt(...args),
+    modalOpen: () => modalOpen(),
+    guideSpeaking: () => CANAAN_GUIDE.speaking(),
     state: LIVE,
     T,
     SITES,
@@ -1495,6 +1504,11 @@
     npcState,
     tracker
   });
+  // Lumi, bénédiction et suivi de la quête, au-dessus des héros : étape du pipeline.
+  window.CanaanStages.drawQuests = function () {
+    if (!started) return;
+    drawStage(ctx);
+  };
   // Objectifs de terrain (quest-field.js), avec ce dont ils ont besoin d'ici.
   const FIELD = canaanQuestField({
     px,
