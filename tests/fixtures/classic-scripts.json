@@ -37,7 +37,6 @@
     "scripts/wardrobe.js",
     "scripts/elven-city.js",
     "scripts/buff-bar.js",
-    "scripts/house/render.js",
     "scripts/house/house.js",
     "scripts/quest-field.js",
     "scripts/quests/sites.js",

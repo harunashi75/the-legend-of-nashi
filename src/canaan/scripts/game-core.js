@@ -390,6 +390,26 @@ let toastT;
 function toast(m) {
   game.view.notify(m);
 }
+// Socle commun des dessins créés par create(scène) (client/art/) : ce qu'ils lisent de la partie, relu à chaque appel.
+// Chaque créateur l'étale dans sa scène ({ ...canaanSceneLinks, … }) avec ce qui lui est propre.
+const canaanSceneLinks = Object.freeze({
+  tile: TS,
+  mapW: MAPW,
+  mapH: MAPH,
+  clock: () => time,
+  view: () => ({ x: camX, y: camY, w: W, h: H }),
+  hero: () => P,
+  heroInHouse: () => canaanInHouse(P.x / TS, P.y / TS),
+  world: () => game.world,
+  zone: (/** @type {number} */ x, /** @type {number} */ y) => Math.max(0, ZONES.indexOf(regionAt(x, y))),
+  light: (/** @type {any[]} */ ...args) => canaanLight(...args),
+  text: (/** @type {any[]} */ ...args) => canaanText(...args),
+  font: (/** @type {any[]} */ ...args) => canaanFont(...args),
+  name: (/** @type {any[]} */ ...args) => drawCanaanName(...args),
+  prompt: (/** @type {any[]} */ ...args) => drawCanaanPrompt(...args),
+  tileKit: () => CANAAN_TILE_KIT,
+  groundKit: () => window.CANAAN_GROUND_KIT
+});
 // Outils de disposition de l'interface (client/ui/layout.js), avec leur message de réinitialisation.
 CANAAN_LAYOUT.start({ toast: text => toast(text) });
 // Panneau des portails des donjons et raids (client/ui/portals.js).

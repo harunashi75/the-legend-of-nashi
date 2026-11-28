@@ -229,11 +229,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-house-render",
-      "file": "scripts/house/render.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-house",
       "file": "scripts/house/house.js"
     },

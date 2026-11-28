@@ -246,8 +246,9 @@ test('Nettoyage : systèmes morts absents et progression par équipement conserv
  // Tréfonds, ancien camp) et l'ancienne feuille qui repeignait l'interface par-dessus ne reviennent pas.
  assert.doesNotMatch(source,/\bfunction (drawPixDecor|polishDecor|drawDungeonEntrance|drawBiomeDecor|paintAccent|membrane|worldText)\b|canaan-rpg-theme|rpg-theme\.css/);
  // Une seule police pour le texte du canevas : la serif du thème (canaanFont, canaanText), ou celle des icônes
- // (canaanGlyphFont) ; aucune police écrite à la main. Elle reste celle de l'interface (--rpg-serif, palette.css).
- const handFonts=scripts.flatMap(m=>[...m[2].matchAll(/\.font\s*=(?!\s*canaan(?:Glyph)?Font\()[^;\n]*/g)].map(f=>f[0]));
+ // (canaanGlyphFont, ou scene.font, le lien vers canaanFont des dessins créés par create(scène)) ; aucune police écrite à
+ // la main. Elle reste celle de l'interface (--rpg-serif, palette.css).
+ const handFonts=scripts.flatMap(m=>[...m[2].matchAll(/\.font\s*=(?!\s*(?:canaan(?:Glyph)?Font|scene\.font)\()[^;\n]*/g)].map(f=>f[0]));
  assert.deepEqual(handFonts,[],'police de canevas écrite à la main');
  const serif=source.match(/const CANAAN_SERIF = "([^"]+)"/)[1],cssSerif=source.match(/--rpg-serif:\s*([^;]+);/)[1];
  assert.equal(serif,cssSerif.trim(),'la police du canevas suit --rpg-serif');

@@ -37,6 +37,11 @@
   // Dessin (scripts/house/render.js) : la scène donne les pièces, les portes et les meubles.
   // Fonctions enveloppées : elles sont lues au moment du dessin, quand tout le module est chargé.
   const ART = CANAAN_HOUSE_RENDER.create({
+    ...canaanSceneLinks,
+    // Sol de la région autour d'un bâtiment, vent et obscurité du monde (façades).
+    terrainAt: (x, y) => PIXEL_TERRAIN[regionAt(x, y).t] || PIXEL_TERRAIN[1],
+    wind: (x, y) => (typeof windAt === 'function' ? windAt(x, y) : 0.5),
+    darkness: () => (typeof worldAmbience === 'function' ? worldAmbience().dark || 0 : 0),
     roomAt: (x, y) => roomAt(x, y),
     px: (room, lx) => px(room, lx),
     py: (room, ly) => py(room, ly),

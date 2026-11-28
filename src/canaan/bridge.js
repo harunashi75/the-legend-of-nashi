@@ -80,6 +80,7 @@ import { canaanDrawProjectile, CANAAN_WEAPON_LOOK } from './client/art/weapon-lo
 import { CANAAN_SEA } from './client/art/sea-life.js';
 import { CANAAN_CAMP_GROUND } from './client/art/camp-ground.js';
 import { CANAAN_CAMP_RENDER } from './client/art/camp-render.js';
+import { CANAAN_HOUSE_RENDER } from './client/art/house-render.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -172,6 +173,7 @@ Object.assign(
   { CANAAN_SEA },
   { CANAAN_CAMP_GROUND },
   { CANAAN_CAMP_RENDER },
+  { CANAAN_HOUSE_RENDER },
   preferences,
   music,
   gamepad,
