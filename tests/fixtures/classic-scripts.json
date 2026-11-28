@@ -48,7 +48,6 @@
     "scripts/gathering.js",
     "scripts/digging.js",
     "scripts/professions.js",
-    "scripts/portal-art.js",
     "scripts/wardrobe.js",
     "scripts/elven-city.js",
     "scripts/buff-bar.js",

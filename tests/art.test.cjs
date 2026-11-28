@@ -153,7 +153,6 @@ test('Pixel art : un seul kit, aucun art ne redéfinit ses outils', () => {
       .map(f => 'client/art/' + f),
     ...fs.readdirSync(path.join(ROOT, 'client', 'icons')).map(f => 'client/icons/' + f),
     'scripts/pixel-art.js',
-    'scripts/portal-art.js',
     'scripts/sprite-kit.js'
   ];
   const signs = {

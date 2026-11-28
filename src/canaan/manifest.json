@@ -284,11 +284,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-portal-art",
-      "file": "scripts/portal-art.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-wardrobe",
       "file": "scripts/wardrobe.js"
     },

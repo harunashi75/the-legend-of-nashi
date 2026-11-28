@@ -64,6 +64,7 @@ import { CANAAN_HOUSE_FACADES } from './client/art/house-facades.js';
 import { CANAAN_NATURE_ART } from './client/art/nature-art.js';
 import { CANAAN_LAIR_DECOR } from './client/art/lair-art.js';
 import { CANAAN_UNDER_LOOK } from './client/art/under-look.js';
+import { CANAAN_PORTAL_ART } from './client/art/portal-art.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -128,6 +129,7 @@ Object.assign(
   { CANAAN_NATURE_ART },
   { CANAAN_LAIR_DECOR },
   { CANAAN_UNDER_LOOK },
+  { CANAAN_PORTAL_ART },
   preferences,
   music,
   gamepad,

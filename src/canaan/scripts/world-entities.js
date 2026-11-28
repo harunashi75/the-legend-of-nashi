@@ -38,6 +38,18 @@ for (let i = 0; i < instances.length; i++) {
 const CANAAN_ARENA_NAME = 'L’Arène des Épreuves';
 const CANAAN_ARENA_PORTAL = { x: 0, y: 0 };
 game.world.npcs.push({ x: 0, y: 0, name: CANAAN_ARENA_NAME, color: '#ffb347', type: 'arena' });
+// Entrées des donjons, des raids et de l'Arène en pixel art (client/art/portal-art.js) : ce qu'elles lisent de la partie.
+CANAAN_PORTAL_ART.connect({
+  tile: TS,
+  clock: () => time,
+  view: () => ({ x: camX, y: camY, w: W, h: H }),
+  underground: () => game.world.layer === 'under',
+  instances: () => instances,
+  arenaPortal: () => CANAAN_ARENA_PORTAL,
+  zone: (x, y) => ZONES.indexOf(regionAt(x / TS, y / TS)),
+  light: (x, y, r, col) => canaanLight(x, y, r, col),
+  text: (c, text, x, y, size, col) => canaanText(c, text, x, y, size, col)
+});
 
 // Inventaire et équipement de départ : game.hero (canaan-game-state).
 const gearSlots = {

@@ -59,6 +59,7 @@ declare global {
   var CANAAN_MOUNT_ART: typeof import('../client/art/mount-art.js').CANAAN_MOUNT_ART;
   var CANAAN_NATURE_ART: typeof import('../client/art/nature-art.js').CANAAN_NATURE_ART;
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
+  var CANAAN_PORTAL_ART: typeof import('../client/art/portal-art.js').CANAAN_PORTAL_ART;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
@@ -487,7 +488,6 @@ declare global {
   var CANAAN_MOUNTS: any;
   var CANAAN_NET: any;
   var CANAAN_PERSISTENCE: any;
-  var CANAAN_PORTAL_ART: any;
   var CANAAN_PROF: any;
   var CANAAN_PROGRESSION: any;
   var CANAAN_QUESTS: any;

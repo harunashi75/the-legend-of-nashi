@@ -9,7 +9,6 @@
     "scripts/group.js",
     "scripts/persistence.js",
     "scripts/pixel-art.js",
-    "scripts/portal-art.js",
     "scripts/slot-menu.js",
     "scripts/ui.js",
     "scripts/underground/render.js",
