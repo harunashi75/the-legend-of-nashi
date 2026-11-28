@@ -1,0 +1,14 @@
+{
+  "_": "Relâchements de TypeScript encore permis par projet (jsconfig.json en mode strict, ces options à false). Cette liste ne peut que raccourcir : un dossier passé en strict complet perd ses entrées. Voir docs/ARCHITECTURE.md.",
+  "projects": {
+    "shared": [],
+    "client": [],
+    "client/art": [
+      "noImplicitAny"
+    ],
+    "scripts": [
+      "noImplicitAny",
+      "strictNullChecks"
+    ]
+  }
+}

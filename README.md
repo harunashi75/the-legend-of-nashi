@@ -30,7 +30,7 @@ Les sources sont dans `src/canaan/` : scripts par système dans `scripts/`, règ
 
 ```sh
 npm run lint           # ESLint, aucun avertissement toléré
-npm run typecheck      # types de shared/, client/ et scripts/ (TypeScript sur le JavaScript annoté en JSDoc)
+npm run typecheck      # types de shared/, client/, client/art/ et scripts/ (TypeScript sur le JavaScript annoté en JSDoc)
 npm run format:check   # mise en forme Prettier (npm run format pour corriger)
 npm test               # régressions, en parallèle, sur le HTML assemblé (une vingtaine de secondes)
 npm run check          # tout : ESLint, types, HTML à jour par rapport aux sources, régressions

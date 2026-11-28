@@ -16,16 +16,29 @@ import { CANAAN_PREFERENCES } from '../preferences.js';
 import EN from './en.js';
 
 export const LANGUAGES = Object.freeze({ fr: 'Français', en: 'English' });
+/** @typedef {keyof typeof LANGUAGES} Language */
+/** @typedef {Record<string, string>} Dictionary texte français → traduction */
+/** @type {Record<Language, Dictionary | null>} */
 const DICTIONARIES = { fr: null, en: EN };
+/**
+ * @param {unknown} code
+ * @returns {code is Language}
+ */
+const isLanguage = code => typeof code === 'string' && Object.hasOwn(LANGUAGES, code);
 
+/** @returns {Language} */
 function storedLanguage() {
   const lang = CANAAN_PREFERENCES.read('language', {}).lang;
-  return Object.hasOwn(LANGUAGES, lang) ? lang : 'fr';
+  return isLanguage(lang) ? lang : 'fr';
 }
 
 let lang = storedLanguage();
+/** @type {Map<string, string> | null} */
 let dict = null; // Map texte français → traduction, null en français
-let patterns = []; // modèles avec valeurs : { re, out, names }
+/** @typedef {{ re: RegExp, out: string, names: string[], chunks: string[] }} Pattern */
+/** @type {Pattern[]} */
+let patterns = []; // modèles avec valeurs : { re, out, names, chunks }
+/** @type {Map<string, string>} */
 let cache = new Map();
 const missing = new Set();
 // Traductions déjà rendues : repassées au point de passage (texte remplacé, observé à nouveau), elles restent telles quelles.
@@ -39,21 +52,28 @@ const NUMBER = '([+−-]?\\d[\\d\\s\\u00a0\\u202f.,]*?)';
 const VALUE = '((?:(?![.!?…]\\s)[^·—|\\n]){1,80}?)';
 // {qualite} : le nom d'une qualité d'objet, pour séparer « Truite Rare » en un nom et une qualité.
 const QUALITY = '(Commun|Peu commun|Rare|Épique|Légendaire|Mythique|Relique)';
-const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escRe = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const PLACEHOLDER = /\{(\w+)\}/g;
 
-// Remplit {nom} avec les valeurs données (les valeurs absentes restent telles quelles).
+/**
+ * Remplit {nom} avec les valeurs données (les valeurs absentes restent telles quelles).
+ * @param {string} text
+ * @param {Record<string, unknown> | null} [params]
+ */
 export function interpolate(text, params) {
   if (!params) return text;
-  return text.replace(PLACEHOLDER, (all, name) => (Object.hasOwn(params, name) ? String(params[name]) : all));
+  return text.replace(PLACEHOLDER, (all, /** @type {string} */ name) =>
+    Object.hasOwn(params, name) ? String(params[name]) : all
+  );
 }
 
+/** @param {Dictionary} table */
 function compile(table) {
-  dict = new Map();
+  const map = (dict = new Map());
   patterns = [];
   for (const [fr, out] of Object.entries(table || {})) {
     if (typeof out !== 'string' || !out) continue;
-    dict.set(fr, out);
+    map.set(fr, out);
     const names = [...fr.matchAll(PLACEHOLDER)].map(m => m[1]);
     if (!names.length) continue;
     // « Niveau {n} » → /^Niveau (\d…)$/ ; une valeur n'est jamais vide et ne traverse pas un séparateur.
@@ -69,13 +89,15 @@ function compile(table) {
     patterns.push({ re: new RegExp('^' + source + '$', 'su'), out, names, chunks });
   }
   // Les modèles les plus précis (le plus de texte fixe) d'abord.
-  const fixed = p => p.chunks.join('').length;
+  const fixed = (/** @type {Pattern} */ p) => p.chunks.join('').length;
   patterns.sort((a, b) => fixed(b) - fixed(a));
   cache = new Map();
 }
 
+/** @param {Language} code */
 function setDictionary(code) {
-  if (code === 'fr' || !DICTIONARIES[code]) {
+  const table = DICTIONARIES[code];
+  if (code === 'fr' || !table) {
     dict = null;
     patterns = [];
     cache = new Map();
@@ -83,7 +105,7 @@ function setDictionary(code) {
     return;
   }
   produced.clear();
-  compile(DICTIONARIES[code]);
+  compile(table);
 }
 setDictionary(lang);
 
@@ -95,7 +117,11 @@ const LEAD = /^(?:⟦[a-z0-9_]+⟧|\[[^\]\s]{1,12}\]|«[\s\u00a0\u202f]*|[^\p{L}
 const TRAIL = /(?:⟦[a-z0-9_]+⟧|[\s\u00a0\u202f]*»|[^\p{L}\p{N}»)?!…⟦⟧])*$/u;
 
 const PATTERN_MAX = 300;
-// Le texte commence par le premier morceau fixe, finit par le dernier, et contient les autres dans l'ordre.
+/**
+ * Le texte commence par le premier morceau fixe, finit par le dernier, et contient les autres dans l'ordre.
+ * @param {string[]} chunks
+ * @param {string} text
+ */
 function fits(chunks, text) {
   const last = chunks.length - 1;
   if (!text.startsWith(chunks[0]) || !text.endsWith(chunks[last])) return false;
@@ -108,14 +134,19 @@ function fits(chunks, text) {
   return at <= text.length - chunks[last].length;
 }
 
+/**
+ * @param {string} text
+ * @returns {string | null}
+ */
 function exact(text) {
-  const direct = dict.get(text);
+  const direct = dict?.get(text);
   if (direct !== undefined) return direct;
   if (text.length > PATTERN_MAX) return null;
   for (const p of patterns) {
     if (!fits(p.chunks, text)) continue;
     const m = p.re.exec(text);
     if (!m) continue;
+    /** @type {Record<string, string>} */
     const values = {};
     // Une valeur est traduite à son tour (nom d'un lieu, d'un objet, effet d'un repas…), avec son émoji éventuel.
     p.names.forEach((name, i) => (values[name] = single(m[i + 1]) ?? m[i + 1]));
@@ -124,7 +155,11 @@ function exact(text) {
   return null;
 }
 
-// Texte entier, ou son cœur sans ce qui l'entoure (émoji, puce, étiquette de touche, guillemets, ponctuation).
+/**
+ * Texte entier, ou son cœur sans ce qui l'entoure (émoji, puce, étiquette de touche, guillemets, ponctuation).
+ * @param {string} text
+ * @returns {string | null}
+ */
 function single(text) {
   const whole = exact(text);
   if (whole !== null) return whole;
@@ -154,7 +189,8 @@ function single(text) {
   return null;
 }
 // Guillemets français autour d'un texte traduit : « … » devient “…”.
-const quotes = part => part.replace(/«[\s\u00a0\u202f]*/gu, '“').replace(/[\s\u00a0\u202f]*»/gu, '”');
+const quotes = (/** @type {string} */ part) =>
+  part.replace(/«[\s\u00a0\u202f]*/gu, '“').replace(/[\s\u00a0\u202f]*»/gu, '”');
 // Un texte composé (« Guerrier · Niveau 12 · 340 or », plusieurs phrases) se traduit morceau par morceau : d'abord
 // aux séparateurs « · », « — », « | », puis phrase par phrase, puis autour des émojis (« +12 ⚔ Force »). Il suffit qu'un morceau soit connu ; les autres
 // restent tels quels (et sont signalés comme manquants).
@@ -163,6 +199,10 @@ const SPLITS = [
   /((?<=[.!?…])\s+(?=[^\s.]))/u,
   /(\s*(?:\p{Extended_Pictographic}\uFE0F?|⟦[a-z0-9_]+⟧)\s*)/u
 ];
+/**
+ * @param {string} text
+ * @returns {string | null}
+ */
 function lookup(text, level = 0) {
   const found = single(text);
   if (found !== null || level >= SPLITS.length) return found;
@@ -197,15 +237,31 @@ function lookup(text, level = 0) {
   return null;
 }
 // Ponctuation française autour d'un texte traduit : pas d'espace avant « : ; ! ? » dans les autres langues.
-const punctuation = trail => trail.replace(/^[\s\u00a0\u202f]+(?=[:;!?])/u, '');
+const punctuation = (/** @type {string} */ trail) => trail.replace(/^[\s\u00a0\u202f]+(?=[:;!?])/u, '');
 
 // Nombres à l'anglaise dans un texte traduit : « 220 % » → « 220% », « 2,5 s » → « 2.5 s ». Une virgule suivie
 // d'exactement trois chiffres sépare les milliers de la traduction (« 1,000 monsters ») : elle reste. Le texte
 // français du jeu n'a pas de décimale à trois chiffres.
-const typography = text =>
+const typography = (/** @type {string} */ text) =>
   text.replace(/(\d)[\s\u00a0\u202f]%/g, '$1%').replace(/(\d),(?!\d{3}(?!\d))(\d)/g, '$1.$2');
 
-// Texte affiché (interface, info-bulle, canevas) : sa traduction, ou le texte tel quel.
+/**
+ * Texte affiché (interface, info-bulle, canevas) : sa traduction, ou le texte tel quel.
+ * @overload
+ * @param {string} text
+ * @returns {string}
+ */
+/**
+ * Une valeur qui n'est pas un texte est rendue telle quelle.
+ * @template T
+ * @overload
+ * @param {T} text
+ * @returns {T}
+ */
+/**
+ * @param {unknown} text
+ * @returns {unknown}
+ */
 export function translateText(text) {
   if (dict === null || typeof text !== 'string' || !HAS_LETTER.test(text)) return text;
   let out = cache.get(text);
@@ -223,8 +279,13 @@ export function translateText(text) {
   return out;
 }
 
-// Dans le code : tt('Niveau {n}', { n: 12 }) → « Level 12 » en anglais, « Niveau 12 » en français.
-// Un même mot français peut avoir deux sens : tt('Retour', null, 'touche') cherche d'abord « touche|Retour ».
+/**
+ * Dans le code : tt('Niveau {n}', { n: 12 }) → « Level 12 » en anglais, « Niveau 12 » en français.
+ * Un même mot français peut avoir deux sens : tt('Retour', null, 'touche') cherche d'abord « touche|Retour ».
+ * @param {string} text
+ * @param {Record<string, unknown> | null} [params]
+ * @param {string} [context]
+ */
 export function tt(text, params, context) {
   let out = text;
   if (dict !== null) out = (context && dict.get(context + '|' + text)) ?? dict.get(text) ?? text;
@@ -235,13 +296,15 @@ export const CANAAN_I18N = Object.freeze({
   languages: LANGUAGES,
   lang: () => lang,
   // Garde le choix ; il s'applique au prochain démarrage (Paramètres redémarre le jeu aussitôt).
+  /** @param {string} code */
   choose(code) {
-    if (!Object.hasOwn(LANGUAGES, code)) return false;
+    if (!isLanguage(code)) return false;
     return CANAAN_PREFERENCES.write('language', { lang: code });
   },
   // Change la langue sans redémarrer (tests et outils) : seuls les textes affichés ensuite sont traduits.
+  /** @param {string} code */
   use(code) {
-    if (!Object.hasOwn(LANGUAGES, code)) return false;
+    if (!isLanguage(code)) return false;
     lang = code;
     setDictionary(code);
     missing.clear();
@@ -252,8 +315,12 @@ export const CANAAN_I18N = Object.freeze({
   tt,
   // Traductions apportées par une extension (src/canaan/extensions/) : ajoutées au dictionnaire de la langue, pour
   // que le build de sortie, sans l'extension, n'en contienne aucune.
+  /**
+   * @param {string} code
+   * @param {Dictionary} table
+   */
   extend(code, table) {
-    if (!Object.hasOwn(LANGUAGES, code) || code === 'fr' || !table || typeof table !== 'object') return false;
+    if (!isLanguage(code) || code === 'fr' || !table || typeof table !== 'object') return false;
     DICTIONARIES[code] = { ...DICTIONARIES[code], ...table };
     if (lang === code) setDictionary(code);
     return true;

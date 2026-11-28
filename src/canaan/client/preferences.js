@@ -18,13 +18,19 @@ const keys = Object.freeze({
   settings: 'canaan_settings_v1',
   guide: 'canaan_guide_v1'
 });
+/** @param {string} name nom d'une préférence (clé de keys) */
 function keyOf(name) {
   if (!Object.hasOwn(keys, name)) throw new Error('Préférence inconnue : ' + name);
-  return keys[name];
+  return keys[/** @type {keyof typeof keys} */ (name)];
 }
 export const CANAAN_PREFERENCES = Object.freeze({
   keys,
-  // Renvoie l'objet enregistré, ou fallback si l'entrée est absente, illisible ou n'est pas un objet.
+  /**
+   * Renvoie l'objet enregistré (JSON libre), ou fallback si l'entrée est absente, illisible ou n'est pas un objet.
+   * @param {string} name
+   * @param {Record<string, any>} fallback
+   * @returns {Record<string, any>}
+   */
   read(name, fallback) {
     const key = keyOf(name);
     try {
@@ -34,7 +40,11 @@ export const CANAAN_PREFERENCES = Object.freeze({
       return fallback;
     }
   },
-  // Renvoie false si le stockage refuse l'écriture.
+  /**
+   * Renvoie false si le stockage refuse l'écriture.
+   * @param {string} name
+   * @param {unknown} value objet enregistré en JSON
+   */
   write(name, value) {
     const key = keyOf(name);
     try {

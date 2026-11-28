@@ -38,26 +38,33 @@ const sword = (t = '') =>
       r(11, 17, 2, 4, WOODD, 0.5) +
       c(12, 21.5, 1.3, GOLD)
   );
+/** @param {string} f */
 const heart = f =>
   p('M12 20 C4 14 3 9 6.5 6.5 C9 5 11 6.5 12 8 C13 6.5 15 5 17.5 6.5 C21 9 20 14 12 20 Z', f) +
   hi('M7 9 C7.5 8 8.5 7.5 9.5 7.6');
+/** @param {string} f */
 const dot = f => c(12, 12, 7.5, f) + hi('M8.5 9.5 C9 8.5 10 8 11 7.8', 1.4);
+/** @param {string} f */
 const drop = f =>
   p('M12 3 C15 8 18 11 18 14.5 C18 18 15.3 20.5 12 20.5 C8.7 20.5 6 18 6 14.5 C6 11 9 8 12 3 Z', f) +
   hi('M9 14 C9 12.5 9.6 11.5 10.3 10.8', 1.4);
+/** @param {string} f @param {string} fd */
 const leaf = (f, fd) =>
   p('M5 19 C5 10 10 5 19 4 C19 13 14 19 5 19 Z', f) + l('M6 18 C10 14 13 10 17 6', fd, 1.2);
+/** @param {string} f @param {string} fin */
 const fish = (f, fin) =>
   p('M3 12 C6 7 12 6 16 9 L21 6 L20 12 L21 18 L16 15 C12 18 6 17 3 12 Z', f) +
   p('M9 8 C10 6 12 5.5 13 6.5 Z', fin) +
   c(7.5, 11, 1.1, INK) +
   l('M11 13 C12 14 13 14 14 13', fin, 1.1);
+/** @param {string} wall @param {string} roof */
 const house = (wall, roof) =>
   p('M3 11 L12 3.5 L21 11 Z', roof) +
   r(5, 10.5, 14, 9.5, wall, 0.5) +
   r(10, 14, 4, 6, WOODD, 0.5) +
   r(6.5, 12.5, 2.5, 2.5, '#ffe79a', 0.3) +
   r(15, 12.5, 2.5, 2.5, '#ffe79a', 0.3);
+/** @param {number} x @param {number} y */
 const coin = (x, y, s = 1) =>
   g(
     'translate(' + x + ' ' + y + ') scale(' + s + ')',
@@ -65,9 +72,11 @@ const coin = (x, y, s = 1) =>
       c(0, 0, 3.4, '#ffd97a').replace(O, 'stroke="' + GOLDD + '" stroke-width="1"') +
       l('M0 -1.8 L0 1.8', GOLDD, 1.2)
   );
+/** @param {string} body */
 const person = (body, head = SKIN) =>
   c(12, 7, 3.6, head) + p('M5 21 C5 15 8 12 12 12 C16 12 19 15 19 21 Z', body);
 // ---------------------------------------------------------------- Les icônes
+/** @type {Record<string, string>} */
 const I = {
   // Pelle (fouilles) : poignée, manche de bois et lame de bêche, en biais.
   shovel: g(
@@ -1118,6 +1127,7 @@ const I = {
 };
 delete (/** @type {Record<string, unknown>} */ (I).cat2);
 // ---------------------------------------------------------------- Émojis du jeu → icônes
+/** @type {Record<string, string>} */
 const MAP = {
   // Quêtes de terrain.
   '🏁': 'flagRace',
@@ -1338,16 +1348,21 @@ const MAP = {
 };
 // Un émoji, avec son sélecteur de variante (U+FE0F) éventuel.
 // Icônes illustrées (canaan-icon-art, 32 × 32) : appelées par un repère ⟦…⟧ dans les données et les textes.
-const ART = typeof CANAAN_ICON_ART === 'object' ? CANAAN_ICON_ART : {};
+/** @type {Readonly<Record<string, string>>} */
+const ART = CANAAN_ICON_ART;
 const keys = Object.keys(MAP).sort((a, b) => b.length - a.length);
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const esc = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const RX = new RegExp('⟦[a-z0-9_]+⟧|(?:' + keys.map(esc).join('|') + ')️?', 'gu');
 const TEST = new RegExp(RX.source, 'u');
+/** Nom de l'icône d'un émoji ou d'un repère ⟦…⟧, ou null. @param {string} e */
 const nameOf = e =>
   e[0] === '⟦' ? (ART[e.slice(1, -1)] ? e.slice(1, -1) : null) : MAP[e.replace(/️/g, '')] || null;
+/** @param {string} name */
 const artOf = name =>
   ART[name] ? { inner: ART[name], box: 32 } : I[name] ? { inner: I[name], box: 24 } : null;
+/** @param {string | null} name */
 function svg(name, cls = 'ico') {
+  if (!name) return '';
   const a = artOf(name);
   if (!a) return '';
   return (
@@ -1364,9 +1379,10 @@ function svg(name, cls = 'ico') {
   );
 }
 // Texte HTML : chaque émoji connu devient son icône (le reste est inchangé).
-const html = text => String(text).replace(RX, e => svg(nameOf(e)) || (e[0] === '⟦' ? '' : e));
+const html = (/** @type {unknown} */ text) =>
+  String(text).replace(RX, e => svg(nameOf(e)) || (e[0] === '⟦' ? '' : e));
 // Texte brut (info-bulles natives, champs) : l'émoji et l'espace qui le suit disparaissent.
-const strip = text =>
+const strip = (/** @type {unknown} */ text) =>
   String(text)
     .replace(new RegExp('(?:' + RX.source + ')\\s?', 'gu'), '')
     .replace(/️/g, '');
@@ -1375,10 +1391,16 @@ const strip = text =>
 const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'TITLE', 'svg', 'SVG']);
 const STRIP_ONLY = new Set(['OPTION']);
 const ATTRS = ['title', 'aria-label', 'placeholder'];
+/**
+ * @param {Node} n
+ * @returns {n is Element}
+ */
+const isElement = n => n.nodeType === 1;
 // Chaque texte est d'abord traduit (client/i18n : rien en français), puis ses émojis deviennent des icônes.
+/** @param {Node} node */
 function fixText(node) {
   const parent = node.parentNode;
-  if (!parent || SKIP.has(parent.nodeName) || parent.closest?.('svg')) return;
+  if (!parent || SKIP.has(parent.nodeName) || (isElement(parent) && parent.closest?.('svg'))) return;
   const raw = node.nodeValue;
   const text = translateText(raw);
   if (!text || !TEST.test(text)) {
@@ -1392,10 +1414,16 @@ function fixText(node) {
   const tpl = document.createElement('template'),
     // Émoji seul dans son élément (case d'objet, bouton du menu) : une icône un peu plus grande.
     solo = parent.childNodes.length === 1 && text.replace(RX, '').trim() === '';
-  tpl.innerHTML = html(text.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]));
+  tpl.innerHTML = html(
+    text.replace(
+      /[&<>]/g,
+      ch => /** @type {Record<string, string>} */ ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]
+    )
+  );
   if (solo) tpl.content.querySelectorAll('svg.ico').forEach(el => el.classList.add('solo'));
   parent.replaceChild(tpl.content, node);
 }
+/** @param {Element} el */
 function fixAttrs(el) {
   for (const a of ATTRS) {
     const v = el.getAttribute?.(a);
@@ -1405,19 +1433,21 @@ function fixAttrs(el) {
     else if (text !== v) el.setAttribute(a, text);
   }
 }
+/** @param {Node | null} root */
 function fixTree(root) {
   if (!root) return;
   if (root.nodeType === 3) return fixText(root);
   if (root.nodeType !== 1 && root.nodeType !== 11) return;
-  if (root.nodeType === 1) {
+  if (isElement(root)) {
     if (SKIP.has(root.nodeName)) return fixAttrs(root);
     fixAttrs(root);
   }
   const walker = document.createTreeWalker(root, 5);
+  /** @type {Node[]} */
   const texts = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (n.nodeType === 3) texts.push(n);
-    else fixAttrs(n);
+    else if (isElement(n)) fixAttrs(n);
   }
   texts.forEach(fixText);
 }
@@ -1431,7 +1461,7 @@ function watch() {
   new MutationObserver(list => {
     for (const m of list) {
       if (m.type === 'characterData') fixText(m.target);
-      else if (m.type === 'attributes') fixAttrs(m.target);
+      else if (m.type === 'attributes' && isElement(m.target)) fixAttrs(m.target);
       else for (const n of m.addedNodes) fixTree(n);
     }
   }).observe(document.body, {
@@ -1448,6 +1478,7 @@ else if (typeof document !== 'undefined') watch();
 
 // ---------------------------------------------------------------- Canevas : fillText dessine les icônes
 const images = new Map();
+/** @param {string} name @returns {HTMLImageElement | null} */
 function image(name) {
   if (images.has(name)) return images.get(name);
   let img = null;
@@ -1475,7 +1506,7 @@ function image(name) {
 // (noms, chiffres, bulles) l'est aussi. Les panneaux, les barres et la vue du monde gardent leur taille.
 let textScale = 1.25;
 export const canaanTextScale = () => textScale;
-export const canaanSetTextScale = v => {
+export const canaanSetTextScale = (/** @type {unknown} */ v) => {
   textScale = Math.max(1, Math.min(2, Number(v) || 1));
   if (typeof document !== 'undefined' && document.documentElement?.style?.setProperty)
     document.documentElement.style.setProperty('--font-scale', String(textScale));
@@ -1508,7 +1539,8 @@ function patchCanvas() {
     stroke = proto.strokeText,
     measure = proto.measureText;
   // Morceaux du texte : texte brut ou icône.
-  const parts = s => {
+  const parts = (/** @type {string} */ s) => {
+    /** @type {{ text?: string, icon?: string }[]} */
     const out = [];
     let last = 0;
     for (const m of s.matchAll(RX)) {
@@ -1520,10 +1552,17 @@ function patchCanvas() {
     if (last < s.length) out.push({ text: s.slice(last) });
     return out;
   };
-  const sizeOf = ctx => {
+  const sizeOf = (/** @type {CanvasRenderingContext2D} */ ctx) => {
     const m = /(\d+(?:\.\d+)?)px/.exec(ctx.font || '');
     return (m ? Number(m[1]) : 10) * 1.15;
   };
+  /**
+   * @param {CanvasRenderingContext2D} ctx
+   * @param {string} s
+   * @param {number} x
+   * @param {number} y
+   * @param {boolean} filled
+   */
   function draw(ctx, s, x, y, filled) {
     const list = /** @type {{ text?: string, icon?: string, w: number }[]} */ (parts(s)),
       size = sizeOf(ctx);
@@ -1549,7 +1588,7 @@ function patchCanvas() {
     ctx.textAlign = 'left';
     for (const it of list) {
       if (it.text !== undefined) (filled ? fill : stroke).call(ctx, it.text, cx, y);
-      else if (filled) {
+      else if (filled && it.icon) {
         const img = image(it.icon);
         if (img && img.complete && img.naturalWidth) ctx.drawImage(img, cx, top, size, size);
       }
@@ -1584,7 +1623,7 @@ export const CANAAN_ICONS = Object.freeze({
   nameOf,
   fixTree,
   // Contrôle : chaque émoji de la table a son icône.
-  art: name => !!ART[name],
+  art: (/** @type {string} */ name) => !!ART[name],
   audit: () => ({
     emojis: Object.keys(MAP).length,
     icons: Object.keys(I).length,

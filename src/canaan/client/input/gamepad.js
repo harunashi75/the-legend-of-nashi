@@ -31,6 +31,8 @@ export const PAD_TRIGGER = 0.5;
 
 /**
  * Stick avec zone morte radiale, remis à l'échelle : 0 au bord de la zone morte, 1 en butée.
+ * @param {number} x
+ * @param {number} y
  * @returns {{ x: number, y: number, mag: number }}
  */
 export function padStick(x, y, dead = PAD_DEADZONE) {
@@ -42,6 +44,8 @@ export function padStick(x, y, dead = PAD_DEADZONE) {
 /**
  * Direction en 8 secteurs de 45° ([-1, 0 ou 1, -1, 0 ou 1]), [0, 0] au repos. Les diagonales ont un secteur aussi
  * large que les axes : pas de diagonale « collante » ni introuvable.
+ * @param {number} x
+ * @param {number} y
  * @returns {[number, number]}
  */
 export function padDirection8(x, y, dead = PAD_DEADZONE) {
@@ -61,15 +65,19 @@ export function padRead(gp) {
     const b = gp.buttons[i];
     buttons.push(!!b && (!!b.pressed || (b.value || 0) > PAD_TRIGGER));
   }
-  const ax = i => (Number.isFinite(gp.axes[i]) ? gp.axes[i] : 0);
+  const ax = (/** @type {number} */ i) => (Number.isFinite(gp.axes[i]) ? gp.axes[i] : 0);
   return { buttons, lx: ax(0), ly: ax(1), rx: ax(2), ry: ax(3) };
 }
 /**
  * Boutons tout juste appuyés (down) et relâchés (up) depuis l'état précédent (null : aucun).
+ * @param {{ buttons: boolean[] } | null} prev
+ * @param {{ buttons: boolean[] }} cur
  * @returns {{ down: number[], up: number[] }}
  */
 export function padEdges(prev, cur) {
+  /** @type {number[]} */
   const down = [],
+    /** @type {number[]} */
     up = [];
   cur.buttons.forEach((on, i) => {
     const was = !!prev?.buttons[i];
@@ -81,6 +89,9 @@ export function padEdges(prev, cur) {
 /**
  * Répétition d'une direction maintenue dans les menus : un pas tout de suite, puis après `first` ms, puis toutes les
  * `next` ms. `state` garde la direction et l'échéance ; renvoie vrai quand un pas doit être fait.
+ * @param {{ key?: string, at?: number }} state
+ * @param {readonly number[]} dir
+ * @param {number} now
  */
 export function padRepeat(state, dir, now, first = 360, next = 120) {
   const key = dir[0] + ',' + dir[1];
@@ -93,7 +104,7 @@ export function padRepeat(state, dir, now, first = 360, next = 120) {
     state.at = now + first;
     return true;
   }
-  if (now >= state.at) {
+  if (now >= (state.at ?? 0)) {
     state.at = now + next;
     return true;
   }
@@ -155,7 +166,10 @@ const LABELS = Object.freeze({
   i: '→',
   escape: 'Start'
 });
-/** Bouton de la manette qui fait l'action d'une touche (minuscule), ou null. */
+/**
+ * Bouton de la manette qui fait l'action d'une touche (minuscule), ou null.
+ * @param {string} key
+ */
 export function padLabel(key) {
-  return Object.hasOwn(LABELS, key) ? LABELS[key] : null;
+  return Object.hasOwn(LABELS, key) ? LABELS[/** @type {keyof typeof LABELS} */ (key)] : null;
 }

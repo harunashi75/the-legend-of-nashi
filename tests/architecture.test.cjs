@@ -481,6 +481,30 @@ test('Modules ES vérifiés par TypeScript : // @ts-check en tête de chaque fic
   }
 });
 
+test('TypeScript par dossier : strict partout, relâchements listés et en voie de disparition', () => {
+  // Chaque projet (jsconfig.json) est en mode strict ; les seules options strictes désactivées sont celles de
+  // tests/fixtures/type-strictness.json, qui ne peut que raccourcir. Chaque projet est lancé par npm run typecheck.
+  const root = path.join(__dirname, '..', 'src', 'canaan');
+  const { projects } = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'type-strictness.json'), 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+  const check = fs.readFileSync(path.join(__dirname, '..', 'tools', 'check.cjs'), 'utf8');
+  const STRICT = ['noImplicitAny', 'strictNullChecks', 'strictFunctionTypes', 'strictBindCallApply',
+    'strictPropertyInitialization', 'strictBuiltinIteratorReturn', 'noImplicitThis', 'useUnknownInCatchVariables', 'alwaysStrict'];
+  for (const [dir, relaxed] of Object.entries(projects)) {
+    const file = path.join(root, dir, 'jsconfig.json');
+    // JSON avec commentaires de ligne (jsconfig) : commentaires retirés avant lecture.
+    const { compilerOptions: o } = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+    assert.equal(o.strict, true, dir + ' : mode strict');
+    assert.deepEqual(STRICT.filter(k => o[k] === false), relaxed, dir + ' : relâchements');
+    const cmd = 'src/canaan/' + dir + '/jsconfig.json';
+    assert.ok(pkg.scripts.typecheck.includes('tsc -p ' + cmd), dir + ' : npm run typecheck');
+    assert.ok(check.includes("'" + cmd + "'"), dir + ' : npm run check');
+  }
+  // Chaque fichier de client/ appartient à un seul projet : client/art/ est exclu de client/jsconfig.json.
+  const client = JSON.parse(fs.readFileSync(path.join(root, 'client', 'jsconfig.json'), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(client.exclude, ['./art/**']);
+});
+
 test('Scripts classiques vérifiés par TypeScript : les non vérifiés sont listés, la liste ne fait que raccourcir', () => {
   // scripts/jsconfig.json vérifie tous les scripts classiques (scripts/ et extensions/) ; un script pas encore propre
   // commence par // @ts-nocheck et figure dans tests/fixtures/unchecked-scripts.json.

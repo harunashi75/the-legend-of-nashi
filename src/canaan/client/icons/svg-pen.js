@@ -29,13 +29,18 @@ export function svgPen({
   // Contour : attribut à ajouter à une forme pleine.
   const O =
     'stroke="' + ink + '" stroke-width="' + width + '" stroke-linejoin="round" stroke-linecap="round"';
+  /** Forme cernée : tracé d (attribut SVG) rempli de f. @param {string} d @param {string} f */
   const p = (d, f) => '<path d="' + d + '" fill="' + f + '" ' + O + '/>';
   // Aplat sans contour (ombres, reflets).
+  /** @param {string} d @param {string} f */
   const s = (d, f) => '<path d="' + d + '" fill="' + f + '"/>';
+  /** Disque cerné. @param {number} x @param {number} y @param {number} r @param {string} f */
   const c = (x, y, r, f) =>
     '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '" ' + O + '/>';
+  /** Ellipse cernée. @param {number} x @param {number} y @param {number} rx @param {number} ry @param {string} f */
   const e = (x, y, rx, ry, f) =>
     '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '" ' + O + '/>';
+  /** Rectangle cerné. @param {number} x @param {number} y @param {number} w @param {number} h @param {string} f */
   const r = (x, y, w, h, f, rx = radius) =>
     '<rect x="' +
     x +
@@ -53,6 +58,7 @@ export function svgPen({
     O +
     '/>';
   // Trait sans contour (détails).
+  /** @param {string} d @param {string} col */
   const l = (d, col, w = line) =>
     '<path d="' +
     d +
@@ -62,11 +68,15 @@ export function svgPen({
     w +
     '" stroke-linecap="round" stroke-linejoin="round"/>';
   // Trait cerné d'encre.
+  /** @param {string} d @param {string} col */
   const L = (d, col, w = ring) => l(d, ink, w + 2) + l(d, col, w);
   // Reflet : trait blanc semi-transparent.
+  /** @param {string} d */
   const hi = (d, w = light) => l(d, '#ffffff', w).replace('/>', ' opacity="' + lightOpacity + '"/>');
+  /** Groupe transformé. @param {string} t transformation SVG @param {string} inner */
   const g = (t, inner) => '<g transform="' + t + '">' + inner + '</g>';
   // Tracé d'une étoile à n branches (rayons R et ri).
+  /** @param {number} n @param {number} R @param {number} ri */
   const star = (n, R, ri, cx = center, cy = center, rot = -90) =>
     'M' +
     Array.from({ length: n * 2 }, (_, k) => {

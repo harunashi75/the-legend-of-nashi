@@ -18,6 +18,7 @@ const K = {
   woodD: '#5e3c22',
   white: '#ffffff'
 };
+/** @type {Record<string, string>} */
 const ACCENT = {
   wildstaff: '#7ee36a',
   feline: '#c8f59a',
@@ -35,11 +36,17 @@ const ACCENT = {
   grimoire: '#a4e83c',
   greataxe: '#e0404f'
 };
+/** Pièce placée : translation (x, y), rotation, échelle. @param {number} x @param {number} y */
 const at = (x, y, rot = 0, s = 1, inner = '') =>
   '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')">' + inner + '</g>';
 // Contour d'encre de la plume commune (client/icons/svg-pen.js).
 const { O: st } = svgPen({ ink: K.ink, width: 1.6 });
 // ---------------------------------------------------------------- Pièces (orientées vers le haut, poignée en bas)
+/**
+ * Dessin SVG d'une pièce ou d'un effet, d'après sa couleur (et ses réglages éventuels : rayon, nombre…).
+ * @typedef {(c?: string, ...options: any[]) => string} Drawing
+ */
+/** @type {Record<string, Drawing>} */
 const P = {
   sword: c =>
     '<path d="M0 -13 L2.2 -9 L2.2 5 L-2.2 5 L-2.2 -9 Z" fill="' +
@@ -198,9 +205,10 @@ const P = {
     '" stroke-width="2"/>'
 };
 // ---------------------------------------------------------------- Effets
+/** @type {Record<string, Drawing>} */
 const E = {
   slash: (c, r = 12, a0 = -70, a1 = 50, w = 2.4) => {
-    const p = a =>
+    const p = (/** @type {number} */ a) =>
       [Math.cos((a * Math.PI) / 180) * r, Math.sin((a * Math.PI) / 180) * r].map(v => v.toFixed(1)).join(' ');
     return (
       '<path d="M' +
@@ -448,6 +456,7 @@ const E = {
 };
 // Cadre commun : halo de l'accent, puis le dessin, puis un reflet discret.
 let serial = 0;
+/** @param {string} accent @param {string} inner */
 function frame(accent, inner) {
   const id = 'canaanSkillGlow' + ++serial;
   return (
@@ -466,6 +475,7 @@ function frame(accent, inner) {
   );
 }
 // ---------------------------------------------------------------- Les compétences des armes de classe
+/** @type {Record<string, ((accent: string) => string)[]>} */
 const ICONS = {
   // Guerrier : rafale de lames, tempête d'acier, charge héroïque, exécution croisée.
   dualsword: [
@@ -612,6 +622,7 @@ const ICONS = {
   ]
 };
 // Invocations du Grimoire : corbeau, rat, totem d'os, tête d'abomination (repère centré, tête en haut).
+/** @type {Record<string, Drawing>} */
 const SUMMON = {
   ground: c =>
     '<ellipse cx="0" cy="10" rx="11" ry="3" fill="' +
@@ -686,6 +697,7 @@ ICONS.greataxe = [
   a => E.rings(a) + at(0, 1, 0, 1, E.burst(a, 9, 8)) + at(0, 1, 0, 0.6, E.drop('#e0404f')),
   a => at(-3, 0, 25, 0.9, P.greataxe()) + at(6, 7, 0, 0.7, E.skull()) + at(7, -6, 0, 0.6, E.drop(a))
 ];
+/** @type {Record<string, () => string>} */
 const SPECIALS = {
   feral: () => frame('#7ee36a', E.claw('#7ee36a')),
   divine: () => frame('#ffd76a', E.sun('#ffd76a') + at(0, 0, 0, 0.5, E.sparkle('#fff'))),
@@ -730,7 +742,9 @@ const SPECIALS = {
       E.rings('#ff9ad5') + at(0, 2, 0, 0.6, E.sun('#ffd76a')) + at(0, -1, 0, 0.95, E.notes('#ff9ad5'))
     )
 };
+/** @type {Map<string, string>} */
 const cache = new Map();
+/** @param {string} type @param {number} i */
 function weapon(type, i) {
   const key = type + ':' + i;
   if (!cache.has(key)) {
@@ -739,6 +753,7 @@ function weapon(type, i) {
   }
   return cache.get(key);
 }
+/** @param {string} id */
 function special(id) {
   const key = 'special:' + id;
   if (!cache.has(key)) cache.set(key, SPECIALS[id] ? SPECIALS[id]() : '');

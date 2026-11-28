@@ -4,9 +4,10 @@
 // toujours au même lieu). Aucun son ici : scripts/audio.js joue les événements avec Web Audio.
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
 
-export const midiFrequency = n => 440 * Math.pow(2, (n - 69) / 12);
+export const midiFrequency = (/** @type {number} */ n) => 440 * Math.pow(2, (n - 69) / 12);
 // ---------------------------------------------------------------- Compositeur
 // Graine : la même pièce revient toujours au même lieu.
+/** @param {string} text */
 export function musicSeed(text) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -232,20 +233,39 @@ export const MUSIC_RHYTHMS = [
   [8],
   [-4, 2, 2]
 ];
-// Compose la pièce d'un lieu : liste d'événements { beat, kind, … } sur 32 mesures de 4 temps.
+/**
+ * Thème musical d'un lieu (MUSIC_THEMES).
+ * @typedef {{ root: number, mode: keyof typeof MUSIC_MODES, bpm: number, prog: number[], lead?: string | null,
+ *   arp?: string | null, pad?: string | null, perc?: string | null, bass?: boolean, drone?: boolean }} MusicTheme
+ */
+/**
+ * Événement d'une pièce, au temps beat : note (lead, arp, bass, drone), accord (pad) ou frappe (drum).
+ * @typedef {{ beat: number, kind: string, note?: number, notes?: number[], len?: number, drum?: string,
+ *   vol?: number }} MusicEvent
+ */
+/**
+ * Compose la pièce d'un lieu : liste d'événements { beat, kind, … } sur 32 mesures de 4 temps.
+ * @param {MusicTheme} theme
+ * @param {string} seedText
+ * @returns {MusicEvent[]}
+ */
 export function composeMusic(theme, seedText) {
   const rng = musicSeed(seedText),
     scale = MUSIC_MODES[theme.mode],
-    deg = (d, oct = 0) => {
+    deg = (/** @type {number} */ d, oct = 0) => {
       const n = scale.length,
         k = ((d % n) + n) % n;
       return theme.root + scale[k] + 12 * (oct + Math.floor(d / n));
     },
-    chordOf = d => [deg(d), deg(d + 2), deg(d + 4)],
+    chordOf = (/** @type {number} */ d) => [deg(d), deg(d + 2), deg(d + 4)],
+    /** @type {MusicEvent[]} */
     events = [];
   // Motifs : une mélodie par lettre, sur 4 mesures (un accord par mesure).
+  /** @typedef {{ bar: number, beat: number, len: number, d: number }} MotifNote */
+  /** @type {Record<string, MotifNote[]>} */
   const motifs = {};
-  const makeMotif = (start, lively) => {
+  const makeMotif = (/** @type {number} */ start, /** @type {boolean} */ lively) => {
+    /** @type {MotifNote[]} */
     const notes = [];
     let pos = start;
     for (let bar = 0; bar < 4; bar++) {
@@ -304,7 +324,8 @@ export function composeMusic(theme, seedText) {
         });
       }
       if (section.perc && theme.perc) {
-        const P = {
+        /** @type {Record<string, [number, string, number][]>} */
+        const PATTERNS = {
           shaker: [
             [0.5, 'shaker', 0.3],
             [1.5, 'shaker', 0.25],
@@ -346,8 +367,9 @@ export function composeMusic(theme, seedText) {
             [3, 'taiko', 0.7],
             [3.5, 'tom', 0.6]
           ]
-        }[theme.perc];
-        for (const [b, kind, v] of P) events.push({ beat: beat + b, kind: 'drum', drum: kind, vol: v });
+        };
+        for (const [b, kind, v] of PATTERNS[theme.perc])
+          events.push({ beat: beat + b, kind: 'drum', drum: kind, vol: v });
       }
     }
     if (section.lead)

@@ -1,0 +1,18 @@
+{
+  // Vérification des types de client/art/ (dessins sur toile, JavaScript annoté en JSDoc) : npm run typecheck.
+  // Mode strict sauf noImplicitAny : null, appels, opérations et propriétés sont vérifiés ; un paramètre sans JSDoc
+  // reste permis (à resserrer, comme le reste de client/ et shared/, qui sont en strict complet).
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["./**/*.js"]
+}

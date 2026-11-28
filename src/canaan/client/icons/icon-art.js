@@ -54,6 +54,7 @@ const ST = '#e3ebf2',
   WA = '#58b4f0';
 
 // ---------------------------------------------------------------- Pièces communes
+/** Lame : transformation t (SVG), longueur et couleur. @param {string} t */
 const blade = (t, len = 18, col = ST) =>
   g(
     t,
@@ -67,6 +68,7 @@ const blade = (t, len = 18, col = ST) =>
 const shieldShape = 'M16 3 C20 5 24 5 27 5.5 C27 17 23 24.5 16 29 C9 24.5 5 17 5 5.5 C8 5 12 5 16 3 Z';
 const heartShape =
   'M16 27 C6 20 4 13 8.5 9.5 C11.5 7.5 14.5 9 16 11 C17.5 9 20.5 7.5 23.5 9.5 C28 13 26 20 16 27 Z';
+/** @param {string} body @param {string} belly @param {string} fin */
 const fish = (body, belly, fin, extra = '') =>
   p('M3 16 C7 9 15 8 21 11.5 L28 7 L26.5 16 L28 25 L21 20.5 C15 24 7 23 3 16 Z', body) +
   s('M5 17.5 C9 21 15 21.5 20 19 C15 18 9 18 5 17.5 Z', belly) +
@@ -77,6 +79,7 @@ const fish = (body, belly, fin, extra = '') =>
   '"/>' +
   l('M12.5 13 C13.5 15 13.5 17 12.5 19', fin, 1.4) +
   extra;
+/** @param {number} x @param {number} y */
 const coin = (x, y, rr = 6) =>
   c(x, y, rr, GO) +
   '<circle cx="' +
@@ -107,6 +110,7 @@ const coin = (x, y, rr = 6) =>
       (y - rr + 2.2),
     1.2
   );
+/** @param {string} col @param {string} inner */
 const flame = (col, inner, t = '') =>
   g(
     t,
@@ -115,6 +119,7 @@ const flame = (col, inner, t = '') =>
       col
     ) + s('M16 15 C18.5 18 20 21 18.5 24 C17.5 26 14.5 26 13.5 24 C12 21 14.5 18 16 15 Z', inner)
   );
+/** @param {string} col @param {string} dark */
 const gemCut = (col, dark, x = 16, y = 16, k = 1) =>
   g(
     'translate(' + x + ' ' + y + ') scale(' + k + ') translate(-16 -16)',
@@ -1151,6 +1156,7 @@ const A = {
     p(star(4, 2.4, 0.8, 4, 28), '#fff6d0')
 };
 // Éclat de minerai : roche grise et cristaux de la couleur du métal.
+/** @param {string} col @param {string} dark */
 function oreArt(col, dark) {
   return (
     p('M4 24 L6 14 L12 9 L20 9 L27 14 L28 24 L22 28 L9 28 Z', '#8a9098') +
@@ -1163,6 +1169,7 @@ function oreArt(col, dark) {
   );
 }
 // Herbe : tiges et feuilles, fleurs éventuelles.
+/** @param {string} leaf @param {string} dark @param {string | null} [flower] */
 function herbArt(leaf, dark, flower) {
   return (
     L('M16 29 L16 10', dark, 1.4) +
@@ -1176,6 +1183,7 @@ function herbArt(leaf, dark, flower) {
   );
 }
 // Enchantement : tablette runique violette, halo de la couleur de la statistique, et son signe au centre.
+/** @param {string} col @param {string} glyph */
 function enchArt(col, glyph) {
   return (
     '<circle cx="16" cy="15" r="13" fill="' +
@@ -1197,6 +1205,7 @@ function STONE() {
 }
 // ---------------------------------------------------------------- Fouilles : la pelle, les trésors, les reliques
 // Point plein sans contour (reflets, piqûres, trous).
+/** @param {number} x @param {number} y @param {number} rad @param {string} f */
 const dot = (x, y, rad, f, op = 1) =>
   '<circle cx="' +
   x +
