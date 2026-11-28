@@ -245,8 +245,8 @@ test('Vie du monde : animaux de chaque biome qui se promènent et fuient, habita
  // Marchand : nouveau dessin (chapeau, sac à dos), une image par village et par clignement.
  // Dessiné pour de vrai : un sprite par village et par clignement, gardé en cache d'une image à l'autre.
  run('{const imgs=[],c={drawImage:(i,...a)=>imgs.push([i,...a])};time=100;'+
-  'for(const n of [{x:100,y:100,sprite:0},{x:100,y:100,sprite:0},{x:100,y:100,sprite:1}])drawCanaanMerchant(c,n);'+
-  'time=160;drawCanaanMerchant(c,{x:100,y:100,sprite:0});'+
+  'for(const n of [{x:100,y:100,sprite:0},{x:100,y:100,sprite:0},{x:100,y:100,sprite:1}])CANAAN_MERCHANT_ART.draw(c,n);'+
+  'time=160;CANAAN_MERCHANT_ART.draw(c,{x:100,y:100,sprite:0});'+
   'globalThis.__m={n:imgs.length,cache:imgs[0][0]===imgs[1][0],village:imgs[0][0]!==imgs[2][0],blink:imgs[3][0]!==imgs[0][0],at:imgs[0].slice(1,4)}}');
  assert.deepEqual(JSON.parse(run('JSON.stringify(__m)')),{n:4,cache:true,village:true,blink:true,at:[73,50,54]});
  assert.equal(errors.length,0,errors.join('\n'));

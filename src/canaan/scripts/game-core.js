@@ -392,6 +392,12 @@ function toast(m) {
 }
 // Outils de disposition de l'interface (client/ui/layout.js), avec leur message de réinitialisation.
 CANAAN_LAYOUT.start({ toast });
+// Marchands en pixel art (client/art/merchants.js) : horloge, camp et villages.
+CANAAN_MERCHANT_ART.connect({
+  clock: () => time,
+  campName: () => CANAAN_CAMP.name,
+  villageIndex: name => villages.findIndex(v => v.name === name)
+});
 function showToast(m) {
   let t = document.getElementById('toast');
   t.textContent = m;
@@ -1313,7 +1319,7 @@ function draw() {
           }
           return;
         }
-        drawCanaanMerchant(ctx, n);
+        CANAAN_MERCHANT_ART.draw(ctx, n);
         drawCanaanName(ctx, n.name, n.x, n.y - 53);
         if (Math.hypot(P.x - n.x, P.y - n.y) < 120) drawCanaanPrompt(ctx, '[E] Parler', n.x, n.y - 80);
       });

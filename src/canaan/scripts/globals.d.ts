@@ -57,6 +57,7 @@ declare global {
   var CANAAN_ICONS: typeof import('../client/icons/icons.js').CANAAN_ICONS;
   var CANAAN_LAIR_DECOR: typeof import('../client/art/lair-art.js').CANAAN_LAIR_DECOR;
   var CANAAN_LAYOUT: typeof import('../client/ui/layout.js').CANAAN_LAYOUT;
+  var CANAAN_MERCHANT_ART: typeof import('../client/art/merchants.js').CANAAN_MERCHANT_ART;
   var CANAAN_MOUNT_ART: typeof import('../client/art/mount-art.js').CANAAN_MOUNT_ART;
   var CANAAN_NATURE_ART: typeof import('../client/art/nature-art.js').CANAAN_NATURE_ART;
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
@@ -600,7 +601,6 @@ declare global {
   var drawCanaanChest: any;
   var drawCanaanDecorFront: any;
   var drawCanaanLighting: any;
-  var drawCanaanMerchant: any;
   var drawCanaanMobPlate: any;
   var drawCanaanName: any;
   var drawCanaanOcclusion: any;

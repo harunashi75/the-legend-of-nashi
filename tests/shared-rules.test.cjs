@@ -23,7 +23,6 @@ test('Portée des modules : modules encapsulés, noms privés inaccessibles et n
   'canaan-monster-scaling':{private:['bossMaxHealth','setupMob','hpClock','instanceLevel'],public:['bossTier','scaleBossHp','canaanMobLevel','canaanSetupMob']},
   'canaan-progression':{private:['sharers','levelUp','SHARE'],public:['CANAAN_PROGRESSION','canaanKillXp','canaanGrantXp']},
   'canaan-stats':{private:['prepare','heroStrike','damageMonster','tooltip','table'],public:['characterStats','gearStat','gearScore','gearComparison','itemStatsOf','CANAAN_STATS_VIEW','canaanDamageTaken']},
-  'canaan-merchants':{private:['CANAAN_MERCHANT_SPRITES'],public:['drawCanaanMerchant']},
   'canaan-controls':{private:['CANAAN_ACTIONS','touchDirections','actionInteger'],public:['dispatchCanaanAction','clearTouchControls']},
   'canaan-bootstrap':{private:['CANAAN_REQUIRED_MODULES','CANAAN_REQUIRED_BINDINGS','CANAAN_MODULES'],public:[]}
  };

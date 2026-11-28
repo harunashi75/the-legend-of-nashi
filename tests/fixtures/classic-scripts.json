@@ -41,7 +41,6 @@
     "scripts/class-talents.js",
     "scripts/summons.js",
     "scripts/class-weapons.js",
-    "scripts/merchants.js",
     "scripts/life.js",
     "scripts/sea-life.js",
     "scripts/gathering.js",

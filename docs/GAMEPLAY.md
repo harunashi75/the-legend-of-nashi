@@ -90,7 +90,7 @@ Le garde, un villageois, un enfant et un voyageur restent dehors, autour du feu 
 
 - **Animaux** propres à chaque biome, qui se promènent autour de chez eux, font des pauses et fuient le héros (les craintifs) : lapins, moutons, cerfs et renards dans les Plaines ; cerfs, renards, écureuils dans la Forêt ancienne ; grenouilles, hérons et tortues au bord de l'eau du Marais ; renards, hérissons, cerfs et écureuils dans la Forêt automnale ; lézards, fennecs et caravanes de chameaux dans le Désert ; cerfs et lapins lumineux dans la Forêt enchantée ; poules au camp ; moutons, vaches et cochons dans l’enclos de la ferme. Papillons, libellules et lucioles virevoltent selon le biome.
 - **Habitants** au Camp de l'Aurore (garde, villageois, enfant, voyageur dehors ; ancien, cuisinier, villageois dans les bâtiments) et aux refuges, ruines et tours (pêcheur, ermite, éclaireuse…) : ils flânent, se tournent vers le héros et lui parlent dans une bulle quand il passe près d'eux (répliques selon le rôle et le biome) ; de temps en temps, l'un d'eux parle tout seul.
-- **Marchand** redessiné (`merchants.js`) : marchand ambulant à chapeau à plume, moustache, manteau à boutons dorés et grand sac à dos, couleurs propres à chaque village, clignement d'yeux.
+- **Marchand** redessiné (`client/art/merchants.js`) : marchand ambulant à chapeau à plume, moustache, manteau à boutons dorés et grand sac à dos, couleurs propres à chaque village, clignement d'yeux.
 
 ## Échange entre joueurs
 

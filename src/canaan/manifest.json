@@ -249,11 +249,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-merchants",
-      "file": "scripts/merchants.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-life",
       "file": "scripts/life.js"
     },
