@@ -1,3 +1,4 @@
+// @ts-check
 // Décors de la nature de l'île en pixel art, dans la facture des bâtiments, des portails et des Tréfonds : grille de
 // gros pixels (1 pixel d'art = 2 pixels d'écran), aplats de 4 à 5 tons, lumière en haut à gauche, grain et contour
 // sombre. Arbres (feuillus, arbres anciens, pins, arbres d'automne, arbres lumineux, arbres tordus du marais,
@@ -7,12 +8,25 @@
 // fleurs lumineuses en forêt enchantée…) : PIXEL_DECOR_VARIANTS['nom'] ou ['nom@région'] ; world-look.js choisit la
 // variante d'une case. PIXEL_DECOR[nom] reçoit la première variante (mêmes tailles qu'avant : 68 × 80, arbres
 // 132 × 156). Les sprites sont déjà modelés et cernés (canaanPolished : world-look.js ne les repolit pas).
-(() => {
-  'use strict';
-  if (typeof document === 'undefined' || typeof PIXEL_DECOR === 'undefined') return;
-  const { brush, outline, polish, mix, hashGrid: hash, bez, branch, bayer, makeCanvas } = CANAAN_PIXEL_KIT;
+// pixel-art.js appelle CANAAN_NATURE_ART.paint(PIXEL_DECOR) une fois et garde les variantes (null sans canevas).
+// Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
+import {
+  bayer,
+  bez,
+  branch,
+  brush,
+  hashGrid as hash,
+  makeCanvas,
+  mix,
+  outline,
+  polish
+} from './pixel-kit.js';
+
+/** @param {Record<string, any>} decor */
+function paint(decor) {
+  if (typeof document === 'undefined') return null;
   const probe = brush(2, 2);
-  if (!probe.g?.getImageData) return;
+  if (typeof probe.g?.getImageData !== 'function') return null;
 
   // ---------------------------------------------------------------- Formes
   // Ombre de contact tramée (transparente : pas de contour autour).
@@ -689,10 +703,11 @@
     outline(k);
     // Marge de 2 pixels de chaque côté, comme les anciens décors cernés : pieds et tailles inchangés.
     const cv = makeCanvas(w * 2 + 4, h * 2 + 4),
-      g = cv.getContext('2d');
+      g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d'));
     g.imageSmoothingEnabled = false;
     g.drawImage(k.cv, 2, 2, w * 2, h * 2);
-    cv.canaanPolished = true;
+    // Déjà modelé et cerné : world-look.js ne le repolit pas.
+    Object.assign(cv, { canaanPolished: true });
     return cv;
   }
   const VARIANTS = {};
@@ -716,6 +731,8 @@
     for (const z of zones)
       VARIANTS[name + '@' + z] = [0, 1, 2].map(v => bake(32, 38, k => fn(k, v, z), z * 13 + v));
   }
-  for (const [name, list] of Object.entries(VARIANTS)) if (!name.includes('@')) PIXEL_DECOR[name] = list[0];
-  window.PIXEL_DECOR_VARIANTS = VARIANTS;
-})();
+  for (const [name, list] of Object.entries(VARIANTS)) if (!name.includes('@')) decor[name] = list[0];
+  return VARIANTS;
+}
+
+export const CANAAN_NATURE_ART = Object.freeze({ paint });

@@ -18,8 +18,6 @@
     "scripts/dungeons/dungeons.js",
     "scripts/interface-foundation.js",
     "scripts/pixel-art.js",
-    "scripts/nature-art.js",
-    "scripts/lair-art.js",
     "scripts/world-look.js",
     "scripts/world-roads.js",
     "scripts/world-blend.js",

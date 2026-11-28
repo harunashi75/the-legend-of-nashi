@@ -1,3 +1,4 @@
+// @ts-check
 // Décors des habitats des créatures (mob-lairs.js), dans la facture de nature-art.js : grille de gros pixels (1 pixel
 // d'art = 2 pixels d'écran), aplats de 4 tons, lumière en haut à gauche, grain et contour sombre, trois variantes.
 // Ils se posent dans la grille de décor de l'île comme les arbres et les rochers (même dessin, même profondeur, même
@@ -7,88 +8,107 @@
 //   toiles venimeuses, de chauves-souris pendues ou de corbeaux perchés, dessiné par-dessus l'arbre d'origine.
 // Les noms et leurs traits (arbre qui bloque, objet haut, lueur, balancement) sont déclarés même sans canevas (tests) :
 // world-look.js les lit (CANAAN_LAIR_DECOR), les sprites n'existent qu'avec un canevas.
-(() => {
-  'use strict';
-  // Arbres de l'île qu'un habitat peut envahir.
-  const BASE_TREES = [
-    'tree',
-    'bigtree',
-    'pine',
-    'snowpine',
-    'twisted',
-    'palm',
-    'deadwood',
-    'autumn_red',
-    'autumn_orange',
-    'autumn_gold',
-    'goldtree',
-    'glowtree'
-  ];
-  const DRESSINGS = ['web', 'venom', 'bats', 'crows'];
-  // Grandes pièces (grille 64 × 76, pied à y = 66) : elles bloquent et passent devant les personnages comme un arbre.
-  const BIG = [
-    'lair_den_wolf',
-    'lair_den_bear',
-    'lair_den_troll',
-    'lair_den_bat',
-    'lair_den_prowler',
-    'lair_tent_goblin',
-    'lair_tent_bandit',
-    'lair_tent_raider',
-    'lair_totem',
-    'lair_gallows',
-    'lair_wagon',
-    'lair_nest_drake',
-    'lair_nest_astral',
-    'lair_nest_eagle',
-    'lair_monolith',
-    'lair_blighttree'
-  ];
-  // Petites pièces hautes : les personnages passent derrière.
-  const TALL_SMALL = [
-    'lair_cocoon',
-    'lair_grave',
-    'lair_statue',
-    'lair_runestone_wisp',
-    'lair_runestone_astral',
-    'lair_hornskull',
-    'lair_banner',
-    'lair_crates',
-    'lair_stakes',
-    'lair_ootheca',
-    'lair_hive',
-    'lair_cauldron'
-  ];
-  const GLOW = {
-    lair_fire: '#ffb060',
-    lair_cauldron: '#ffb060',
-    lair_runestone_wisp: '#9ae8ff',
-    lair_runestone_astral: '#b8a8ff',
-    lair_glowshroom_fairy: '#ff9ae0',
-    lair_glowshroom_wisp: '#7ad8ff',
-    lair_monolith: '#b8a8ff',
-    lair_nest_astral: '#b8d8ff',
-    lair_blightpool: '#c07ad0',
-    lair_blighttree: '#b060d0',
-    lair_slime: '#8af0a0'
-  };
-  const dressed = (dress, base) => 'lair_' + dress + '_' + base;
-  const trees = {};
-  for (const dress of DRESSINGS) for (const base of BASE_TREES) trees[dressed(dress, base)] = base;
-  for (const name of [...Object.keys(trees), ...BIG]) CANAAN_BIG_TREES.add(name);
-  window.CANAAN_LAIR_DECOR = Object.freeze({
-    BASE_TREES,
-    dressed,
-    // Arbre envahi → arbre d'origine (balancement, variante).
-    trees,
-    tall: [...BIG, ...TALL_SMALL],
-    glow: GLOW,
-    sway: { lair_blighttree: 0.35, lair_banner: 1.2, lair_ootheca: 1.3 }
-  });
+// pixel-art.js compte CANAAN_LAIR_DECOR.bigTrees parmi les grands arbres, puis appelle CANAAN_LAIR_DECOR.paint(PIXEL_DECOR,
+// variantes de nature-art.js) une fois.
+// Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
+import {
+  bayer,
+  bez,
+  branch,
+  brush,
+  hashGrid as hash,
+  makeCanvas,
+  mix,
+  outline,
+  polish
+} from './pixel-kit.js';
 
-  if (typeof document === 'undefined' || typeof PIXEL_DECOR === 'undefined') return;
-  const { brush, outline, polish, mix, hashGrid: hash, bez, branch, bayer, makeCanvas } = CANAAN_PIXEL_KIT;
-  if (!brush(2, 2).g?.getImageData) return;
+// Arbres de l'île qu'un habitat peut envahir.
+const BASE_TREES = [
+  'tree',
+  'bigtree',
+  'pine',
+  'snowpine',
+  'twisted',
+  'palm',
+  'deadwood',
+  'autumn_red',
+  'autumn_orange',
+  'autumn_gold',
+  'goldtree',
+  'glowtree'
+];
+const DRESSINGS = ['web', 'venom', 'bats', 'crows'];
+// Grandes pièces (grille 64 × 76, pied à y = 66) : elles bloquent et passent devant les personnages comme un arbre.
+const BIG = [
+  'lair_den_wolf',
+  'lair_den_bear',
+  'lair_den_troll',
+  'lair_den_bat',
+  'lair_den_prowler',
+  'lair_tent_goblin',
+  'lair_tent_bandit',
+  'lair_tent_raider',
+  'lair_totem',
+  'lair_gallows',
+  'lair_wagon',
+  'lair_nest_drake',
+  'lair_nest_astral',
+  'lair_nest_eagle',
+  'lair_monolith',
+  'lair_blighttree'
+];
+// Petites pièces hautes : les personnages passent derrière.
+const TALL_SMALL = [
+  'lair_cocoon',
+  'lair_grave',
+  'lair_statue',
+  'lair_runestone_wisp',
+  'lair_runestone_astral',
+  'lair_hornskull',
+  'lair_banner',
+  'lair_crates',
+  'lair_stakes',
+  'lair_ootheca',
+  'lair_hive',
+  'lair_cauldron'
+];
+const GLOW = {
+  lair_fire: '#ffb060',
+  lair_cauldron: '#ffb060',
+  lair_runestone_wisp: '#9ae8ff',
+  lair_runestone_astral: '#b8a8ff',
+  lair_glowshroom_fairy: '#ff9ae0',
+  lair_glowshroom_wisp: '#7ad8ff',
+  lair_monolith: '#b8a8ff',
+  lair_nest_astral: '#b8d8ff',
+  lair_blightpool: '#c07ad0',
+  lair_blighttree: '#b060d0',
+  lair_slime: '#8af0a0'
+};
+const dressed = (dress, base) => 'lair_' + dress + '_' + base;
+const trees = {};
+for (const dress of DRESSINGS) for (const base of BASE_TREES) trees[dressed(dress, base)] = base;
+const LAIR_DECOR = {
+  BASE_TREES,
+  dressed,
+  // Arbre envahi → arbre d'origine (balancement, variante).
+  trees,
+  tall: [...BIG, ...TALL_SMALL],
+  glow: GLOW,
+  sway: { lair_blighttree: 0.35, lair_banner: 1.2, lair_ootheca: 1.3 },
+  // Noms à compter parmi les grands arbres (CANAAN_BIG_TREES, pixel-art.js) : arbres envahis et grandes pièces.
+  bigTrees: [...Object.keys(trees), ...BIG]
+};
+
+/**
+ * Peint les sprites des habitats dans decor (PIXEL_DECOR), à partir des arbres de l'île (variantes de nature-art.js).
+ * @param {Record<string, any>} decor
+ * @param {Record<string, any[]>} variants
+ */
+function paint(decor, variants) {
+  if (typeof document === 'undefined') return;
+  if (typeof brush(2, 2).g?.getImageData !== 'function') return;
 
   // ---------------------------------------------------------------- Formes
   function shadow(k, cx, cy, rx, ry) {
@@ -947,7 +967,7 @@
   // ---------------------------------------------------------------- Arbres envahis
   // Dessus de l'arbre d'origine : sa couronne est trouvée dans sa silhouette (pixels opaques au-dessus du tronc).
   function crownOf(src) {
-    const g = src.getContext('2d'),
+    const g = /** @type {CanvasRenderingContext2D} */ (src.getContext('2d')),
       d = g.getImageData(0, 0, src.width, src.height).data,
       W = src.width;
     let x0 = W,
@@ -1038,7 +1058,7 @@
     }
   };
   function dressTree(dress, base, v) {
-    const src = window.PIXEL_DECOR_VARIANTS[base]?.[v] || PIXEL_DECOR[base];
+    const src = variants[base]?.[v] || decor[base];
     if (!src) return null;
     const c = crownOf(src),
       solid = brush(64, 76),
@@ -1047,12 +1067,13 @@
     outline(solid);
     OVERLAY[dress](thin, c, v, true);
     const cv = makeCanvas(src.width, src.height),
-      g = cv.getContext('2d');
+      g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d'));
     g.imageSmoothingEnabled = false;
     g.drawImage(src, 0, 0);
     g.drawImage(thin.cv, 2, 2, 128, 152);
     g.drawImage(solid.cv, 2, 2, 128, 152);
-    cv.canaanPolished = true;
+    // Déjà modelé et cerné : world-look.js ne le repolit pas.
+    Object.assign(cv, { canaanPolished: true });
     return cv;
   }
 
@@ -1065,13 +1086,14 @@
     outline(k);
     after?.(k);
     const cv = makeCanvas(w * 2 + 4, h * 2 + 4),
-      g = cv.getContext('2d');
+      g = /** @type {CanvasRenderingContext2D} */ (cv.getContext('2d'));
     g.imageSmoothingEnabled = false;
     g.drawImage(k.cv, 2, 2, w * 2, h * 2);
-    cv.canaanPolished = true;
+    // Déjà modelé et cerné : world-look.js ne le repolit pas.
+    Object.assign(cv, { canaanPolished: true });
     return cv;
   }
-  const V = window.PIXEL_DECOR_VARIANTS;
+  const V = variants;
   const big = (name, fn) => (V[name] = [0, 1, 2].map(v => bake(64, 76, k => fn(k, v), name.length * 11 + v)));
   for (const [key, R] of Object.entries(STONE))
     big('lair_den_' + key, (k, v) => den(k, R, v, key.length * 7 + v));
@@ -1127,11 +1149,13 @@
       configurable: true,
       get: () => (list ??= [0, 1, 2].map(v => dressTree(dress, base, v)).filter(Boolean))
     });
-    Object.defineProperty(PIXEL_DECOR, name, {
+    Object.defineProperty(decor, name, {
       enumerable: true,
       configurable: true,
       get: () => V[name][0]
     });
   }
-  for (const name of [...BIG, ...Object.keys(SMALL)]) PIXEL_DECOR[name] = V[name][0];
-})();
+  for (const name of [...BIG, ...Object.keys(SMALL)]) decor[name] = V[name][0];
+}
+
+export const CANAAN_LAIR_DECOR = Object.freeze({ ...LAIR_DECOR, paint });

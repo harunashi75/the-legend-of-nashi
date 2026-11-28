@@ -525,7 +525,7 @@
     elftree: '#bfffee',
     elfwillow: '#d8ffb0'
   };
-  // Décors des habitats des créatures (lair-art.js) : un arbre envahi ploie et luit comme l'arbre d'origine.
+  // Décors des habitats des créatures (client/art/lair-art.js) : un arbre envahi ploie et luit comme l'arbre d'origine.
   for (const [name, base] of Object.entries(CANAAN_LAIR_DECOR.trees)) {
     if (SWAY[base]) SWAY[name] = SWAY[base];
     if (GLOWING[base]) GLOWING[name] = GLOWING[base];
@@ -580,7 +580,7 @@
     }
   }
   // Décor d'une case : arbres, buissons et herbes qui ploient dans le vent, lueurs.
-  // Variante d'un décor pour une case (nature-art.js) : version de la région s'il y en a une, puis une des trois
+  // Variante d'un décor pour une case (client/art/nature-art.js) : version de la région s'il y en a une, puis une des trois
   // variantes selon la case ; gardée pour toute l'île.
   const VARIANT = new Map();
   let variantFor = null;

@@ -114,16 +114,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-nature-art",
-      "file": "scripts/nature-art.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-lair-art",
-      "file": "scripts/lair-art.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-world-look",
       "file": "scripts/world-look.js"
     },

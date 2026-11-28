@@ -57,6 +57,8 @@ import { CANAAN_DUNGEON_DECOR } from './client/art/dungeon-decor.js';
 import { CANAAN_TITLE_SCENE } from './client/art/title-scenes.js';
 import { CANAAN_UNDER_ART } from './client/art/under-art.js';
 import { CANAAN_VFX_BOSS } from './client/art/vfx-boss.js';
+import { CANAAN_NATURE_ART } from './client/art/nature-art.js';
+import { CANAAN_LAIR_DECOR } from './client/art/lair-art.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -114,6 +116,8 @@ Object.assign(
   { CANAAN_TITLE_SCENE },
   { CANAAN_UNDER_ART },
   { CANAAN_VFX_BOSS },
+  { CANAAN_NATURE_ART },
+  { CANAAN_LAIR_DECOR },
   preferences,
   music,
   gamepad,

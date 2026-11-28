@@ -50,7 +50,9 @@ declare global {
   var CANAAN_I18N: typeof import('../client/i18n/i18n.js').CANAAN_I18N;
   var CANAAN_ICON_ART: typeof import('../client/icons/icon-art.js').CANAAN_ICON_ART;
   var CANAAN_ICONS: typeof import('../client/icons/icons.js').CANAAN_ICONS;
+  var CANAAN_LAIR_DECOR: typeof import('../client/art/lair-art.js').CANAAN_LAIR_DECOR;
   var CANAAN_MOUNT_ART: typeof import('../client/art/mount-art.js').CANAAN_MOUNT_ART;
+  var CANAAN_NATURE_ART: typeof import('../client/art/nature-art.js').CANAAN_NATURE_ART;
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
@@ -478,7 +480,6 @@ declare global {
   var CANAAN_ITEM_MENU: any;
   var CANAAN_KEYS: any;
   var CANAAN_LAIRS: any;
-  var CANAAN_LAIR_DECOR: any;
   var CANAAN_LEATHER: any;
   var CANAAN_LIFE: any;
   var CANAAN_LOOT: any;

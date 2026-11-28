@@ -5,7 +5,7 @@
 // loin, comme dans les grands MMO.
 // - Placement : à la génération de l'île (world-generation.js, placeLairs), reproductible chez chacun ; ce module est
 //   chargé après tous les autres lieux de l'île et s'y pose à son chargement.
-// - Décor : le territoire est habillé dans la grille de décor de l'île, avec les pièces de lair-art.js (tanières,
+// - Décor : le territoire est habillé dans la grille de décor de l'île, avec les pièces de client/art/lair-art.js (tanières,
 //   tentes, ossements, toiles, cocons, tombes…) et les arbres du biome envahis (toiles, chauves-souris, corbeaux,
 //   arbres corrompus) ; plus dense au cœur, clairsemé vers les bords irréguliers. Rien d'autre n'est dessiné.
 // - Apparition et retour au point : chez l'hôte seulement (update, steer) ; les invités reçoivent les monstres.

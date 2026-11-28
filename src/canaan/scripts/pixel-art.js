@@ -1517,4 +1517,12 @@
     drawPixelLandmarks,
     drawPixelMob
   });
+  // Décors de la nature et des habitats des créatures (client/art/nature-art.js et lair-art.js) : les arbres envahis
+  // comptent parmi les grands arbres, et les sprites de chaque espèce sont peints dans PIXEL_DECOR (rien sans canevas).
+  for (const name of CANAAN_LAIR_DECOR.bigTrees) CANAAN_BIG_TREES.add(name);
+  const variants = CANAAN_NATURE_ART.paint(PIXEL_DECOR);
+  if (variants) {
+    window.PIXEL_DECOR_VARIANTS = variants;
+    CANAAN_LAIR_DECOR.paint(PIXEL_DECOR, variants);
+  }
 })();
