@@ -134,11 +134,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-audio-layout",
-      "file": "scripts/audio-layout.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-audio",
       "file": "scripts/audio.js"
     },
@@ -531,11 +526,6 @@
       "kind": "script",
       "id": "canaan-gamepad",
       "file": "scripts/gamepad.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-ui-overlay",
-      "file": "scripts/ui-overlay.js"
     },
     {
       "kind": "script",

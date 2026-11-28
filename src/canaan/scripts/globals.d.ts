@@ -56,6 +56,7 @@ declare global {
   var CANAAN_ICON_ART: typeof import('../client/icons/icon-art.js').CANAAN_ICON_ART;
   var CANAAN_ICONS: typeof import('../client/icons/icons.js').CANAAN_ICONS;
   var CANAAN_LAIR_DECOR: typeof import('../client/art/lair-art.js').CANAAN_LAIR_DECOR;
+  var CANAAN_LAYOUT: typeof import('../client/ui/layout.js').CANAAN_LAYOUT;
   var CANAAN_MOUNT_ART: typeof import('../client/art/mount-art.js').CANAAN_MOUNT_ART;
   var CANAAN_NATURE_ART: typeof import('../client/art/nature-art.js').CANAAN_NATURE_ART;
   var CANAAN_PIXEL_KIT: typeof import('../client/art/pixel-kit.js').CANAAN_PIXEL_KIT;
@@ -63,6 +64,7 @@ declare global {
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
+  var CANAAN_UI_OVERLAY: typeof import('../client/ui/overlay.js').CANAAN_UI_OVERLAY;
   var CANAAN_UNDER_ART: typeof import('../client/art/under-art.js').CANAAN_UNDER_ART;
   var CANAAN_UNDER_LOOK: typeof import('../client/art/under-look.js').CANAAN_UNDER_LOOK;
   var CANAAN_VFX: typeof import('../client/art/vfx-art.js').CANAAN_VFX;
@@ -71,6 +73,7 @@ declare global {
   var canaanBody: typeof import('../shared/rules/combat.js').canaanBody;
   var canaanBodyGap: typeof import('../shared/rules/combat.js').canaanBodyGap;
   var canaanBodyPoints: typeof import('../shared/rules/combat.js').canaanBodyPoints;
+  var canaanConfirm: typeof import('../client/ui/overlay.js').canaanConfirm;
   var canaanMobScale: typeof import('../shared/rules/combat.js').canaanMobScale;
   var canaanSetTextScale: typeof import('../client/icons/icons.js').canaanSetTextScale;
   var canaanTextScale: typeof import('../client/icons/icons.js').canaanTextScale;
@@ -514,7 +517,6 @@ declare global {
   var CANAAN_TILE_KIT: any;
   var CANAAN_TRADE: any;
   var CANAAN_UI: any;
-  var CANAAN_UI_OVERLAY: any;
   var CANAAN_UNDER: any;
   var CANAAN_UNDER_RENDER: any;
   var CANAAN_VALLEY: any;
@@ -549,7 +551,6 @@ declare global {
   var canaanCharacterSection: any;
   var canaanCharacterTab: any;
   var canaanCollections: any;
-  var canaanConfirm: any;
   var canaanDamageMonster: any;
   var canaanDamageTaken: any;
   var canaanDodge: any;

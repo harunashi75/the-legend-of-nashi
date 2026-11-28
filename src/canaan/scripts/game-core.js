@@ -390,6 +390,8 @@ let toastT;
 function toast(m) {
   game.view.notify(m);
 }
+// Outils de disposition de l'interface (client/ui/layout.js), avec leur message de réinitialisation.
+CANAAN_LAYOUT.start({ toast });
 function showToast(m) {
   let t = document.getElementById('toast');
   t.textContent = m;

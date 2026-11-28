@@ -192,6 +192,9 @@ document.body.appendChild(gearTooltip);
 function hideGearTooltip() {
   gearTooltip.style.display = 'none';
 }
+// Bulle d'aide, gantelet et fenêtre de confirmation du jeu (client/ui/overlay.js) ; une confirmation ferme
+// l'info-bulle détaillée.
+CANAAN_UI_OVERLAY.start({ hideGearTooltip });
 function moveGearTooltip(e) {
   if (gearTooltip.style.display !== 'block') return;
   const margin = 14,

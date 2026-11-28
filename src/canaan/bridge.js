@@ -65,6 +65,8 @@ import { CANAAN_NATURE_ART } from './client/art/nature-art.js';
 import { CANAAN_LAIR_DECOR } from './client/art/lair-art.js';
 import { CANAAN_UNDER_LOOK } from './client/art/under-look.js';
 import { CANAAN_PORTAL_ART } from './client/art/portal-art.js';
+import { CANAAN_LAYOUT } from './client/ui/layout.js';
+import { canaanConfirm, CANAAN_UI_OVERLAY } from './client/ui/overlay.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -130,6 +132,9 @@ Object.assign(
   { CANAAN_LAIR_DECOR },
   { CANAAN_UNDER_LOOK },
   { CANAAN_PORTAL_ART },
+  { CANAAN_LAYOUT },
+  { canaanConfirm },
+  { CANAAN_UI_OVERLAY },
   preferences,
   music,
   gamepad,

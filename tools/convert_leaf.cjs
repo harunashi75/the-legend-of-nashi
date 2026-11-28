@@ -63,7 +63,10 @@ for (const st of fn.body.body) {
   ) {
     const name = e.left.property.name;
     exported.add(name);
-    edits.push([st.range[0], e.right.range[0], 'export const ' + name + ' = ']);
+    // window.f = f (fonction du même nom) : export { f }.
+    if (e.right.type === 'Identifier' && e.right.name === name)
+      edits.push([st.range[0], st.range[1], 'export { ' + name + ' };']);
+    else edits.push([st.range[0], e.right.range[0], 'export const ' + name + ' = ']);
   } else if (
     e &&
     e.type === 'CallExpression' &&

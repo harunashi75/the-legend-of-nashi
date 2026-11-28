@@ -1,9 +1,26 @@
-(() => {
+// @ts-check
+// Disposition de l'interface : bouton « Déplacer l'interface » (glisser les panneaux), position gardée par taille
+// d'écran dans les préférences de l'appareil, et réinitialisation. Le message de confirmation passe par toast
+// (game-core.js), passé à start.
+// Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
+import { CANAAN_PREFERENCES } from '../preferences.js';
+
+/** @type {{ toast: (text: string) => void }} */
+const hooks = { toast: () => {} };
+// Mise en place (une seule fois), appelée par game-core.js : rien ne se passe à l'import du module.
+let running = false;
+/** @param {typeof hooks} links */
+function start(links) {
+  if (running) return;
+  running = true;
+  Object.assign(hooks, links);
   const panels = ['hud', 'minimap', 'skills', 'chat', 'menuButtons', 'help'];
-  const edit = document.getElementById('layoutEdit'),
-    reset = document.getElementById('layoutReset');
-  let editing = false,
-    drag = null;
+  // Boutons posés dans template.html : toujours présents.
+  const edit = /** @type {HTMLButtonElement} */ (document.getElementById('layoutEdit')),
+    reset = /** @type {HTMLButtonElement} */ (document.getElementById('layoutReset'));
+  let editing = false;
+  /** @type {{ el: HTMLElement, dx: number, dy: number } | null} */
+  let drag = null;
   const load = () => CANAAN_PREFERENCES.read('layout', {});
   const persist = () => {
     let obj = load();
@@ -94,12 +111,12 @@
     delete obj[innerWidth + 'x' + innerHeight];
     CANAAN_PREFERENCES.write('layout', obj);
     if (editing) edit.click();
-    toast('Interface réinitialisée');
+    hooks.toast('Interface réinitialisée');
   });
   addEventListener('resize', () => {
     clearPositions();
     apply();
   });
   requestAnimationFrame(apply);
-  // La musique, l'ambiance et les bruitages sont dans audio.js.
-})();
+}
+export const CANAAN_LAYOUT = Object.freeze({ start });

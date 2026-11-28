@@ -355,8 +355,10 @@ test('Pipeline : étapes déclarées, ordre imbriqué conservé, garde de pause 
 
 test('Préférences : stockage centralisé, valeurs illisibles ignorées et écriture refusée sans erreur',async()=>{
  assert.doesNotMatch(source,/\.on(?:click|input|change|keydown|keyup|mouse\w+|pointer\w+|touch\w+)\s*=/);
- for(const id of ['canaan-audio-layout','canaan-controls','canaan-game-core','canaan-weapon-state'])assert.ok(script(id),id);
- assert.doesNotMatch(script('canaan-audio-layout'),/localStorage/);
+ for(const id of ['canaan-controls','canaan-game-core','canaan-weapon-state'])assert.ok(script(id),id);
+ // Disposition de l'interface (client/ui/layout.js) : ses positions passent par CANAAN_PREFERENCES.
+ const layout=fs.readFileSync(path.join(__dirname,'..','src','canaan','client','ui','layout.js'),'utf8');
+ assert.doesNotMatch(layout,/localStorage/);assert.match(layout,/CANAAN_PREFERENCES\.write\('layout'/);
  // Stockage de l'appareil : la sauvegarde (canaan-persistence) et, parmi les modules ES, client/preferences.js seul.
  const scriptsWithStorage=scripts.filter(m=>/localStorage/.test(m[2])).map(m=>/id="([^"]+)"/.exec(m[1])[1]).sort();
  assert.deepEqual(scriptsWithStorage,['canaan-modules','canaan-persistence']);
