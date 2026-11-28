@@ -4,6 +4,36 @@
 function heroLevel(hero = game.hero) {
   return clampLevel(hero.level);
 }
+// Coffre de boss d'instance : la récompense de l'instance à coup sûr (celle de la difficulté jouée pour une instance à
+// difficultés). Les créatures lâchent des objets, les boss mondiaux un objet Rare (grantSourceReward).
+function dropTierGear(index, hero = game.hero) {
+  const d = instances[index];
+  if (!d) return false;
+  // Niveau de l'objet : entre le niveau requis de l'instance et son niveau de butin (7 à 10 pour la Cave),
+  // pour pouvoir porter tout de suite ce qu'on y gagne. Mode héroïque du dernier raid : chance de prestige.
+  // Donjon des Tréfonds : un objet du niveau du héros. Règle : instanceLoot (shared/rules/economy.js).
+  const difficulty = d.difficulties ? game.world.instance?.index === index && instanceDifficulty() : null,
+    { level, rarity, origin } = instanceLoot(d, difficulty, hero.level, Math.random);
+  // Sac plein : la récompense va dans la sacoche de butin (ou en poudres), jamais perdue.
+  const item = CANAAN_GEAR.grant(level, 'tier', rarity, hero);
+  if (!item) return false;
+  // Provenance gardée sur l'objet (sans suffixe dans le nom de l'arme).
+  item.origin = origin;
+  canaanLootNotice(
+    hero,
+    (rarity === 'Légendaire' || rarity === 'Mythique'
+      ? '🌟 ' + tt('BUTIN {qualite} !', { qualite: translateText(rarity).toUpperCase() }) + ' '
+      : '✨ Butin : ' + rarity + ' · ') +
+      'niveau ' +
+      level
+  );
+  saveGame();
+  return true;
+}
+// Qualité de prestige tirée pour un butin (null : la qualité normale de la source).
+function prestigeRoll(kind) {
+  return rollPrestige(kind, Math.random);
+}
 function awardBossLoot(source, index, hero = game.hero) {
   if (source === 'dungeon') dropTierGear(index, hero);
 }

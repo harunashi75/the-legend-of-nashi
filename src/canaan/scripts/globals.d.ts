@@ -630,7 +630,6 @@ declare global {
   var drawWindLayer: any;
   var drawWorldGround: any;
   var drawWorldTile: any;
-  var dropTierGear: any;
   var dungeonAmbience: any;
   var dungeonChestSpot: any;
   var dungeonMinimapColor: any;
@@ -656,7 +655,6 @@ declare global {
   var openArenaPortal: any;
   var openDungeonGates: any;
   var pickClass: any;
-  var prestigeRoll: any;
   var prewarmInstance: any;
   var questAccept: any;
   var questChoice: any;

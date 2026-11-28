@@ -28,6 +28,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Hauts-fonds** : `world-shallows.js` devient `client/world/shallows.js`, en strict complet ; `world-generation.js` lui branche la carte et les ponts. Profondeur de chaque case, gué, vitesse, enfoncement, dégradé et pataugeage comparés à l’ancien build : identiques.
 - **Transitions de terrain** : `world-blend.js` devient `client/art/world-blend.js`, branché par `world-generation.js`. Eau sous chaque case de l’île et transitions autour du camp comparées à l’ancien build : identiques.
 - **Touches réglables et Paramètres** : `keybinds.js` et `settings.js` deviennent `client/ui/keybinds.js` et `client/ui/settings.js`, en strict complet, démarrés par `game-core.js` (actions des extensions, réglages d’affichage, sauvegarde). Capture et échange de touches, étiquettes, onglets, réglages gardés et Échap vérifiés dans Electron : identiques.
+- `economy.js` (36 lignes : butin des coffres de boss, tirage de prestige) rejoint `progression-economy.js`, son seul appelant direct pour le butin.
 
 ### Outillage (suite)
 - **Lint à zéro** : les 26 avertissements (variables, import et dessin d’icône jamais utilisés, dans le jeu et les tests) sont corrigés, et `npm run lint` (CI comprise) comme `npm run check` échouent désormais au premier avertissement (`--max-warnings 0`).

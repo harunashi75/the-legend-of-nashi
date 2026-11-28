@@ -23,7 +23,7 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-stats` | `characterStats`, `gearStat`, `gearScore`, `gearComparison` |
 | `canaan-progression` | `CANAAN_PROGRESSION`, `canaanKillXp`, `canaanGrantXp` |
 | `canaan-equipment` | `equipItem`, `unequip`, `equipReserveWeapon`, `switchWeapon` |
-| `canaan-economy` | `dropTierGear` |
+| `canaan-progression-economy` | `dropTierGear`, `prestigeRoll` |
 | `canaan-combat` | `hit`, `monsterDamage`, `canaanHurtPlayer`, `canaanDodge` |
 | `canaan-artefacts` | `CANAAN_ARTEFACTS`, `CANAAN_ARTEFACTS_STATE`, `equipArtefact`, `unequipArtefact`, `toggleArtefact`, `showArtefactTooltip`, `drawArtefact` |
 | `canaan-arena` | `CANAAN_ARENA`, `CANAAN_ARENA_STATE`, `enterArena`, `openArenaPortal` |

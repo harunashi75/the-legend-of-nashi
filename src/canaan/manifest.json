@@ -194,11 +194,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-economy",
-      "file": "scripts/economy.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-inventory-capacity",
       "file": "scripts/inventory-capacity.js"
     },

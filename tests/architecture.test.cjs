@@ -34,7 +34,7 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
     // Juste après le cœur, tous ces points d'entrée attendent encore leur propriétaire.
     const owners={
       characterStats:'canaan-stats',useSkill:'canaan-weapon-actions',drawBigMap:'canaan-world-map',
-      hit:'canaan-combat',dropTierGear:'canaan-economy',
+      hit:'canaan-combat',
       renderInventory:'canaan-ui',renderCharacter:'canaan-ui',charSlot:'canaan-ui',
       showGearTooltip:'canaan-ui',showEquippedTooltip:'canaan-ui',
       gearStat:'canaan-stats',gearScore:'canaan-stats',gearComparison:'canaan-stats',
@@ -49,7 +49,7 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
       earlyChecks++;
     }
   }}),{g,nodes,run}=runtime;
-  assert.equal(earlyChecks,15);
+  assert.equal(earlyChecks,14);
   assert.equal(runtime.errors.length,0,runtime.errors.join('\n'));
   assert.equal(g.CANAAN_READY,true);assert.equal(g.CANAAN_BOOTSTRAP.validate(),true);
   // Un export manquant est refusé par la validation, puis accepté une fois rétabli.
