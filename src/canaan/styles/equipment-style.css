@@ -722,26 +722,6 @@
   }
 }
 
-/* Enchantements : troisième secondaire dans l'info-bulle, marque sur la case, enchantement choisi. */
-#gearHoverTooltip .stat-line.enchant {
-  color: #d9a8ff;
-}
-#gearHoverTooltip .stat-line.enchant small {
-  color: #a88ad0;
-}
-#window .bag-cell .ench-mark {
-  position: absolute;
-  left: 3px;
-  top: 2px;
-  font-size: calc(11px * var(--font-scale));
-  filter: drop-shadow(0 0 3px #c890ff);
-}
-#window .ench-pick .bag-sale-wrap.picked .bag-cell {
-  box-shadow:
-    0 0 0 3px #d9a8ff,
-    0 0 14px #c890ff;
-}
-
 /* ===== Prestige : Légendaire et Mythique brillent, une vague de lumière passe dans le fond de la case ===== */
 #window [data-prestige] {
   position: relative;

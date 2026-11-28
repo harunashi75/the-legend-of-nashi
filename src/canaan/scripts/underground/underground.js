@@ -22,8 +22,6 @@
     ENTRY_NAMES,
     FORT_PLAN,
     SOLID_DECOR,
-    ORE_OF,
-    METAL_OF,
     HERB_OF,
     FISH_TABLES,
     FAUNA,
@@ -363,7 +361,7 @@
         )
           tiles()[y][x] = T.WALL;
       }
-    // 10. Bâtiments, cimetières, décor, lumières, gisements, bancs de poissons, faune et coffres.
+    // 10. Bâtiments, cimetières, décor, lumières, herbes, bancs de poissons, faune et coffres.
     const keep = [
       [C.x, C.y, FORT_R + 6],
       ...ENTRANCES.map(e => [e.x, e.y, 6]),
@@ -611,19 +609,17 @@
         )
           continue;
         if (keep.some(([x, y, r]) => Math.hypot(x - tx, y - ty) < r) || structureAt(tx, ty, 2)) continue;
-        const rocky = [
-            [1, 0],
-            [-1, 0],
-            [0, 1],
-            [0, -1]
-          ].some(([dx, dy]) => at(tx + dx, ty + dy) === T.WALL),
-          roll = hashU(tx, ty, 16);
-        let kind = null;
-        if (roll < (rocky ? 0.3 : 0.05)) kind = 'ore';
-        else if (roll > 0.955) kind = 'herb';
-        if (!kind || nodes.some(n => Math.hypot(n.tx - tx, n.ty - ty) < (kind === 'ore' ? 6 : 5))) continue;
-        const id = kind === 'herb' ? HERB_OF[b] : hashU(tx, ty, 17) < 0.68 ? ORE_OF[b] : METAL_OF[b];
-        nodes.push({ tx, ty, x: (tx + 0.5) * TS, y: (ty + 0.5) * TS, kind, id, zone: 6 + b, layer: 'under' });
+        if (hashU(tx, ty, 16) <= 0.955 || nodes.some(n => Math.hypot(n.tx - tx, n.ty - ty) < 5)) continue;
+        nodes.push({
+          tx,
+          ty,
+          x: (tx + 0.5) * TS,
+          y: (ty + 0.5) * TS,
+          kind: 'herb',
+          id: HERB_OF[b],
+          zone: 6 + b,
+          layer: 'under'
+        });
       }
   }
   function findSpots() {
@@ -829,7 +825,7 @@
   });
 
   // ---------------------------------------------------------------- Règles : couche, voyage, monstres, boss
-  // Les caches de l'île (gisements, bancs, animaux) se calculent à la surface, avant de descendre.
+  // Les caches de l'île (herbes, bancs, animaux) se calculent à la surface, avant de descendre.
   function prepareSurface() {
     CANAAN_GATHER.prepare();
     CANAAN_PROF.prepare();
@@ -988,7 +984,6 @@
   // Zone des métiers et de la chasse : 6 à 9 (Galeries, Cité, Nécropole, Fangeval).
   const zoneId = (tx, ty) => 6 + (biomeAt(tx, ty) % 4);
   const spawnPoint = () => ({ x: (C.x + 0.5) * TS, y: (C.y + 5.5) * TS });
-  const forgeSpot = () => ({ x: (C.x - 9 + 0.5) * TS, y: (C.y - 2 + 1.6) * TS });
   const nearStove = (x, y) =>
     !game.world.instance && Math.hypot(x - (C.x + 9.5) * TS, y - (C.y - 0.4) * TS) < TS * 3.2;
   // Ambiance : pénombre et teinte du biome, adoucies d'un biome à l'autre.
@@ -1106,7 +1101,6 @@
     spawn,
     spawnBosses,
     spawnPoint,
-    forgeSpot,
     nearStove,
     chests: () => CHESTS,
     nodes: () => nodes,

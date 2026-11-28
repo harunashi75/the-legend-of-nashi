@@ -37,10 +37,10 @@ export default {
   'Quatre donjons se cachent dans les Tréfonds. Ils s’adaptent à la force de qui y entre : aucun n’est trop tôt pour toi.':
     'Four dungeons hide in the Depths. They adapt to the strength of whoever enters: none is too early for you.',
   'Hilda Fonte-Rune': 'Hilda Runecaster',
-  'Ma forge vaut bien celle du Camp de l’Aurore : fabrique tes enchantements ici (panneau P, onglet Enchantement).':
-    'My forge is as good as the Dawn Camp’s: make your enchantments here (P panel, Enchanting tab).',
-  'Le fer noir des Galeries chante sous le marteau. Les marchands le paient très cher.':
-    'The black iron of the Tunnels sings under the hammer. Merchants pay a lot for it.',
+  'Ma forge vaut bien celle du Camp de l’Aurore. Les haches de la garde sortent toutes de ce feu-là.':
+    'My forge is as good as the one at the Dawn Camp. Every axe of the guard comes out of this fire.',
+  'Le fer des Galeries chante sous le marteau. Il faut savoir l’écouter.':
+    'The iron of the Tunnels sings under the hammer. You have to know how to listen to it.',
   'Un bon nain ne sort jamais sans sa pioche. Toi, tu sors sans ? Étrange peuple, celui de la surface.':
     'A good dwarf never goes out without a pickaxe. You go out without one? Strange folk, the surface people.',
   'Dorn le Tavernier': 'Dorn the Innkeeper',
@@ -84,8 +84,8 @@ export default {
   'Sigrun la Forgeronne': 'Sigrun the Smith',
   'Le fer se plie à qui sait l’écouter. Le reste n’est que du bruit.':
     'Iron bends to those who know how to listen to it. The rest is just noise.',
-  'Hilda t’enchantera tes armes dehors, à la grande forge. Ici, on forge les haches de la garde.':
-    'Hilda will enchant your weapons outside, at the great forge. In here, we forge the guards’ axes.',
+  'Hilda tient la grande forge, dehors. Ici, on forge les haches de la garde.':
+    'Hilda runs the great forge, outside. In here, we forge the guard’s axes.',
   'Apprenti Kili': 'Apprentice Kili',
   'Trois cents coups de marteau par lame. J’en suis à deux cent douze… je crois.':
     'Three hundred hammer blows per blade. I’m at two hundred and twelve… I think.',
@@ -451,13 +451,14 @@ export default {
   'Équipement Légendaire de ton niveau, Écho (une lueur d’ambre qui t’accompagne) et le dernier couplet de la Ballade':
     'Legendary gear of your level, Echo (an amber glow that follows you) and the last verse of the Ballad',
   'La lanterne de Gloin': 'Gloin’s lantern',
-  'Extraire cinq minerais, en bas ou à la surface': 'Mine five ores, below or on the surface',
+  'Pêcher cinq poissons pour l’huile, en bas ou à la surface':
+    'Catch five fish for the oil, below or on the surface',
+  'Alors je fabrique une lanterne si belle que le contremaître me laissera partir juste pour la voir allumée. Du poisson pour l’huile, des carapaces. Tu m’aides ?':
+    'So I’m making a lantern so beautiful the foreman will let me go just to see it lit. Fish for the oil, shells. Will you help me?',
   'Carapace brillante': 'Shiny shell',
   'Prendre des carapaces aux scarabées foreurs': 'Take shells from the borer beetles',
   'Dis… Ylva dit toujours : « Mon mari rentre quand la lanterne s’éteint. » J’aimerais qu’un soir, elle ne s’éteigne pas. Que je rentre avant.':
     'Say… Ylva always says: “My husband comes home when the lantern goes out.” I’d like it not to go out, one evening. I’d like to get home before it does.',
-  'Alors je fabrique une lanterne si belle que le contremaître me laissera partir juste pour la voir allumée. Du minerai, des carapaces. Tu m’aides ?':
-    'So I’m making a lantern so beautiful that the foreman will let me leave just to see it lit. Ore, shells. Will you help me?',
   'Les scarabées foreurs des Galeries ont les plus belles carapaces. On dirait du ciel, paraît-il.':
     'The borer beetles of the Tunnels have the finest shells. Like the sky, I’m told.',
   'Je suis rentré à l’heure. Elle a cru que j’étais malade.': 'I got home on time. She thought I was ill.',

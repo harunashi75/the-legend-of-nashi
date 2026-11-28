@@ -298,10 +298,8 @@ const SOLID_DECOR = new Set([
   'k:anvil',
   'k:cage'
 ]);
-// Gisements : le minerai de chaque biome (souvent) ou un métal de l'île ; une herbe propre à chaque biome.
-const ORE_OF = ['fer_noir', 'quartz', 'obsidienne', 'geode'],
-  METAL_OF = ['fer', 'argent', 'or', 'mithril'],
-  HERB_OF = ['racine', 'lichen', 'pavot', 'champignon'];
+// Herbes sauvages : une herbe propre à chaque biome.
+const HERB_OF = ['racine', 'lichen', 'pavot', 'champignon'];
 // Bancs de poissons des lacs souterrains, au bord d'une rive praticable.
 const FISH_TABLES = [
   [
@@ -391,8 +389,8 @@ const DWARF_PLAN = [
     tool: 'hammer',
     fem: true,
     lines: [
-      'Ma forge vaut bien celle du Camp de l’Aurore : fabrique tes enchantements ici (panneau P, onglet Enchantement).',
-      'Le fer noir des Galeries chante sous le marteau. Les marchands le paient très cher.',
+      'Ma forge vaut bien celle du Camp de l’Aurore. Les haches de la garde sortent toutes de ce feu-là.',
+      'Le fer des Galeries chante sous le marteau. Il faut savoir l’écouter.',
       'Un bon nain ne sort jamais sans sa pioche. Toi, tu sors sans ? Étrange peuple, celui de la surface.'
     ]
   },
@@ -555,7 +553,7 @@ const DWARF_HOMES = [
     fem: true,
     lines: [
       'Le fer se plie à qui sait l’écouter. Le reste n’est que du bruit.',
-      'Hilda t’enchantera tes armes dehors, à la grande forge. Ici, on forge les haches de la garde.'
+      'Hilda tient la grande forge, dehors. Ici, on forge les haches de la garde.'
     ]
   },
   {
@@ -740,8 +738,6 @@ export const UNDER_DATA = deepFreeze({
   ENTRY_NAMES,
   FORT_PLAN,
   SOLID_DECOR,
-  ORE_OF,
-  METAL_OF,
   HERB_OF,
   FISH_TABLES,
   FAUNA,

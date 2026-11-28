@@ -129,7 +129,7 @@ export const CONTRACT_RANKS = deepFreeze({
 // Avis de la guilde : objectifs qui se font n'importe où sur l'île, toujours à la mesure du héros.
 //  - kill / loot, mobs: '*' : créatures de l'île d'au plus 5 niveaux de moins que le héros ; elite : seulement des
 //    élites ; boss : un boss mondial d'au plus 10 niveaux de moins ;
-//  - work : pêche (fish), herbes (herb), minerai (ore) ou repas cuisinés (cook) ;
+//  - work : pêche (fish), herbes (herb) ou repas cuisinés (cook) ;
 //  - clear, instance: '*' : un donjon à sa mesure (au plus 6 niveaux de moins, ou un donjon des Tréfonds) ;
 //    raid : un raid ; under : un donjon des Tréfonds.
 // min : niveau à partir duquel l'avis peut être affiché (raids, boss mondiaux).
@@ -190,9 +190,9 @@ export const GUILD_CONTRACTS = deepFreeze([
   notice(
     104,
     'F',
-    'Du minerai pour la forge',
-    'Le forgeron a promis des fers neufs à la ferme et son stock de minerai est vide.',
-    [{ k: 'work', job: 'ore', n: 6, text: 'Miner 6 minerais sur l’île' }]
+    'Un repas chaud pour la garde',
+    'Les sentinelles du camp veillent toute la nuit. Un repas chaud les aiderait à tenir jusqu’à l’aube.',
+    [{ k: 'work', job: 'cook', n: 3, text: 'Cuisiner 3 repas (cuisinière, marmite ou cheminée)' }]
   ),
   // ---------------------------------------------------------------- E · Standards
   notice(
@@ -232,10 +232,10 @@ export const GUILD_CONTRACTS = deepFreeze([
     108,
     'E',
     'La réserve de l’apothicaire',
-    'L’apothicaire prépare des potions pour la saison des tempêtes : des herbes, puis du minerai pour ses fioles.',
+    'L’apothicaire prépare des potions pour la saison des tempêtes : des herbes, puis du poisson pour l’huile de ses lampes.',
     [
       { k: 'work', job: 'herb', n: 5, text: 'Cueillir 5 herbes' },
-      { k: 'work', job: 'ore', n: 4, text: 'Miner 4 minerais' }
+      { k: 'work', job: 'fish', n: 4, text: 'Pêcher 4 poissons' }
     ]
   ),
   // ---------------------------------------------------------------- D · Plus variés

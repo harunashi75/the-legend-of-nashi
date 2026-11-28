@@ -25,7 +25,8 @@
     }
     if (!Number.isFinite(Number(item.level)) && Number.isFinite(Number(item.ilvl)))
       item.level = levelFromIlvl(item.ilvl);
-    for (const key of ['ilvl', 'ratings52', '_stats52', '_stats52Ilvl', 'upgrade', 'craftPassive'])
+    // Champs d'anciennes sauvegardes, dont l'enchantement (ench) de l'enchanteur, qui n'existe plus.
+    for (const key of ['ilvl', 'ratings52', '_stats52', '_stats52Ilvl', 'upgrade', 'craftPassive', 'ench'])
       delete item[key];
     const originalType = item.weaponType,
       originalName = item.name;
@@ -42,8 +43,6 @@
     if (weapon && !isBoundItem(item) && originalName && !/^Lame\s/.test(originalName))
       item.name = originalName;
     window.CANAAN_STATS_PREPARE(item);
-    // Enchantement enregistré : vérifié (sinon retiré).
-    CANAAN_GATHER.cleanItem(item);
     return item;
   }
   // Crée un objet du niveau donné et le dépose dans le sac du héros (l'hôte par défaut). Sac plein : rangé dans la

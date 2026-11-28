@@ -193,7 +193,7 @@
           bump(
             hero,
             q,
-            job === 'fish' ? '🎣' : job === 'ore' ? '⛏️' : job === 'cook' ? '🍳' : '🌿',
+            job === 'fish' ? '🎣' : job === 'cook' ? '🍳' : '🌿',
             job === 'cook' ? 'Repas' : 'Récolte'
           );
         else if (s.k === 'clear' && type === 'clear' && instanceFits(hero, s, a))

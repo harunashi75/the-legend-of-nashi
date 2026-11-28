@@ -173,7 +173,6 @@ declare global {
   var isOffensiveSkill: typeof import('../shared/rules/classes.js').isOffensiveSkill;
   var isValidSave: typeof import('../shared/save/schema.js').isValidSave;
   var isValidSlot: typeof import('../shared/save/schema.js').isValidSlot;
-  var itemEnchant: typeof import('../shared/rules/stats.js').itemEnchant;
   var itemLevel: typeof import('../shared/rules/items.js').itemLevel;
   var itemPrimary: typeof import('../shared/rules/stats.js').itemPrimary;
   var itemSlotOf: typeof import('../shared/data/equipment.js').itemSlotOf;
@@ -256,10 +255,6 @@ declare global {
   var PRIMARY_STATS: typeof import('../shared/data/stats.js').PRIMARY_STATS;
   var PROF_BUFF_PCT: typeof import('../shared/data/professions.js').PROF_BUFF_PCT;
   var PROF_DUSTS: typeof import('../shared/data/professions.js').PROF_DUSTS;
-  var PROF_ENCH_DUST: typeof import('../shared/data/professions.js').PROF_ENCH_DUST;
-  var PROF_ENCH_LEVEL: typeof import('../shared/data/professions.js').PROF_ENCH_LEVEL;
-  var PROF_ENCH_MULT: typeof import('../shared/data/professions.js').PROF_ENCH_MULT;
-  var PROF_ENCHANTS: typeof import('../shared/data/professions.js').PROF_ENCHANTS;
   var PROF_FISH: typeof import('../shared/data/professions.js').PROF_FISH;
   var PROF_FISH_TABLES: typeof import('../shared/data/professions.js').PROF_FISH_TABLES;
   var PROF_GAME: typeof import('../shared/data/professions.js').PROF_GAME;
@@ -268,15 +263,11 @@ declare global {
   var PROF_MAX_LEVEL: typeof import('../shared/data/professions.js').PROF_MAX_LEVEL;
   var PROF_MEAL_PRICE_FACTOR: typeof import('../shared/data/professions.js').PROF_MEAL_PRICE_FACTOR;
   var PROF_MEAT: typeof import('../shared/data/professions.js').PROF_MEAT;
-  var PROF_METALS: typeof import('../shared/data/professions.js').PROF_METALS;
   var PROF_OLD_QUALITY: typeof import('../shared/data/professions.js').PROF_OLD_QUALITY;
-  var PROF_ORES: typeof import('../shared/data/professions.js').PROF_ORES;
-  var PROF_ORES_PER_ENCHANT: typeof import('../shared/data/professions.js').PROF_ORES_PER_ENCHANT;
   var PROF_QUALITY_LEVEL: typeof import('../shared/data/professions.js').PROF_QUALITY_LEVEL;
   var PROF_QUALITY_MULT: typeof import('../shared/data/professions.js').PROF_QUALITY_MULT;
   var PROF_RECIPES: typeof import('../shared/data/professions.js').PROF_RECIPES;
   var PROF_RELICS: typeof import('../shared/data/professions.js').PROF_RELICS;
-  var PROF_REROLL_COST: typeof import('../shared/data/professions.js').PROF_REROLL_COST;
   var PROF_SADDLE_GOLD: typeof import('../shared/data/professions.js').PROF_SADDLE_GOLD;
   var PROF_SADDLE_LEATHER: typeof import('../shared/data/professions.js').PROF_SADDLE_LEATHER;
   var PROF_SALVAGE: typeof import('../shared/data/professions.js').PROF_SALVAGE;

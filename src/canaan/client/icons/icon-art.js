@@ -962,10 +962,6 @@ const A = {
     c(16, 16, 3.6, INK) +
     hi('M10.5 12 C11.5 10 13 9 15 8.6'),
   // ---------------------------------------------------------------- Ressources des Tréfonds
-  ore_fer_noir: oreArt('#6a6e80', '#2a2c38'),
-  ore_quartz: oreArt('#f4f0ff', '#b8a8e0'),
-  ore_obsidienne: oreArt('#5a3a7a', '#1e1028'),
-  ore_geode: oreArt('#ff8ad8', '#a83a8a') + c(16, 17, 2.2, '#fff0f8'),
   herb_racine:
     L('M16 6 L16 18', '#7a5232', 2.4) +
     l(
@@ -1015,13 +1011,6 @@ const A = {
     L('M5 25 C10 24 12 18 17 16 C22 14 24 10 27 6', '#e8702a', 4) +
     l('M7 24 L9 22 M11 21 L13 19 M15 18 L17 16 M19 15 L21 13 M23 12 L24.5 10', '#a8401a', 1.2) +
     c(27, 6, 2, '#ffb060'),
-  // ---------------------------------------------------------------- Minerais (un éclat de roche et ses cristaux)
-  ore_cuivre: oreArt('#e08a4a', '#a0502a'),
-  ore_etain: oreArt('#d8e0e4', '#8a98a0'),
-  ore_fer: oreArt('#a07a66', '#5a3e30'),
-  ore_argent: oreArt('#ffffff', '#a8b4c0'),
-  ore_or: oreArt('#ffd84a', '#c0901a'),
-  ore_mithril: oreArt('#8af4ff', '#2ab0c0'),
   // ---------------------------------------------------------------- Herbes
   herb_menthe: herbArt('#5fcf5a', '#2f8a3a', null),
   herb_sauge: herbArt('#9ab8a0', '#5a7a62', '#b890e0'),
@@ -1047,28 +1036,6 @@ const A = {
       .join('') +
     c(16, 11, 2.4, '#fff6c0') +
     p(star(4, 2.6, 0.8, 26, 5), '#fff6c0'),
-  // ---------------------------------------------------------------- Enchantements (tablette runique et sa statistique)
-  ench_power: enchArt(OR, p(star(8, 6.5, 3.4, 16, 15), '#ffe07a')),
-  ench_crit: enchArt(
-    RE,
-    '<circle cx="16" cy="15" r="5.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="16" cy="15" r="2" fill="#fff"/>'
-  ),
-  ench_haste: enchArt('#e8c020', p('M17.5 8 L12 16 L15.5 16 L14 22 L20 14 L16.5 14 Z', '#fff6b0')),
-  ench_mastery: enchArt(PU, p(star(5, 6, 2.6, 16, 15), '#f0e0ff')),
-  ench_healing: enchArt(
-    GR,
-    p(
-      'M14.5 9 L17.5 9 L17.5 13.5 L22 13.5 L22 16.5 L17.5 16.5 L17.5 21 L14.5 21 L14.5 16.5 L10 16.5 L10 13.5 L14.5 13.5 Z',
-      '#f0fff0'
-    )
-  ),
-  ench_resist: enchArt(
-    TE,
-    p(
-      'M16 8 C18.5 9 20.5 9.2 21.5 9.5 C21.5 15.5 19.5 19.5 16 22 C12.5 19.5 10.5 15.5 10.5 9.5 C11.5 9.2 13.5 9 16 8 Z',
-      '#e0fffb'
-    )
-  ),
   // ---------------------------------------------------------------- Nouveaux poissons et gibier
   fish_perche: fish(
     '#a8b85a',
@@ -1131,43 +1098,14 @@ const A = {
     L('M5 24 C10 24 12 18 17 16 C22 14 24 10 27 6', '#a8b060', 4) +
     l('M7 23 L9 21 M11 21 L13 19 M15 18 L17 16 M19 15 L21 13 M23 12 L24.5 10', '#6a7a3a', 1.2) +
     c(27, 6, 2, '#c87a3a'),
-  // ---------------------------------------------------------------- Nouveaux métiers
-  prof_mining:
-    g(
-      'rotate(-30 16 16)',
-      r(14.8, 9, 2.6, 21, WO, 1) +
-        p('M3 10 C8 5 24 5 29 10 C24 8.5 19 8 16 8.5 C13 8 8 8.5 3 10 Z', STM) +
-        s('M3 10 C8 8.5 13 8 16 8.5 C19 8 24 8.5 29 10 C24 10 19 10 16 10.5 C13 10 8 10 3 10 Z', STD) +
-        r(13.5, 7.5, 5, 4, GOD, 1)
-    ) + p('M20 27 L23 23 L28 24 L29 28 Z', '#e08a4a'),
+  // ---------------------------------------------------------------- Cueillette
   prof_herbalism:
     L('M7 29 L11 21', WO, 2) +
     p('M10 22 C10 13 17 6 26 7 C22 9 16 12 13 21 Z', STM) +
     s('M13 21 C16 12 22 9 26 7 C21 10 17 14 14.5 21.5 Z', STD) +
     p('M18 29 C18 23 22 20 27 20 C27 25 23 28 18 29 Z', GR) +
-    l('M19 28 C21 25 23 23 26 21', GRD, 1.1),
-  prof_enchanting:
-    p('M8 4 L24 4 L27 8 L27 26 L24 29 L8 29 L5 26 L5 8 Z', '#3a2a5a') +
-    s('M16 4 L24 4 L27 8 L27 26 L24 29 L16 29 Z', '#2a1e44') +
-    '<circle cx="16" cy="16.5" r="7.5" fill="none" stroke="#c8a8ff" stroke-width="1.4"/>' +
-    p(star(6, 6, 2.4, 16, 16.5), '#d9b8ff') +
-    c(16, 16.5, 1.8, '#fff') +
-    p(star(4, 3, 0.9, 27, 4), '#fff6d0') +
-    p(star(4, 2.4, 0.8, 4, 28), '#fff6d0')
+    l('M19 28 C21 25 23 23 26 21', GRD, 1.1)
 };
-// Éclat de minerai : roche grise et cristaux de la couleur du métal.
-/** @param {string} col @param {string} dark */
-function oreArt(col, dark) {
-  return (
-    p('M4 24 L6 14 L12 9 L20 9 L27 14 L28 24 L22 28 L9 28 Z', '#8a9098') +
-    s('M16 9 L20 9 L27 14 L28 24 L22 28 L16 28 Z', '#6a7078') +
-    p('M9 18 L12 11 L15 17 L12 22 Z', col) +
-    p('M16 16 L20 8 L24 15 L20 21 Z', col) +
-    p('M13 25 L16 19 L19 25 Z', dark) +
-    hi('M11 13 L12.2 11.6 M19 11 L20 9.2', 1.1) +
-    l('M6 22 L10 24 M24 19 L27 21', '#5a6068', 1)
-  );
-}
 // Herbe : tiges et feuilles, fleurs éventuelles.
 /** @param {string} leaf @param {string} dark @param {string | null} [flower] */
 function herbArt(leaf, dark, flower) {
@@ -1180,24 +1118,6 @@ function herbArt(leaf, dark, flower) {
     (flower
       ? c(16, 8, 2.8, flower) + c(12, 10, 2, flower) + c(20, 7, 2, flower)
       : p('M16 12 C14 9 14 6 16 4 C18 6 18 9 16 12 Z', leaf))
-  );
-}
-// Enchantement : tablette runique violette, halo de la couleur de la statistique, et son signe au centre.
-/** @param {string} col @param {string} glyph */
-function enchArt(col, glyph) {
-  return (
-    '<circle cx="16" cy="15" r="13" fill="' +
-    col +
-    '" opacity=".25"/>' +
-    p('M9 4 L23 4 L26 8 L26 24 L16 29 L6 24 L6 8 Z', '#4a3070') +
-    s('M16 4 L23 4 L26 8 L26 24 L16 29 Z', '#36225a') +
-    '<circle cx="16" cy="15" r="8" fill="' +
-    col +
-    '" stroke="' +
-    INK +
-    '" stroke-width="1.4"/>' +
-    glyph +
-    l('M9 25 L12 26.5 M23 25 L20 26.5', '#c8a8ff', 1.2)
   );
 }
 function STONE() {

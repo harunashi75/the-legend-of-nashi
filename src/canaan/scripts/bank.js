@@ -163,7 +163,7 @@
       body =
         canaanTileGroup('⚔️', 'Équipement', gear.length, gear) +
         canaanTileGroup('🗝️', 'Objets', stacks.length, stacks) +
-        canaanTileGroup('⟦prof_mining⟧', 'Matériaux', mats.length, mats) +
+        canaanTileGroup('⟦prof_herbalism⟧', 'Matériaux', mats.length, mats) +
         (gear.length || piles.length ? '' : '<p class="muted bag-none">Ta banque est vide.</p>') +
         '<p class="muted bank-free">＋ ' +
         tt('{n} places libres', { n: free }) +

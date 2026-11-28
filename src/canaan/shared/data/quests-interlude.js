@@ -501,9 +501,9 @@ export const INTERLUDE_QUESTS = deepFreeze([
     site: 'q37',
     level: 1,
     summary:
-      'Mineur Gloin, de Durgrim : il fabrique pour sa femme Ylva des lanternes toujours plus belles, pour rentrer avant qu’elles ne s’éteignent. Il lui faut du minerai et des carapaces de scarabées foreurs.',
+      'Mineur Gloin, de Durgrim : il fabrique pour sa femme Ylva des lanternes toujours plus belles, pour rentrer avant qu’elles ne s’éteignent. Il lui faut de l’huile de poisson et des carapaces de scarabées foreurs.',
     steps: [
-      { k: 'work', job: 'ore', n: 5, text: 'Extraire cinq minerais, en bas ou à la surface' },
+      { k: 'work', job: 'fish', n: 5, text: 'Pêcher cinq poissons pour l’huile, en bas ou à la surface' },
       {
         k: 'loot',
         n: 4,
@@ -517,7 +517,7 @@ export const INTERLUDE_QUESTS = deepFreeze([
     talk: {
       offer: [
         'Dis… Ylva dit toujours : « Mon mari rentre quand la lanterne s’éteint. » J’aimerais qu’un soir, elle ne s’éteigne pas. Que je rentre avant.',
-        'Alors je fabrique une lanterne si belle que le contremaître me laissera partir juste pour la voir allumée. Du minerai, des carapaces. Tu m’aides ?'
+        'Alors je fabrique une lanterne si belle que le contremaître me laissera partir juste pour la voir allumée. Du poisson pour l’huile, des carapaces. Tu m’aides ?'
       ],
       active:
         'Les scarabées foreurs des Galeries ont les plus belles carapaces. On dirait du ciel, paraît-il.',

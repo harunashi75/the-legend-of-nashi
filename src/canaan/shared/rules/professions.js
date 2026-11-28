@@ -6,7 +6,6 @@
 import {
   PROF_BUFF_PCT,
   PROF_DUSTS,
-  PROF_ENCHANTS,
   PROF_FISH,
   PROF_GAME,
   PROF_HERBS,
@@ -14,7 +13,6 @@ import {
   PROF_MAX_LEVEL,
   PROF_MEAT,
   PROF_OLD_QUALITY,
-  PROF_ORES,
   PROF_QUALITY_LEVEL,
   PROF_QUALITY_MULT,
   PROF_RECIPES,
@@ -51,19 +49,15 @@ export function profIngredientKind(id) {
  * @property {SkillState} fishing
  * @property {SkillState} cooking
  * @property {SkillState} hunting
- * @property {SkillState} mining
  * @property {SkillState} herbalism
- * @property {SkillState} enchanting
  * @property {SkillState} leatherworking
  * @property {Record<string, number>} fish
  * @property {Record<string, number>} meat
  * @property {Record<string, number>} meals
- * @property {Record<string, number>} ore
  * @property {Record<string, number>} herb
- * @property {Record<string, number>} ench
  * @property {Record<string, number>} treasure trésors enfouis (à vendre)
  * @property {Record<string, number>} hide peaux et cuirs (travail du cuir)
- * @property {Record<string, number>} dust poudres d'enchantement (pièces démantelées)
+ * @property {Record<string, number>} dust poudres d'enchantement (pièces démantelées, à vendre)
  * @property {Record<string, number>} finds reliques trouvées en creusant (relique → nombre)
  * @property {number} shovel 1 quand le héros possède la pelle
  * @property {Record<string, { n: number, best: number }>} codex
@@ -79,16 +73,12 @@ export function profFresh() {
     fishing: { level: 1, exp: 0 },
     cooking: { level: 1, exp: 0 },
     hunting: { level: 1, exp: 0 },
-    mining: { level: 1, exp: 0 },
     herbalism: { level: 1, exp: 0 },
-    enchanting: { level: 1, exp: 0 },
     leatherworking: { level: 1, exp: 0 },
     fish: {},
     meat: {},
     meals: {},
-    ore: {},
     herb: {},
-    ench: {},
     treasure: {},
     dust: {},
     hide: {},
@@ -264,29 +254,26 @@ export function profMealEffect(recipe, q, player = { mhp: 100, mmp: 300 }) {
 
 /**
  * Poudres obtenues en démantelant une pièce de cette qualité (rang dans GEAR_RARITIES ; une qualité inconnue compte
- * comme Commun, une qualité au-delà de Mythique comme Mythique). Le niveau d'enchanteur donne 1 % de chance par niveau
- * d'une poudre principale de plus.
+ * comme Commun, une qualité au-delà de Mythique comme Mythique).
  * @param {number} rank qualité de la pièce (0 : Commun … 5 : Mythique)
- * @param {number} enchLevel niveau d'enchanteur du héros
  * @param {() => number} rng
  * @returns {Record<string, number>} poudre → nombre
  */
-export function salvageYield(rank, enchLevel, rng) {
+export function salvageYield(rank, rng) {
   const table = PROF_SALVAGE[Math.max(0, Math.min(PROF_SALVAGE.length - 1, Math.floor(rank) || 0))];
   /** @type {Record<string, number>} */
   const out = {};
-  table.forEach((entry, i) => {
+  table.forEach(entry => {
     const [dust, min, max] = /** @type {[string, number, number]} */ (/** @type {unknown} */ (entry));
-    let n = min + Math.floor(rng() * (max - min + 1));
-    if (i === 0 && rng() < Math.max(0, Math.min(40, Number(enchLevel) || 0)) / 100) n++;
-    out[dust] = (out[dust] || 0) + n;
+    out[dust] = (out[dust] || 0) + min + Math.floor(rng() * (max - min + 1));
   });
   return out;
 }
 
 /**
  * Métiers lus d'une sauvegarde ou du réseau : niveaux bornés, collection et sacs filtrés (espèces connues,
- * quantités positives et plafonnées). Une sauvegarde aux huit anciennes qualités est convertie une fois.
+ * quantités positives et plafonnées). Une sauvegarde aux huit anciennes qualités est convertie une fois. Les
+ * anciens métiers (minage, enchanteur), leurs minerais et leurs enchantements sont oubliés.
  * @param {any} raw état lu (non fiable : chaque champ est vérifié)
  * @returns {ProfState}
  */
@@ -307,16 +294,14 @@ export function profSanitize(raw) {
       if ((Object.hasOwn(PROF_FISH, id) || Object.hasOwn(PROF_GAME, id)) && n > 0)
         out.codex[id] = { n: Math.min(n, 999999), best: Math.max(0, Math.min(7, best || 0)) };
     }
-  // Qualités au format actuel (qv 2) ; une ancienne sauvegarde est convertie (l'enchantement garde son métal).
+  // Qualités au format actuel (qv 2) ; une ancienne sauvegarde est convertie.
   const convert = raw.qv !== 2;
-  /** @type {ReadonlyArray<readonly ['fish' | 'meat' | 'meals' | 'ore' | 'herb' | 'ench' | 'treasure' | 'dust' | 'hide', object]>} */
+  /** @type {ReadonlyArray<readonly ['fish' | 'meat' | 'meals' | 'herb' | 'treasure' | 'dust' | 'hide', object]>} */
   const bags = [
     ['fish', PROF_FISH],
     ['meat', PROF_MEAT],
     ['meals', PROF_RECIPES],
-    ['ore', PROF_ORES],
     ['herb', PROF_HERBS],
-    ['ench', PROF_ENCHANTS],
     ['treasure', PROF_TREASURES],
     ['dust', PROF_DUSTS],
     ['hide', PROF_HIDES]
@@ -330,11 +315,9 @@ export function profSanitize(raw) {
         const q =
             bag === 'treasure' || bag === 'dust'
               ? 0
-              : bag === 'ench'
-                ? Math.min(5, Number(qs))
-                : convert
-                  ? PROF_OLD_QUALITY[Number(qs)]
-                  : Math.min(5, Number(qs)),
+              : convert
+                ? PROF_OLD_QUALITY[Number(qs)]
+                : Math.min(5, Number(qs)),
           k = id + ':' + q;
         out[bag][k] = Math.min((out[bag][k] || 0) + count, 9999);
       }

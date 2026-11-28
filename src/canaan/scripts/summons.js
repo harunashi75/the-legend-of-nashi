@@ -454,7 +454,7 @@
       ) {
         const renamed = eq.weapon.name !== fresh.name,
           better = eq.weapon.rarity !== fresh.rarity;
-        // L'enchantement reste ; niveau, nom, qualité et secondaires suivent le héros.
+        // Niveau, nom, qualité et secondaires suivent le héros.
         Object.assign(eq.weapon, {
           level: fresh.level,
           name: fresh.name,

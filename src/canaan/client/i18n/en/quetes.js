@@ -323,10 +323,10 @@ export default {
   'Le cuisinier de la Marmite dorée doit nourrir tout le camp ce soir. Il lui faut du poisson frais.':
     'The cook of the Golden Marmite has to feed the whole camp tonight. He needs fresh fish.',
   'Pêcher 5 poissons, dans n’importe quelle eau': 'Catch 5 fish, in any water',
-  'Du minerai pour la forge': 'Ore for the forge',
-  'Le forgeron a promis des fers neufs à la ferme et son stock de minerai est vide.':
-    'The smith promised the farm new horseshoes and his ore supply is empty.',
-  'Miner 6 minerais sur l’île': 'Mine 6 ores on the island',
+  'Un repas chaud pour la garde': 'A hot meal for the guard',
+  'Les sentinelles du camp veillent toute la nuit. Un repas chaud les aiderait à tenir jusqu’à l’aube.':
+    'The camp’s sentries keep watch all night. A hot meal would help them hold out until dawn.',
+  'Cuisiner 3 repas (cuisinière, marmite ou cheminée)': 'Cook 3 meals (stove, cauldron or fireplace)',
   'Trophées pour le tanneur': 'Trophies for the tanner',
   'Le tanneur du camp achète crocs, cornes et peaux. La guilde lui a promis une livraison.':
     'The camp’s tanner buys fangs, horns and hides. The guild promised him a delivery.',
@@ -341,10 +341,9 @@ export default {
   'Pêcher 4 poissons': 'Catch 4 fish',
   'Cuisiner 2 repas (cuisinière, marmite ou cheminée)': 'Cook 2 meals (stove, cauldron or fireplace)',
   'La réserve de l’apothicaire': 'The apothecary’s stock',
-  'L’apothicaire prépare des potions pour la saison des tempêtes : des herbes, puis du minerai pour ses fioles.':
-    'The apothecary is brewing potions for the storm season: herbs, then ore for his vials.',
+  'L’apothicaire prépare des potions pour la saison des tempêtes : des herbes, puis du poisson pour l’huile de ses lampes.':
+    'The apothecary is brewing potions for the storm season: herbs, then fish for his lamp oil.',
   'Cueillir 5 herbes': 'Gather 5 herbs',
-  'Miner 4 minerais': 'Mine 4 ores',
   'Crocs et racines': 'Fangs and roots',
   'Un alchimiste de passage cherche des trophées de bêtes et des herbes fraîches pour un remède rare.':
     'A traveling alchemist is looking for beast trophies and fresh herbs for a rare remedy.',

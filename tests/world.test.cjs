@@ -312,9 +312,9 @@ test('Les Tréfonds : monde souterrain sous l’île, quatre biomes, forteresse 
  assert.equal(run('CANAAN_UNDER.BOSSES.length'),4);assert.equal(run('MOB_TYPES.filter(t=>t.under!==undefined).length'),16);
  // Entrées : à la surface, sur la terre ferme accessible depuis le camp, et ouvertes juste dessous.
  assert.equal(run('{const T=CANAAN_WORLD_TOOLS,r=T.reachableFrom(villages[0].x,villages[0].y);CANAAN_UNDER.ENTRANCES.every(e=>r[e.y*MAPW+e.x]===1&&!SOLID.includes(game.world.overworld[e.y][e.x])&&!SOLID.includes(game.world.underworld[e.y][e.x]))}'),true);
- // Bâtiments abandonnés, cimetières, nains, gisements, bancs, faune et coffres.
+ // Bâtiments abandonnés, cimetières, nains, herbes, bancs, faune et coffres.
  assert.ok(run('CANAAN_UNDER.structures().length')>=25);assert.ok(run('CANAAN_UNDER.dwarves().length')>=10);
- assert.ok(run('CANAAN_UNDER.nodes().length')>100);assert.ok(run('CANAAN_UNDER.spots().length')>10);assert.ok(run('CANAAN_UNDER.fauna().ground.length')>50);
+ assert.ok(run('CANAAN_UNDER.nodes().length')>30);assert.ok(run('CANAAN_UNDER.nodes().every(n=>n.kind==="herb")'));assert.ok(run('CANAAN_UNDER.spots().length')>10);assert.ok(run('CANAAN_UNDER.fauna().ground.length')>50);
  assert.equal(run('game.world.underdecor.flat().filter(d=>d==="tomb"||d==="cross").length>20&&game.world.underdecor.flat().includes("deadtree")'),true);
  // Chaque décor des Tréfonds a son modèle en pixel art (under-art.js) : plus aucun dessin de secours.
  assert.deepEqual(JSON.parse(run('JSON.stringify([...new Set(game.world.underdecor.flat().filter(Boolean))].filter(d=>{let k=d.startsWith("k:")?d.slice(2):d;return !CANAAN_UNDER_ART.has(k==="skullpile"?"bonepile":k)}))')),[]);
@@ -325,19 +325,17 @@ test('Les Tréfonds : monde souterrain sous l’île, quatre biomes, forteresse 
  assert.ok(mobs.length>5&&mobs.every(([u,l])=>u!==undefined&&l>=32&&l<=34),JSON.stringify(mobs));
  assert.equal(run('game.world.monsters.filter(m=>m.worldBoss&&m.level===33&&m.worldBossId.startsWith("u_")).length'),4);
  assert.equal(run('CANAAN_UNDER.BIOMES.some(b=>b.name===currentZoneName())'),true);
- // Rien de la surface ici : ni ses gisements, ni ses animaux, ni ses coffres.
+ // Rien de la surface ici : ni ses herbes, ni ses animaux, ni ses coffres.
  assert.equal(run('CANAAN_GATHER.nodes().filter(n=>!n.layer).every(n=>!canaanHere(n))&&CANAAN_LIFE.animals().filter(a=>a.layer==="under").every(a=>canaanHere(a))&&canaanSecretChests()===CANAAN_UNDER.chests()'),true);
- // Forteresse de Durgrim : zone sûre, marchand et banquière nains, forge et âtre pour les métiers, nains qui parlent.
+ // Forteresse de Durgrim : zone sûre, marchand et banquière nains, âtre pour la cuisine, nains qui parlent.
  run('{const f=CANAAN_UNDER.spawnPoint();P.x=f.x;P.y=f.y}');assert.equal(run('isSafe(P.x/TS,P.y/TS)&&currentZoneName()==="Forteresse de Durgrim"'),true);
  run('{const n=game.world.npcs.find(n=>n.type==="shop"&&n.dwarf);P.x=n.x;P.y=n.y+40}');assert.equal(run('nearMerchant()'),true);
  run('{const n=game.world.npcs.find(n=>n.type==="bank"&&n.dwarf);P.x=n.x;P.y=n.y+40}');assert.equal(run('CANAAN_BANK.nearBanker()'),true);
- run('{const f=CANAAN_GATHER.forgeSpot();P.x=f.x;P.y=f.y}');assert.equal(run('CANAAN_GATHER.nearForge(game.hero)'),true);
  run('{const d=game.world.npcs.find(n=>n.type==="dwarf"&&n.dwarf.role==="roi");P.x=d.x;P.y=d.y+40;closePanels();globalThis.__king=d;globalThis.__q=[];const mp=modernPanel;modernPanel=h=>__q.push(h);interact();modernPanel=mp;game.hero.quetes.done[31]=1;interact()}');assert.match(run('__q[0]'),/La pierre qui chante/,'le roi a une quête');assert.match(run('__king.dwarf.bubble.text'),/Durgrim/);
- // Gisement des Tréfonds : minerai rare, qui se vend plus cher.
- const node=run('CANAAN_GATHER.nodes().findIndex(n=>n.layer==="under"&&n.kind==="ore"&&CANAAN_GATHER.ORES[n.id].rare)');assert.ok(node>=0);
- run('{const n=CANAAN_GATHER.nodes()['+node+'];P.x=n.x;P.y=n.y+30;game.hero.inventory=[];CANAAN_GATHER.gather(game.hero,'+node+')}');
- assert.ok(run('Object.keys(game.hero.prof.ore).some(k=>CANAAN_GATHER.ORES[k.split(":")[0]].rare)'));
- assert.ok(run('CANAAN_BAG.unitPrice({kind:"ore",id:"geode",q:0,n:1})')>run('CANAAN_BAG.unitPrice({kind:"ore",id:"fer",q:0,n:1})'));
+ // Herbe des Tréfonds : celle de son biome.
+ const node=run('CANAAN_GATHER.nodes().findIndex(n=>n.layer==="under")');assert.ok(node>=0);
+ run('{const n=CANAAN_GATHER.nodes()['+node+'];P.x=n.x;P.y=n.y+30;game.hero.inventory=[];game.hero.prof.herb={};CANAAN_GATHER.gather(game.hero,'+node+')}');
+ assert.ok(run('Object.keys(game.hero.prof.herb).some(k=>CANAAN_GATHER.HERBS[k.split(":")[0]].zone>=6)'));
  // Donjon des Tréfonds : aucun niveau requis, ennemis au niveau du groupe, butin du niveau du héros (Peu commun ou Rare).
  run('game.hero.level=17;recomputeStats()');const i=run('instances.findIndex(d=>d.under)');
  run('enterInstance('+i+')');assert.equal(run('game.world.instance.scaledLevel'),17);assert.equal(run('canaanMobLevel(game.world.monsters.find(m=>m.boss))'),18);

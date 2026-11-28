@@ -243,14 +243,6 @@
     const base = validSecondaries(item.sec) ? item.sec : {};
     for (const [key, value] of Object.entries(base))
       html += '<div class="stat-line secondary">+' + value + ' ' + label(key) + '</div>';
-    // Enchantement : la troisième secondaire, en violet.
-    if (st.enchant)
-      html +=
-        '<div class="stat-line secondary enchant">✨ +' +
-        st.enchant.value +
-        ' ' +
-        label(st.enchant.stat) +
-        ' <small>(enchantement)</small></div>';
     // Arme de classe : elle suit le niveau du héros et ne le quitte pas ; sa qualité monte avec les essences.
     if (isBoundItem(item)) {
       const c = classById(item.bound);

@@ -372,9 +372,9 @@ export default {
   'Leurs {n} cases de 100 ne prennent pas la place du sac.': 'Their {n} slots of 100 take no bag space.',
   'Autre': 'Other',
   'Libres': 'Free',
-  'clés, repas, enchantements': 'keys, meals, enchantments',
   'trésors déterrés': 'dug-up treasures',
-  'minerais, herbes, poissons, viandes, poudres': 'ores, herbs, fish, meat, dusts',
+  'clés, repas': 'keys, meals',
+  'herbes, poissons, viandes, peaux, poudres': 'herbs, fish, meat, hides, dusts',
   'Rien pour l’instant.': 'Nothing yet.',
   'Trier': 'Sort',
   'Ranger l’équipement : par emplacement, qualité puis niveau':
@@ -397,7 +397,6 @@ export default {
     'Bag full: salvage, sell or deposit an item to take this loot back.',
   'Démanteler {nom} ({qualite}, niveau {n}) en poudres d’enchantement ?':
     'Salvage {nom} ({qualite}, level {n}) into enchanting dust?',
-  'Son enchantement sera perdu.': 'Its enchantment will be lost.',
   'Démanteler un objet précieux': 'Salvage a precious item',
   'Démanteler': 'Salvage',
   'cliquer pour le reprendre dans le sac': 'click to take it back into the bag',
@@ -412,8 +411,6 @@ export default {
   'Équiper en Arme 2': 'Equip as Weapon 2',
   'Vendre ×{n}': 'Sell ×{n}',
   'Reprendre dans le sac': 'Take back into the bag',
-  'Enchanter une pièce': 'Enchant a piece',
-  'Ouvrir l’enchanteur': 'Open the enchanter',
   'Vendre les objets communs': 'Sell common items',
   'arme liée, elle grandit avec toi': 'bound weapon, it grows with you',
   'Q pour changer': 'Q to switch',
@@ -525,19 +522,10 @@ export default {
   '(nouvelle !)': '(new!)',
   'Poisson': 'Fish',
   'Viande': 'Meat',
-  'Minerai': 'Ore',
   'Herbe': 'Herb',
-  'Enchantement': 'Enchantment',
   'Repas': 'Meal',
   'À cuisiner près d’une cuisinière (panneau P).': 'To cook at a stove (P panel).',
   'À cuisiner en infusion près d’une cuisinière (panneau P).': 'To brew as an infusion at a stove (P panel).',
-  'Minerai rare des Tréfonds : il se vend {n} fois plus cher qu’un minerai de l’île.':
-    'Rare ore from the Depths: it sells for {n} times the price of an island ore.',
-  'Pour l’enchanteur : 3 minerais de {metal} donnent un enchantement (panneau P).':
-    'For the enchanter: 3 {metal} ores make an enchantment (P panel).',
-  'Ajoute {stat} en troisième statistique secondaire ({n} % de la base de l’objet).':
-    'Adds {stat} as a third secondary stat ({n}% of the item’s base).',
-  'Clic : choisir la pièce à enchanter.': 'Click: choose the piece to enchant.',
   'Clic : manger.': 'Click: eat.',
   'Vente : {n} or l’unité': 'Sells for {n} gold each',
   'clic droit : vendre': 'right click: sell',
@@ -595,7 +583,6 @@ export default {
   'Aucun bonus': 'No bonus',
   'Comparaison des statistiques': 'Stat comparison',
   'Niveau requis : {n}': 'Required level: {n}',
-  '(enchantement)': '(enchantment)',
   'Arme liée à l’Invocateur : elle prend ton niveau et grandit avec toi. Impossible à retirer, vendre ou échanger.':
     'Weapon bound to the Summoner: it takes your level and grows with you. Cannot be removed, sold or traded.',
   'Arme liée au Berserker : elle prend ton niveau et grandit avec toi. Impossible à retirer, vendre ou échanger.':

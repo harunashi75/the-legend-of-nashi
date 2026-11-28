@@ -79,17 +79,6 @@
     display: none;
   }
 }
-/* Pastilles de choix dans une page (statistique d'enchantement). */
-#window .prof-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-#window .prof-tabs button.on {
-  background: linear-gradient(180deg, #8a6420, #5a3e12);
-  border-color: var(--rpg-gold-light);
-  color: var(--rpg-cream);
-}
 #window .prof-panel h3 {
   margin: 4px 0 0;
   font-size: calc(15px * var(--font-scale));
@@ -691,16 +680,6 @@
   background: rgba(70, 45, 15, 0.4);
   color: #f6dcb0;
 }
-/* Recettes d'enchantement : ce qu'on a (vert / rouge), et celles qu'on peut créer tout de suite. */
-#window .prof-recipe b.ok {
-  color: var(--rpg-good);
-}
-#window .prof-recipe b.ko {
-  color: #f08a7a;
-}
-#window .prof-recipe.ready {
-  border-color: var(--rpg-good);
-}
 /* Fouilles (touche Y) : reliques et trésors déterrés à la pelle, leur icône en grand. */
 #window .relic-card .relic-ico {
   height: 56px;
@@ -719,17 +698,4 @@
   width: 1.4em;
   height: 1.4em;
   vertical-align: -0.35em;
-}
-#window .ench-pick,
-#window .ench-targets {
-  margin-bottom: 10px;
-}
-
-/* Recette d'enchantement verrouillée (niveau trop bas) : grisée, la raison bien visible. */
-#window .prof-recipe.locked {
-  opacity: 0.72;
-}
-#window .prof-recipe h4 small {
-  color: #b8a888;
-  font-weight: 600;
 }

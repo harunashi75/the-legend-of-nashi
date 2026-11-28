@@ -70,7 +70,7 @@ const PROPS = [
   { kind: 'logs', x: -26, y: 12, w: 2, h: 1, block: true },
   { kind: 'woodpile', x: -6, y: 2, w: 3, h: 1, block: true },
   { kind: 'chop', x: -3, y: 2, w: 1, h: 1, block: true },
-  // Forge du camp : là seulement se fabriquent les enchantements (canaan-gathering).
+  // Forge du camp (décor du forgeron).
   { kind: 'forge', x: -6, y: -5, w: 3, h: 2, block: true, alt: FORGE_SPOTS },
   // Salon de coiffure : auvent, enseigne, fauteuil et coiffeuse sur la rangée du haut (qui bloque), tapis sur celle
   // du bas, où se tient la coiffeuse.

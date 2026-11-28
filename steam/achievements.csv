@@ -45,8 +45,6 @@ ACH_P3,Gros portefeuille,Agrandir ton sac jusqu’à 100 places.,Économie & mé
 ACH_P4,Maître artisan,Atteindre le niveau 40 dans un métier.,Économie & métiers,ACH_P4.png,ACH_P4_locked.png
 ACH_P5,Commerçant malin,Gagner 10 000 pièces d’or en vendant aux marchands.,Économie & métiers,ACH_P5.png,ACH_P5_locked.png
 ACH_P6,Coffre-fort,Ranger 50 cases à la banque.,Économie & métiers,ACH_P6.png,ACH_P6_locked.png
-ACH_P7,Mineur de fond,Extraire 100 minerais.,Économie & métiers,ACH_P7.png,ACH_P7_locked.png
-ACH_P8,Chercheur d’or pur,Extraire une pépite d’or.,Économie & métiers,ACH_P8.png,ACH_P8_locked.png
 ACH_P9,Herboriste des bois,Cueillir 100 herbes.,Économie & métiers,ACH_P9.png,ACH_P9_locked.png
 ACH_P10,La main verte,Cueillir un aloès ou un lys étoilé.,Économie & métiers,ACH_P10.png,ACH_P10_locked.png
 ACH_P11,Apprenti cuisinier,Cuisiner 10 recettes différentes.,Économie & métiers,ACH_P11.png,ACH_P11_locked.png
@@ -55,8 +53,6 @@ ACH_P13,Festin royal,Cuisiner un repas de qualité Mythique.,Économie & métier
 ACH_P14,Pêcheur du dimanche,Pêcher ton tout premier poisson.,Économie & métiers,ACH_P14.png,ACH_P14_locked.png
 ACH_P15,Gros poisson,Pêcher un espadon ou un poisson-lune astral.,Économie & métiers,ACH_P15.png,ACH_P15_locked.png
 ACH_P16,Maître des profondeurs,Compléter la collection des poissons.,Économie & métiers,ACH_P16.png,ACH_P16_locked.png
-ACH_P17,Enchanteur débutant,Avoir une pièce d’équipement enchantée.,Économie & métiers,ACH_P17.png,ACH_P17_locked.png
-ACH_P18,Runes mystiques,Porter huit pièces enchantées.,Économie & métiers,ACH_P18.png,ACH_P18_locked.png
 ACH_P19,Chasseur de viande,Chasser 50 animaux.,Économie & métiers,ACH_P19.png,ACH_P19_locked.png
 ACH_P20,Le Philanthrope,Faire un échange avec un autre joueur.,Économie & métiers,ACH_P20.png,ACH_P20_locked.png
 ACH_M1,Éveil des pouvoirs,Atteindre le niveau 10.,"Magie, artéfacts & progression",ACH_M1.png,ACH_M1_locked.png
@@ -97,5 +93,5 @@ ACH_D15,Conquérant des donjons,Terminer les six donjons de l’île.,Défis & A
 ACH_D16,Fléau des raids,Terminer les quatre raids.,Défis & Arène,ACH_D16.png,ACH_D16_locked.png
 ACH_D17,Résistant suprême,Subir 1 000 000 de dégâts au total.,Défis & Arène,ACH_D17.png,ACH_D17_locked.png
 ACH_D18,Bestiaire complet,"Vaincre chaque espèce du monde, des donjons et des raids.",Défis & Arène,ACH_D18.png,ACH_D18_locked.png
-ACH_D19,Perfectionniste absolu,Débloquer 99 succès.,Défis & Arène,ACH_D19.png,ACH_D19_locked.png
+ACH_D19,Perfectionniste absolu,Débloquer 95 succès.,Défis & Arène,ACH_D19.png,ACH_D19_locked.png
 ACH_D20,La Légende de Nashi,Débloquer tous les autres succès.,Défis & Arène,ACH_D20.png,ACH_D20_locked.png

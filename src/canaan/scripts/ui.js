@@ -78,8 +78,8 @@
     );
   }
   // Sac (touche I) : une seule vue, rangée par rubriques. Dans la place du sac (BAG_LIMIT) : l'équipement, les
-  // utilitaires (clés, repas, enchantements) et le reste (trésors déterrés), puis ses cases libres ; ensuite les
-  // matériaux récoltés (minerais, herbes, poissons, viandes), dans leurs propres MAT_LIMIT cases.
+  // utilitaires (clés, repas) et le reste (trésors déterrés), puis ses cases libres ; ensuite les matériaux récoltés
+  // (herbes, poissons, viandes, peaux, poudres), dans leurs propres MAT_LIMIT cases.
   function bagGroup(icon, title, count, cells, note = '') {
     return (
       '<h3 class="bag-subhead">' +
@@ -145,7 +145,7 @@
       bagGroup('⚔️', 'Équipement', gear.length, gear) +
       // Artéfacts de l'Arène (non équipés) : liés au héros, sans place prise ; un clic les équipe.
       (artefacts.length ? bagGroup('🔮', 'Artéfacts', artefacts.length, artefacts, 'sans place prise') : '') +
-      bagGroup('🗝️', 'Utilitaire', util.length, util, 'clés, repas, enchantements') +
+      bagGroup('🗝️', 'Utilitaire', util.length, util, 'clés, repas') +
       bagGroup('💎', 'Autre', other.length, other, 'trésors déterrés') +
       (free
         ? '<h3 class="bag-subhead">＋ Libres <small>' +
@@ -157,11 +157,11 @@
       CANAAN_SALVAGE.section() +
       '<div class="bag-section-mat">' +
       bagGroup(
-        '⟦prof_mining⟧',
+        '⟦prof_herbalism⟧',
         'Matériaux',
         matUsed + ' / ' + CANAAN_BAG.MAT_LIMIT,
         mats,
-        'minerais, herbes, poissons, viandes, poudres'
+        'herbes, poissons, viandes, peaux, poudres'
       ) +
       '<p class="muted">Leurs ' +
       CANAAN_BAG.MAT_LIMIT +

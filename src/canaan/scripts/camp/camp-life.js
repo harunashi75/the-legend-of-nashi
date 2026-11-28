@@ -472,11 +472,6 @@
     items: () =>
       items.map(it => ({ kind: it.kind, crop: it.crop || null, x: it.tx, y: it.ty, w: it.w, h: it.h })),
     solidAt: (tx, ty) => solid.has(key(tx, ty)),
-    // Forge du camp (centre, en pixels), ou null si elle n'a pas trouvé sa place.
-    forge() {
-      const f = items.find(it => it.kind === 'forge');
-      return f ? { x: (f.tx + f.w / 2) * TS, y: (f.ty + f.h) * TS } : null;
-    },
     // Salon de coiffure : où se tient la coiffeuse (sur le tapis, à droite du fauteuil, en pixels), ou null.
     barber() {
       const b = items.find(it => it.kind === 'barber');

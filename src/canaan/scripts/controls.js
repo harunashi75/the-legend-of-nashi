@@ -155,27 +155,16 @@
     sellInventoryCell: (element, event) =>
       sellInventoryCell(actionInteger(element, 'index'), element.dataset.itemId, event),
     sellAllCommon: () => sellAllCommon(),
-    // Sac unifié et boutique : utiliser une pile (repas, enchantement), acheter au marchand, vendre une pile.
+    // Sac unifié et boutique : utiliser une pile (repas), acheter au marchand, vendre une pile.
     useBagStack: element => CANAAN_BAG.use(element.dataset.token),
     shopBuy: element => CANAAN_SHOP.buyAt(actionInteger(element, 'index')),
     shopSellStack: element => CANAAN_SHOP.sellToken(element.dataset.token),
-    // Enchanteur (panneau P) : statistique, création, enchantement choisi, pièce à enchanter.
-    enchantStat: element => CANAAN_GATHER.actions.stat(element.dataset.stat),
-    enchantCraft: element =>
-      CANAAN_GATHER.actions.craft(
-        element.dataset.stat,
-        actionInteger(element, 'tier'),
-        element.dataset.count ? actionInteger(element, 'count') : 1
-      ),
     // Travail du cuir (panneau P) : tanner des peaux, coudre une selle.
     leatherTan: element =>
       CANAAN_LEATHER.actions.tan(actionInteger(element, 'quality'), actionInteger(element, 'count')),
     leatherSaddle: element => CANAAN_LEATHER.actions.saddle(actionInteger(element, 'quality')),
     // Selle équipée (onglet Montures, touche V).
     mountSaddle: element => CANAAN_MOUNTS.ui.saddle(actionInteger(element, 'quality')),
-    enchantPick: element => CANAAN_GATHER.actions.pick(element.dataset.token),
-    enchantApply: element => CANAAN_GATHER.actions.apply(element.dataset.ref),
-    enchantReroll: element => CANAAN_GATHER.actions.reroll(element.dataset.ref),
     // Sacoche de butin (salvage.js) ; démanteler passe par le menu du clic droit (item-menu.js).
     satchelTake: element => CANAAN_SALVAGE.takeMine(element.dataset.id),
     bankDeposit: element => CANAAN_BANK.depositRef(element.dataset.ref),

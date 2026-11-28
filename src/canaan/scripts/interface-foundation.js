@@ -173,7 +173,7 @@ function canaanBagColumn(hero, { gearAttrs, stackAttrs, hint, foot }) {
     canaanTileGroup('⚔️', 'Équipement', gear.length, gear) +
     canaanTileGroup('🗝️', 'Objets', stacks.length, stacks) +
     canaanTileGroup('＋', 'Libres', free, free ? [canaanEmptyTiles(free)] : []) +
-    canaanTileGroup('⟦prof_mining⟧', 'Matériaux', mats.length + ' / ' + CANAAN_BAG.MAT_LIMIT, mats) +
+    canaanTileGroup('⟦prof_herbalism⟧', 'Matériaux', mats.length + ' / ' + CANAAN_BAG.MAT_LIMIT, mats) +
     (used || mats.length ? '' : '<p class="muted bag-none">Ton sac est vide.</p>');
   return canaanNpcColumn(
     'bag-side',

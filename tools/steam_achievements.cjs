@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Succès Steam : liste des 100 succès du jeu à déclarer sur le site Steamworks (nom d'API, titre, description), tirée
+// Succès Steam : liste des succès du jeu à déclarer sur le site Steamworks (nom d'API, titre, description), tirée
 // du jeu lui-même (CANAAN_ACHIEVEMENTS), en français et en anglais (dictionnaire du jeu), et leurs icônes 256 × 256
 // dessinées avec les icônes du jeu.
 //

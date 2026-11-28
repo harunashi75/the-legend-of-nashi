@@ -1,15 +1,13 @@
 // @ts-check
 // Dictionnaire anglais (client/i18n/en.js), partie « systemes » :
-// Métiers (panneau, récolte, enchantement, travail du cuir), fouilles, groupe et coopératif, extensions absentes,
+// Métiers (panneau, récolte, travail du cuir), fouilles, groupe et coopératif, extensions absentes,
 // Arène des Épreuves et ses artéfacts, succès et bestiaire, PNJ et cité elfique.
 export default {
-  // ------------------------------------------------------------ Panneau des métiers (P), récolte et enchantement
+  // ------------------------------------------------------------ Panneau des métiers (P) et récolte
   'Pêche': 'Fishing',
   'Cuisine': 'Cooking',
   'Chasse': 'Hunting',
-  'Minage': 'Mining',
   'Cueillette': 'Herbalism',
-  'Enchanteur': 'Enchanting',
   '{metier} niveau {n} !': '{metier} level {n}!',
   'Qualité {qualite} débloquée.': '{qualite} quality unlocked.',
   'Aucun banc de poissons à portée : approche-toi des remous dans l’eau profonde.':
@@ -90,84 +88,21 @@ export default {
   'Ton garde-manger est vide : pêche, puis cuisine près d’un feu.':
     'Your pantry is empty: fish, then cook near a fire.',
   'Cuisiner': 'Cook',
-  'Enchanteur niveau {n} requis pour le {metal} (tu es niveau {m}).':
-    'Enchanter level {n} required for {metal} (you are level {m}).',
-  'Ce filon est épuisé : il se reforme bientôt.': 'This vein is depleted: it will re-form soon.',
   'Déjà cueillie : elle repousse bientôt.': 'Already picked: it will grow back soon.',
   'Sac plein : fais de la place pour récolter.': 'Bag full: make room to gather.',
-  'Les enchantements se fabriquent à une forge : celle du Camp de l’Aurore, ou celle de la Forteresse de Durgrim (Tréfonds).':
-    'Enchantments are made at a forge: the one at the Dawn Camp, or the one in the Fortress of Durgrim (Depths).',
-  'Sac plein : impossible de ranger l’enchantement.': 'Bag full: cannot store the enchantment.',
-  'Il faut {n} {minerai} pour cet enchantement.': 'You need {n} {minerai} for this enchantment.',
   '{n} × {nom} ({metal}) créé.': '{n} × {nom} ({metal}) created.',
   '{n} × {nom} ({metal}) créés.': '{n} × {nom} ({metal}) created.',
-  '{objet} : enchantement remplacé, +{n} {stat}.': '{objet}: enchantment replaced, +{n} {stat}.',
-  '{objet} : enchantement changé, +{n} {stat}.': '{objet}: enchantment changed, +{n} {stat}.',
-  'Il faut aussi {n} × {nom} pour cet enchantement.': 'You also need {n} × {nom} for this enchantment.',
-  'Il faut {n} × {nom} pour changer un enchantement.': 'You need {n} × {nom} to change an enchantment.',
-  'Choisis une pièce déjà enchantée.': 'Choose an already enchanted piece.',
-  'Cet enchantement donne déjà {stat}.': 'This enchantment already gives {stat}.',
-  'Poudre en plus dès l’étain': 'Dust needed from tin upward',
-  'Dès l’étain, il faut aussi de la poudre d’enchantement : démantèle les pièces dont tu n’as plus besoin (clic droit sur une pièce du sac).':
-    'From tin upward, you also need enchanting dust: salvage the pieces you no longer need (right click a piece in the bag).',
-  'Il manque de la poudre': 'Dust missing',
-  'Changer la statistique d’un enchantement': 'Change an enchantment’s stat',
-  'Choisis la statistique en haut ({stat}), puis clique une pièce enchantée : l’enchantement garde son métal.':
-    'Choose the stat at the top ({stat}), then click an enchanted piece: the enchantment keeps its metal.',
-  'Coût : {n} × {nom}': 'Cost: {n} × {nom}',
-  'Aucune pièce enchantée.': 'No enchanted pieces.',
   '{objet} : +{n} {stat}.': '{objet}: +{n} {stat}.',
   'Termine d’abord ce que tu fais.': 'Finish what you are doing first.',
-  'Va à la forge du Camp de l’Aurore pour fabriquer un enchantement.':
-    'Go to the Dawn Camp forge to make an enchantment.',
-  'Sac plein : libère une case pour ranger l’enchantement.':
-    'Bag full: free a slot to store the enchantment.',
   'Interrompu : reste immobile pendant le travail.': 'Interrupted: stand still while working.',
-  '[E] Miner': '[E] Mine',
   '[E] Cueillir': '[E] Gather',
-  'Filon +': 'Ore vein +',
-  '1 à 3 minerais': '1 to 3 ores',
   'Repousse en 90 s': 'Regrows in 90 s',
-  'Pour l’Enchantement': 'For Enchanting',
-  'Les filons sont des rochers aux éclats colorés. Un métal par biome :':
-    'Ore veins are rocks with colored shards. One metal per biome:',
-  'Les Tréfonds ont aussi des minerais rares, qui ne servent pas aux enchantements mais se vendent très cher.':
-    'The Depths also have rare ores, which are not used for enchantments but sell for a lot.',
-  'Plus ton niveau est haut, meilleure est la qualité.': 'The higher your level, the better the quality.',
-  'Minerais dans ton sac': 'Ores in your bag',
-  'Aucun minerai pour l’instant.': 'No ores yet.',
   'Herbe +': 'Herb +',
   'Infusions (Cuisine)': 'Infusions (Cooking)',
   'Les herbes sauvages sont de petites plantes fleuries. Une herbe par biome :':
     'Wild herbs are small flowering plants. One herb per biome:',
   'Herbes dans ton sac': 'Herbs in your bag',
   'Aucune herbe pour l’instant.': 'No herbs yet.',
-  'Tu es à la forge : tu peux fabriquer.': 'You are at the forge: you can craft.',
-  'Va à une forge pour fabriquer : Camp de l’Aurore (à l’est du feu) ou Forteresse de Durgrim (Tréfonds).':
-    'Go to a forge to craft: Dawn Camp (east of the fire) or Fortress of Durgrim (Depths).',
-  '{n} à {m} minerais du même métal = 1 enchantement': '{n} to {m} ores of the same metal = 1 enchantment',
-  'Toutes les qualités comptent': 'All qualities count',
-  'Ton niveau : +{n} % de force': 'Your level: +{n}% strength',
-  'Choisis la statistique, puis le métal : plus le métal est rare, plus l’enchantement est fort, mais il demande un niveau d’enchanteur plus haut (':
-    'Choose the stat, then the metal: the rarer the metal, the stronger the enchantment, but it requires a higher enchanting level (',
-  'Les minerais les moins bons partent en premier.': 'The lowest-quality ores are used first.',
-  'Fabriquer prend 10 s (2 s de plus par enchantement en série) : reste immobile.':
-    'Crafting takes 10 s (2 s more per enchantment in a batch): stand still.',
-  'Posé sur une pièce d’équipement (n’importe où), l’enchantement lui ajoute sa statistique en troisième secondaire ; un nouveau remplace l’ancien.':
-    'Applied to a piece of gear (anywhere), the enchantment adds its stat as a third secondary; a new one replaces the old one.',
-  'Ton niveau d’enchanteur renforce de {n} % ceux que tu poses.':
-    'Your enchanting level strengthens the ones you apply by {n}%.',
-  'Enchanteur niv. {n}': 'Enchanter lv. {n}',
-  'Il manque {n} minerai': '{n} ore missing',
-  'Il manque {n} minerais': '{n} ores missing',
-  'Va à la forge': 'Go to the forge',
-  'tu en as {n}': 'you have {n}',
-  'Poser un enchantement': 'Apply an enchantment',
-  'Aucun enchantement dans ton sac.': 'No enchantments in your bag.',
-  'Puis clique la pièce à enchanter': 'Then click the piece to enchant',
-  '(portée)': '(worn)',
-  'actuel : +{n} {stat}': 'current: +{n} {stat}',
-  'deviendra : +{n} {stat}': 'will become: +{n} {stat}',
   // ------------------------------------------------------------ Fouilles : pelle, trésors et reliques (digging.js)
   'Le sol est trop dur ici : creuse dans la terre, l’herbe ou le sable.':
     'The ground is too hard here: dig in soil, grass or sand.',
@@ -205,10 +140,11 @@ export default {
   'Poudre d’enchantement': 'Enchanting dust',
   'Obtenue en démantelant un équipement (clic droit sur une pièce du sac).':
     'Obtained by salvaging gear (right click a piece in the bag).',
-  'L’enchanteur s’en sert, avec les minerais, pour forger les enchantements des métaux rares et pour changer la statistique d’un enchantement posé.':
-    'The enchanter uses it, along with ores, to forge enchantments of the rare metals and to change the stat of an applied enchantment.',
   'Trouvé en creusant avec la pelle.': 'Found by digging with the shovel.',
   'Le marchand le rachète {n} or.': 'The merchant buys it for {n} gold.',
+  'Le marchand la rachète {n} or.': 'The merchant buys it for {n} gold.',
+  'Obtenue en démantelant un équipement (clic droit sur une pièce du sac). Le marchand la rachète {n} or.':
+    'Obtained by salvaging gear (right click a piece in the bag). The merchant buys it for {n} gold.',
   'Trouvé en creusant avec la pelle. Le marchand le rachète {n} or.':
     'Found by digging with the shovel. The merchant buys it for {n} gold.',
   '{nom} : à vendre chez un marchand.': '{nom}: sell it to a merchant.',
@@ -633,10 +569,6 @@ export default {
   'Le Marchand': 'The Merchant',
   'Coffre-fort': 'Strongbox',
   'Ranger 50 cases à la banque.': 'Store 50 slots in the bank.',
-  'Mineur de fond': 'Deep miner',
-  'Extraire 100 minerais.': 'Mine 100 ores.',
-  'Chercheur d’or pur': 'Pure gold seeker',
-  'Extraire une pépite d’or.': 'Mine a gold nugget.',
   'Herboriste des bois': 'Woodland herbalist',
   'Cueillir 100 herbes.': 'Gather 100 herbs.',
   'La main verte': 'Green thumb',
@@ -655,10 +587,6 @@ export default {
   'Maître des profondeurs': 'Master of the deep',
   'Compléter la collection des poissons.': 'Complete the fish collection.',
   'Vieux Loup de Mer': 'Old Sea Dog',
-  'Enchanteur débutant': 'Novice enchanter',
-  'Avoir une pièce d’équipement enchantée.': 'Own an enchanted piece of gear.',
-  'Runes mystiques': 'Mystic runes',
-  'Le Runiste': 'The Runesmith',
   'Chasseur de viande': 'Meat hunter',
   'Chasser 50 animaux.': 'Hunt 50 animals.',
   'Le Philanthrope': 'The Philanthropist',
@@ -744,7 +672,7 @@ export default {
     'Defeat every species of the world, dungeons and raids.',
   'Le Naturaliste': 'The Naturalist',
   'Perfectionniste absolu': 'Absolute perfectionist',
-  'Débloquer 99 succès.': 'Unlock 99 achievements.',
+  'Débloquer 95 succès.': 'Unlock 95 achievements.',
   'La Légende de Nashi': 'The Legend of Nashi',
   'Débloquer tous les autres succès.': 'Unlock all the other achievements.',
   'La Légende Vivante': 'The Living Legend',
@@ -953,7 +881,6 @@ export default {
   '[E] Parler à Ylvarë': '[E] Talk to Ylvarë',
 
   // ------------------------------------------------------------ Compléments : métiers
-  'métier|Enchantement': 'Enchanting',
   'niv. {n}': 'lv. {n}',
 
   // ------------------------------------------------------------ Travail du cuir et selles
@@ -1032,7 +959,6 @@ export default {
   'Préparer mes artéfacts': 'Prepare my artifacts',
   'Les artéfacts de l’Arène renferment une vieille magie.': 'The Arena’s artifacts hold an old magic.',
   'Les objets portés et les artéfacts restent sur toi.': 'Worn items and artifacts stay on you.',
-  'Choisis une pièce d’équipement.': 'Choose a piece of gear.',
   // Succès des artéfacts (scripts/achievements.js).
   'Magie, artéfacts & progression': 'Magic, artifacts & progression',
   'Résilience du Souverain': 'Sovereign’s resilience',
@@ -1054,7 +980,6 @@ export default {
   'Immortalité du Souverain': 'Sovereign’s immortality',
   'Être sauvé par la Couronne du Souverain en plein combat de boss.':
     'Be saved by the Sovereign’s Crown in the middle of a boss fight.',
-  'Porter huit pièces enchantées.': 'Wear eight enchanted pieces.',
   'Porter huit pièces Épiques ou mieux.': 'Wear eight Epic or better pieces.',
   'Porter huit pièces Mythiques.': 'Wear eight Mythic pieces.'
 };

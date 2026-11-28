@@ -157,9 +157,7 @@
           fishing: '⟦prof_fishing⟧ Pêche',
           cooking: '⟦prof_cooking⟧ Cuisine',
           hunting: '⟦prof_hunting⟧ Chasse',
-          mining: '⟦prof_mining⟧ Minage',
           herbalism: '⟦prof_herbalism⟧ Cueillette',
-          enchanting: '⟦prof_enchanting⟧ Enchanteur',
           leatherworking: '⟦prof_leather⟧ Travail du cuir'
         }[skill] +
           ' niveau ' +
@@ -382,13 +380,7 @@
     if (action.op === 'cook') return startCook(hero, action.recipe, action.quality, action.count);
     if (action.op === 'eat') return eat(hero, action.recipe, action.quality);
     if (action.op === 'hunt') return hunt(hero, action.game);
-    if (
-      action.op === 'gather' ||
-      action.op === 'enchant-craft' ||
-      action.op === 'enchant-apply' ||
-      action.op === 'enchant-reroll'
-    )
-      return CANAAN_GATHER.handle(hero, action);
+    if (action.op === 'gather') return CANAAN_GATHER.handle(hero, action);
     if (action.op === 'leather-tan' || action.op === 'leather-saddle')
       return CANAAN_LEATHER.handle(hero, action);
     return false;
@@ -460,9 +452,9 @@
           ? { recipe: hero.foodHot.recipe, q: hero.foodHot.q, left: left(hero.foodHot.until) }
           : null,
       cd: left(hero.foodCd || 0),
-      // Travail en cours (miner, cueillir, forger, cuisiner) : animation et barre d'avancement.
+      // Travail en cours (cueillir, cuisiner, creuser, tanner) : animation et barre d'avancement.
       work: CANAAN_GATHER.workView(hero),
-      // Gisements de minerai et d'herbes épuisés pour ce héros.
+      // Herbes sauvages déjà cueillies par ce héros.
       gather: CANAAN_GATHER.depleted(hero)
     };
   }
@@ -592,7 +584,7 @@
       /** @type {any} */ (e.target).matches?.('.prof-more') && (ui.more = /** @type {any} */ (e.target).open),
     true
   );
-  // Où l'on en est (près de la forge, de la cuisinière…) : une ligne, verte si c'est bon, orange sinon.
+  // Où l'on en est (près de la cuisinière, de la ménagerie…) : une ligne, verte si c'est bon, orange sinon.
   const status = (ok, text) => '<p class="prof-status' + (ok ? '' : ' warn') + '">' + text + '</p>';
   function bar(skill) {
     const s = myProf()[skill],
@@ -899,7 +891,6 @@
       [
         ['peche', '⟦prof_fishing⟧ Pêche', 'fishing'],
         ['chasse', '⟦prof_hunting⟧ Chasse', 'hunting'],
-        ['minage', '⟦prof_mining⟧ Minage', 'mining'],
         ['cueillette', '⟦prof_herbalism⟧ Cueillette', 'herbalism']
       ]
     ],
@@ -907,8 +898,6 @@
       'Artisanat',
       [
         ['cuisine', '⟦prof_cooking⟧ Cuisine', 'cooking'],
-        // « Enchantement » : ici le métier (Enchanting), pas l'objet (Enchantment).
-        ['enchant', '⟦prof_enchanting⟧ ' + tt('Enchantement', null, 'métier'), 'enchanting'],
         ['cuir', '⟦prof_leather⟧ Travail du cuir', 'leatherworking']
       ]
     ]
@@ -1008,19 +997,15 @@
           ? tabFishing()
           : ui.tab === 'chasse'
             ? tabHunting()
-            : ui.tab === 'minage'
-              ? CANAAN_GATHER.tabs.mining(helpers)
-              : ui.tab === 'cueillette'
-                ? CANAAN_GATHER.tabs.herbalism(helpers)
-                : ui.tab === 'enchant'
-                  ? CANAAN_GATHER.tabs.enchant(helpers)
-                  : ui.tab === 'cuir'
-                    ? CANAAN_LEATHER.tab(helpers)
-                    : tabCooking() + '<h3>🍽️ Garde-manger</h3>' + tabMeals()) +
+            : ui.tab === 'cueillette'
+              ? CANAAN_GATHER.tabs.herbalism(helpers)
+              : ui.tab === 'cuir'
+                ? CANAAN_LEATHER.tab(helpers)
+                : tabCooking() + '<h3>🍽️ Garde-manger</h3>' + tabMeals()) +
         '</div></div></div>'
     );
   }
-  // Ce qui change l'affichage : métiers, pêche et repas en cours, onglet, sac et équipement (enchantement).
+  // Ce qui change l'affichage : métiers, pêche et repas en cours, onglet, selles.
   const signature = () =>
     JSON.stringify([
       myProf(),
@@ -1029,11 +1014,9 @@
       ui.codex,
       nearFire(P.x, P.y),
       CANAAN_MOUNTS.nearMenagerie(P),
-      CANAAN_MOUNTS.stateOf(game.hero).saddles,
-      game.hero.inventory.map(i => [i.id, i.ench?.value]),
-      Object.values(game.hero.equipment).map(i => i && [i.id, i.ench?.value])
+      CANAAN_MOUNTS.stateOf(game.hero).saddles
     ]);
-  // Ouvrir le panneau sur un onglet (depuis le sac : un enchantement choisi).
+  // Ouvrir le panneau sur un onglet.
   function open(tab) {
     if (!started) return;
     ui.tab = tab;

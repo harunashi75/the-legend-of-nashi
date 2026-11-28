@@ -1,6 +1,6 @@
 // Démantèlement et sacoche de butin : plus aucun équipement n'est perdu ni changé en or quand le sac est plein.
 // - Démanteler (clic droit sur une pièce du sac, partout, même en donjon) réduit la pièce en poudres d'enchantement
-//   (Poussière, Essence, Éclat selon sa qualité : PROF_SALVAGE) ; l'enchanteur s'en sert avec les minerais.
+//   (Poussière, Essence, Éclat selon sa qualité : PROF_SALVAGE), qui se vendent chez le marchand.
 // - Sacoche de butin (hero.satchel, SATCHEL_SIZE places) : un butin Rare ou mieux qui ne rentre pas dans le sac y
 //   est rangé ; on le reprend depuis le sac (I) dès qu'une case se libère. Un butin moins bon, ou qui ne trouve plus
 //   de place dans la sacoche, est démantelé tout seul : ses poudres rejoignent les matériaux.
@@ -25,11 +25,8 @@
   // Réduit une pièce en poudres pour ce héros (elle est déjà retirée de là où elle était) ; renvoie les poudres.
   // Les poudres rejoignent toujours les matériaux, même pleins : rien n'est perdu.
   function reduce(hero, item) {
-    const prof = CANAAN_PROF.profOf(hero),
-      rank = Math.max(0, rankOf(item)),
-      gains = salvageYield(rank, prof.enchanting.level, Math.random);
+    const gains = salvageYield(Math.max(0, rankOf(item)), Math.random);
     for (const [id, n] of Object.entries(gains)) CANAAN_BAG.add(hero, 'dust', id, 0, n);
-    CANAAN_PROF.gainXp(hero, 'enchanting', 4 + 4 * rank);
     hero.netBag = null;
     return gains;
   }
@@ -116,14 +113,14 @@
     if (done) saveGame();
     return done;
   };
-  // Démanteler depuis le sac : une pièce Épique ou mieux, ou enchantée, demande d'abord confirmation.
+  // Démanteler depuis le sac : une pièce Épique ou mieux demande d'abord confirmation.
   function salvageMine(id) {
     const item = [...game.hero.inventory, ...satchelOf(game.hero)].find(
       it => it && String(it.id) === String(id)
     );
     if (!item) return false;
     if (!canSalvage(item)) return (toast('⚒️ Une arme liée ne se démantèle pas.'), false);
-    if (rankOf(item) >= 3 || item.ench) {
+    if (rankOf(item) >= 3) {
       canaanConfirm(
         'Démanteler ' +
           gearDisplayName(item) +
@@ -131,8 +128,7 @@
           item.rarity +
           ', niveau ' +
           itemLevel(item) +
-          ') en poudres d’enchantement ?' +
-          (item.ench ? ' Son enchantement sera perdu.' : ''),
+          ') en poudres d’enchantement ?',
         () => act({ op: 'salvage', id: String(item.id) }),
         { title: '⚒️ Démanteler un objet précieux', yes: 'Démanteler', no: 'Garder' }
       );

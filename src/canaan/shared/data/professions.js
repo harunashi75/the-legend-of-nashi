@@ -1,20 +1,12 @@
 // @ts-check
-// Métiers : pêche, cuisine, chasse, minage, cueillette, enchanteur et travail du cuir. Niveaux (1 à 40), qualités débloquées,
-// catalogues (poissons, gibier, viandes, recettes, minerais, herbes, enchantements) et tables de pêche.
-// Les règles sont dans shared/rules/professions.js ; les bancs, filons, dessins et fenêtres dans scripts/.
+// Métiers : pêche, cuisine, chasse, cueillette et travail du cuir. Niveaux (1 à 40), qualités débloquées,
+// catalogues (poissons, gibier, viandes, recettes, herbes) et tables de pêche.
+// Les règles sont dans shared/rules/professions.js ; les bancs, herbes, dessins et fenêtres dans scripts/.
 // Module partagé pur (shared/data) : aucune dépendance au navigateur, au réseau ni aux autres couches.
 import { deepFreeze } from '../freeze.js';
 
-// Les six métiers d'un héros.
-export const PROF_SKILLS = Object.freeze([
-  'fishing',
-  'cooking',
-  'hunting',
-  'mining',
-  'herbalism',
-  'enchanting',
-  'leatherworking'
-]);
+// Les cinq métiers d'un héros.
+export const PROF_SKILLS = Object.freeze(['fishing', 'cooking', 'hunting', 'herbalism', 'leatherworking']);
 // ---------------------------------------------------------------- Données
 export const PROF_MAX_LEVEL = 40;
 // Niveau requis pour chaque qualité (Commun, Peu commun, Rare, Épique, Légendaire, Mythique).
@@ -407,105 +399,6 @@ export const PROF_FISH_TABLES = deepFreeze({
     ]
   ]
 });
-// Un métal par biome (ordre des ZONES) ; son rang donne la force de l'enchantement. value : multiplicateur du prix de
-// vente d'une unité chez le marchand (plus le métal est rare, plus il vaut cher).
-export const PROF_ORES = deepFreeze({
-  cuivre: {
-    name: 'Minerai de cuivre',
-    metal: 'cuivre',
-    tier: 0,
-    zone: 0,
-    color: '#d07a3a',
-    icon: '⟦ore_cuivre⟧',
-    value: 1
-  },
-  etain: {
-    name: 'Minerai d’étain',
-    metal: 'étain',
-    tier: 1,
-    zone: 1,
-    color: '#b8c4c8',
-    icon: '⟦ore_etain⟧',
-    value: 1.2
-  },
-  fer: {
-    name: 'Minerai de fer',
-    metal: 'fer',
-    tier: 2,
-    zone: 2,
-    color: '#8a6a5a',
-    icon: '⟦ore_fer⟧',
-    value: 1.5
-  },
-  argent: {
-    name: 'Minerai d’argent',
-    metal: 'argent',
-    tier: 3,
-    zone: 3,
-    color: '#e8eef4',
-    icon: '⟦ore_argent⟧',
-    value: 2
-  },
-  or: {
-    name: 'Pépite d’or',
-    metal: 'or',
-    tier: 4,
-    zone: 4,
-    color: '#f0c040',
-    icon: '⟦ore_or⟧',
-    value: 2.5
-  },
-  mithril: {
-    name: 'Minerai de mithril',
-    metal: 'mithril',
-    tier: 5,
-    zone: 5,
-    color: '#7ae8f0',
-    icon: '⟦ore_mithril⟧',
-    value: 3
-  },
-  // Minerais rares des Tréfonds (zones 6 à 9) : ils ne font pas d'enchantement, mais se vendent très cher (value).
-  fer_noir: {
-    name: 'Minerai de fer noir',
-    metal: 'fer noir',
-    tier: 3,
-    zone: 6,
-    color: '#5a5e6e',
-    icon: '⟦ore_fer_noir⟧',
-    value: 5,
-    rare: true
-  },
-  quartz: {
-    name: 'Quartz ancien',
-    metal: 'quartz',
-    tier: 3,
-    zone: 7,
-    color: '#e8e0f8',
-    icon: '⟦ore_quartz⟧',
-    value: 5.5,
-    rare: true
-  },
-  obsidienne: {
-    name: 'Obsidienne funèbre',
-    metal: 'obsidienne',
-    tier: 4,
-    zone: 8,
-    color: '#3a2a4a',
-    icon: '⟦ore_obsidienne⟧',
-    value: 7,
-    rare: true
-  },
-  geode: {
-    name: 'Géode luisante',
-    metal: 'géode',
-    tier: 4,
-    zone: 9,
-    color: '#e870c0',
-    icon: '⟦ore_geode⟧',
-    value: 8,
-    rare: true
-  }
-});
 export const PROF_HERBS = deepFreeze({
   menthe: {
     name: 'Menthe sauvage',
@@ -573,26 +466,8 @@ export const PROF_HERBS = deepFreeze({
     where: 'Fangeval (Tréfonds)'
   }
 });
-// Enchantements : une statistique secondaire chacun.
-export const PROF_ENCHANTS = deepFreeze({
-  power: { name: 'Enchantement de Puissance', icon: '⟦ench_power⟧' },
-  crit: { name: 'Enchantement de Critique', icon: '⟦ench_crit⟧' },
-  haste: { name: 'Enchantement de Célérité', icon: '⟦ench_haste⟧' },
-  mastery: { name: 'Enchantement de Maîtrise', icon: '⟦ench_mastery⟧' },
-  healing: { name: 'Enchantement de Soin', icon: '⟦ench_healing⟧' },
-  resist: { name: 'Enchantement de Résistance', icon: '⟦ench_resist⟧' }
-});
-// Métaux d'enchantement, rang 0 à 5 (les minerais des Tréfonds n'en sont pas).
-export const PROF_METALS = deepFreeze(['cuivre', 'etain', 'fer', 'argent', 'or', 'mithril']);
-// Force d'un enchantement selon le métal (part de la base de l'objet, comme une secondaire : 16 % à 40 %) et
-// niveau d'enchanteur requis pour le forger. Le niveau d'enchanteur de celui qui pose l'enchantement le renforce
-// aussi de 1 % par niveau (jusqu'à +40 %).
-export const PROF_ENCH_MULT = deepFreeze([0.16, 0.2, 0.24, 0.28, 0.33, 0.4]);
-export const PROF_ENCH_LEVEL = deepFreeze([1, 6, 12, 20, 28, 35]);
 // Prix de vente d'un repas : ce multiple du prix de ses ingrédients (cuisiner rapporte).
 export const PROF_MEAL_PRICE_FACTOR = 3;
-// Minerais d'un même métal par enchantement, selon le rang du métal : plus le métal est rare, plus il en faut.
-export const PROF_ORES_PER_ENCHANT = deepFreeze([3, 3, 4, 4, 5, 5]);
 
 // ---------------------------------------------------------------- Travail du cuir
 // La chasse donne une peau (de la qualité de la prise) avec la viande. Le maroquinier tanne les peaux en cuir, puis
@@ -613,14 +488,13 @@ export const PROF_SADDLE_GOLD = deepFreeze([0, 500, 2000, 6000, 15000, 40000]);
 
 // ---------------------------------------------------------------- Démantèlement et poudres d'enchantement
 // Démanteler une pièce d'équipement (bouton ⚒ du sac, partout, même en donjon) la réduit en poudre. Les poudres sont
-// des matériaux (piles de 100, rangées avec les minerais) ; value : prix d'une unité chez le marchand.
+// des matériaux (piles de 100) qui se vendent chez le marchand ; value : prix d'une unité.
 export const PROF_DUSTS = deepFreeze({
   poussiere: { name: 'Poussière d’enchantement', icon: '⟦dust_poussiere⟧', color: '#c8b8f0', value: 6 },
   essence: { name: 'Essence d’enchantement', icon: '⟦dust_essence⟧', color: '#7aa8ff', value: 40 },
   eclat: { name: 'Éclat d’enchantement', icon: '⟦dust_eclat⟧', color: '#ffb84a', value: 180 }
 });
 // Ce que donne une pièce selon sa qualité (rang dans GEAR_RARITIES : Commun 0 … Mythique 5) : [poudre, min, max].
-// Le niveau d'enchanteur donne une chance (1 % par niveau) d'une poudre principale de plus.
 export const PROF_SALVAGE = deepFreeze([
   [['poussiere', 1, 2]],
   [['poussiere', 2, 3]],
@@ -635,17 +509,6 @@ export const PROF_SALVAGE = deepFreeze([
   ],
   [['eclat', 2, 2]]
 ]);
-// Poudre demandée, en plus des minerais, pour forger un enchantement de chaque métal (rang 0 à 5) : [poudre, nombre].
-export const PROF_ENCH_DUST = deepFreeze([
-  null,
-  ['poussiere', 1],
-  ['poussiere', 2],
-  ['essence', 1],
-  ['essence', 2],
-  ['eclat', 1]
-]);
-// Changer la statistique d'un enchantement déjà posé (sans perdre son métal) : [poudre, nombre].
-export const PROF_REROLL_COST = deepFreeze(['essence', 2]);
 // Sacoche de butin : quand le sac est plein, un objet Rare ou mieux y est rangé (10 places) ; un objet moins bon,
 // ou un objet qui ne trouve plus de place dans la sacoche, est démantelé. Rien n'est jamais perdu.
 export const SATCHEL_SIZE = 10;

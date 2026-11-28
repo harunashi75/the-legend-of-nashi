@@ -11,20 +11,20 @@
   // Taille d'une pile selon le genre (100 par défaut ; clés des secrets : 20).
   const STACK_OF = { key: 20 };
   const stackOf = kind => STACK_OF[kind] || STACK;
-  // Deux sections : le sac (équipement, repas, enchantements, clés, trésors déterrés) et les matériaux qu'on récolte
-  // (minerais, poissons, herbes, viandes, poudres d'enchantement), avec leur propre place : MAT_LIMIT cases, sans
-  // prendre celles du sac.
-  const MAT_KINDS = new Set(['fish', 'meat', 'ore', 'herb', 'dust', 'hide']);
+  // Deux sections : le sac (équipement, repas, clés, trésors déterrés) et les matériaux qu'on récolte (poissons,
+  // herbes, viandes, peaux, poudres d'enchantement), avec leur propre place : MAT_LIMIT cases, sans prendre celles
+  // du sac.
+  const MAT_KINDS = new Set(['fish', 'meat', 'herb', 'dust', 'hide']);
   const MAT_LIMIT = 100;
   const isMat = kind => MAT_KINDS.has(kind);
   const sectionOf = kind => (isMat(kind) ? 'mat' : 'main');
-  const KINDS = ['fish', 'meat', 'meal', 'ore', 'herb', 'ench', 'key', 'treasure', 'dust', 'hide'];
-  // Rubriques du sac (touche I) : l'équipement (hero.inventory), les utilitaires (clés, repas, enchantements) et le
-  // reste (trésors déterrés), dans la place du sac ; puis les matériaux, dans la leur.
-  const CATEGORY = { key: 'util', meal: 'util', ench: 'util', treasure: 'other' };
+  const KINDS = ['fish', 'meat', 'meal', 'herb', 'key', 'treasure', 'dust', 'hide'];
+  // Rubriques du sac (touche I) : l'équipement (hero.inventory), les utilitaires (clés, repas) et le reste (trésors
+  // déterrés), dans la place du sac ; puis les matériaux, dans la leur.
+  const CATEGORY = { key: 'util', meal: 'util', treasure: 'other' };
   const categoryOf = kind => (isMat(kind) ? 'mat' : CATEGORY[kind] || 'other');
   // Ordre d'affichage des piles : par genre (dans cet ordre), la meilleure qualité d'abord, puis par nom.
-  const KIND_ORDER = ['key', 'meal', 'ench', 'treasure', 'dust', 'ore', 'herb', 'hide', 'fish', 'meat'];
+  const KIND_ORDER = ['key', 'meal', 'treasure', 'dust', 'herb', 'hide', 'fish', 'meat'];
   const byKind = (a, b) =>
     KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
     b.q - a.q ||
@@ -59,9 +59,7 @@
     fish: 'fish',
     meat: 'meat',
     meal: 'meals',
-    ore: 'ore',
     herb: 'herb',
-    ench: 'ench',
     treasure: 'treasure',
     dust: 'dust',
     hide: 'hide'
@@ -72,9 +70,7 @@
     meat: q => 5 + 5 * q,
     // Repas : PROF_MEAL_PRICE_FACTOR fois le prix de ses ingrédients (mealPrice) ; recette inconnue : ce prix.
     meal: q => 10 + 8 * q,
-    ore: q => 6 + 5 * q,
     herb: q => 4 + 4 * q,
-    ench: q => 60 + 40 * q,
     key: () => 0,
     // Trésor déterré et poudre : leur prix est dans leur catalogue (unitPrice).
     treasure: () => 1,
@@ -103,7 +99,7 @@
     const keys = count(hero, 'key', 'secret');
     if (keys > 0) out.push({ kind: 'key', id: 'secret', q: 0, n: keys });
     const prof = profOf(hero);
-    for (const kind of ['fish', 'meat', 'meal', 'ore', 'herb', 'ench', 'treasure', 'dust', 'hide'])
+    for (const kind of ['fish', 'meat', 'meal', 'herb', 'treasure', 'dust', 'hide'])
       for (const [key, n] of Object.entries(prof[PROF_BAG[kind]] || {}).sort()) {
         const [id, q] = key.split(':');
         if (n > 0) out.push({ kind, id, q: Number(q) || 0, n });
@@ -166,7 +162,7 @@
   }
 
   // ---------------------------------------------------------------- Repères (vente, échange)
-  const TOKEN = /^(fish|meat|meal|ore|herb|ench|key|treasure|dust|hide):([a-z_]{2,32}):([0-7])\*(\d{1,3})$/;
+  const TOKEN = /^(fish|meat|meal|herb|key|treasure|dust|hide):([a-z_]{2,32}):([0-7])\*(\d{1,3})$/;
   const token = (p, n = p.n) => p.kind + ':' + p.id + ':' + p.q + '*' + n;
   function parse(text) {
     const m = TOKEN.exec(String(text || ''));
@@ -184,19 +180,13 @@
       fish: CANAAN_PROF.FISH,
       meat: CANAAN_PROF.MEAT,
       meal: CANAAN_PROF.RECIPES,
-      ore: CANAAN_GATHER.ORES,
       herb: CANAAN_GATHER.HERBS,
-      ench: CANAAN_GATHER.ENCHANTS,
       treasure: PROF_TREASURES,
       dust: PROF_DUSTS,
       hide: PROF_HIDES
     }[p.kind];
-    // Un enchantement a un rang de 0 à 5 (le métal), pas une qualité ; un trésor ou une poudre n'a pas de qualité.
-    return (
-      Object.hasOwn(cat, p.id) &&
-      (p.kind !== 'ench' || p.q <= 5) &&
-      ((p.kind !== 'treasure' && p.kind !== 'dust') || p.q === 0)
-    );
+    // Un trésor ou une poudre n'a pas de qualité.
+    return Object.hasOwn(cat, p.id) && ((p.kind !== 'treasure' && p.kind !== 'dust') || p.q === 0);
   }
   const isToken = text => TOKEN.test(String(text || ''));
 
@@ -229,7 +219,10 @@
         icon: d.icon,
         color: d.color,
         sub: 'Poudre d’enchantement',
-        desc: 'Obtenue en démantelant un équipement (clic droit sur une pièce du sac). L’enchanteur s’en sert, avec les minerais, pour forger les enchantements des métaux rares et pour changer la statistique d’un enchantement posé.',
+        desc:
+          'Obtenue en démantelant un équipement (clic droit sur une pièce du sac). Le marchand la rachète ' +
+          d.value +
+          ' or.',
         quality: null
       };
     }
@@ -270,20 +263,6 @@
         quality: qual
       };
     }
-    if (p.kind === 'ore') {
-      const o = CANAAN_GATHER.ORES[p.id];
-      const desc = o.rare
-        ? 'Minerai rare des Tréfonds : il se vend ' + o.value + ' fois plus cher qu’un minerai de l’île.'
-        : 'Pour l’enchanteur : 3 minerais de ' + o.metal + ' donnent un enchantement (panneau P).';
-      return {
-        name: o.name,
-        icon: o.icon,
-        color: qual.color,
-        sub: 'Minerai · ' + qual.name,
-        desc,
-        quality: qual
-      };
-    }
     if (p.kind === 'herb') {
       const h = CANAAN_GATHER.HERBS[p.id];
       return {
@@ -293,24 +272,6 @@
         sub: 'Herbe · ' + qual.name,
         desc: 'À cuisiner en infusion près d’une cuisinière (panneau P).',
         quality: qual
-      };
-    }
-    if (p.kind === 'ench') {
-      const e = CANAAN_GATHER.ENCHANTS[p.id],
-        metal = CANAAN_GATHER.ORES[CANAAN_GATHER.METALS[p.q]].metal,
-        color = ['#d07a3a', '#b8c4c8', '#8a6a5a', '#e8eef4', '#f0c040', '#7ae8f0'][p.q];
-      return {
-        name: e.name,
-        icon: e.icon,
-        color,
-        sub: 'Enchantement · ' + metal,
-        desc:
-          'Ajoute ' +
-          SECONDARY_STATS[p.id].name +
-          ' en troisième statistique secondaire (' +
-          Math.round(CANAAN_GATHER.ENCH_MULT[p.q] * 100) +
-          ' % de la base de l’objet). Clic : choisir la pièce à enchanter.',
-        quality: null
       };
     }
     const r = CANAAN_PROF.RECIPES[p.id];
@@ -329,21 +290,19 @@
     if (!ing) return UNIT_PRICE.meal(p.q);
     return PROF_MEAL_PRICE_FACTOR * UNIT_PRICE[profIngredientKind(ing)](p.q) * profRecipeCost(p.id);
   };
-  // Minerais : leur prix est multiplié selon le métal (value), bien plus pour les minerais rares des Tréfonds.
+  // Trésors, poudres, peaux et cuirs : leur prix est multiplié par celui de leur catalogue (value).
   const unitPrice = p =>
     p.kind === 'meal'
       ? mealPrice(p)
       : Math.round(
           UNIT_PRICE[p.kind](p.q) *
-            (p.kind === 'ore'
-              ? CANAAN_GATHER.ORES[p.id]?.value || 1
-              : p.kind === 'treasure'
-                ? PROF_TREASURES[p.id]?.value || 1
-                : p.kind === 'dust'
-                  ? PROF_DUSTS[p.id]?.value || 1
-                  : p.kind === 'hide'
-                    ? PROF_HIDES[p.id]?.value || 1
-                    : 1)
+            (p.kind === 'treasure'
+              ? PROF_TREASURES[p.id]?.value || 1
+              : p.kind === 'dust'
+                ? PROF_DUSTS[p.id]?.value || 1
+                : p.kind === 'hide'
+                  ? PROF_HIDES[p.id]?.value || 1
+                  : 1)
         );
   const price = p => unitPrice(p) * p.n;
   const esc = s =>
@@ -405,17 +364,16 @@
     gearTooltip.style.display = 'block';
     moveGearTooltip(event);
   }
-  // Utiliser une pile depuis le sac : manger un repas, poser un enchantement…
+  // Utiliser une pile depuis le sac : manger un repas…
   function use(text) {
     const p = parse(text);
     if (!p) return false;
     hideGearTooltip();
     if (p.kind === 'meal') return CANAAN_PROF.actions.eat(p.id, p.q);
-    if (p.kind === 'ench') return CANAAN_GATHER.actions.use(text);
     if (p.kind === 'key')
       return (toast('🗝️ Approche-toi d’un coffre secret et appuie sur E pour l’ouvrir avec une clé.'), false);
     if (p.kind === 'treasure') return (toast(info(p).name + ' : à vendre chez un marchand.'), false);
-    if (p.kind === 'dust') return (CANAAN_PROF.open('enchant'), false);
+    if (p.kind === 'dust') return (toast(info(p).name + ' : à vendre chez un marchand.'), false);
     toast(info(p).name + ' : à cuisiner près d’une cuisinière (panneau P).');
     return false;
   }

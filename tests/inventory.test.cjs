@@ -177,15 +177,15 @@ test('Sac unifié, boutique à deux fenêtres et échange de piles : poissons, v
  // Piles de 100 au plus par case, et elles prennent de la place.
  run('const h=game.hero;h.prof.fish["gardon:1"]=230;h.prof.meat["lievre:0"]=5;h.prof.meals["soupe:1"]=2');
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_BAG.tiles(game.hero).map(p=>CANAAN_BAG.token(p)))')),['fish:gardon:1*100','fish:gardon:1*100','fish:gardon:1*30','meat:lievre:0*5','meal:soupe:1*2']);
- // Deux sections : le sac (repas…) et les matériaux (poissons, viandes, minerais, herbes), chacun sa place.
+ // Deux sections : le sac (repas…) et les matériaux (poissons, viandes, herbes), chacun sa place.
  assert.equal(run('canaanBagUsed(game.hero)'),1,'les matériaux ont leur section');
  assert.equal(run('CANAAN_BAG.matUsed(game.hero)'),4);
  // Section pleine : un poisson qui demande une nouvelle case est refusé ; un de plus dans une pile entamée passe.
  run('game.hero.bagLimit=10;BAG_LIMIT=1');assert.equal(run('CANAAN_BAG.room(game.hero,"fish","truite",0,1)'),true,'le sac plein ne bloque pas les matériaux');
  assert.equal(run('CANAAN_BAG.room(game.hero,"meal","grillade",0,1)'),false);
- run('game.hero.prof.ore["fer:0"]=9600');assert.equal(run('CANAAN_BAG.matUsed(game.hero)'),100);
+ run('game.hero.prof.herb["lys:0"]=9600');assert.equal(run('CANAAN_BAG.matUsed(game.hero)'),100);
  assert.equal(run('CANAAN_BAG.room(game.hero,"fish","gardon",1,70)'),true);assert.equal(run('CANAAN_BAG.room(game.hero,"fish","gardon",1,71)'),false);
- assert.equal(run('CANAAN_BAG.room(game.hero,"fish","truite",0,1)'),false);run('delete game.hero.prof.ore["fer:0"]');
+ assert.equal(run('CANAAN_BAG.room(game.hero,"fish","truite",0,1)'),false);run('delete game.hero.prof.herb["lys:0"]');
  // Le sac (I) : une seule vue par rubriques (Équipement, Utilitaire, Autre, puis Matériaux) ; un repas se mange d'un
  // clic. Un trésor déterré est dans Autre et prend la place du sac.
  run('game.hero.prof.treasure["perle:0"]=3;game.hero.player.keys=2;BAG_LIMIT=40;renderInventory()');let inv=run('document.getElementById("window").innerHTML');
@@ -268,13 +268,13 @@ test('Banque de 500 places par joueur et Voile d’ombre : déposer, reprendre, 
 test('Démantèlement, poudres et sacoche de butin : rien n’est perdu ni changé en or quand le sac est plein',async()=>{
  const url=f=>require('node:url').pathToFileURL(path.join(__dirname,'..','src','canaan','shared',f)).href;
  const {salvageYield}=await import(url('rules/professions.js')),n=await import(url('net/messages.js'));
- // Rendement : la qualité choisit la poudre ; le niveau d'enchanteur peut en donner une de plus.
- assert.deepEqual(salvageYield(0,1,()=>0.99),{poussiere:2});assert.deepEqual(salvageYield(2,1,()=>0.5),{essence:1,poussiere:2});
- assert.deepEqual(salvageYield(5,40,()=>0),{eclat:3});assert.deepEqual(salvageYield(9,1,()=>0.99),{eclat:2});
- // Actions d'un invité : identifiants courts, statistique connue.
+ // Rendement : la qualité choisit la poudre.
+ assert.deepEqual(salvageYield(0,()=>0.99),{poussiere:2});assert.deepEqual(salvageYield(2,()=>0.5),{essence:1,poussiere:2});
+ assert.deepEqual(salvageYield(5,()=>0),{eclat:2});assert.deepEqual(salvageYield(9,()=>0.99),{eclat:2});
+ // Actions d'un invité : identifiants courts ; l'enchanteur n'existe plus.
  assert.deepEqual(n.sanitizeAction({op:'salvage',id:'abc'}),{op:'salvage',id:'abc'});assert.equal(n.sanitizeAction({op:'salvage'}),null);
  assert.deepEqual(n.sanitizeAction({op:'satchel-take',id:'abc'}),{op:'satchel-take',id:'abc'});
- assert.deepEqual(n.sanitizeAction({op:'enchant-reroll',ref:'helm',stat:'crit'}),{op:'enchant-reroll',ref:'helm',stat:'crit'});assert.equal(n.sanitizeAction({op:'enchant-reroll',ref:'helm',stat:'<b>'}),null);
+ assert.equal(n.sanitizeAction({op:'enchant-reroll',ref:'helm',stat:'crit'}),null);
  assert.ok(n.STACK_TOKEN.test('dust:essence:0*12'));
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  run('started=true;paused=false;toast=()=>{};game.hero.level=30;game.hero.inventory=[];game.hero.satchel=[];game.hero.prof.dust={};BAG_LIMIT=10;game.hero.bagLimit=10;P.gold=0');
@@ -320,12 +320,6 @@ test('Démantèlement, poudres et sacoche de butin : rien n’est perdu ni chang
  run('game.hero.inventory.splice(1,0,{id:"f2",slot:"ring",level:1,rarity:"Commun"})');
  // Clé des secrets : même sac plein, elle est gardée.
  run('game.hero.player.keys=0;CANAAN_BAG.add(game.hero,"key","secret",0,1)');assert.equal(run('game.hero.player.keys'),1);
- // Changer la statistique d'un enchantement posé : 2 essences, le métal est gardé.
- run('myth.ench={stat:"crit",value:5,tier:3};game.hero.prof.dust={"essence:0":3}');
- assert.equal(run('CANAAN_GATHER.reroll(game.hero,myth.id,"crit")'),false,'même statistique');
- assert.equal(run('CANAAN_GATHER.reroll(game.hero,myth.id,"haste")'),true);
- assert.equal(run('myth.ench.stat'),'haste');assert.equal(run('myth.ench.tier'),3);assert.equal(run('game.hero.prof.dust["essence:0"]'),1);
- assert.equal(run('CANAAN_GATHER.reroll(game.hero,myth.id,"power")'),false,'plus assez d’essence');
  // Sauvegarde : la sacoche et les poudres reviennent au chargement.
  run('game.hero.prof.dust={"eclat:0":2}');assert.equal(run('saveGame()'),true);
  run('game.hero.satchel=[];game.hero.prof.dust={}');assert.equal(run('loadGame()'),true);

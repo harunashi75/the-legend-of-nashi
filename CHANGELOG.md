@@ -4,6 +4,13 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 
 ## [Non publié]
 
+### Métiers
+- **Le minage et l’enchanteur sont retirés.** Plus de filons sur l’île ni dans les Tréfonds (seules les herbes restent à cueillir), plus de minerais, plus d’enchantements à fabriquer ni à poser, et plus d’onglets Minage et Enchantement dans le panneau P. Il reste cinq métiers : pêche, chasse, cueillette, cuisine et travail du cuir.
+- Anciennes sauvegardes : les niveaux de ces deux métiers, les minerais et les enchantements du sac sont oubliés, et l’enchantement posé sur une pièce est retiré (il ne compte plus dans les statistiques).
+- Le démantèlement ne change pas : les poudres d’enchantement restent, et se vendent au marchand. Le niveau d’enchanteur ne donne plus de poudre en plus.
+- **Succès** : les quatre succès liés à ces métiers (Mineur de fond, Chercheur d’or pur, Enchanteur débutant, Runes mystiques) sont retirés. Il en reste 96 ; « Perfectionniste absolu » demande maintenant 95 succès. Sur Steamworks, il faut supprimer `ACH_P7`, `ACH_P8`, `ACH_P17` et `ACH_P18`.
+- Quêtes : les deux avis de la guilde qui demandaient du minerai demandent maintenant de cuisiner (« Un repas chaud pour la garde ») ou de pêcher (« La réserve de l’apothicaire ») ; Gloin veut de l’huile de poisson pour sa lanterne. Les forges du camp et de Durgrim restent, comme décor.
+
 ### Sécurité du coopératif
 - **Audit du jeu en ligne** ([docs/SECURITE.md](docs/SECURITE.md)) et nouveaux tests de robustesse (`tests/network-security.test.cjs`) : messages malformés, relais saturé, invité tricheur, hôte malveillant, usurpation, déconnexions.
 - **Corrigé : un message trop gros arrêtait le relais**, et le salon de chacun avec. Seule la connexion fautive est fermée désormais.

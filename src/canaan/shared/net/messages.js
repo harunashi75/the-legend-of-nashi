@@ -184,8 +184,7 @@ export function sanitizeIntent(raw) {
 // Action demandée par un invité (équipement, classe et talents, artéfacts) : l'hôte vérifie ensuite qu'elle est permise à son héros.
 const GEAR_SLOT = /^[a-z][a-z0-9]{1,15}$/;
 // Repère d'une pile du sac (voir scripts/bag.js).
-export const STACK_TOKEN =
-  /^(fish|meat|meal|ore|herb|ench|key|treasure|dust|hide):[a-z_]{2,32}:[0-7]\*\d{1,3}$/;
+export const STACK_TOKEN = /^(fish|meat|meal|herb|key|treasure|dust|hide):[a-z_]{2,32}:[0-7]\*\d{1,3}$/;
 /**
  * @param {any} raw action reçue d'un invité (non fiable : chaque champ est vérifié)
  * @returns {Record<string, any> | null} action mise en forme, ou null si elle est invalide
@@ -282,7 +281,7 @@ export function sanitizeAction(raw) {
   // Bâtiments : passer une porte (l'hôte vérifie qu'elle est à portée).
   if (r.op === 'house-door') return { op: 'house-door' };
   if (r.op === 'fish') return { op: 'fish' };
-  // Minage et cueillette : numéro du gisement ; enchanteur : statistique, métal (0 à 5), nombre ; poser : pile et pièce.
+  // Cueillette : numéro de l'herbe sauvage.
   if (r.op === 'gather')
     return Number.isInteger(r.node) && r.node >= 0 && r.node < 5000 ? { op: 'gather', node: r.node } : null;
   // Travail du cuir : tanner des peaux (qualité, nombre), coudre une selle (qualité).
@@ -298,29 +297,6 @@ export function sanitizeAction(raw) {
   if (r.op === 'leather-saddle')
     return Number.isInteger(r.quality) && r.quality >= 1 && r.quality <= 5
       ? { op: r.op, quality: r.quality }
-      : null;
-  if (r.op === 'enchant-craft')
-    return word(r.stat) &&
-      Number.isInteger(r.tier) &&
-      r.tier >= 0 &&
-      r.tier <= 5 &&
-      Number.isInteger(r.count) &&
-      r.count >= 1 &&
-      r.count <= 20
-      ? { op: r.op, stat: r.stat, tier: r.tier, count: r.count }
-      : null;
-  if (r.op === 'enchant-apply')
-    return typeof r.token === 'string' &&
-      STACK_TOKEN.test(r.token) &&
-      typeof r.ref === 'string' &&
-      r.ref.length > 0 &&
-      r.ref.length <= 96
-      ? { op: r.op, token: r.token, ref: r.ref }
-      : null;
-  // Changer la statistique d'un enchantement posé : pièce (identifiant ou emplacement) et nouvelle statistique.
-  if (r.op === 'enchant-reroll')
-    return word(r.stat) && typeof r.ref === 'string' && r.ref.length > 0 && r.ref.length <= 96
-      ? { op: r.op, stat: r.stat, ref: r.ref }
       : null;
   if (r.op === 'hunt')
     return typeof r.game === 'string' && /^[a-z]{2,16}$/.test(r.game) ? { op: 'hunt', game: r.game } : null;

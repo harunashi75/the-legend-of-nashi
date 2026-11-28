@@ -248,31 +248,6 @@
       }
     },
     // Outils des métiers (pointe vers +x, manche au pivot).
-    // Pioche : long manche, tête de fer en croissant aux deux pointes recourbées vers le manche.
-    pickaxe: {
-      w: 22,
-      h: 17,
-      px: 2,
-      py: 8,
-      draw(R) {
-        R(0, 7, 17, 2, WO);
-        R(0, 8, 17, 1, WOD);
-        R(3, 7, 1, 2, LE);
-        // Douille au bout du manche, puis les deux bras du croissant.
-        R(16, 5, 3, 7, STD);
-        R(16, 5, 1, 7, ST);
-        R(15, 3, 2, 2, ST);
-        R(14, 2, 2, 1, ST);
-        R(13, 1, 2, 1, ST);
-        R(11, 0, 2, 1, STL);
-        R(15, 12, 2, 2, ST);
-        R(14, 14, 2, 1, ST);
-        R(13, 15, 2, 1, ST);
-        R(11, 16, 2, 1, STL);
-        R(16, 3, 1, 2, STL);
-        R(16, 12, 1, 2, STD);
-      }
-    },
     // Faucille : manche court, virole dorée et lame en croissant ouvert qui s'affine jusqu'à la pointe,
     // tranchant clair à l'intérieur.
     sickle: {
@@ -492,7 +467,7 @@
     c.restore();
   }
   function aimOf(hero, body) {
-    // Pendant un travail (miner, cueillir, forger, cuisiner), le héros regarde ce qu'il travaille.
+    // Pendant un travail (cueillir, cuisiner, creuser, tanner), le héros regarde ce qu'il travaille.
     const work = typeof CANAAN_GATHER === 'object' ? CANAAN_GATHER.workOf(hero || game.hero) : null;
     if (work) return Math.atan2(work.ty - body.y, work.tx - body.x);
     if (!hero || hero === game.hero) return typeof facingAngleCore === 'function' ? facingAngleCore() : 0;
@@ -513,11 +488,9 @@
     return Math.abs(cx) >= Math.abs(cy) * 0.9 ? (cx >= 0 ? 1 : 3) : cy < 0 ? 2 : 0;
   }
   // Dessin de l'arme d'un héros. layer : 'back' (derrière le corps) ou 'front'. Renvoie rien.
-  // Particules d'un travail, au moment de chaque coup : éclats de roche, feuilles, étincelles, vapeur.
+  // Particules d'un travail, au moment de chaque coup : feuilles, vapeur, mottes de terre, copeaux de cuir.
   const chips = {
-    mine: ['#8a9098', '#c8ccd2'],
     herb: ['#5fcf5a', '#9ae08a'],
-    forge: ['#ffd060', '#ff8a2a'],
     cook: ['#f4f8ff', '#dfe8f0'],
     dig: ['#7a5232', '#a87a4a'],
     leather: ['#8a5a32', '#c8945a']
@@ -526,7 +499,7 @@
     const [a, b] = chips[kind];
     // Coup de pelle : la motte qui part, et son bruit.
     if (kind === 'dig' && typeof CANAAN_SOUND === 'object') CANAAN_SOUND.cue?.('dig');
-    for (let k = 0; k < (kind === 'forge' || kind === 'dig' ? 7 : 4); k++)
+    for (let k = 0; k < (kind === 'dig' ? 7 : 4); k++)
       particles.push({
         x,
         y,
@@ -540,9 +513,7 @@
   // Animation d'un travail : l'outil du métier dans la main, des coups réguliers (un toutes les 0,6 s), une barre
   // d'avancement au-dessus du héros.
   const TOOL = {
-    mine: 'pickaxe',
     herb: 'sickle',
-    forge: 'hammer',
     cook: 'ladle',
     dig: 'shovel',
     leather: 'hammer'
@@ -590,9 +561,7 @@
       c.fillStyle = '#120c08cc';
       c.fillRect(x - bw / 2 - 2, by - 2, bw + 4, 9);
       c.fillStyle = {
-        mine: '#c8ccd2',
         herb: '#7ee36a',
-        forge: '#ff9a40',
         cook: '#ffd36d',
         dig: '#c8945a',
         leather: '#d8945a'

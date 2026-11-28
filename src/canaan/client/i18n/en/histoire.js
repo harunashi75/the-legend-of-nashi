@@ -779,10 +779,10 @@ export default {
     'The lake recognized you. Every clear night, it starts its constellation anew. Come back when the ents hide it again.',
   'Les nuits claires, le lac brille pour toi. Les ents, eux, n’aiment pas la lumière.':
     'On clear nights, the lake shines for you. The ents don’t like the light.',
-  'Mineur Gloin, de Durgrim : il fabrique pour sa femme Ylva des lanternes toujours plus belles, pour rentrer avant qu’elles ne s’éteignent. Il lui faut du minerai et des carapaces de scarabées foreurs.':
-    'Miner Gloin, of Durgrim: he makes ever more beautiful lanterns for his wife Ylva, so he can come home before they go out. He needs ore and borer beetle shells.',
   'Elle est… magnifique. Ylva va pleurer. Moi, je pleure déjà. La prochaine sera encore plus belle !':
     'It’s… magnificent. Ylva is going to cry. I’m already crying. The next one will be even more beautiful!',
+  'Mineur Gloin, de Durgrim : il fabrique pour sa femme Ylva des lanternes toujours plus belles, pour rentrer avant qu’elles ne s’éteignent. Il lui faut de l’huile de poisson et des carapaces de scarabées foreurs.':
+    'Miner Gloin, of Durgrim: he makes ever more beautiful lanterns for his wife Ylva, so he can come home before they go out. He needs fish oil and borer beetle shells.',
   'Je suis rentré à l’heure. Elle a cru que j’étais malade. J’en fabrique déjà une autre.':
     'I got home on time. She thought I was ill. I’m already making another one.',
   'Petit Fili, de Durgrim, n’a jamais vu le ciel. Il voudrait une fiole remplie de ciel et quelque chose qui sent dehors. Sa fiole se vide toujours trop vite.':

@@ -1,4 +1,4 @@
-// Succès (touche Y) : cent succès en cinq catégories, avec leur récompense (or, expérience, équipement,
+// Succès (touche Y) : quatre-vingt-seize succès en cinq catégories, avec leur récompense (or, expérience, équipement,
 // repas, titres), et le bestiaire (onglet des Collections, touche V) : monstres du monde, créatures des donjons,
 // boss mondiaux, boss de donjon et de raid, boss de l'Arène, chacun découvert (vu de près) puis vaincu.
 // Chaque héros a son carnet (hero.succes : { done, s, sets, best, title }), sauvegardé avec lui. L'hôte décide :
@@ -568,7 +568,7 @@
       40,
       h =>
         Math.max(
-          ...['fishing', 'cooking', 'hunting', 'mining', 'herbalism', 'enchanting', 'leatherworking'].map(
+          ...['fishing', 'cooking', 'hunting', 'herbalism', 'leatherworking'].map(
             k => profOf(h)[k]?.level || 1
           )
         ),
@@ -588,12 +588,6 @@
     ),
     A('eco', 'p6', '🏦', 'Coffre-fort', 'Ranger 50 cases à la banque.', 50, h => CANAAN_BANK.used(h), {
       gold: 500
-    }),
-    A('eco', 'p7', '⟦prof_mining⟧', 'Mineur de fond', 'Extraire 100 minerais.', 100, S('ores'), {
-      stack: ['ore', 'fer', 2, 10]
-    }),
-    A('eco', 'p8', '⟦ore_or⟧', 'Chercheur d’or pur', 'Extraire une pépite d’or.', 1, S('oreOr'), {
-      gold: 400
     }),
     A('eco', 'p9', '⟦prof_herbalism⟧', 'Herboriste des bois', 'Cueillir 100 herbes.', 100, S('herbs'), {
       stack: ['herb', 'sauge', 2, 10]
@@ -667,28 +661,6 @@
       () => Object.keys(CANAAN_PROF.FISH).length,
       h => Object.keys(CANAAN_PROF.FISH).filter(k => codex(h)[k]).length,
       { title: 'Vieux Loup de Mer', gear: 'Épique' },
-      25
-    ),
-    A(
-      'eco',
-      'p17',
-      '⟦prof_enchanting⟧',
-      'Enchanteur débutant',
-      'Avoir une pièce d’équipement enchantée.',
-      1,
-      h => (allItems(h).some(it => it.ench) ? 1 : 0),
-      { gold: 200 },
-      5
-    ),
-    A(
-      'eco',
-      'p18',
-      '⟦prof_enchanting⟧',
-      'Runes mystiques',
-      'Porter huit pièces enchantées.',
-      8,
-      h => worn(h).filter(it => it.ench).length,
-      { title: 'Le Runiste', gear: 'Épique' },
       25
     ),
     A(
@@ -1102,9 +1074,9 @@
       'd19',
       '🌟',
       'Perfectionniste absolu',
-      'Débloquer 99 succès.',
-      98,
-      h => Object.keys(stateOf(h).done).filter(id => id !== 'd19' && id !== 'd20').length,
+      'Débloquer 95 succès.',
+      94,
+      h => Object.keys(stateOf(h).done).filter(id => BY_ID[id] && id !== 'd19' && id !== 'd20').length,
       { gold: 10000 },
       50
     ),
@@ -1114,8 +1086,8 @@
       '👑',
       'La Légende de Nashi',
       'Débloquer tous les autres succès.',
-      99,
-      h => Object.keys(stateOf(h).done).filter(id => id !== 'd20').length,
+      95,
+      h => Object.keys(stateOf(h).done).filter(id => BY_ID[id] && id !== 'd20').length,
       { title: 'La Légende Vivante', aura: true },
       100
     )
@@ -1254,10 +1226,8 @@
       case 'hunt':
         return add(st, 'hunts');
       case 'gather':
-        if (a === 'ore') add(st, 'ores', num(c) || 1);
-        else add(st, 'herbs', num(c) || 1);
-        if (a === 'ore' && b === 'or') st.s.oreOr = 1;
-        if (a === 'herb' && (b === 'aloes' || b === 'lys')) st.s.herbRare = 1;
+        add(st, 'herbs', num(c) || 1);
+        if (b === 'aloes' || b === 'lys') st.s.herbRare = 1;
         return;
       case 'cook':
         addSet(st, 'recipes', a);

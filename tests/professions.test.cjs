@@ -53,9 +53,6 @@ test('Métiers : pêche dans l’eau profonde, qualités selon le niveau, cuisin
  assert.equal(unit({kind:'meal',id:'soupe',q:2}),3*unit({kind:'fish',id:'gardon',q:2}));
  assert.equal(unit({kind:'meal',id:'civet',q:0}),3*unit({kind:'meat',id:'lievre',q:0}));
  assert.equal(unit({kind:'meal',id:'brochette',q:1}),6*unit({kind:'fish',id:'espadon',q:1}));
- // Minerais : plus le métal est rare, plus il vaut cher ; les minerais rares des Tréfonds bien plus encore.
- const ores=['cuivre','etain','fer','argent','or','mithril','fer_noir','geode'].map(id=>unit({kind:'ore',id,q:0}));
- assert.deepEqual(ores,[6,7,9,12,15,18,30,48]);
  // Repas : PV et mana tout de suite (délai partagé), soins sur la durée, bonus de dégâts et de protection.
  run('P.mhp=1000;P.hp=100;P.mmp=500;P.mp=0');
  assert.equal(run('CANAAN_PROF.eat(game.hero,"soupe",3)'),true);assert.equal(run('P.hp'),100+Math.round((100+30)*2.3));
@@ -73,7 +70,7 @@ test('Métiers : pêche dans l’eau profonde, qualités selon le niveau, cuisin
  const saved=JSON.parse(run('localStorage.getItem("canaan_slot_"+CANAAN_PERSISTENCE.slot)')).heros.hote.prof;
  assert.ok(saved.fishing.level>=20);assert.ok(saved.cooking.level>=15);assert.ok(saved.fish['truite:2']>=1||saved.meals['grillade:2']===undefined);
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_PROF.sanitize({fishing:{level:99,exp:-5},cooking:{level:"x"},fish:{"requin:3":2,"thon:9":1,"thon:2":3.7,"__proto__:1":1},meals:{"soupe:1":2}}))')),
-  {fishing:{level:40,exp:0},cooking:{level:1,exp:0},hunting:{level:1,exp:0},mining:{level:1,exp:0},herbalism:{level:1,exp:0},enchanting:{level:1,exp:0},leatherworking:{level:1,exp:0},fish:{'thon:2':3},meat:{},meals:{'soupe:1':2},ore:{},herb:{},ench:{},treasure:{},dust:{},hide:{},finds:{},shovel:0,codex:{},qv:2});
+  {fishing:{level:40,exp:0},cooking:{level:1,exp:0},hunting:{level:1,exp:0},herbalism:{level:1,exp:0},leatherworking:{level:1,exp:0},fish:{'thon:2':3},meat:{},meals:{'soupe:1':2},herb:{},treasure:{},dust:{},hide:{},finds:{},shovel:0,codex:{},qv:2});
  // Ancienne sauvegarde à huit qualités : Héroïque devient Épique, Céleste devient Mythique (une seule fois).
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_PROF.sanitize({fish:{"thon:4":1,"carpe:7":2}}).fish)')),{'thon:3':1,'carpe:5':2});
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_PROF.sanitize({qv:2,fish:{"thon:4":1}}).fish)')),{'thon:4':1});
@@ -171,49 +168,35 @@ test('Métiers en ligne : l’invitée pêche, cuisine et mange chez l’hôte, 
  }finally{host.run('CANAAN_NET.closeRoom()');await relay.close()}
 });
 
-test('Minage, cueillette et enchanteur : filons et herbes dans chaque biome, enchantement en troisième secondaire ; nouveaux poissons et gibier',async()=>{
+test('Cueillette : herbes dans chaque biome ; minage et enchanteur retirés ; nouveaux poissons et gibier',async()=>{
  const n=await import(require('node:url').pathToFileURL(path.join(__dirname,'..','src','canaan','shared','net','messages.js')).href);
  assert.deepEqual(n.sanitizeAction({op:'gather',node:12}),{op:'gather',node:12});
- assert.deepEqual(n.sanitizeAction({op:'enchant-craft',stat:'crit',tier:2,count:3}),{op:'enchant-craft',stat:'crit',tier:2,count:3});assert.equal(n.sanitizeAction({op:'enchant-craft',stat:'crit',tier:9,count:1}),null);
- assert.deepEqual(n.sanitizeAction({op:'enchant-apply',token:'ench:crit:2*1',ref:'helm'}),{op:'enchant-apply',token:'ench:crit:2*1',ref:'helm'});
+ for(const op of ['enchant-craft','enchant-apply','enchant-reroll'])assert.equal(n.sanitizeAction({op,stat:'crit',tier:2,count:3,token:'herb:menthe:0*1',ref:'helm'}),null,op);
+ assert.equal(n.STACK_TOKEN.test('ore:fer:1*1'),false);assert.equal(n.STACK_TOKEN.test('ench:crit:2*1'),false);
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  run('started=true;paused=false;toast=()=>{};game.hero.level=30;game.hero.inventory=[];BAG_LIMIT=40;game.hero.bagLimit=40');
- // Un minerai et une herbe par biome, partout sur l'île, jamais sur une route, au camp ou dans un bâtiment.
+ // Une herbe par biome, partout sur l'île, jamais sur une route, au camp ou dans un bâtiment ; plus aucun filon.
  const zones=JSON.parse(run('JSON.stringify([...new Set(CANAAN_GATHER.nodes().map(n=>n.kind+":"+n.id+":"+n.zone))].sort())'));
- for(let z=0;z<6;z++){assert.ok(zones.some(k=>k.startsWith('ore:')&&k.endsWith(':'+z)),'minerai du biome '+z);assert.ok(zones.some(k=>k.startsWith('herb:')&&k.endsWith(':'+z)),'herbe du biome '+z)}
+ assert.ok(zones.every(k=>k.startsWith('herb:')),'seulement des herbes');
+ for(let z=0;z<10;z++)assert.ok(zones.some(k=>k.endsWith(':'+z)),'herbe du biome '+z);
  assert.ok(run('CANAAN_GATHER.nodes().filter(n=>!n.layer).every(n=>tileAt(n.tx,n.ty)!==2&&!isSafe(n.tx,n.ty)&&!canaanRoomAt(n.tx,n.ty)&&canWalk(n.x,n.y))'));
- // Récolter : le minerai va dans le sac, le filon s'épuise 90 s pour ce héros.
- run('globalThis.ni=CANAAN_GATHER.nodes().findIndex(x=>x.kind==="ore");const nd=CANAAN_GATHER.nodes()[ni];P.x=nd.x;P.y=nd.y+20');
+ // Cueillir : l'herbe va dans le sac, elle repousse en 90 s pour ce héros.
+ run('globalThis.ni=CANAAN_GATHER.nodes().findIndex(x=>!x.layer);const nd=CANAAN_GATHER.nodes()[ni];P.x=nd.x;P.y=nd.y+20');
  assert.equal(run('CANAAN_GATHER.gather(game.hero,ni)'),true);assert.equal(run('CANAAN_GATHER.gather(game.hero,ni)'),false);
- assert.ok(run('CANAAN_BAG.tiles(game.hero).some(p=>p.kind==="ore")'));assert.ok(run('game.hero.prof.mining.exp')>0);
- run('time+=90*60+1');assert.equal(run('CANAAN_GATHER.depleted(game.hero).length'),0,'le filon s’est reformé');
- // Enchanteur : 3 à 5 minerais d'un métal selon son rang (fer : 4) (+ de la poudre dès l'étain) → un enchantement ;
- // rang verrouillé par le niveau.
- run('game.hero.prof.ore={"fer:1":9};game.hero.prof.enchanting.level=12;game.hero.prof.dust={"poussiere:0":3}');
- assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",2,5)'),false,'loin de la forge');
- run('{const f=CANAAN_GATHER.forgeSpot();P.x=f.x;P.y=f.y+30}');
- // Fer : 2 poussières par enchantement ; avec 3, un seul se forge, le minerai du second reste.
- assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",2,5)'),true);assert.equal(run('game.hero.prof.ench["haste:2"]'),1);assert.equal(run('game.hero.prof.ore["fer:1"]'),5);
- assert.equal(run('game.hero.prof.dust["poussiere:0"]'),1);assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",2,1)'),false,'plus assez de poussière');
- run('game.hero.prof.dust["poussiere:0"]=3');assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",2,5)'),true);assert.equal(run('game.hero.prof.ench["haste:2"]'),2);assert.equal(run('game.hero.prof.ore["fer:1"]'),1);
- assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",4,1)'),false,'pas de pépites d’or');
- // Niveaux requis : cuivre 1, étain 6, fer 12, argent 20, or 28, mithril 35.
- assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_GATHER.ENCH_LEVEL)')),[1,6,12,20,28,35]);
- run('game.hero.prof.ore["mithril:0"]=5;game.hero.prof.enchanting.level=34');assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",5,1)'),false,'mithril : niveau 35');
- run('game.hero.prof.enchanting.level=35');assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",5,1)'),false,'mithril : un éclat');
- run('game.hero.prof.dust["eclat:0"]=1');assert.equal(run('CANAAN_GATHER.craft(game.hero,"haste",5,1)'),true);assert.equal(run('game.hero.prof.dust["eclat:0"]'),undefined);
- run('game.hero.prof.enchanting.level=1;CANAAN_PROF.open("enchant")');assert.match(run('document.getElementById("window").innerHTML'),/Fer <small>[^<]*<\/small><\/h4><p>[^<]*<b class="ko">tu en as 1<\/b><\/p><p>2 × [^<]*Poussière d’enchantement · <b class="ko">tu en as 1<\/b><\/p><div class="prof-actions"><button[^>]*disabled>🔒 Enchanteur niv\. 12</);
- run('closePanels();game.hero.prof.enchanting.level=12');
- // Poser : l'objet porté gagne une troisième secondaire, comptée dans les statistiques du héros.
- run('giveGear(30,"normal","Rare");const it=game.hero.inventory.at(-1);globalThis.slot=CANAAN_EQUIPMENT.slotFor(it);equipItem(it.id)');
- const before=run('characterStats().secondary.haste');
- assert.equal(run('CANAAN_GATHER.apply(game.hero,"ench:haste:2*1",slot)'),true);
- const ench=JSON.parse(run('JSON.stringify(game.hero.equipment[slot].ench)'));assert.equal(ench.stat,'haste');assert.equal(ench.value,run('CANAAN_GATHER.value(game.hero.equipment[slot],2,game.hero)'));assert.ok(ench.value>run('CANAAN_GATHER.value(game.hero.equipment[slot],2)'),'bonus du niveau d’enchanteur');
- assert.equal(run('Object.keys(itemStats(game.hero.equipment[slot]).secondary).length>=2&&itemStats(game.hero.equipment[slot]).enchant.stat==="haste"'),true);
- assert.equal(run('characterStats().secondary.haste'),before+ench.value);
- assert.match(run('CANAAN_STATS_VIEW.tooltip(game.hero.equipment[slot])'),/enchantement/);
- // Enchantement invalide retiré au chargement.
- assert.equal(run('JSON.stringify(CANAAN_GATHER.cleanItem({slot:"helm",ench:{stat:"or",value:5,tier:1}}).ench)'),undefined);
+ assert.ok(run('CANAAN_BAG.tiles(game.hero).some(p=>p.kind==="herb")'));assert.ok(run('game.hero.prof.herbalism.exp')>0);
+ run('time+=90*60+1');assert.equal(run('CANAAN_GATHER.depleted(game.hero).length'),0,'l’herbe a repoussé');
+ // Les métiers retirés : ni dans l'état d'un héros, ni dans le panneau P, ni dans le sac.
+ assert.deepEqual(JSON.parse(run('JSON.stringify(Object.keys(profFresh()).filter(k=>/mining|enchanting|^ore$|^ench$/.test(k)))')),[]);
+ run('CANAAN_PROF.open("peche")');{const html=run('document.getElementById("window").innerHTML');assert.doesNotMatch(html,/Minage|Enchant/);assert.match(html,/Cueillette/)}
+ run('closePanels()');
+ assert.equal(run('CANAAN_BAG.parse("ore:fer:1*1")'),null);assert.equal(run('CANAAN_BAG.parse("ench:crit:2*1")'),null);
+ // Ancienne sauvegarde : minerais, enchantements et niveaux de ces métiers oubliés ; l'enchantement d'une pièce retiré,
+ // sans compter dans ses statistiques.
+ const old=JSON.parse(run('JSON.stringify(profSanitize({mining:{level:20,exp:3},enchanting:{level:9},ore:{"fer:1":9},ench:{"crit:2":1},herb:{"menthe:1":2}}))'));
+ assert.equal(old.mining,undefined);assert.equal(old.enchanting,undefined);assert.equal(old.ore,undefined);assert.equal(old.ench,undefined);assert.deepEqual(old.herb,{'menthe:1':2});
+ run('giveGear(30,"normal","Rare");globalThis.it=game.hero.inventory.at(-1);globalThis.sec=JSON.stringify(itemStats(it).secondary);it.ench={stat:"haste",value:50,tier:2};window.CANAAN_GEAR.normalize(it)');
+ assert.equal(run('"ench" in it'),false);assert.equal(run('JSON.stringify(itemStats(it).secondary)'),run('sec'));
+ assert.doesNotMatch(run('CANAAN_STATS_VIEW.tooltip(it)'),/enchantement/);
  // Nouveaux poissons, gibier et infusions, avec leurs recettes.
  assert.ok(['perche','brochet','anguille','merou','raie'].every(f=>run('!!CANAAN_PROF.FISH["'+f+'"]&&!!CANAAN_PROF.RECIPES[CANAAN_PROF.FISH["'+f+'"].recipe]')));
  assert.ok(['faisan','canard','chevre','lezard'].every(k=>run('!!CANAAN_PROF.GAME["'+k+'"]&&CANAAN_PROF.huntable("'+k+'",false)')));
@@ -221,27 +204,22 @@ test('Minage, cueillette et enchanteur : filons et herbes dans chaque biome, enc
  assert.equal(errors.length,0,errors.join('\n'));
 });
 
-test('Travaux minutés : miner et cueillir 5 s, forger 10 s à la forge du camp, cuisiner à la cuisinière ; bouger interrompt',()=>{
+test('Travaux minutés : cueillir 5 s, cuisiner à la cuisinière ; bouger interrompt',()=>{
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  run('started=true;paused=false;toast=()=>{};game.hero.level=30;game.hero.inventory=[];BAG_LIMIT=40;game.hero.bagLimit=40;game.world.monsters=[]');
- assert.ok(run('!!CANAAN_CAMP_LIFE.forge()'),'une forge au camp');assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_CAMP_LIFE.audit().missing)')),[]);
- // Miner : rien avant 5 s, le minerai à la fin ; l'animation est visible (outil, avancement).
- run('globalThis.ni=CANAAN_GATHER.nodes().findIndex(x=>x.kind==="ore");{const nd=CANAAN_GATHER.nodes()[ni];P.x=nd.x;P.y=nd.y+20}');
- assert.equal(run('CANAAN_GATHER.handle(game.hero,{op:"gather",node:ni})'),true);assert.equal(run('CANAAN_GATHER.workOf(game.hero).kind'),'mine');
+ assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_CAMP_LIFE.audit().missing)')),[]);
+ // Cueillir : rien avant 5 s, l'herbe à la fin ; l'animation est visible (outil, avancement).
+ run('globalThis.hi=CANAAN_GATHER.nodes().findIndex(x=>!x.layer);{const nd=CANAAN_GATHER.nodes()[hi];P.x=nd.x;P.y=nd.y+20}');
+ assert.equal(run('CANAAN_GATHER.handle(game.hero,{op:"gather",node:hi})'),true);assert.equal(run('CANAAN_GATHER.workOf(game.hero).kind'),'herb');
  for(let i=0;i<4.8*60;i++)run('time++;simulateStep()');assert.equal(run('CANAAN_BAG.tiles(game.hero).length'),0,'pas avant 5 s');
  assert.ok(run('CANAAN_GATHER.workView(game.hero).p')>0.9);
- for(let i=0;i<20;i++)run('time++;simulateStep()');assert.equal(run('CANAAN_BAG.tiles(game.hero).filter(p=>p.kind==="ore").length'),1);assert.equal(run('CANAAN_GATHER.workView(game.hero)'),null);
+ for(let i=0;i<20;i++)run('time++;simulateStep()');assert.equal(run('CANAAN_BAG.tiles(game.hero).filter(p=>p.kind==="herb").length'),1);assert.equal(run('CANAAN_GATHER.workView(game.hero)'),null);
  // Cueillir puis bouger : interrompu, rien de récolté.
- run('globalThis.hi=CANAAN_GATHER.nodes().findIndex(x=>x.kind==="herb");{const nd=CANAAN_GATHER.nodes()[hi];P.x=nd.x;P.y=nd.y+20}');
- assert.equal(run('CANAAN_GATHER.handle(game.hero,{op:"gather",node:hi})'),true);for(let i=0;i<60;i++)run('time++;simulateStep()');
+ run('globalThis.hj=CANAAN_GATHER.nodes().findIndex((x,i)=>!x.layer&&i!==hi);{const nd=CANAAN_GATHER.nodes()[hj];P.x=nd.x;P.y=nd.y+20}');
+ assert.equal(run('CANAAN_GATHER.handle(game.hero,{op:"gather",node:hj})'),true);for(let i=0;i<60;i++)run('time++;simulateStep()');
  run('P.x+=40');for(let i=0;i<300;i++)run('time++;simulateStep()');
- assert.equal(run('CANAAN_GATHER.workView(game.hero)'),null);assert.equal(run('CANAAN_BAG.tiles(game.hero).filter(p=>p.kind==="herb").length'),0);
- // Forger : seulement à la forge, 10 s pour un enchantement.
- run('game.hero.prof.ore={"cuivre:0":3}');assert.equal(run('CANAAN_GATHER.handle(game.hero,{op:"enchant-craft",stat:"power",tier:0,count:1})'),false);
- run('{const f=CANAAN_GATHER.forgeSpot();P.x=f.x;P.y=f.y+30}');assert.equal(run('CANAAN_GATHER.handle(game.hero,{op:"enchant-craft",stat:"power",tier:0,count:1})'),true);
- assert.equal(run('(game.hero.work.until-game.hero.work.start)/60'),10);
- for(let i=0;i<9.9*60;i++)run('time++;simulateStep()');assert.equal(run('game.hero.prof.ench["power:0"]'),undefined);
- for(let i=0;i<10;i++)run('time++;simulateStep()');assert.equal(run('game.hero.prof.ench["power:0"]'),1);
+ assert.equal(run('CANAAN_GATHER.workView(game.hero)'),null);assert.equal(run('CANAAN_BAG.tiles(game.hero).filter(p=>p.kind==="herb").reduce((n,p)=>n+p.n,0)'),run('Object.values(game.hero.prof.herb).reduce((a,b)=>a+b,0)'));
+ assert.equal(run('Object.keys(game.hero.prof.herb).length'),1,'seule la première herbe est cueillie');
  // Cuisiner : à la cuisinière, le temps de préparer.
  run('P.x=(CANAAN_ROOMS[2].x+4.5)*TS;P.y=(CANAAN_ROOMS[2].y+3.6)*TS;game.hero.prof.fish={"gardon:0":1}');
  assert.equal(run('CANAAN_PROF.handle(game.hero,{op:"cook",recipe:"soupe",quality:0,count:1})'),true);assert.equal(run('CANAAN_GATHER.workOf(game.hero).kind'),'cook');
@@ -249,14 +227,16 @@ test('Travaux minutés : miner et cueillir 5 s, forger 10 s à la forge du camp,
  assert.equal(errors.length,0,errors.join('\n'));
 });
 
-test('Succès et bestiaire : cent succès adaptés, exploits comptés par l’hôte, récompenses une fois, titres, collections, sauvegarde et réseau',async()=>{
+test('Succès et bestiaire : 96 succès adaptés, exploits comptés par l’hôte, récompenses une fois, titres, collections, sauvegarde et réseau',async()=>{
  const n=await import(require('node:url').pathToFileURL(path.join(__dirname,'..','src','canaan','shared','net','messages.js')).href);
  assert.deepEqual(n.sanitizeAction({op:'ach-title',id:'c3'}),{op:'ach-title',id:'c3'});assert.equal(n.sanitizeAction({op:'ach-title',id:'<b>'}),null);
  const {g,run,errors,fire,click}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  // Cent succès, vingt par catégorie, identifiants uniques, chacun avec sa récompense ; touche Y et bouton du menu.
  const list=JSON.parse(run('JSON.stringify(CANAAN_ACHIEVEMENTS.LIST.map(a=>({id:a.id,cat:a.cat,r:CANAAN_ACHIEVEMENTS.rewardText(a.reward)})))'));
- assert.equal(list.length,100);assert.equal(new Set(list.map(a=>a.id)).size,100);assert.ok(list.every(a=>a.r));
- for(const c of ['combat','explore','eco','magic','defi'])assert.equal(list.filter(a=>a.cat===c).length,20,c);
+ assert.equal(list.length,96);assert.equal(new Set(list.map(a=>a.id)).size,96);assert.ok(list.every(a=>a.r));
+ for(const c of ['combat','explore','magic','defi'])assert.equal(list.filter(a=>a.cat===c).length,20,c);
+ // Économie & métiers : sans les succès du minage et de l'enchanteur (p7, p8, p17, p18).
+ assert.equal(list.filter(a=>a.cat==='eco').length,16);assert.ok(['p7','p8','p17','p18'].every(id=>!list.some(a=>a.id===id)));
  assert.match(source,/data-action="toggleAchievements"[^>]*>.*?menu-shortcut">Y</);
  // La touche Y ouvre le carnet, une seconde pression le ferme ; le bouton du menu fait de même.
  const carnet=()=>run('modalOpen()&&document.getElementById("window").innerHTML.includes("ach-panel")');
@@ -271,14 +251,14 @@ test('Succès et bestiaire : cent succès adaptés, exploits comptés par l’h�
  assert.equal(run('CANAAN_ACHIEVEMENTS.beastKey({t:"Loup"})'),'m:Loup');assert.equal(run('CANAAN_ACHIEVEMENTS.beastKey({t:"x",worldBoss:true,worldBossId:"fenrir"})'),'w:fenrir');
  assert.equal(run('CANAAN_ACHIEVEMENTS.beastKey({t:"Le Roi Sanglant",boss:true})'),'b:Le Roi Sanglant');assert.equal(run('CANAAN_ACHIEVEMENTS.beastKey({t:"Clone",arenaClone:true})'),null);
  run('started=true;paused=false;game.hero.level=5;game.hero.kills=0;P.gold=0;game.hero.inventory=[];game.hero.equipment.weapon={id:"w",slot:"weapon",level:5,rarity:"Commun",weaponType:"bow"};toast=()=>{}');
- // Exploits : victoire (espèce, élite, arme), coup (plus gros coup, critiques), roulade, minerai.
- run('canaanAchieve(game.hero,"hit",globalThis.__m={t:"Loup",elite:true,x:P.x,y:P.y},1234,true);canaanAchieve(game.hero,"kill",__m);canaanAchieve(game.hero,"dodge");canaanAchieve(game.hero,"gather","ore","or",2)');
+ // Exploits : victoire (espèce, élite, arme), coup (plus gros coup, critiques), roulade, herbe rare.
+ run('canaanAchieve(game.hero,"hit",globalThis.__m={t:"Loup",elite:true,x:P.x,y:P.y},1234,true);canaanAchieve(game.hero,"kill",__m);canaanAchieve(game.hero,"dodge");canaanAchieve(game.hero,"gather","herb","lys",2)');
  const st=()=>JSON.parse(run('JSON.stringify(game.hero.succes)'));
  let s=st();assert.deepEqual(s.best['m:Loup'],[1,1,1]);assert.equal(s.s.kills,1);assert.equal(s.s.elites,1);assert.equal(s.s.w_bow,1);
- assert.equal(s.s.maxHit,1234);assert.equal(s.s.crits,1);assert.equal(s.s.dodges,1);assert.equal(s.s.ores,2);assert.equal(s.s.oreOr,1);
+ assert.equal(s.s.maxHit,1234);assert.equal(s.s.crits,1);assert.equal(s.s.dodges,1);assert.equal(s.s.herbs,2);assert.equal(s.s.herbRare,1);
  // Déblocage au relevé de l'hôte (chaque seconde) : récompense donnée une seule fois.
  for(let i=0;i<60;i++)run('CanaanStages.achievements.after()');
- s=st();for(const id of ['c1','c8','p8'])assert.ok(s.done[id],id);assert.ok(!s.done.c2);
+ s=st();for(const id of ['c1','c8','p10'])assert.ok(s.done[id],id);assert.ok(!s.done.c2);
  assert.ok(run('P.gold')>=50+500+400,String(run('P.gold')));
  // L'or des récompenses compte comme de l'or gagné (Premier pécule) ; ensuite, plus rien ne bouge.
  for(let i=0;i<180;i++)run('CanaanStages.achievements.after()');

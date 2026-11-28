@@ -3,7 +3,7 @@
 // Une case le demande par data-menu :
 //   gear    (data-index)   pièce du sac (hero.inventory)
 //   satchel (data-id)      pièce de la sacoche de butin
-//   stack   (data-token)   pile du sac (repas, matériaux, enchantements…)
+//   stack   (data-token)   pile du sac (repas, matériaux, trésors…)
 //   artefact (data-artefact) artéfact de l'Arène (emplacements et collection de la fiche C)
 // Chaque entrée appelle les mêmes fonctions que les clics : l'invité en ligne passe par l'hôte comme avant.
 (() => {
@@ -74,9 +74,7 @@
   }
   // Ce qu'un clic fait d'une pile, quand il fait quelque chose.
   const USE_LABEL = {
-    meal: ['⟦prof_cooking⟧', 'Manger'],
-    ench: ['✨', 'Enchanter une pièce'],
-    dust: ['⟦prof_enchanting⟧', 'Ouvrir l’enchanteur']
+    meal: ['⟦prof_cooking⟧', 'Manger']
   };
   function stackMenu(el) {
     const token = el.dataset.token,

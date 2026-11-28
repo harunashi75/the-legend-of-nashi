@@ -23,18 +23,16 @@
  * @property {string} [weaponType] famille d'arme
  * @property {string} [name]
  * @property {StatMap} [sec] deux statistiques secondaires tirées une fois
- * @property {{ stat: string, value: number }} [ench] enchantement (troisième secondaire)
  * @property {number} [ilvl] ancien iLvl (sauvegardes du schéma 9)
  * @property {string} [origin] donjon, raid…
  * @property {string} [bound] classe à laquelle l'objet est lié (arme liée, qualité Relique)
  */
 
 /**
- * Statistiques d'un objet : principales calculées, secondaires enregistrées (enchantement compris).
+ * Statistiques d'un objet : principales calculées, secondaires enregistrées.
  * @typedef {object} ItemStats
  * @property {StatMap} primary
  * @property {StatMap} secondary
- * @property {{ stat: string, value: number } | null} enchant
  */
 
 /**

@@ -100,29 +100,15 @@ export function validSecondaries(sec) {
     keys.length === 2 && keys.every(k => SECONDARY_KEYS.includes(k) && Number.isInteger(map[k]) && map[k] > 0)
   );
 }
-// Enchantement d'un objet (enchanteur) : une statistique secondaire de plus, ou null.
-/**
- * @param {Item | null | undefined} item
- * @returns {{ stat: string, value: number } | null}
- */
-export function itemEnchant(item) {
-  const e = item?.ench;
-  return e && SECONDARY_KEYS.includes(e.stat) && Number.isInteger(e.value) && e.value > 0
-    ? { stat: e.stat, value: e.value }
-    : null;
-}
-// Toutes les statistiques d'un objet : principales calculées, secondaires enregistrées, plus l'enchantement
-// (ajouté aux secondaires ; à part dans enchant pour l'info-bulle).
+// Toutes les statistiques d'un objet : principales calculées, secondaires enregistrées.
 /**
  * @param {Item | null | undefined} item
  * @returns {ItemStats}
  */
 export function itemStats(item) {
-  if (!item || !SLOT_PROFILE[item.slot ?? '']) return { primary: {}, secondary: {}, enchant: null };
-  const secondary = validSecondaries(item.sec) ? { ...item.sec } : {},
-    enchant = itemEnchant(item);
-  if (enchant) secondary[enchant.stat] = (secondary[enchant.stat] || 0) + enchant.value;
-  return { primary: itemPrimary(item), secondary, enchant };
+  if (!item || !SLOT_PROFILE[item.slot ?? '']) return { primary: {}, secondary: {} };
+  const secondary = validSecondaries(item.sec) ? { ...item.sec } : {};
+  return { primary: itemPrimary(item), secondary };
 }
 // Points nécessaires pour 1 % d'effet, selon le niveau du héros : un même équipement compte moins en montant.
 /**
