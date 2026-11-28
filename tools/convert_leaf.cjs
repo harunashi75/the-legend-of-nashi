@@ -163,6 +163,7 @@ for (const n of [
   'OffscreenCanvas',
   'Image',
   'Path2D',
+  'DOMMatrix',
   'DOMParser',
   'getComputedStyle',
   'innerWidth',

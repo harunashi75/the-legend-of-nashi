@@ -63,6 +63,7 @@ declare global {
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
   var CANAAN_UNDER_ART: typeof import('../client/art/under-art.js').CANAAN_UNDER_ART;
+  var CANAAN_UNDER_LOOK: typeof import('../client/art/under-look.js').CANAAN_UNDER_LOOK;
   var CANAAN_VFX: typeof import('../client/art/vfx-art.js').CANAAN_VFX;
   var CANAAN_VFX_BOSS: typeof import('../client/art/vfx-boss.js').CANAAN_VFX_BOSS;
   var CANAAN_VFX_EFFECTS: typeof import('../client/art/vfx-effects.js').CANAAN_VFX_EFFECTS;
@@ -515,7 +516,6 @@ declare global {
   var CANAAN_UI: any;
   var CANAAN_UI_OVERLAY: any;
   var CANAAN_UNDER: any;
-  var CANAAN_UNDER_LOOK: any;
   var CANAAN_UNDER_RENDER: any;
   var CANAAN_VALLEY: any;
   var CANAAN_VALLEY_ART: any;

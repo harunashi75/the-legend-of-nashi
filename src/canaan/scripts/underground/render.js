@@ -813,6 +813,12 @@
         themeOf,
         BIOMES,
         WET,
+        mapW: MAPW,
+        mapH: MAPH,
+        clock: () => time,
+        groundKit: () => window.CANAAN_GROUND_KIT,
+        key: () => game.world.underworld,
+        live: () => !game.world.instance && game.world.layer === 'under',
         isRoom: (x, y) => at(x, y) < T.FLOOR || at(x, y) > T.CHASM,
         houseTile: (g, x, y) => CANAAN_HOUSE.drawTile(g, x, y, at(x, y))
       }));

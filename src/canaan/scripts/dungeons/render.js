@@ -466,6 +466,10 @@
         // secrets changent le sol (les herses sont lues comme ce qu'elles ferment) : syncSecrets repeint leurs blocs.
         key: () => 0,
         live: () => game.world.instance?.index === i,
+        mapW: MAPW,
+        mapH: MAPH,
+        clock: () => time,
+        groundKit: () => window.CANAAN_GROUND_KIT,
         afterChunk: (g, x0, y0, x1, y1) => {
           if (th.accent.style === 'rails')
             for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) rails(g, x, y, at, th.accent);

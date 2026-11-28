@@ -439,11 +439,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-under-look",
-      "file": "scripts/under-look.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-under-render",
       "file": "scripts/underground/render.js"
     },

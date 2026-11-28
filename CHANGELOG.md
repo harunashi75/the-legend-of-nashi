@@ -21,6 +21,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 
 ### Migration en modules (suite)
 - **Données pures des gros scripts dans `shared/`** : le catalogue des 96 succès (`shared/data/achievements.js`, sorti de `achievements.js`, qui passe de 1 800 à 980 lignes et ne garde que ce que le jeu compte pour chacun) et les tables des talents (nom court de chaque talent, talents des info-bulles, ordre conseillé des compagnons, réglages de la Peste et de la Soif de sang, sortis de `class-talents.js` vers `shared/data/classes.js`). Liste, objectifs, récompenses et progression identiques à la version précédente.
+- **Sol des Tréfonds, des donjons et des raids en module** : `under-look.js` (1 420 lignes) devient `client/art/under-look.js` ; la taille de la carte, l’horloge et le kit du sol lui arrivent par la scène de `create()`. Comparé au pixel près à l’ancien build dans Electron (quatre biomes des Tréfonds, quatre donjons) : identique (96 scripts classiques restants).
 
 ### Outillage (suite)
 - **Lint à zéro** : les 26 avertissements (variables, import et dessin d’icône jamais utilisés, dans le jeu et les tests) sont corrigés, et `npm run lint` (CI comprise) comme `npm run check` échouent désormais au premier avertissement (`--max-warnings 0`).
