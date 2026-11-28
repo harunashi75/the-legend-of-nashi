@@ -277,6 +277,17 @@
     bridges: () => BRIDGE_TILES,
     strait: (x, y) => valleyStrait(x, y)
   });
+  // Transitions entre terrains (client/art/world-blend.js) : carte, sous-bois, ponts et kit du sol.
+  CANAAN_BLEND.connect({
+    mapW: MAPW,
+    mapH: MAPH,
+    tileAt: (x, y) => tileAt(x, y),
+    woodTile: CANAAN_WOOD_TILE,
+    woodGround: () => CANAAN_WOOD_GROUND,
+    tiles: () => game.world.tiles,
+    bridges: () => BRIDGE_TILES,
+    groundKit: () => window.CANAAN_GROUND_KIT
+  });
   let BIOME_MAP = new Uint8Array(MAPW * MAPH);
   const valid = (x, y) => x >= 3 && y >= 3 && x < MAPW - 3 && y < MAPH - 3;
   const pick = (list, k) => list[Math.floor(k * list.length) % list.length];

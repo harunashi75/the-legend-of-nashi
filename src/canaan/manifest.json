@@ -119,11 +119,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-world-blend",
-      "file": "scripts/world-blend.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-progression-economy",
       "file": "scripts/progression-economy.js"
     },

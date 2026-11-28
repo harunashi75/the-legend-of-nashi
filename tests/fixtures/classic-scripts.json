@@ -19,7 +19,6 @@
     "scripts/pixel-art.js",
     "scripts/world-look.js",
     "scripts/world-roads.js",
-    "scripts/world-blend.js",
     "scripts/progression-economy.js",
     "scripts/audio.js",
     "scripts/keybinds.js",

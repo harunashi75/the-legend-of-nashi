@@ -43,6 +43,7 @@ declare global {
   var BOUND_RARITY: typeof import('../shared/data/equipment.js').BOUND_RARITY;
   var boundWeaponOf: typeof import('../shared/rules/classes.js').boundWeaponOf;
   var CAMP_PLAN: typeof import('../shared/data/camp.js').CAMP_PLAN;
+  var CANAAN_BLEND: typeof import('../client/art/world-blend.js').CANAAN_BLEND;
   var CANAAN_BUILDING_ART: typeof import('../client/art/building-art.js').CANAAN_BUILDING_ART;
   var CANAAN_CAMP_SPRITES: typeof import('../client/art/camp-sprites.js').CANAAN_CAMP_SPRITES;
   var CANAAN_CREATURE_ART: typeof import('../client/art/creature-art.js').CANAAN_CREATURE_ART;
@@ -431,7 +432,6 @@ declare global {
   var CANAAN_BANK: any;
   var CANAAN_BARBER: any;
   var CANAAN_BASIC_ATTACK: any;
-  var CANAAN_BLEND: any;
   var CANAAN_BOOTSTRAP: any;
   var CANAAN_BOOT_ERROR: any;
   var CANAAN_BOSS_DROP_CHANCE: any;
