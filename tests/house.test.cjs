@@ -60,7 +60,7 @@ test('Bâtiments : échoppe, cuisine, demeures, chaumière et refuges où l’on
  assert.equal(run(`canWalk(${cx},${cy}+150)`),true,'la place reste libre');
  run('P.x=(CANAAN_CAMP.x+.5)*TS;P.y=(CANAAN_CAMP.y+3.5)*TS');
  for(let i=0;i<1500;i++)run('time++;CANAAN_LIFE.update()');
- assert.equal(run(`CANAAN_LIFE.villagers().filter(v=>canaanCampBlocked(v.x,v.y)).length`),0,'aucun habitant dans le feu ni sur le banc');
+ assert.equal(run(`CANAAN_LIFE.villagers().filter(v=>CANAAN_SETTLEMENTS.blocked(v.x,v.y)).length`),0,'aucun habitant dans le feu ni sur le banc');
  // On cuisine devant une cuisinière (La Marmite dorée, un refuge), plus au feu de camp.
  assert.equal(run('CANAAN_HOUSE.nearStove((CANAAN_CAMP.x+.5)*TS,(CANAAN_CAMP.y+1.5)*TS)'),false);
  assert.equal(run('CANAAN_HOUSE.nearStove((CANAAN_ROOMS[2].x+4.5)*TS,(CANAAN_ROOMS[2].y+3.6)*TS)'),true);

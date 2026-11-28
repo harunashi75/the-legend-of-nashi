@@ -54,11 +54,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-world-settlements",
-      "file": "scripts/world-settlements.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-game-core",
       "file": "scripts/game-core.js"
     },

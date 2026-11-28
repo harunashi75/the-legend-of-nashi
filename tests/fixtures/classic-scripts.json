@@ -6,7 +6,6 @@
     "extensions/vallee/data.js",
     "extensions/vallee/i18n.js",
     "scripts/game-state.js",
-    "scripts/world-settlements.js",
     "scripts/game-core.js",
     "scripts/world-entities.js",
     "scripts/world-generation.js",

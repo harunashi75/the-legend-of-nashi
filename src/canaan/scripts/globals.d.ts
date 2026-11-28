@@ -67,6 +67,7 @@ declare global {
   var CANAAN_PORTAL_ART: typeof import('../client/art/portal-art.js').CANAAN_PORTAL_ART;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
   var CANAAN_SETTINGS: typeof import('../client/ui/settings.js').CANAAN_SETTINGS;
+  var CANAAN_SETTLEMENTS: typeof import('../client/art/world-settlements.js').CANAAN_SETTLEMENTS;
   var CANAAN_SHALLOWS: typeof import('../client/world/shallows.js').CANAAN_SHALLOWS;
   var CANAAN_SKILL_ICONS: typeof import('../client/icons/skill-icons.js').CANAAN_SKILL_ICONS;
   var CANAAN_TITLE_SCENE: typeof import('../client/art/title-scenes.js').CANAAN_TITLE_SCENE;
@@ -559,7 +560,6 @@ declare global {
   var canaanBagUsed: any;
   var canaanBasicAttack: any;
   var canaanBootLoader: any;
-  var canaanCampBlocked: any;
   var canaanCharacterSection: any;
   var canaanCharacterTab: any;
   var canaanCollections: any;
@@ -605,7 +605,6 @@ declare global {
   var dispatchCanaanAction: any;
   var drawArtefact: any;
   var drawBigMap: any;
-  var drawCampAurore: any;
   var drawCanaanActor: any;
   var drawCanaanBossFrame: any;
   var drawCanaanChest: any;

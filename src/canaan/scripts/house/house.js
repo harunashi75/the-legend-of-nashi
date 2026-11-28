@@ -62,7 +62,7 @@
   // Passage bloqué : meubles des pièces, et dehors les objets du camp (feu, souches, banc, torches).
   function blocked(wx, wy) {
     const room = roomAt(wx, wy);
-    if (!room) return canaanCampBlocked(wx, wy);
+    if (!room) return CANAAN_SETTLEMENTS.blocked(wx, wy);
     const lx = Math.floor(wx / TS) - room.x,
       ly = Math.floor(wy / TS) - room.y;
     return itemsOf(room).some(it => HOUSE_FURNITURE[it.k].layer === 'floor' && cover(it, lx, ly));

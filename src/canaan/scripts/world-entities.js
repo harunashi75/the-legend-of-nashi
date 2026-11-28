@@ -39,6 +39,18 @@ const CANAAN_ARENA_NAME = 'L’Arène des Épreuves';
 const CANAAN_ARENA_PORTAL = { x: 0, y: 0 };
 game.world.npcs.push({ x: 0, y: 0, name: CANAAN_ARENA_NAME, color: '#ffb347', type: 'arena' });
 // Entrées des donjons, des raids et de l'Arène en pixel art (client/art/portal-art.js) : ce qu'elles lisent de la partie.
+// Camp de l'Aurore (client/art/world-settlements.js) : décor autour du feu et emprise de ses objets.
+CANAAN_SETTLEMENTS.connect({
+  tile: TS,
+  clock: () => time,
+  view: () => ({ x: camX, y: camY, w: W, h: H }),
+  inInstance: () => !!game.world.instance,
+  villages: () => villages,
+  campBlocked: (wx, wy) => canaanCampLife.blocked(wx, wy),
+  tileKit: () => CANAAN_TILE_KIT,
+  light: (x, y, r, col) => canaanLight(x, y, r, col),
+  text: (c, text, x, y, size, col) => canaanText(c, text, x, y, size, col)
+});
 CANAAN_PORTAL_ART.connect({
   tile: TS,
   clock: () => time,
@@ -510,7 +522,7 @@ function field(x, y, scale, s) {
 function drawWorldFeatures(c) {
   // En instance, le titre et la sortie sont dessinés par canaan-dungeons ; les Tréfonds, par underground.js.
   if (game.world.instance || canaanUnder()) return;
-  drawCampAurore(c);
+  CANAAN_SETTLEMENTS.draw(c);
   // Portails des donjons et des raids, visibles de loin.
   for (let i = 0; i < instances.length; i++) {
     let d = instances[i],

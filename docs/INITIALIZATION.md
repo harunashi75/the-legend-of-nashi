@@ -69,7 +69,7 @@ Pour ajouter une étape, installer son objet dans le module propriétaire, l'ins
 
 Les scripts classiques partagent une seule portée globale. Un module encapsulé enveloppe son code dans `(() => { … })();` : ses déclarations restent privées, et ses noms publics sont exportés en une ligne, `Object.assign(window, { … })`, à la fin du module.
 
-Sont encapsulés : `canaan-world-settlements`, `canaan-world-generation`, `canaan-sprite-kit`, `canaan-dungeons`, `canaan-world-look`, `canaan-artefacts`, `canaan-arena`, `canaan-map-panel`, `canaan-pixel-art`, `canaan-monster-scaling`, `canaan-controls` et `canaan-bootstrap`. Beaucoup d'autres modules exposent déjà leur interface via un objet `window.CANAAN_…` construit dans une fonction auto-exécutée.
+Sont encapsulés : `canaan-world-generation`, `canaan-sprite-kit`, `canaan-dungeons`, `canaan-world-look`, `canaan-artefacts`, `canaan-arena`, `canaan-map-panel`, `canaan-pixel-art`, `canaan-monster-scaling`, `canaan-controls` et `canaan-bootstrap`. Beaucoup d'autres modules exposent déjà leur interface via un objet `window.CANAAN_…` construit dans une fonction auto-exécutée.
 
 Restent globaux par conception les états partagés que plusieurs modules réaffectent, comme `monsters`, `world`, `inventory`, `instanceState` ou `materials`, ainsi que les fonctions que les tests remplacent par des doublures. Un nom exporté ne doit jamais être réaffecté hors de son module : le module continuerait d'utiliser sa propre version. Pour encapsuler un nouveau module, vérifier d'abord qu'aucun de ses noms publics n'est réaffecté ailleurs.
 
