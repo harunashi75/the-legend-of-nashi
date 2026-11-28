@@ -61,7 +61,6 @@
     "scripts/ui.js",
     "scripts/item-menu.js",
     "scripts/gear-engine.js",
-    "scripts/underground/render.js",
     "scripts/underground/underground.js",
     "scripts/achievements.js",
     "scripts/guide.js",

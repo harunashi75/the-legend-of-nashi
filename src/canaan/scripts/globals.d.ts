@@ -80,6 +80,7 @@ declare global {
   var CANAAN_UI_OVERLAY: typeof import('../client/ui/overlay.js').CANAAN_UI_OVERLAY;
   var CANAAN_UNDER_ART: typeof import('../client/art/under-art.js').CANAAN_UNDER_ART;
   var CANAAN_UNDER_LOOK: typeof import('../client/art/under-look.js').CANAAN_UNDER_LOOK;
+  var CANAAN_UNDER_RENDER: typeof import('../client/art/under-render.js').CANAAN_UNDER_RENDER;
   var CANAAN_VFX: typeof import('../client/art/vfx-art.js').CANAAN_VFX;
   var CANAAN_VFX_BOSS: typeof import('../client/art/vfx-boss.js').CANAAN_VFX_BOSS;
   var CANAAN_VFX_EFFECTS: typeof import('../client/art/vfx-effects.js').CANAAN_VFX_EFFECTS;
@@ -534,7 +535,6 @@ declare global {
   var CANAAN_TRADE: any;
   var CANAAN_UI: any;
   var CANAAN_UNDER: any;
-  var CANAAN_UNDER_RENDER: any;
   var CANAAN_VALLEY: any;
   var CANAAN_VALLEY_ART: any;
   var CANAAN_VALLEY_BOSS: any;

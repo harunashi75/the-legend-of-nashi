@@ -810,6 +810,10 @@
   }
   // ---------------------------------------------------------------- Dessin (scripts/underground/render.js)
   const RENDER = CANAAN_UNDER_RENDER.create({
+    ...canaanSceneLinks,
+    instances: () => instances,
+    // Pièce d'un bâtiment nain (house.js) : son sol et ses murs ; false hors des pièces ou avant house.js.
+    houseTile: (g, x, y, t) => !!window.CANAAN_HOUSE && CANAAN_HOUSE.drawTile(g, x, y, t),
     OPEN,
     WET,
     themeOf,

@@ -10,7 +10,6 @@
     "scripts/pixel-art.js",
     "scripts/slot-menu.js",
     "scripts/ui.js",
-    "scripts/underground/render.js",
     "scripts/underground/underground.js",
     "scripts/world-map.js"
   ]
