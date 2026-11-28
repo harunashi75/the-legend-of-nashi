@@ -175,6 +175,9 @@ declare global {
   var itemStats: typeof import('../shared/rules/stats.js').itemStats;
   var JEWEL_ICON: typeof import('../shared/data/equipment.js').JEWEL_ICON;
   var JEWEL_SLOTS: typeof import('../shared/data/equipment.js').JEWEL_SLOTS;
+  var LAIR_DEFAULT_THEME: typeof import('../shared/data/lairs.js').LAIR_DEFAULT_THEME;
+  var LAIR_RULES: typeof import('../shared/data/lairs.js').LAIR_RULES;
+  var LAIR_THEMES: typeof import('../shared/data/lairs.js').LAIR_THEMES;
   var LANGUAGES: typeof import('../client/i18n/i18n.js').LANGUAGES;
   var LEGACY_MATERIAL_GOLD: typeof import('../shared/data/economy.js').LEGACY_MATERIAL_GOLD;
   var LEGACY_RARITY: typeof import('../shared/data/equipment.js').LEGACY_RARITY;
@@ -184,6 +187,12 @@ declare global {
   var levelFromIlvl: typeof import('../shared/rules/stats.js').levelFromIlvl;
   var levelGapFactor: typeof import('../shared/rules/stats.js').levelGapFactor;
   var levelXpShare: typeof import('../shared/rules/stats.js').levelXpShare;
+  var LIFE_BIOME_LINES: typeof import('../shared/data/life.js').LIFE_BIOME_LINES;
+  var LIFE_FAUNA: typeof import('../shared/data/life.js').LIFE_FAUNA;
+  var LIFE_NAMES: typeof import('../shared/data/life.js').LIFE_NAMES;
+  var LIFE_ROLES: typeof import('../shared/data/life.js').LIFE_ROLES;
+  var LIFE_SPECIES: typeof import('../shared/data/life.js').LIFE_SPECIES;
+  var LIFE_TITLES: typeof import('../shared/data/life.js').LIFE_TITLES;
   var LOOK_EYE_COLORS: typeof import('../shared/data/looks.js').LOOK_EYE_COLORS;
   var LOOK_HAIR_COLORS: typeof import('../shared/data/looks.js').LOOK_HAIR_COLORS;
   var LOOK_HAIR_STYLES: typeof import('../shared/data/looks.js').LOOK_HAIR_STYLES;
