@@ -72,6 +72,7 @@ import { CANAAN_SHALLOWS } from './client/world/shallows.js';
 import { CANAAN_BLEND } from './client/art/world-blend.js';
 import { CANAAN_KEYS, keybindCapture, keybindReset } from './client/ui/keybinds.js';
 import { openSettings, closeSettings, settingsToggle, settingsStep, settingsRestart, settingsTab, settingsTabStep, quitGame, CANAAN_SETTINGS } from './client/ui/settings.js';
+import { CANAAN_COASTS } from './client/art/world-coasts.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -155,6 +156,7 @@ Object.assign(
   { settingsTabStep },
   { quitGame },
   { CANAAN_SETTINGS },
+  { CANAAN_COASTS },
   preferences,
   music,
   gamepad,

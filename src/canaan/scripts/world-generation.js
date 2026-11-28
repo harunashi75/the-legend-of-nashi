@@ -277,6 +277,16 @@
     bridges: () => BRIDGE_TILES,
     strait: (x, y) => valleyStrait(x, y)
   });
+  // Côtes et détails animés des biomes (client/art/world-coasts.js) : carte, ponts et régions.
+  CANAAN_COASTS.connect({
+    mapW: MAPW,
+    mapH: MAPH,
+    tile: TS,
+    clock: () => time,
+    tiles: () => game.world.tiles,
+    bridges: () => BRIDGE_TILES,
+    zone: (x, y) => ZONES.indexOf(regionAt(x, y))
+  });
   // Transitions entre terrains (client/art/world-blend.js) : carte, sous-bois, ponts et kit du sol.
   CANAAN_BLEND.connect({
     mapW: MAPW,

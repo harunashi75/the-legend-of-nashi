@@ -46,6 +46,7 @@ declare global {
   var CANAAN_BLEND: typeof import('../client/art/world-blend.js').CANAAN_BLEND;
   var CANAAN_BUILDING_ART: typeof import('../client/art/building-art.js').CANAAN_BUILDING_ART;
   var CANAAN_CAMP_SPRITES: typeof import('../client/art/camp-sprites.js').CANAAN_CAMP_SPRITES;
+  var CANAAN_COASTS: typeof import('../client/art/world-coasts.js').CANAAN_COASTS;
   var CANAAN_CREATURE_ART: typeof import('../client/art/creature-art.js').CANAAN_CREATURE_ART;
   var CANAAN_DUNGEON_DECOR: typeof import('../client/art/dungeon-decor.js').CANAAN_DUNGEON_DECOR;
   var CANAAN_DUNGEON_TILES: typeof import('../client/art/dungeon-tiles.js').CANAAN_DUNGEON_TILES;

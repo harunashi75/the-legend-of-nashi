@@ -624,7 +624,7 @@
       Y = y * TS,
       v = (x * 7 + y * 13) & 3;
     paintBase(c, x, y, t, X, Y, v, WATER.has(t));
-    drawCoastDetail(c, x, y, t);
+    CANAAN_COASTS.drawDetail(c, x, y, t);
     if (d) paintDecor(c, x, y, X, Y, d);
   }
   // Bruit périodique (se raccorde sur lui-même tous les P pixels) : base des motifs sans couture.
@@ -833,7 +833,7 @@
     // des blocs voisins (bordure de deux cases), sans jamais être recouverts ni coupés au bord du bloc.
     for (let y = Math.max(0, cy * CH - 2); y < Math.min(MAPH, (cy + 1) * CH + 2); y++)
       for (let x = Math.max(0, cx * CH - 2); x < Math.min(MAPW, (cx + 1) * CH + 2); x++)
-        if (!houses.has(y * MAPW + x)) drawCoastDetail(g, x, y, tiles[y][x], 1);
+        if (!houses.has(y * MAPW + x)) CANAAN_COASTS.drawDetail(g, x, y, tiles[y][x], 1);
     chunks.set(id, img);
     if (chunks.size > KEEP) chunks.delete(chunks.keys().next().value);
     return img;
@@ -954,7 +954,7 @@
       CANAAN_SHALLOWS.draw(c, x0, x1, y0, y1);
       for (let y = y0; y < y1; y++)
         for (let x = x0; x < x1; x++)
-          if (WATER.has(tiles[y][x]) && !BRIDGE_TILES.has(y * MAPW + x)) drawCoastLive(c, x, y, 1);
+          if (WATER.has(tiles[y][x]) && !BRIDGE_TILES.has(y * MAPW + x)) CANAAN_COASTS.drawLive(c, x, y, 1);
     }
     const m = c.getTransform?.(),
       snapX = m ? m.e : 0,
@@ -990,10 +990,10 @@
         const t = tiles[y][x],
           X = x * TS,
           Y = y * TS;
-        if (under) drawCoastLive(c, x, y, 2);
+        if (under) CANAAN_COASTS.drawLive(c, x, y, 2);
         else {
           if (WATER.has(t)) paintBase(c, x, y, t, X, Y, (x * 7 + y * 13) & 3, true);
-          drawCoastDetail(c, x, y, t, 2);
+          CANAAN_COASTS.drawDetail(c, x, y, t, 2);
         }
       }
     // Décor ensuite, rangée par rangée, avec une marge : les grands arbres dont le pied est hors de l'écran dépassent

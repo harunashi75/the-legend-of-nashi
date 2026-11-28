@@ -54,11 +54,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-world-coasts",
-      "file": "scripts/world-coasts.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-world-settlements",
       "file": "scripts/world-settlements.js"
     },
