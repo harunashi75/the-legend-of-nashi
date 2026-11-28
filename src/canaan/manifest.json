@@ -199,11 +199,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-sea-life",
-      "file": "scripts/sea-life.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-gathering",
       "file": "scripts/gathering.js"
     },

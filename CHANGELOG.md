@@ -35,6 +35,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - `inventory-capacity.js` (78 lignes : capacité et agrandissements du sac) rejoint `interface-foundation.js`, qui possède `BAG_LIMIT` qu’il réécrit.
 - **Construction des instances** : `dungeons/build.js` (705 lignes) devient `client/world/dungeon-build.js`, en strict complet ; la taille de la carte et les instances lui arrivent par la scène de `create()`. Plans, énigmes, pièges et décor des quatorze instances et de l’Arène comparés à l’ancien build (hasard fixé) : identiques.
 - **Armes en main** : `weapon-look.js` (1 000 lignes) devient `client/art/weapon-look.js`, branché par `game-core.js` (horloge, particules, héros, travail, visée, bruitages) ; son contour vient du kit. Les armes de chaque famille et les projectiles comparés au pixel près : identiques.
+- **Vie aquatique** : `sea-life.js` (870 lignes) devient `client/art/sea-life.js`, branché par `game-core.js`. Faune de la mer, d’un lac et du marais après 400 images, et son dessin, comparés à l’ancien build : identiques.
 
 ### Outillage (suite)
 - **Lint à zéro** : les 26 avertissements (variables, import et dessin d’icône jamais utilisés, dans le jeu et les tests) sont corrigés, et `npm run lint` (CI comprise) comme `npm run check` échouent désormais au premier avertissement (`--max-warnings 0`).

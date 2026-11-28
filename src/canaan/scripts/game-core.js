@@ -416,6 +416,17 @@ CANAAN_WEAPON_LOOK.connect({
 });
 // Les flèches des effets (client/art/vfx-art.js) sont dessinées comme les projectiles des armes.
 CANAAN_VFX.connect({ drawProjectile: (c, p) => canaanDrawProjectile(c, p) });
+// Vie aquatique (client/art/sea-life.js) : caméra, surface, maisons, zones et lumière.
+CANAAN_SEA.connect({
+  tile: TS,
+  now: () => time,
+  view: () => ({ x: camX, y: camY, w: W, h: H }),
+  overworld: () => game.world.overworld,
+  inInstance: () => !!game.world.instance,
+  heroInHouse: () => canaanInHouse(P.x / TS, P.y / TS),
+  surfaceZone: (tx, ty) => canaanSurfaceZoneAt(tx, ty),
+  light: (x, y, r, col) => canaanLight(x, y, r, col)
+});
 // Marchands en pixel art (client/art/merchants.js) : horloge, camp et villages.
 CANAAN_MERCHANT_ART.connect({
   clock: () => time,

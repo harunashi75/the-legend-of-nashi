@@ -68,6 +68,7 @@ declare global {
   var CANAAN_PORTAL_ART: typeof import('../client/art/portal-art.js').CANAAN_PORTAL_ART;
   var CANAAN_PORTALS: typeof import('../client/ui/portals.js').CANAAN_PORTALS;
   var CANAAN_PREFERENCES: typeof import('../client/preferences.js').CANAAN_PREFERENCES;
+  var CANAAN_SEA: typeof import('../client/art/sea-life.js').CANAAN_SEA;
   var CANAAN_SETTINGS: typeof import('../client/ui/settings.js').CANAAN_SETTINGS;
   var CANAAN_SETTLEMENTS: typeof import('../client/art/world-settlements.js').CANAAN_SETTLEMENTS;
   var CANAAN_SHALLOWS: typeof import('../client/world/shallows.js').CANAAN_SHALLOWS;
@@ -520,7 +521,6 @@ declare global {
   var CANAAN_SALVAGE: any;
   var CANAAN_SAVE_SCHEMA: any;
   var CANAAN_SAVE_STORE: any;
-  var CANAAN_SEA: any;
   var CANAAN_SHOP: any;
   var CANAAN_SKILLS: any;
   var CANAAN_SLOT_MENU: any;
