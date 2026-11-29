@@ -78,9 +78,6 @@ const gearSlots = {
   ring2: '⟦slot_ring⟧ Bague 2'
 };
 
-function attackBonus() {
-  return characterStats().attack - 18;
-}
 function recomputeStats() {
   let oldMax = P.mhp,
     oldMp = P.mmp,

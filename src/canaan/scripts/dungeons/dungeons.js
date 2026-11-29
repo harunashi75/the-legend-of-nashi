@@ -1349,6 +1349,7 @@
     tellAll('💢 ' + tt('Trop tard : le gardien se relève ! Ils doivent tomber ensemble.'));
   }
   // Embuscade : la salle se ferme quand un héros y entre, trois vagues surgissent, puis tout se rouvre.
+  const AMBUSH_DELAY = 90;
   function updateAmbush(i, plan, s, lock, ls) {
     const hall = plan.rooms[lock.room],
       b = bounds(hall),
@@ -1357,11 +1358,19 @@
           y = h.player.y / TS;
         return !h.player.dead && x > b.x0 + 1 && x < b.x1 && y > b.y0 + 1 && y < b.y1;
       });
+    // Le premier héros entré donne l'alerte ; les issues se referment AMBUSH_DELAY plus tard, le temps que le
+    // groupe qui le suit entre aussi (sans quoi il resterait dehors, et le premier seul face aux vagues).
     if (!ls.step) {
-      if (!inside) return;
+      if (!ls.t) {
+        if (!inside) return;
+        ls.t = time + AMBUSH_DELAY;
+        tellAll('⚠️ ' + tt('Embuscade ! Les issues se referment…'));
+        return;
+      }
+      if (time < ls.t) return;
+      ls.t = 0;
       ls.step = 1;
       for (const sl of lock.seals) setCells(sl, GATE);
-      tellAll('⚠️ ' + tt('Embuscade ! Les issues se referment…'));
       spawnWave(i, hall, s, lock.waves[0], false);
       return;
     }

@@ -419,8 +419,8 @@ export const WEAPON_DEFINITIONS = {
         'Invocation de 30 s · dégâts de poison par coup',
         4,
         14,
-        0.6,
-        'Lève un squelette près de toi pendant 30 s. Il attaque toutes les 1,2 s et chaque coup inflige des dégâts de poison égaux à 60 % de ta Puissance magique. Chaque lancer ajoute un squelette sans limite de nombre.'
+        0.25,
+        'Lève un squelette près de toi pendant 30 s. Il attaque toutes les 1,2 s et chaque coup inflige des dégâts de poison égaux à 25 % de ta Puissance magique. Jusqu’à 3 squelettes à la fois : au-delà, le plus ancien s’effondre.'
       ],
       [
         '🐦‍⬛',
@@ -428,8 +428,8 @@ export const WEAPON_DEFINITIONS = {
         '4 invocations de 8 s · dégâts de poison par bec',
         10,
         20,
-        0.45,
-        'Envoie 4 corbeaux vers le point visé par-dessus les obstacles. Ils chassent pendant 8 s. Chaque corbeau attaque toutes les 0,6 s et inflige des dégâts de poison égaux à 45 % de ta Puissance magique par coup de bec.'
+        0.12,
+        'Envoie 4 corbeaux vers le point visé par-dessus les obstacles. Ils chassent pendant 8 s. Chaque corbeau attaque toutes les 0,6 s et inflige des dégâts de poison égaux à 12 % de ta Puissance magique par coup de bec.'
       ],
       [
         '🪦',
@@ -437,8 +437,8 @@ export const WEAPON_DEFINITIONS = {
         'Totem de 10 s · poison de zone · invoque des rats',
         16,
         22,
-        0.5,
-        'Au point visé (portée 8 cases), pose un totem pour 10 s. Il inflige chaque seconde 50 % de ta Puissance magique en dégâts de poison aux ennemis à 3 cases. Toutes les 2,5 s, un rat apparaît. Ses dégâts de poison valent 35 % de ta Puissance magique par morsure (0,6 s) et 90 % à son explosion (après 6 s). Un seul totem, qui accélère les attaques des invocations proches de 25 %.'
+        0.2,
+        'Au point visé (portée 8 cases), pose un totem pour 10 s. Il inflige chaque seconde 20 % de ta Puissance magique en dégâts de poison aux ennemis à 3 cases. Toutes les 2,5 s, un rat apparaît. Ses dégâts de poison valent 15 % de ta Puissance magique par morsure (0,6 s) et 40 % à son explosion (après 6 s). Un seul totem, qui accélère les attaques des invocations proches de 25 %.'
       ],
       [
         '🧟',
@@ -446,8 +446,8 @@ export const WEAPON_DEFINITIONS = {
         'Invocation de 15 s · dégâts de poison de zone',
         28,
         32,
-        1.6,
-        'Lève une abomination pendant 15 s. Toutes les 1,6 s, elle écrase les ennemis dans un rayon de 2 cases autour d’elle et leur inflige des dégâts de poison égaux à 160 % de ta Puissance magique. Tu peux avoir une seule abomination à la fois.'
+        1.1,
+        'Lève une abomination pendant 15 s. Toutes les 1,6 s, elle écrase les ennemis dans un rayon de 2 cases autour d’elle et leur inflige des dégâts de poison égaux à 110 % de ta Puissance magique. Tu peux avoir une seule abomination à la fois.'
       ]
     ]
   },

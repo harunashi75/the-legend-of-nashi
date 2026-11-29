@@ -124,6 +124,7 @@ declare global {
   var clampItemLevel: typeof import('../shared/rules/stats.js').clampItemLevel;
   var clampLevel: typeof import('../shared/rules/stats.js').clampLevel;
   var CLASS_IDS: typeof import('../shared/data/classes.js').CLASS_IDS;
+  var CLASS_POWER: typeof import('../shared/data/stats.js').CLASS_POWER;
   var CLASS_WEAPON_UPGRADES: typeof import('../shared/data/equipment.js').CLASS_WEAPON_UPGRADES;
   var classById: typeof import('../shared/rules/classes.js').classById;
   var CLASSES: typeof import('../shared/data/classes.js').CLASSES;
@@ -196,6 +197,7 @@ declare global {
   var HEART_FLAGS: typeof import('../shared/data/quests.js').HEART_FLAGS;
   var heartBonus: typeof import('../shared/rules/quests.js').heartBonus;
   var heartCount: typeof import('../shared/rules/quests.js').heartCount;
+  var HERO_BASE: typeof import('../shared/data/stats.js').HERO_BASE;
   var HERO_FIELDS: typeof import('../shared/save/schema.js').HERO_FIELDS;
   var heroMagicPower: typeof import('../shared/rules/combat.js').heroMagicPower;
   var heroPower: typeof import('../shared/rules/combat.js').heroPower;
@@ -212,10 +214,14 @@ declare global {
   var houseRoomGeometry: typeof import('../shared/rules/house.js').houseRoomGeometry;
   var houseSanitizeItems: typeof import('../shared/rules/house.js').houseSanitizeItems;
   var houseTurns: typeof import('../shared/rules/house.js').houseTurns;
+  var incomingGapFactor: typeof import('../shared/rules/stats.js').incomingGapFactor;
+  var INSTANCE: typeof import('../shared/data/stats.js').INSTANCE;
   var INSTANCE_CHEST_GOLD: typeof import('../shared/data/economy.js').INSTANCE_CHEST_GOLD;
   var INSTANCE_DEFS: typeof import('../shared/data/world.js').INSTANCE_DEFS;
   var instanceChestGold: typeof import('../shared/rules/economy.js').instanceChestGold;
+  var instanceDamage: typeof import('../shared/rules/stats.js').instanceDamage;
   var instanceLoot: typeof import('../shared/rules/economy.js').instanceLoot;
+  var instanceToughness: typeof import('../shared/rules/stats.js').instanceToughness;
   var INTERLUDE: typeof import('../shared/data/quests-interlude.js').INTERLUDE;
   var INTERLUDE_NPCS: typeof import('../shared/data/quests-interlude.js').INTERLUDE_NPCS;
   var INTERLUDE_QUESTS: typeof import('../shared/data/quests-interlude.js').INTERLUDE_QUESTS;
@@ -249,6 +255,7 @@ declare global {
   var LEGACY_SOLVED: typeof import('../shared/data/quests.js').LEGACY_SOLVED;
   var legacyBags: typeof import('../shared/rules/economy.js').legacyBags;
   var legacyMaterialGold: typeof import('../shared/rules/economy.js').legacyMaterialGold;
+  var LEVEL_GAP: typeof import('../shared/data/stats.js').LEVEL_GAP;
   var levelFromIlvl: typeof import('../shared/rules/stats.js').levelFromIlvl;
   var levelGapFactor: typeof import('../shared/rules/stats.js').levelGapFactor;
   var levelXpShare: typeof import('../shared/rules/stats.js').levelXpShare;
@@ -282,13 +289,18 @@ declare global {
   var midiFrequency: typeof import('../client/audio/music.js').midiFrequency;
   var missingQuest: typeof import('../shared/rules/quests.js').missingQuest;
   var mitigateIncoming: typeof import('../shared/rules/combat.js').mitigateIncoming;
+  var MOB_BASE: typeof import('../shared/data/stats.js').MOB_BASE;
   var MOB_COINS: typeof import('../shared/data/economy.js').MOB_COINS;
   var MOB_LOOT: typeof import('../shared/data/economy.js').MOB_LOOT;
+  var MOB_RANKS: typeof import('../shared/data/stats.js').MOB_RANKS;
   var MOB_TYPES: typeof import('../shared/data/world.js').MOB_TYPES;
+  var MOB_XP_PACE: typeof import('../shared/data/stats.js').MOB_XP_PACE;
+  var mobArmor: typeof import('../shared/rules/stats.js').mobArmor;
   var mobCoins: typeof import('../shared/rules/economy.js').mobCoins;
   var mobDamage: typeof import('../shared/rules/stats.js').mobDamage;
   var mobHealth: typeof import('../shared/rules/stats.js').mobHealth;
   var mobLoot: typeof import('../shared/rules/economy.js').mobLoot;
+  var mobRank: typeof import('../shared/rules/stats.js').mobRank;
   var mobTitle: typeof import('../shared/data/world.js').mobTitle;
   var mobXp: typeof import('../shared/rules/stats.js').mobXp;
   var monsterSnapshot: typeof import('../shared/net/messages.js').monsterSnapshot;

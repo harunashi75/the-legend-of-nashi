@@ -74,6 +74,82 @@ export const ZONE_LEVELS = deepFreeze([
   [50, 60],
   [60, 60]
 ]);
+// ---------------------------------------------------------------- Équilibrage des combats
+// Statistiques de base du héros et leur progression par niveau (shared/rules/stats.js, heroStats).
+// PV max = hp + hpPerLevel × niveau + vitality × points de Vitalité ; Attaque = attack + attackPerLevel × niveau +
+// gearAttack × points d'Attaque. Le niveau compte davantage que l'équipement : un héros nu niveau 60 garde ≈ 40 %
+// des PV d'un héros équipé. Critique : chance de base, bonus de base, et plafond après talents et artéfacts (un
+// critique garanti l'ignore). dodge : chance d'esquive totale, puis de déviation (dégâts ÷ 2).
+export const HERO_BASE = deepFreeze({
+  hp: 120,
+  hpPerLevel: 18,
+  vitality: 1.4,
+  attack: 14,
+  attackPerLevel: 2.5,
+  gearAttack: 0.14,
+  crit: 5,
+  critPower: 50,
+  critCap: 60,
+  dodge: 4
+});
+// Puissance de classe : multiplie la Puissance (et la Puissance magique) de chaque classe, pour que leurs dégâts
+// soutenus restent dans une même fourchette (banc des classes : tests/balance.test.cjs). Les hybrides qui soignent ou
+// protègent (Paladin, Barde, Druide) restent ≈ 30 % sous les classes de dégâts. Classe absente : ×1.
+/** @type {Readonly<Record<string, number>>} */
+export const CLASS_POWER = Object.freeze({
+  paladin: 1.2,
+  barde: 1.2,
+  druide: 1.15,
+  elementaliste: 1.15,
+  berserker: 1.08,
+  assassin: 1.05,
+  chasseur: 0.9,
+  invocateur: 0.92
+});
+// Monstre ordinaire de niveau L : PV = hp + hpPerLevel × L (≈ 20 coups d'un héros équipé de son niveau, ≈ 4 s de
+// combat seul) ; dégâts bruts d'un coup = damage + damagePerLevel × L + damageCurve × L² (≈ 14 coups pour abattre un
+// héros équipé de son niveau, à tous les niveaux : la courbe suit les meilleures qualités d'équipement en fin de
+// parcours). Un monstre de niveau 60 tue un héros de niveau 1 en un coup.
+export const MOB_BASE = deepFreeze({
+  hp: 420,
+  hpPerLevel: 118,
+  damage: 22,
+  damagePerLevel: 5.3,
+  damageCurve: 0.024
+});
+// Rangs des ennemis, par rapport à un monstre ordinaire du même niveau : PV, dégâts, armure (part des dégâts du
+// héros retirée) et XP (reward, en monstres ordinaires ; 0 pour les boss, payés à part : bossXp).
+// Mini-boss : champions titrés des quêtes (en instance, les boss intermédiaires jouent ce rôle). Boss : donjon,
+// raid, boss de monde (soloable). En instance, PV et dégâts sont encore multipliés (INSTANCE).
+/** @typedef {{ hp: number, damage: number, armor: number, reward: number }} MobRank */
+/** @type {Readonly<Record<string, Readonly<MobRank>>>} */
+export const MOB_RANKS = deepFreeze({
+  normal: { hp: 1, damage: 1, armor: 0.05, reward: 1 },
+  elite: { hp: 3, damage: 1.5, armor: 0.07, reward: 3.5 },
+  miniboss: { hp: 6, damage: 1.8, armor: 0.08, reward: 7 },
+  dungeon: { hp: 10, damage: 1.15, armor: 0.1, reward: 0 },
+  raid: { hp: 14, damage: 1.35, armor: 0.1, reward: 0 },
+  world: { hp: 9, damage: 1.25, armor: 0.15, reward: 0 }
+});
+// Donjons et raids : monstres ordinaires plus robustes et tous les ennemis plus forts que dehors (avant la
+// difficulté choisie et la taille du groupe).
+export const INSTANCE = deepFreeze({ hp: 1.25, damage: 1.15 });
+// Écart de niveau entre le héros et l'ennemi (gap = niveau de l'ennemi − niveau du héros).
+// Coups du héros : −outPenalty par niveau au-dessus, jusqu'à l'immunité à partir de immune niveaux d'écart ;
+// +outBonus par niveau en dessous, jusqu'à outBonusMax.
+// Coups reçus : +inPenalty par niveau au-dessus, jusqu'à inMax ; −inRelief par niveau en dessous, jusqu'à inMin.
+export const LEVEL_GAP = deepFreeze({
+  immune: 10,
+  outPenalty: 0.06,
+  outBonus: 0.03,
+  outBonusMax: 1.3,
+  inPenalty: 0.05,
+  inMax: 2.5,
+  inRelief: 0.04,
+  inMin: 0.5
+});
+// XP des monstres : les combats durant ≈ 2,5 fois plus longtemps qu'avant l'équilibrage, chaque monstre en rapporte plus.
+export const MOB_XP_PACE = 1.5;
 // Courbe d'XP : multiplicateur par tranche de 10 niveaux (1–10 très rapide … 51–60 plus exigeant).
 export const XP_BRACKETS = Object.freeze([1, 1.15, 1.35, 1.6, 1.9, 2.3]);
 // Rythme de progression : un niveau demande ×1,5 l'XP de la courbe de référence ; toutes les récompenses

@@ -160,12 +160,20 @@ test('Règles partagées dans Node : objets, statistiques, niveaux, XP, économi
  assert.equal(stats.validSecondaries(sec),true);assert.equal(stats.validSecondaries({power:3,power2:4}),false);assert.equal(stats.validSecondaries({crit:5}),false);
  // Statistiques du héros : points convertis selon son niveau ; Défense contre le niveau de l'attaquant, jamais 100 %.
  const st=stats.heroStats(45,[{...sword,sec}],300);
- assert.equal(st.attack,Math.round(16+2*45+196*0.15));assert.equal(st.maxHp,Math.round(90+14*45+147*1.6));assert.equal(st.maxMp,300);
+ assert.equal(st.attack,Math.round(14+2.5*45+196*0.14));assert.equal(st.maxHp,Math.round(120+18*45+147*1.4));assert.equal(st.maxMp,300);
  assert.ok(Math.abs(st.damageBonus-29/stats.pointsPerPercent(45))<1e-9);assert.ok(st.resist>0&&st.resist<100);assert.equal(st.mastery,0);
  assert.ok(stats.defenseReduction(1e9,60)<1&&stats.defenseReduction(500,10)>stats.defenseReduction(500,60));
  // Monstres et XP : plus fort avec le niveau ; l'XP ralentit par tranche, un monstre trop faible rapporte peu.
  assert.ok(stats.mobHealth(60)>stats.mobHealth(1)&&stats.mobDamage(60)>stats.mobDamage(1));
  assert.ok(stats.bossHealth(30,'raid')>stats.bossHealth(30,'dungeon'));
+ // Rangs : élite ×3 PV, mini-boss ×6, boss de donjon ×10 ; un champion titré est un mini-boss, un gardien de sceau une élite.
+ assert.deepEqual(['normal','elite','miniboss','dungeon'].map(r=>Math.round(stats.mobHealth(30,r)/stats.mobHealth(30))),[1,3,6,10]);
+ assert.equal(stats.mobHealth(30,true),stats.mobHealth(30,'elite'));assert.equal(stats.bossHealth(30),stats.mobHealth(30,'dungeon'));
+ assert.deepEqual([{},{elite:true},{elite:true,title:'Champion'},{elite:true,guardian:'g1'},{boss:true},{worldBoss:true}].map(m=>stats.mobRank(m)),['normal','elite','miniboss','elite','dungeon','world']);
+ assert.equal(stats.mobRank({boss:true},true),'raid');
+ // Écart de niveau : immunisé à 10 niveaux au-dessus du héros ; un monstre de niveau 60 tue un héros nu de niveau 1 d'un coup.
+ assert.deepEqual([stats.levelGapFactor(30,39)>0,stats.levelGapFactor(30,40),stats.levelGapFactor(1,60)],[true,0,0]);
+ assert.ok(stats.mobDamage(60)>stats.heroStats(1,[],100).maxHp);
  assert.ok(stats.xpToNext(55)/stats.mobXp(55,55)>5*stats.xpToNext(5)/stats.mobXp(5,5),'plus exigeant en fin de parcours');
  assert.ok(stats.mobXp(10,30)<stats.mobXp(30,30)*0.2);
  assert.equal(stats.xpToNext(10),Math.round(stats.levelXpShare(10)*1.5),"un niveau demande ×1,5 l’XP de référence");

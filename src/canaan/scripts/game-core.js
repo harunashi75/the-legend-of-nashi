@@ -166,10 +166,12 @@ const CANAAN_BASE_MANA = 250;
 // Vie hors combat : 2 points + 1 % des PV max ; en combat (5 s après le dernier coup donné ou reçu, ou tout combat
 // d'Arène) : 25 % de cette régénération. La ressource de classe (mana, Énergie, Ferveur, Rythme) suit ses propres
 // règles (shared/rules/resources.js), négative quand la Ferveur ou le Rythme retombent hors combat.
+// Régénération des PV par seconde : health + healthPercent des PV max hors combat (plein en ≈ 25 s après un
+// combat), healthCombat de ce rythme en combat.
 const CANAAN_REGEN = Object.freeze({
   health: 2,
-  healthPercent: 0.01,
-  healthCombat: 0.25
+  healthPercent: 0.04,
+  healthCombat: 0.15
 });
 function canaanRegenRates(fighting = CANAAN_ARTEFACTS.inCombat(), player = P, hero = game.hero) {
   const health = CANAAN_REGEN.health + player.mhp * CANAAN_REGEN.healthPercent;
@@ -1244,12 +1246,14 @@ function update() {
       }
     }
     // Recalculer la distance après le déplacement : pas de zone morte entre poursuite et attaque.
-    const attackDistance = Math.hypot(T.x - m.x, T.y - m.y);
+    const attackDistance = Math.hypot(T.x - m.x, T.y - m.y),
+      // Cadence : un boss frappe fort mais lentement (1,6 s), un monstre toutes les 1,2 s.
+      cadence = m.boss || m.worldBoss ? 1.6 : 1.2;
     if (attackDistance <= 40 && m.cd <= 0 && exposed && target !== game.hero) {
-      m.cd = m.boss ? 1.0 : 1.2;
+      m.cd = cadence;
       hurtAlly(target, m);
     } else if (attackDistance <= 40 && m.cd <= 0 && exposed) {
-      m.cd = m.boss ? 1.0 : 1.2;
+      m.cd = cadence;
       const st = characterStats(),
         dmg = canaanHurtPlayer(monsterDamage(m), m);
       if (dmg > 0 && (m.boss || m.worldBoss) && playerStun <= 0 && bossStunImmunity <= 0 && rnd() < 0.25) {

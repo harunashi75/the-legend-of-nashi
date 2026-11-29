@@ -218,7 +218,15 @@ test('Règle partagée des dégâts reçus : Défense selon le niveau de l’att
  assert.equal(c.mitigateIncoming(100,{...st,resist:20},1,seq([0.9,0.9]),0).damage,80);
  assert.equal(c.mitigateIncoming(100,{...st,guard:10},1,seq([0.9,0.9]),0).damage,90);
  assert.equal(c.mitigateIncoming(0.2,{...st,defense:1e6},60,seq([0.9,0.9]),0).damage,1);
- assert.deepEqual([c.enemyCritChance({worldBoss:true}),c.enemyCritChance({boss:true}),c.enemyCritChance({})],[0.13,0.1,0.04]);
+ assert.deepEqual([c.enemyCritChance({worldBoss:true}),c.enemyCritChance({boss:true}),c.enemyCritChance({elite:true,title:'Champion'}),c.enemyCritChance({elite:true}),c.enemyCritChance({})],[0.13,0.1,0.08,0.06,0.04]);
+ // Écart de niveau sur les coups reçus (stats.level du héros) : +5 % par niveau de l'ennemi au-dessus, jusqu'à ×2,5 ;
+ // −4 % par niveau en dessous, jusqu'à ×0,5.
+ const lv={...st,dodge:0,level:20};
+ assert.equal(c.mitigateIncoming(100,lv,20,seq([0.9,0.9]),0).damage,100);
+ assert.equal(c.mitigateIncoming(100,lv,30,seq([0.9,0.9]),0).damage,150);
+ assert.equal(c.mitigateIncoming(100,lv,60,seq([0.9,0.9]),0).damage,250);
+ assert.equal(c.mitigateIncoming(100,lv,15,seq([0.9,0.9]),0).damage,80);
+ assert.equal(c.mitigateIncoming(100,lv,1,seq([0.9,0.9]),0).damage,50);
 });
 
 test('Règle partagée des coups infligés : Puissance, écart de niveau, armure des élites et boss, critique ; puissance d’attaque',async()=>{
@@ -228,13 +236,28 @@ test('Règle partagée des coups infligés : Puissance, écart de niveau, armure
  assert.deepEqual(c.resolveOutgoing(100,st,{level:10},()=>0.99),{damage:95,crit:false});
  assert.deepEqual(c.resolveOutgoing(100,st,{level:10},()=>0),{damage:Math.round(95*1.5),crit:true});
  assert.equal(c.resolveOutgoing(100,st,{level:10},()=>0,1,1.12).damage,Math.round(95*1.5*1.12));
- // Puissance : +20 % de tous les dégâts. Monstre 10 niveaux au-dessus : moitié des dégâts.
+ // Puissance : +20 % de tous les dégâts.
  assert.equal(c.resolveOutgoing(100,{...st,damageBonus:20},{level:10},()=>0.99).damage,114);
- assert.equal(c.resolveOutgoing(100,st,{level:20},()=>0.99).damage,48);
- // Boss de monde : 15 % d'armure, réduite par un modificateur d'armure.
+ // Écart de niveau : −6 % par niveau du monstre au-dessus du héros ; immunisé à 10 niveaux d'écart ou plus (le
+ // critique n'est pas tiré) ; +3 % par niveau en dessous, jusqu'à +30 %.
+ assert.equal(c.resolveOutgoing(100,st,{level:15},()=>0.99).damage,Math.round(100*0.7*0.95));
+ assert.equal(c.resolveOutgoing(100,st,{level:19},()=>0.99).damage,Math.round(100*0.46*0.95));
+ let drawn=0;
+ assert.deepEqual(c.resolveOutgoing(100,st,{level:20},()=>(drawn++,0)),{damage:0,crit:false,immune:true});assert.equal(drawn,0);
+ assert.equal(c.resolveOutgoing(1e6,{...st,level:1},{level:60},()=>0).damage,0,'un niveau 60 est intouchable pour un niveau 1');
+ assert.equal(c.resolveOutgoing(100,{...st,level:15},{level:10},()=>0.99).damage,Math.round(100*1.15*0.95));
+ assert.equal(c.resolveOutgoing(100,{...st,level:40},{level:10},()=>0.99).damage,Math.round(100*1.3*0.95));
+ // Armure selon le rang : élite 7 %, mini-boss (champion titré) 8 %, boss 10 %, boss de monde 15 %,
+ // réduite par un modificateur d'armure.
+ assert.equal(c.resolveOutgoing(100,st,{level:10,elite:true},()=>0.99).damage,93);
+ assert.equal(c.resolveOutgoing(100,st,{level:10,elite:true,title:'Champion'},()=>0.99).damage,92);
+ assert.equal(c.resolveOutgoing(100,st,{level:10,boss:true},()=>0.99).damage,90);
  assert.equal(c.resolveOutgoing(100,st,{level:10,worldBoss:true},()=>0.99).damage,85);
  assert.equal(c.resolveOutgoing(100,st,{level:10,worldBoss:true},()=>0.99,0.92).damage,86);
  assert.equal(c.heroPower(18),23);assert.equal(c.heroPower(100),105);assert.equal(c.heroMagicPower(18),23);assert.equal(c.heroMagicPower(100),c.heroPower(100));assert.equal(c.heroPower(0),8);
+ // Puissance de classe (CLASS_POWER) : les hybrides de soutien frappent plus fort par point d'Attaque.
+ assert.equal(c.heroPower(100,'paladin'),125);assert.equal(c.heroPower(100,'guerrier'),105);assert.equal(c.heroPower(100,null),105);
+ assert.equal(c.heroMagicPower(100,0,'invocateur'),c.heroPower(100,'invocateur'));
  // Corps touchable : la tête d'un boss de monde compte, pas seulement ses pieds.
  const boss={x:0,y:0,r:29,worldBoss:true};
  assert.ok(c.canaanBodyGap(boss,0,-120)<0);assert.ok(c.canaanBodyGap(boss,0,-60)<0);

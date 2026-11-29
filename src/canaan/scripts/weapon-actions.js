@@ -94,14 +94,9 @@
     groundTarget = () =>
       isHost() ? { x: mouseWorldX, y: mouseWorldY } : { x: actor.intent.aimX, y: actor.intent.aimY },
     stats = () => characterStats(actor),
-    power = () =>
-      isHost()
-        ? Math.max(8, Math.round(18 + attackBonus() * 0.75 + (stats().attack || 0) * 0.25))
-        : heroPower(stats().attack),
-    magPower = () =>
-      isHost()
-        ? Math.max(8, Math.round(power() + Math.max(0, stats().intellect || 0) * 0.85))
-        : heroMagicPower(stats().attack, stats().intellect || 0);
+    // Puissance du lanceur : son Attaque et le coefficient de sa classe (shared/data/stats.js, CLASS_POWER).
+    power = () => heroPower(stats().attack, actor.classe?.id),
+    magPower = () => heroMagicPower(stats().attack, stats().intellect || 0, actor.classe?.id);
   // Effet visuel (vfx-art.js le dessine) : envoyé aussi aux invités.
   function effect(shape, x, y, a, r, w, c, d = 0.3) {
     const e = { shape, x, y, a, r, w, c, life: d, max: d };

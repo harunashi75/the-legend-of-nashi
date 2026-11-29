@@ -39,6 +39,8 @@ test('Attaques des alliés : épée, lance et arc frappent selon leur intention,
  const gear=(level,rarity,weapon)=>'{'+['helm','shoulders','armor','gloves','boots','neck','ring','weapon'].map(k=>k+':{id:"g'+level+weapon+k+'",slot:"'+k+'",level:'+level+',rarity:"'+rarity+'",weaponType:"'+weapon+'"}').join(',')+'}';
  const ally=(name,weapon,level,rarity,row)=>run('(()=>{const h=canaanCreateHero({name:"'+name+'",x:base.x,y:base.y+'+row+'*TS,equipment:'+gear(level,rarity,weapon)+'});h.level='+level+';recomputeHeroStats(h);h.player.hp=h.player.mhp;game.heroes.push(h);const w={t:"Loup",x:h.player.x+60,y:h.player.y,hp:2000,mhp:2000,r:14,cd:99,g:5,level:30,_levelHp:true};game.world.monsters.push(w);h.intent.attack="quick";h.intent.aimX=w.x;h.intent.aimY=w.y;globalThis["w_'+name+'"]=w;globalThis["h_'+name+'"]=h})()');
  ally('Lame','sword',60,'Mythique',0);ally('Pique','spear',60,'Mythique',4);ally('Archer','bow',60,'Mythique',8);ally('Novice','sword',1,'Commun',12);
+ // Le loup du novice est de son niveau : à 10 niveaux d'écart ou plus, il serait immunisé à ses coups.
+ run('w_Novice.level=1');
  // Les loups ne ripostent pas (recharge immense) : on mesure seulement les coups des alliés.
  run('for(const m of game.world.monsters)m.cd=1e9');
  let maxDrops=0;

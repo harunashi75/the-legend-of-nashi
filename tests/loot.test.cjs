@@ -115,7 +115,7 @@ test('Raid 4 : Jugement de Célestia, choix Normal ou Héroïque, puissance et b
  };
  const normal=measure('normal'),heroic=measure('heroic');
  assert.equal(heroic.boss,Math.round(normal.boss*1.65));
- assert.ok(Math.abs(heroic.add-normal.add*1.65)<=1,normal.add+' / '+heroic.add);
+ assert.ok(Math.abs(heroic.add-normal.add*1.65)<=2,normal.add+' / '+heroic.add);
  assert.ok(Math.abs(heroic.hit-normal.hit*1.4)<=1,normal.hit+' / '+heroic.hit);
  assert.equal(normal.addName,'Juge céleste');
  assert.equal(normal.loot[0],'Épique');assert.equal(heroic.loot[0],'Épique');

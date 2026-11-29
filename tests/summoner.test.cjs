@@ -85,7 +85,7 @@ test('Peste noire : charges cumulables (8, ou 12 avec Virulence), dégâts chaqu
   assert.equal(d.CANAAN_CLASS.plagueStacks(o), 0);
 });
 
-test('Invocations : squelettes sans limite, corbeaux nécrosés, totem de zone qui enfante des rats et abomination, qui frappent et empoisonnent', () => {
+test('Invocations : trois squelettes au plus, corbeaux nécrosés, totem de zone qui enfante des rats et abomination, qui frappent et empoisonnent', () => {
   const g = game();
   g.setClass('invocateur', []);
   predictable(g, 0.99);
@@ -99,15 +99,17 @@ test('Invocations : squelettes sans limite, corbeaux nécrosés, totem de zone q
   g.advance(60);
   assert.ok(m.hp < hp, 'le squelette frappe');
   assert.ok(g.CANAAN_CLASS.plagueStacks(m) >= 1, 'chaque coup pose une charge de Peste');
-  // Aucune limite : chaque lancer lève un squelette de plus.
+  // Trois squelettes au plus : au-delà, le plus ancien s'effondre.
+  const first = summons(g)[0];
   for (let i = 0; i < 5; i++) {
     ready(g);
     g.useSkill(0);
   }
-  same(kinds(g), Array(6).fill('skeleton'));
-  // Ils disparaissent au bout de 30 s (le premier, levé 1 s plus tôt, s'en va le premier).
+  same(kinds(g), Array(3).fill('skeleton'));
+  assert.ok(!summons(g).includes(first), 'le plus ancien a cédé sa place');
+  // Ils disparaissent au bout de 30 s.
   g.advance(28 * 60);
-  assert.equal(kinds(g).length, 6, 'encore là après 28 s');
+  assert.equal(kinds(g).length, 3, 'encore là après 28 s');
   g.advance(2 * 60 + 2);
   same(kinds(g), []);
   // Nuée de corbeaux : quatre corbeaux qui piquent la cible et s'en vont au bout de 8 s.
@@ -163,7 +165,7 @@ test('Talents de l’Invocateur : Légion, Os éternels, Cadavres explosifs, Car
   assert.equal(kinds(g).length, 2, 'encore là après 31 s');
   g.advance(9 * 60);
   assert.equal(kinds(g).length, 0);
-  // Légion : les squelettes frappent 20 % plus vite.
+  // Légion : les squelettes frappent 20 % plus vite (coups de squelette comptés sur 12 s).
   const strikes = talents => {
     const l = game();
     l.setClass('invocateur', talents);
@@ -171,10 +173,16 @@ test('Talents de l’Invocateur : Légion, Os éternels, Cadavres explosifs, Car
     const t = mob(1e7);
     t.x = 40;
     l.monsters = [t];
+    let n = 0;
+    const hit = l.hit;
+    l.hit = (m, v, c) => {
+      if (c?.summon === 'skeleton') n++;
+      return hit(m, v, c);
+    };
     ready(l);
     l.useSkill(0);
     l.advance(12 * 60);
-    return 1e7 - t.hp;
+    return n;
   };
   const plain = strikes([]),
     legion = strikes([3]);

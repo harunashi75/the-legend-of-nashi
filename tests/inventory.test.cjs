@@ -45,8 +45,8 @@ test('Progression : niveaux 1 à 60, XP des monstres, des boss et des instances,
  // Un monstre bien trop faible ne rapporte presque rien ; un boss mondial et une instance terminée rapportent gros.
  run('game.hero.level=30;game.hero.exp=0;kill(5)');assert.ok(run('game.hero.exp')<=mobXpAt(5,30)+1);
  function mobXpAt(m,h){return run('mobXp('+m+','+h+')')}
- // Une élite vaut 4 monstres ; un monstre ordinaire de donjon ou de raid, 75 % de son XP.
- assert.equal(run('mobXp(30,30,true)'),4*mobXpAt(30,30));
+ // Une élite vaut 3,5 monstres, un mini-boss 7 ; un monstre ordinaire de donjon ou de raid, 75 % de son XP.
+ assert.equal(run('mobXp(30,30,true)'),Math.round(3.5*mobXpAt(30,30)));assert.equal(run('mobXp(30,30,"miniboss")'),7*mobXpAt(30,30));
  run('game.hero.exp=0;kill(30,{elite:true})');assert.equal(run('game.hero.exp'),run('mobXp(30,30,true)'));
  run('game.hero.exp=0;game.world.instance={};kill(30);game.world.instance=null');assert.equal(run('game.hero.exp'),Math.round(mobXpAt(30,30)*0.75));
  run('game.hero.exp=0;kill(30,{worldBoss:true,worldBossId:"leviathan",t:"Léviathan"})');assert.equal(run('game.hero.exp'),run('bossXp(30,"world")'));

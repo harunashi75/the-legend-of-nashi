@@ -35,7 +35,7 @@ function explorer(run){
   if(L.type==='search')for(const id of L.shards)use(L.items[id]);
   if(L.type==='ambush'){
    const hall=JSON.parse(run('JSON.stringify('+plan+'.rooms['+L.room+'])'));walk(hall.cx,hall.cy);
-   for(let k=0;k<8&&!ls(s).done;k++){after();run('for(const m of monsters.filter(m=>m.ambush==='+s+'))m.hp=0')}
+   for(let k=0;k<8&&!ls(s).done;k++){after();run('time+=91');after();run('for(const m of monsters.filter(m=>m.ambush==='+s+'))m.hp=0')}
   }
   return doorOpen(s);
  };
@@ -138,9 +138,13 @@ test('Énigmes : braseros minutés, indices à recouper, gardiens liés, cristau
  run('monsters.find(m=>m.guardian===0).hp=0');G.after();assert.equal(G.doorOpen(0),false);
  run('time+='+(LG.window*60+5));G.after();assert.equal(run('monsters.filter(m=>m.guardian===0&&m.hp>0).length'),2,'relevé');
  assert.equal(G.solve(0),true);
- // Embuscade : la salle se ferme derrière le groupe, trois vagues, puis tout se rouvre.
+ // Embuscade : l'alerte au premier héros entré, la salle se ferme 1,5 s plus tard derrière le groupe (le temps qu'il
+ // suive), trois vagues, puis tout se rouvre.
  const LA=G.lock(2);assert.equal(LA.type,'ambush');assert.equal(G.solve(1),true);
  const hall=rooms.length&&JSON.parse(run('JSON.stringify('+G.plan+'.rooms['+LA.room+'])'));G.walk(hall.cx,hall.cy);G.after();
+ assert.equal(run('monsters.filter(m=>m.ambush===2).length'),0,'pas encore de vague');
+ assert.ok(LA.seals.every(sl=>sl.cells.every(([x,y])=>run('world['+y+']['+x+']')!==19)),'issues encore ouvertes');
+ run('time+=91');G.after();
  assert.equal(run('monsters.filter(m=>m.ambush===2&&m.hp>0).length'),LA.waves[0]);
  assert.ok(LA.seals.every(sl=>sl.cells.every(([x,y])=>run('world['+y+']['+x+']')===19)),'issues fermées');
  assert.equal(G.solve(2),true);assert.ok(LA.seals.every(sl=>sl.cells.every(([x,y])=>run('world['+y+']['+x+']')!==19)),'issues rouvertes');
@@ -263,10 +267,10 @@ test('Jalon de la phase 2 : quatre héros explorent un donjon sans écran, énig
 
 test('Donjons et raids : moins d’XP, plus coriaces, et des boss aux mécaniques propres (rotation, renforts, totems, frénésie, rage)',()=>{
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
- // Boss et fin d'instance : une part du niveau de l'instance (comme les quêtes) ; boss mondial : 12 monstres de son niveau.
+ // Boss et fin d'instance : une part du niveau de l'instance (comme les quêtes) ; boss mondial : 16 monstres de son niveau.
  assert.equal(run('bossXp(10,"dungeon")'),run('Math.round(levelXpShare(10)*0.12)'));assert.equal(run('bossXp(10,"raid")'),run('Math.round(levelXpShare(10)*0.08)'));
  assert.equal(run('clearXp(10,false)'),run('Math.round(levelXpShare(10)*0.25)'));assert.equal(run('clearXp(10,true)'),run('Math.round(levelXpShare(10)*0.3)'));
- assert.equal(run('bossXp(60,"raid")'),run('Math.round(levelXpShare(59)*0.08)'));assert.equal(run('bossXp(10,"world")'),(10+50)*12);
+ assert.equal(run('bossXp(60,"raid")'),run('Math.round(levelXpShare(59)*0.08)'));assert.equal(run('bossXp(10,"world")'),run('16*mobXp(10,10)'));
  // Écart de niveau : la même pénalité que les monstres (−15 % par niveau de moins, 10 % au-delà de 5), jamais de bonus.
  assert.equal(run('bossXp(10,"dungeon",12)'),run('Math.round(levelXpShare(10)*0.12*0.7)'));assert.equal(run('bossXp(10,"dungeon",7)'),run('bossXp(10,"dungeon")'));
  assert.equal(run('clearXp(10,true,30)'),run('Math.round(levelXpShare(10)*0.3*0.1)'));assert.equal(run('xpGapFactor(10,10)'),1);
@@ -317,9 +321,10 @@ test('Donjons et raids : boss bien plus robustes qu’une élite, élites plus r
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);
  run('started=true;paused=false;P.dead=false;game.view.chat=()=>{};toast=()=>{}');
  run('game.hero.level=28;enterInstance(3)');
- const r=JSON.parse(run('(()=>{for(let i=0;i<3;i++)simulateStep();const ms=game.world.monsters,b=ms.find(m=>m.boss);scaleBossHp(b);const t=ms.find(m=>!m.boss);const e={...t,elite:true,_levelHp:false,hp:1,mhp:1};canaanSetupMob(e);return JSON.stringify({trash:t.mhp,elite:e.mhp,boss:b.mhp})})()'));
- assert.ok(r.elite<r.trash*1.8,'élite : '+JSON.stringify(r));
- assert.ok(r.boss>r.elite*5,'boss : '+JSON.stringify(r));
+ const r=JSON.parse(run('(()=>{for(let i=0;i<3;i++)simulateStep();const ms=game.world.monsters,b=ms.find(m=>m.boss);scaleBossHp(b);const t=ms.find(m=>!m.boss&&!m.elite&&!m.guardian);const e={...t,elite:true,_levelHp:false,hp:1,mhp:1};canaanSetupMob(e);return JSON.stringify({trash:t.mhp,elite:e.mhp,boss:b.mhp})})()'));
+ // Rangs (MOB_RANKS) : une élite a 3 fois les PV d'un monstre de l'instance, un boss plus de 2,5 fois ceux d'une élite.
+ assert.ok(Math.abs(r.elite/r.trash-3)<0.01,'élite : '+JSON.stringify(r));
+ assert.ok(r.boss>r.elite*2.5,'boss : '+JSON.stringify(r));
  assert.equal(errors.length,0,errors.join('\n'));
 });
 

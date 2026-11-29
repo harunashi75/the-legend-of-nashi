@@ -148,7 +148,14 @@ globalThis.canaanGroupBot = (() => {
         const next = new Set(lock.type === 'runes' ? lock.items.filter(i => i !== it).map(i => i.y * MAPW + i.x) : []);
         if ([...next].join() !== [...avoid].join()) plans.clear();
         avoid = next;
-        return { x: it.x, y: it.y, act: lock.type === 'runes' || lock.type === 'ambush' ? 'stand' : 'use', r: 1.4 };
+        return {
+          x: it.x,
+          y: it.y,
+          act: lock.type === 'runes' || lock.type === 'ambush' ? 'stand' : 'use',
+          r: 1.4,
+          // Salle d'embuscade : ses issues se referment sur ceux qui y entrent ; le groupe y va ensemble.
+          together: lock.type === 'ambush'
+        };
       }
     }
     if (avoid.size) plans.clear();
@@ -163,6 +170,14 @@ globalThis.canaanGroupBot = (() => {
       inReach = game.world.monsters.filter(m => m.hp > 0 && (!set || near(set, tileOf(m.x), tileOf(m.y)))),
       // Un boss protégé par ses cristaux de garde : on brise d'abord les cristaux.
       alive = inReach.some(m => !m.bossShield) ? inReach.filter(m => !m.bossShield) : inReach;
+    // Comme un joueur : hors de tout combat (aucun ennemi à moins de 7 cases d'un héros debout), le groupe reprend son
+    // souffle tant qu'un héros est sous 70 % de ses PV, avant d'aller chercher les ennemis suivants.
+    const standing = game.heroes.filter(h => !h.player.dead && !h.away),
+      engaged = alive.some(m => standing.some(h => Math.hypot(m.x - h.player.x, m.y - h.player.y) < 7 * TS));
+    if (alive.length && !engaged && standing.some(h => h.player.hp < h.player.mhp * 0.7)) {
+      for (const hero of standing) stop(hero);
+      return state;
+    }
     for (const hero of game.heroes) {
       const p = hero.player;
       if (p.dead) continue;
@@ -182,7 +197,10 @@ globalThis.canaanGroupBot = (() => {
         continue;
       }
       if (alive.length) {
-        const m = alive.reduce((a, b) => (Math.hypot(a.x - p.x, a.y - p.y) <= Math.hypot(b.x - p.x, b.y - p.y) ? a : b));
+        // Comme un groupe : d'abord les ennemis déjà au contact d'un héros (embuscade, renforts), le plus proche ensuite.
+        const busy = alive.filter(o => standing.some(h => Math.hypot(o.x - h.player.x, o.y - h.player.y) < 3 * TS)),
+          pool = busy.length ? busy : alive;
+        const m = pool.reduce((a, b) => (Math.hypot(a.x - p.x, a.y - p.y) <= Math.hypot(b.x - p.x, b.y - p.y) ? a : b));
         const d = Math.hypot(m.x - p.x, m.y - p.y);
         hero.intent.aimX = m.x;
         hero.intent.aimY = m.y;
@@ -218,6 +236,16 @@ globalThis.canaanGroupBot = (() => {
       } else if (goal.act === 'stand' && Math.abs(p.x / TS - (goal.x + 0.5)) < 0.45 && tileOf(p.y + 10) === goal.y) {
         stop(host);
         reachAge = 99;
+      } else if (goal.together) {
+        // Tout le groupe marche vers le même point ; l'hôte attend qu'il soit regroupé autour de lui.
+        const tx = (goal.x + 0.5) * TS,
+          ty = (goal.y + 0.5) * TS,
+          gathered = standing.every(h => Math.hypot(h.player.x - p.x, h.player.y - p.y) < 1.6 * TS);
+        for (const hero of standing) {
+          if (gathered) steer(hero, tx, ty);
+          else if (hero === host) stop(hero);
+          else steer(hero, p.x, p.y);
+        }
       } else steer(host, (goal.x + 0.5) * TS, (goal.y + 0.5) * TS);
       return state;
     }

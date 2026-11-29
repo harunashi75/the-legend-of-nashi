@@ -1,6 +1,6 @@
 // Invocations de l'Invocateur et son arme liée (le Grimoire).
 // Les quatre compétences du Grimoire lèvent des créatures temporaires qui combattent pour leur maître : squelettes
-// (sans limite), nuée de corbeaux nécrosés qui volent par-dessus les obstacles, totem de peste immobile d'où sortent
+// (trois au plus), nuée de corbeaux nécrosés qui volent par-dessus les obstacles, totem de peste immobile d'où sortent
 // des rats qui éclatent, et abomination. Chaque coup passe par le moteur
 // de combat comme une compétence offensive de son maître (Peste noire, talents, artéfacts, Maîtrise).
 // Simulation chez l'hôte ; un invité reçoit leur position dans l'instantané (view / applyView) et les dessine.
@@ -14,11 +14,11 @@
   // speed : px par pas ; power : part de la Puissance magique par coup ; r : rayon (dessin, écart) ;
   // cap : plafond par maître ; fly : vole par-dessus les murs ; litter : temps entre deux rats du totem (s).
   const KINDS = Object.freeze({
-    skeleton: { slot: 0, life: 30, every: 1.2, reach: 30, speed: 2.6, power: 0.6, r: 12 },
-    crow: { slot: 1, life: 8, count: 4, every: 0.6, reach: 22, speed: 5, power: 0.45, r: 9, fly: true },
-    totem: { slot: 2, life: 10, cap: 1, every: 1, area: 3, power: 0.5, r: 12, still: true, litter: 2.5 },
-    rat: { slot: 2, life: 6, every: 0.6, reach: 20, speed: 4.2, power: 0.35, burst: 0.9, r: 8 },
-    abomination: { slot: 3, life: 15, cap: 1, every: 1.6, reach: 34, area: 2, speed: 1.8, power: 1.6, r: 22 }
+    skeleton: { slot: 0, life: 30, cap: 3, every: 1.2, reach: 30, speed: 2.6, power: 0.25, r: 12 },
+    crow: { slot: 1, life: 8, count: 4, every: 0.6, reach: 22, speed: 5, power: 0.12, r: 9, fly: true },
+    totem: { slot: 2, life: 10, cap: 1, every: 1, area: 3, power: 0.2, r: 12, still: true, litter: 2.5 },
+    rat: { slot: 2, life: 6, every: 0.6, reach: 20, speed: 4.2, power: 0.15, burst: 0.4, r: 8 },
+    abomination: { slot: 3, life: 15, cap: 1, every: 1.6, reach: 34, area: 2, speed: 1.8, power: 1.1, r: 22 }
   });
   // Ordre de l'instantané réseau (indice de la sorte) : les nouvelles sortes s'ajoutent à la fin.
   const ORDER = Object.freeze(['skeleton', 'rat', 'totem', 'abomination', 'crow']);
@@ -90,7 +90,7 @@
         context,
         ...extra
       };
-    // Plafond par maître (totem, abomination) : la plus ancienne cède sa place. Les squelettes n'en ont pas.
+    // Plafond par maître (squelettes, totem, abomination) : la plus ancienne cède sa place.
     const same = mine(owner).filter(o => o.kind === kind);
     while (k.cap && same.length >= k.cap) remove(same.shift(), true);
     list.push(s);

@@ -3,8 +3,14 @@
 // par niveau et courbe d'XP. Remplace l'ancien système Ratings52 et l'iLvl.
 // Module partagé pur (shared/rules) : aucune dépendance au navigateur, au réseau ni aux autres couches.
 import {
+  HERO_BASE,
+  INSTANCE,
+  LEVEL_GAP,
   MAX_ITEM_LEVEL,
   MAX_LEVEL,
+  MOB_BASE,
+  MOB_RANKS,
+  MOB_XP_PACE,
   PRIMARY_KEYS,
   QUALITY_FACTOR,
   RELIC_QUALITY,
@@ -155,15 +161,16 @@ export function heroStats(level, pieces, baseMana) {
     for (const [k, v] of Object.entries(st.secondary)) secondary[k] += v;
   }
   const R = pointsPerPercent(lv),
-    haste = (60 * secondary.haste) / (secondary.haste + 12 * R);
+    haste = (60 * secondary.haste) / (secondary.haste + 12 * R),
+    B = HERO_BASE;
   return {
     level: lv,
-    attack: Math.round(16 + 2 * lv + primary.attack * 0.15),
+    attack: Math.round(B.attack + B.attackPerLevel * lv + primary.attack * B.gearAttack),
     defense: primary.defense,
-    maxHp: Math.round(90 + 14 * lv + primary.vitality * 1.6),
+    maxHp: Math.round(B.hp + B.hpPerLevel * lv + primary.vitality * B.vitality),
     maxMp: baseMana,
-    crit: 5 + secondary.crit / R,
-    critPower: 50,
+    crit: B.crit + secondary.crit / R,
+    critPower: B.critPower,
     damageBonus: secondary.power / R,
     mastery: secondary.mastery / R,
     haste,
@@ -173,7 +180,7 @@ export function heroStats(level, pieces, baseMana) {
     // Réduction supplémentaire des dégâts reçus (talents de classe), en %.
     guard: 0,
     // Chance de dévier un coup (dégâts ÷ 2) : petite base fixe, les talents y réagissent.
-    dodge: 4,
+    dodge: B.dodge,
     stunReduction: 0,
     speed: 0,
     primary,
@@ -192,35 +199,65 @@ export function zoneLevel(index, heroLevel) {
   const [lo, hi] = ZONE_LEVELS[Math.max(0, Math.min(ZONE_LEVELS.length - 1, index | 0))];
   return Math.max(lo, Math.min(hi, Math.floor(Number(heroLevel)) || 1));
 }
-// PV d'un monstre ordinaire selon son niveau ; typeHp (PV de base de l'espèce) le rend un peu plus ou moins robuste.
+// Rang d'un ennemi (MOB_RANKS) : boss de monde, boss de raid ou de donjon (raid : il se trouve dans un raid),
+// mini-boss (champion titré d'une quête), élite (dont les gardiens de sceau des donjons) ou monstre ordinaire.
+/**
+ * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean, title?: string } | null | undefined} m
+ * @param {boolean} [raid]
+ * @returns {string}
+ */
+export function mobRank(m, raid = false) {
+  if (!m) return 'normal';
+  if (m.worldBoss) return 'world';
+  if (m.boss) return raid ? 'raid' : 'dungeon';
+  if (m.title) return 'miniboss';
+  return m.elite ? 'elite' : 'normal';
+}
+// Rang donné par un booléen (ancien paramètre « élite ») ou par son nom ; inconnu : monstre ordinaire.
+/** @param {boolean | string | undefined} rank */
+const rankOf = rank =>
+  MOB_RANKS[typeof rank === 'string' ? rank : rank ? 'elite' : 'normal'] || MOB_RANKS.normal;
+// PV d'un ennemi selon son niveau et son rang (true : élite) ; typeHp (PV de base de l'espèce) le rend un peu plus
+// ou moins robuste (100 : ×1).
 /**
  * @param {number} level
- * @param {boolean} [elite]
+ * @param {boolean | string} [rank] rang (MOB_RANKS) ou true pour une élite
  * @param {number} [typeHp] PV de base de l'espèce
  * @returns {number}
  */
-export function mobHealth(level, elite = false, typeHp = 100) {
-  return Math.round((150 + 42 * clampLevel(level)) * (0.8 + typeHp / 600) * (elite ? 2.4 : 1));
+export function mobHealth(level, rank = false, typeHp = 100) {
+  return Math.round(
+    (MOB_BASE.hp + MOB_BASE.hpPerLevel * clampLevel(level)) * (0.8 + typeHp / 600) * rankOf(rank).hp
+  );
 }
-// Dégâts bruts d'un coup de monstre, avant la Défense et la Résistance du héros touché.
+// Dégâts bruts d'un coup d'ennemi selon son niveau et son rang, avant la Défense et la Résistance du héros touché.
 /**
  * @param {number} level
+ * @param {boolean | string} [rank]
  * @returns {number}
  */
-export function mobDamage(level) {
-  return 6 + 1.5 * clampLevel(level);
+export function mobDamage(level, rank = false) {
+  const lv = clampLevel(level);
+  return (
+    (MOB_BASE.damage + MOB_BASE.damagePerLevel * lv + MOB_BASE.damageCurve * lv * lv) * rankOf(rank).damage
+  );
 }
-// Boss : [PV, dégâts] par rapport à un monstre du même niveau. Un boss doit durer bien plus longtemps qu'un
-// monstre de son instance (≈ 45 s seul) et frapper nettement plus fort.
-/** @type {Readonly<Record<string, readonly [number, number]>>} */
-const BOSS = Object.freeze({ dungeon: [12, 1.9], raid: [14, 2.1], world: [8, 1.8] });
+// Armure d'un ennemi : part des dégâts du héros retirée, selon son rang.
+/**
+ * @param {boolean | string} [rank]
+ * @returns {number}
+ */
+export function mobArmor(rank = false) {
+  return rankOf(rank).armor;
+}
+// Boss : PV et dégâts de son rang (dungeon, raid ou world ; donjon par défaut).
 /**
  * @param {number} level
  * @param {string} [kind] dungeon, raid ou world
  * @returns {number}
  */
 export function bossHealth(level, kind) {
-  return Math.round(mobHealth(level) * (BOSS[kind ?? 'dungeon'] || BOSS.dungeon)[0]);
+  return mobHealth(level, MOB_RANKS[kind ?? ''] ? kind : 'dungeon');
 }
 /**
  * @param {number} level
@@ -228,16 +265,35 @@ export function bossHealth(level, kind) {
  * @returns {number}
  */
 export function bossDamage(level, kind) {
-  return mobDamage(level) * (BOSS[kind ?? 'dungeon'] || BOSS.dungeon)[1];
+  return mobDamage(level, MOB_RANKS[kind ?? ''] ? kind : 'dungeon');
 }
-// Écart de niveau : frapper un monstre plus fort réduit les dégâts (jusqu'à −50 %), un plus faible les augmente un peu.
+// Multiplicateurs d'instance (donjon, raid) sur les PV des monstres ordinaires et les dégâts de tous les ennemis.
+export const instanceToughness = () => INSTANCE.hp;
+export const instanceDamage = () => INSTANCE.damage;
+// Écart de niveau sur les coups du héros : −6 % par niveau de l'ennemi au-dessus du sien, immunisé (0) à 10 niveaux
+// d'écart ou plus ; +3 % par niveau en dessous, jusqu'à +30 %.
 /**
  * @param {number} heroLevel
  * @param {number} mobLevel
  * @returns {number}
  */
 export function levelGapFactor(heroLevel, mobLevel) {
-  return Math.max(0.5, Math.min(1.25, 1 - 0.05 * (clampLevel(mobLevel) - clampLevel(heroLevel))));
+  const gap = clampLevel(mobLevel) - clampLevel(heroLevel),
+    G = LEVEL_GAP;
+  if (gap >= G.immune) return 0;
+  return gap > 0 ? 1 - G.outPenalty * gap : Math.min(G.outBonusMax, 1 - G.outBonus * gap);
+}
+// Écart de niveau sur les coups reçus : +5 % par niveau de l'ennemi au-dessus du héros, jusqu'à ×2,5 ; −4 % par
+// niveau en dessous, jusqu'à ×0,5.
+/**
+ * @param {number} mobLevel
+ * @param {number} heroLevel
+ * @returns {number}
+ */
+export function incomingGapFactor(mobLevel, heroLevel) {
+  const gap = clampLevel(mobLevel) - clampLevel(heroLevel),
+    G = LEVEL_GAP;
+  return gap >= 0 ? Math.min(G.inMax, 1 + G.inPenalty * gap) : Math.max(G.inMin, 1 + G.inRelief * gap);
 }
 // ---------------------------------------------------------------- Expérience
 // Courbe de référence : base des récompenses données en « part d'un niveau » (boss, quêtes, donjons, hauts faits).
@@ -264,14 +320,19 @@ export function xpToNext(level) {
 /**
  * @param {number} mobLevel
  * @param {number} heroLevel
- * @param {boolean} [elite]
+ * @param {boolean | string} [elite] rang (MOB_RANKS) ou true pour une élite
  * @returns {number}
  */
 export function mobXp(mobLevel, heroLevel, elite = false) {
-  // Élite : ×4 pour ×2,4 de PV, pour qu'elle vaille le détour.
+  // Rang : une élite (×3 PV) en vaut 3,5, un mini-boss (×6 PV) 7 ; MOB_XP_PACE suit la durée des combats.
   return Math.max(
     1,
-    Math.round((10 + 5 * clampLevel(mobLevel)) * (elite ? 4 : 1) * xpGapFactor(mobLevel, heroLevel))
+    Math.round(
+      (10 + 5 * clampLevel(mobLevel)) *
+        MOB_XP_PACE *
+        (rankOf(elite).reward || 1) *
+        xpGapFactor(mobLevel, heroLevel)
+    )
   );
 }
 // Écart de niveau sur l'XP : jusqu'à +20 % contre plus fort que soi, −15 % par niveau de moins, 10 % au-delà de 5.
@@ -294,10 +355,10 @@ const bossGap = (foeLevel, heroLevel) =>
 // XP d'un boss (dungeon, raid ou world) et d'une instance terminée (coffre ouvert).
 // Boss de donjon et de raid, fin d'instance : une part du niveau de l'instance, comme les quêtes, pour qu'une instance
 // vaille autant à tous les niveaux (donjon ≈ 3 × 12 % + 25 % ≈ 60 % d'un niveau, raid ≈ 6 × 8 % + 30 % ≈ 80 %).
-// Boss mondial : 12 monstres de son niveau (8 fois leurs PV), soloable et de retour toutes les 12 minutes.
+// Boss mondial : 16 monstres de son niveau (12 fois leurs PV), soloable et de retour toutes les 12 minutes.
 /** @type {Readonly<Record<string, number>>} */
 const BOSS_XP_SHARE = Object.freeze({ dungeon: 0.12, raid: 0.08 });
-const WORLD_BOSS_XP = 12;
+const WORLD_BOSS_XP = 16;
 /** @param {number} level */
 const levelShare = level => levelXpShare(Math.min(MAX_LEVEL - 1, clampLevel(level)));
 // heroLevel (facultatif) : un héros plus fort que le boss ou l'instance reçoit moins, comme pour les monstres.
@@ -310,7 +371,7 @@ const levelShare = level => levelXpShare(Math.min(MAX_LEVEL - 1, clampLevel(leve
 export function bossXp(level, kind, heroLevel) {
   const base =
     kind === 'world'
-      ? (10 + 5 * clampLevel(level)) * WORLD_BOSS_XP
+      ? (10 + 5 * clampLevel(level)) * MOB_XP_PACE * WORLD_BOSS_XP
       : levelShare(level) * (BOSS_XP_SHARE[kind ?? 'dungeon'] || BOSS_XP_SHARE.dungeon);
   return Math.max(1, Math.round(base * bossGap(level, heroLevel)));
 }

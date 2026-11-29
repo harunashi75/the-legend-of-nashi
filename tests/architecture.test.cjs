@@ -145,7 +145,7 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
   assert.equal(nodes.get('saveRecovery').hidden,true);
   assert.equal(run('loadGame()'),true);assert.equal(run('saveGame()'),true);
   assert.equal(run('inventory.length'),1,'une tunique : l’arme vient de la classe');assert.equal(run('P.gold'),0);assert.equal(run('BAG_LIMIT'),20);
-  assert.equal(run('characterStats().level'),1);assert.equal(run('P.mhp'),104);
+  assert.equal(run('characterStats().level'),1);assert.equal(run('P.mhp'),138);
   assert.equal(run('inventory.every(item=>Object.keys(item.sec).length===2&&item.level===1)'),true);
   assert.equal(runtime.errors.length,1); // L'erreur de lecture volontaire est signalée.
 });

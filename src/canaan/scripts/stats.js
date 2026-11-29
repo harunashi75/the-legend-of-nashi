@@ -37,6 +37,8 @@
     );
     window.CANAAN_CLASS_STATS(result, hero);
     CANAAN_ARTEFACTS.stats(result, hero);
+    // Critique plafonné après talents et artéfacts (un critique garanti passe outre : heroStrike).
+    result.crit = Math.min(HERO_BASE.critCap, result.crit);
     // Cœurs d'Aurore (gardiens vaincus, coquillages chantants) : PV max (shared/rules/quests.js).
     if (hero.quetes?.flags)
       result.maxHp = Math.round(result.maxHp * (1 + heartBonus(/** @type {any} */ (hero.quetes))));
@@ -50,6 +52,14 @@
     if (hero._forceCrit) st.crit = 1000;
     const blow = resolveOutgoing(d, st, m, Math.random);
     m._lastCrit = blow.crit;
+    // Ennemi de 10 niveaux ou plus au-dessus du héros : immunisé (un rappel toutes les 0,75 s au plus).
+    if (blow.immune) {
+      if (!(time < (m._immuneShown || 0))) {
+        m._immuneShown = time + 45;
+        float(m.x, m.y - 60, 'IMMUNISÉ', '#d8d0c0');
+      }
+      return 0;
+    }
     canaanAchieve(hero, 'hit', m, blow.damage, blow.crit);
     if (blow.crit) float(m.x, m.y - 44, 'CRITIQUE !', '#ffdf77');
     return damageMonster(m, blow.damage, hero);
@@ -106,17 +116,13 @@
     return ARENA_GROUP[Math.max(1, Math.min(4, inst.group | 0 || 1))] || SOLO;
   }
   window.canaanGroupScale = groupScale;
-  // Dégâts bruts d'un ennemi selon son niveau (boss : selon leur type), avec la difficulté de l'instance et la
-  // taille du groupe.
-  const INSTANCE_DAMAGE = 1.5;
+  // Dégâts bruts d'un ennemi selon son niveau et son rang (shared/data/stats.js, MOB_RANKS), avec la difficulté de
+  // l'instance et la taille du groupe.
   function enemyRawDamage(m) {
     const level = canaanMobLevel(m),
-      raw =
-        m.boss || m.worldBoss
-          ? bossDamage(level, m.worldBoss ? 'world' : bossTier(m).raid ? 'raid' : 'dungeon')
-          : mobDamage(level);
-    // Donjons et raids : monstres 50 % plus forts que dehors ; un boss enragé (boss-mechanics.js) frappe 25 % plus fort.
-    const inst = game.world?.instance && !game.world.instance.arena ? INSTANCE_DAMAGE : 1;
+      raw = mobDamage(level, mobRank(m, (m.boss || m.worldBoss) && bossTier(m).raid));
+    // Donjons et raids : ennemis plus forts que dehors ; un boss enragé (boss-mechanics.js) frappe 25 % plus fort.
+    const inst = game.world?.instance && !game.world.instance.arena ? instanceDamage() : 1;
     return (
       raw *
       inst *
@@ -129,7 +135,7 @@
   window.CANAAN_ENEMY_RAW_DAMAGE = enemyRawDamage;
   // Dégâts reçus par un héros (l'hôte par défaut) : Défense (contre le niveau de l'ennemi), Résistance, déviation
   // et critique ennemi (shared/rules/combat.js) ; une déviation peut déclencher ses talents.
-  // rawOverride : dégâts bruts imposés par une mécanique (Arène), comptés au niveau du héros.
+  // rawOverride : dégâts bruts imposés par une mécanique (boss, Arène) ; dans l'Arène, comptés au niveau du héros.
   /**
    * @param {CanaanMonster | null} m
    * @param {number | null} [rawOverride]
@@ -139,10 +145,11 @@
     const p = hero.player,
       override = typeof rawOverride === 'number' && Number.isFinite(rawOverride),
       raw = typeof rawOverride === 'number' && override ? rawOverride : enemyRawDamage(m),
+      arena = !!(m.arenaBoss || m.arenaClone || game.world?.instance?.arena),
       blow = mitigateIncoming(
         raw,
         characterStats(hero),
-        override ? heroLevel(hero) : canaanMobLevel(m),
+        override && arena ? heroLevel(hero) : canaanMobLevel(m),
         Math.random,
         enemyCritChance(m)
       );

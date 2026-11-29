@@ -4,7 +4,14 @@
 // (shared/rules/stats.js) ; rien ne s'adapte à l'équipement du héros.
 // game-core.js lui branche ce qu'il lit de la partie (CANAAN_MOB_SCALING.connect) et inscrit ses deux étapes du
 // pipeline (CANAAN_MOB_SCALING.stages). Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont.
-import { bossHealth, clampLevel, mobHealth, zoneLevel } from '../../shared/rules/stats.js';
+import {
+  bossHealth,
+  clampLevel,
+  instanceToughness,
+  mobHealth,
+  mobRank,
+  zoneLevel
+} from '../../shared/rules/stats.js';
 import { mobCoins } from '../../shared/rules/economy.js';
 
 /** @typedef {any} CanaanMob */
@@ -55,7 +62,7 @@ function followHeroLevel(m) {
   if (level === m.level) return;
   const type = hooks.mobTypes().find(t => t.name === m.t);
   m.level = level;
-  m.mhp = m.hp = mobHealth(level, !!m.elite, type?.hp || 100);
+  m.mhp = m.hp = mobHealth(level, mobRank(m), type?.hp || 100);
   m.g = mobCoins(level, m.elite ? 'elite' : 'normal');
 }
 // Instance en cours : niveau de ses ennemis (et de ses boss, un peu plus haut).
@@ -109,20 +116,17 @@ function scaleBossHp(m) {
   m.hp = Math.max(1, Math.round(desired * ratio));
   m._scaledMaxHp = desired;
 }
-const INSTANCE_TOUGHNESS = 1.25;
-// Monstre ordinaire : PV fixés une fois, d'après son niveau (élite ×2,4), son espèce, et en instance la difficulté
-// et la taille du groupe. Un monstre déjà blessé garde sa part de PV.
+// Ennemi ordinaire (monstre, élite, mini-boss) : PV fixés une fois, d'après son niveau, son rang (élite ×3, mini-boss
+// ×6 : shared/data/stats.js, MOB_RANKS), son espèce, et en instance la robustesse d'instance, la difficulté et la
+// taille du groupe. Un ennemi déjà blessé garde sa part de PV.
 /** @param {CanaanMob} m */
 function setupMob(m) {
   if (!m || m.boss || m.worldBoss || m.arenaBoss || m.arenaClone || m.hp <= 0 || m._levelHp) return;
   const type = hooks.mobTypes().find(t => t.name === m.t),
     game = hooks.game(),
     inst = game.world.instance && !game.world.instance.arena,
-    // En donjon et en raid, les monstres sont 25 % plus résistants que dehors (boss : voir bossHealth).
-    scale = inst ? INSTANCE_TOUGHNESS * (hooks.difficulty()?.hp || 1) * hooks.groupScale().hp : 1,
-    // Une élite d'instance a 1,6× les PV d'un monstre (×2,4 dehors) : jamais autant qu'un boss.
-    eliteScale = inst && m.elite ? 1.6 / 2.4 : 1,
-    desired = Math.round(mobHealth(mobLevel(m), !!m.elite, type?.hp || 100) * scale * eliteScale),
+    scale = inst ? instanceToughness() * (hooks.difficulty()?.hp || 1) * hooks.groupScale().hp : 1,
+    desired = Math.round(mobHealth(mobLevel(m), mobRank(m), type?.hp || 100) * scale),
     ratio = m.mhp > 0 ? Math.min(1, Math.max(0, m.hp / m.mhp)) : 1;
   m.mhp = desired;
   m.hp = Math.max(1, Math.round(desired * ratio));

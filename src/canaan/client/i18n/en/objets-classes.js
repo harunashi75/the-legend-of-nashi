@@ -1140,17 +1140,17 @@ export default {
   'Frappe les ennemis en cône dans la direction visée. Les dégâts valent 500 % de ta Puissance, ou 600 % si le combo de Rafale de lames ou de Tempête d’acier est actif. Les dégâts sont multipliés par 1,5 si la cible a moins de 35 % de ses PV max.':
     'Strikes enemies in a cone in the aimed direction. Deals damage equal to 500% of your Power, or 600% with the combo from Blade flurry or Steel storm active. Damage is multiplied by 1.5 if the target has less than 35% of its max HP.',
   'Invocation de 30 s · dégâts de poison par coup': '30 s summon · poison damage per hit',
-  'Lève un squelette près de toi pendant 30 s. Il attaque toutes les 1,2 s et chaque coup inflige des dégâts de poison égaux à 60 % de ta Puissance magique. Chaque lancer ajoute un squelette sans limite de nombre.':
-    'Raises a skeleton near you for 30 s. It attacks every 1.2 s, dealing poison damage equal to 60% of your Spell Power per hit. Each cast adds a skeleton with no cap on their number.',
+  'Lève un squelette près de toi pendant 30 s. Il attaque toutes les 1,2 s et chaque coup inflige des dégâts de poison égaux à 25 % de ta Puissance magique. Jusqu’à 3 squelettes à la fois : au-delà, le plus ancien s’effondre.':
+    'Raises a skeleton near you for 30 s. It attacks every 1.2 s, dealing poison damage equal to 25% of your Spell Power per hit. Up to 3 skeletons at once: beyond that, the oldest one collapses.',
   '4 invocations de 8 s · dégâts de poison par bec': '4 summons for 8 s · poison damage per peck',
-  'Envoie 4 corbeaux vers le point visé par-dessus les obstacles. Ils chassent pendant 8 s. Chaque corbeau attaque toutes les 0,6 s et inflige des dégâts de poison égaux à 45 % de ta Puissance magique par coup de bec.':
-    'Sends 4 crows toward the aimed point over obstacles. They hunt for 8 s. Each crow attacks every 0.6 s, dealing poison damage equal to 45% of your Spell Power per peck.',
+  'Envoie 4 corbeaux vers le point visé par-dessus les obstacles. Ils chassent pendant 8 s. Chaque corbeau attaque toutes les 0,6 s et inflige des dégâts de poison égaux à 12 % de ta Puissance magique par coup de bec.':
+    'Sends 4 crows toward the aimed point over obstacles. They hunt for 8 s. Each crow attacks every 0.6 s, dealing poison damage equal to 12% of your Spell Power per peck.',
   'Totem de 10 s · poison de zone · invoque des rats': '10 s totem · area poison damage · summons rats',
-  'Au point visé (portée 8 cases), pose un totem pour 10 s. Il inflige chaque seconde 50 % de ta Puissance magique en dégâts de poison aux ennemis à 3 cases. Toutes les 2,5 s, un rat apparaît. Ses dégâts de poison valent 35 % de ta Puissance magique par morsure (0,6 s) et 90 % à son explosion (après 6 s). Un seul totem, qui accélère les attaques des invocations proches de 25 %.':
-    'Place one totem for 10 s at the aimed point (8-tile range). Each second it deals 50% of your Spell Power as poison damage to enemies within 3 tiles. A rat appears every 2.5 s. Its poison damage is 35% of your Spell Power per bite (every 0.6 s) and 90% when it explodes after 6 s. Nearby summons attack 25% faster.',
+  'Au point visé (portée 8 cases), pose un totem pour 10 s. Il inflige chaque seconde 20 % de ta Puissance magique en dégâts de poison aux ennemis à 3 cases. Toutes les 2,5 s, un rat apparaît. Ses dégâts de poison valent 15 % de ta Puissance magique par morsure (0,6 s) et 40 % à son explosion (après 6 s). Un seul totem, qui accélère les attaques des invocations proches de 25 %.':
+    'Place one totem for 10 s at the aimed point (8-tile range). Each second it deals 20% of your Spell Power as poison damage to enemies within 3 tiles. A rat appears every 2.5 s. Its poison damage is 15% of your Spell Power per bite (every 0.6 s) and 40% when it explodes after 6 s. Nearby summons attack 25% faster.',
   'Invocation de 15 s · dégâts de poison de zone': '15 s summon · area poison damage',
-  'Lève une abomination pendant 15 s. Toutes les 1,6 s, elle écrase les ennemis dans un rayon de 2 cases autour d’elle et leur inflige des dégâts de poison égaux à 160 % de ta Puissance magique. Tu peux avoir une seule abomination à la fois.':
-    'Raises an abomination for 15 s. Every 1.6 s, it crushes enemies in a 2-tile radius around itself and deals poison damage equal to 160% of your Spell Power to each. You can have one abomination at a time.',
+  'Lève une abomination pendant 15 s. Toutes les 1,6 s, elle écrase les ennemis dans un rayon de 2 cases autour d’elle et leur inflige des dégâts de poison égaux à 110 % de ta Puissance magique. Tu peux avoir une seule abomination à la fois.':
+    'Raises an abomination for 15 s. Every 1.6 s, it crushes enemies in a 2-tile radius around itself and deals poison damage equal to 110% of your Spell Power to each. You can have one abomination at a time.',
   'Dégâts dans un large cône': 'Damage in a wide cone',
   'Frappe tous les ennemis dans un large cône dans la direction visée et inflige à chacun des dégâts égaux à 300 % de ta Puissance.':
     'Strikes every enemy in a wide cone in the aimed direction, dealing damage equal to 300% of your Power to each.',
