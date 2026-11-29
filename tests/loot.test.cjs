@@ -49,16 +49,16 @@ test('Objets : normalisation unique, butin de chaque instance à son niveau, anc
   assert.equal(run('loadGame()'),true);assert.equal(bulkPasses,1);
   assert.equal(JSON.stringify(run('inventory[0].sec')),kept);
   // La vérification centrale agrège aussi les exports présents avec un type incorrect.
-  const originalDeflect=g.CANAAN_CLASS_ON_DODGE,originalBagExport=g.CANAAN_BAG_STATE.export;
+  const originalDeflect=g.CANAAN_CLASS_ON_DODGE,originalCapacity=g.updateCapacity;
   const originalName=g.WEAPON_NAMES.Mythique.bow;
-  g.CANAAN_CLASS_ON_DODGE=null;g.CANAAN_BAG_STATE.export='invalid';g.WEAPON_NAMES.Mythique.bow='';
+  g.CANAAN_CLASS_ON_DODGE=null;g.updateCapacity='invalid';g.WEAPON_NAMES.Mythique.bow='';
   assert.throws(()=>g.CANAAN_BOOTSTRAP.validate(),error=>{
     assert.ok(error.message.includes('CANAAN_CLASS_ON_DODGE'));
-    assert.ok(error.message.includes('CANAAN_BAG_STATE.export'));
+    assert.ok(error.message.includes('updateCapacity'));
     assert.ok(error.message.includes('WEAPON_NAMES.Mythique.bow'));
     return true;
   });
-  g.CANAAN_CLASS_ON_DODGE=originalDeflect;g.CANAAN_BAG_STATE.export=originalBagExport;
+  g.CANAAN_CLASS_ON_DODGE=originalDeflect;g.updateCapacity=originalCapacity;
   g.WEAPON_NAMES.Mythique.bow=originalName;assert.equal(g.CANAAN_BOOTSTRAP.validate(),true);
   assert.equal(errors.length,0,errors.join('\n'));
 });
@@ -149,27 +149,26 @@ test('Butin de prestige : niveaux requis à butin, Légendaire et Mythique seule
  run('inventory=[];giveGear(30,"tier","Mythique");renderInventory()');assert.match(g.document.getElementById('window').innerHTML,/data-prestige="mythique"/);
 });
 
-test('Butin des monstres, élites, boss mondiaux et coffres secrets : un objet garanti, plus de matériaux',()=>{
+test('Butin des monstres, élites, boss mondiaux et coffres secrets : trésors, gemmes et pièces, plus d’équipement',()=>{
  const {g,run,errors}=require('./helpers/canaan-runtime.cjs')(source);
  assert.equal(errors.length,0,errors.join('\n'));assert.equal(g.CANAAN_READY,true);
- const reward=(code,x)=>JSON.parse(run('instanceState=null;inventory=[];P.gold=0;Math.random=()=>'+x+';'+code+';JSON.stringify({items:inventory.map(i=>[i.rarity,i.level]),gold:P.gold,hero:Object.keys(game.hero)})'));
+ // Ce que rapporte une victoire : équipement (plus aucun), trésors à vendre, gemmes de raffinement, or.
+ const reward=(code,x)=>JSON.parse(run('instanceState=null;inventory=[];game.hero.prof.treasure={};game.hero.prof.gems={};P.gold=0;Math.random=()=>'+x+';'+code+';JSON.stringify({items:inventory.map(i=>[i.rarity,i.level]),gold:P.gold,treasure:game.hero.prof.treasure,gems:game.hero.prof.gems,hero:Object.keys(game.hero)})'));
  const mob='recordKill({x:P.x,y:P.y,t:"Loup",hp:0,level:7})',elite='recordKill({x:P.x,y:P.y,t:"Loup",hp:0,elite:true,level:12})';
  const boss='recordKill({x:P.x,y:P.y,t:"Fenrir",hp:0,worldBoss:true,worldBossId:"fenrir"})';
  const chest='{const spot=hiddenChestSpots.find(c=>!openedChests.includes(c.id)),at=chestPosition(spot);P.x=at.x*TS;P.y=at.y*TS;openNearbyChest()}';
- // Chaque objet a le niveau de sa source. Mob normal : 38 % de chance d'un objet (80 % Commun, 17 % Peu commun,
- // 3 % Rare). Élite : un objet à coup sûr (60/30/9/1 jusqu'à l'Épique). Boss mondial : Rare (+ or selon son niveau :
- // 350 à 525 pour Fenrir, niveau 10).
- let r=reward(mob,0);assert.deepEqual(r.items,[['Commun',7]]);assert.equal(r.hero.includes('materials'),false);
- r=reward(mob,.379);assert.deepEqual(r.items,[['Commun',7]]);
- r=reward(mob,.38);assert.deepEqual(r.items,[],'pas d’objet au-delà de 38 %');
- r=reward(mob,.999);assert.deepEqual(r.items,[]);
- const seq=xs=>'(()=>{const q='+JSON.stringify(xs)+';return()=>q.length?q.shift():0})()';
- const rolled=(code,xs)=>JSON.parse(run('instanceState=null;inventory=[];Math.random='+seq(xs)+';'+code+';JSON.stringify(inventory.map(i=>[i.rarity,i.level]))'));
- assert.deepEqual(rolled(mob,[0,.85]),[['Peu commun',7]]);assert.deepEqual(rolled(mob,[0,.98]),[['Rare',7]]);
- r=reward(elite,.5);assert.deepEqual(r.items,[['Commun',12]]);
- assert.deepEqual(rolled(elite,[.99,.7]),[['Peu commun',12]],'une élite lâche toujours un objet');
- assert.deepEqual(rolled(elite,[0,.95]),[['Rare',12]]);assert.deepEqual(rolled(elite,[0,.995]),[['Épique',12]]);
- r=reward(boss,0);assert.deepEqual(r.items,[['Rare',10]],'Fenrir est niveau 10');assert.ok(r.gold>=350&&r.gold<=525,String(r.gold));
+ // Monstre ordinaire (niveau 7, tranche 1–10) : 35 % de chance d'un trésor, 25 % d'une gemme ; jamais d'équipement.
+ let r=reward(mob,0);assert.deepEqual(r.items,[]);assert.deepEqual(r.treasure,{'breloque:0':1});assert.deepEqual(r.gems,{'rubis:0':1});
+ assert.equal(r.hero.includes('materials'),false);
+ r=reward(mob,.3);assert.deepEqual(r.treasure,{'breloque:0':1});assert.deepEqual(r.gems,{},'pas de gemme au-delà de 25 %');
+ r=reward(mob,.999);assert.deepEqual(r.items,[]);assert.deepEqual(r.treasure,{});assert.deepEqual(r.gems,{});
+ // Élite (niveau 12, tranche 11–20) : deux trésors et deux gemmes à coup sûr.
+ r=reward(elite,.5);assert.deepEqual(r.items,[]);
+ assert.equal(Object.values(r.treasure).reduce((a,b)=>a+b,0),2);assert.equal(Object.values(r.gems).reduce((a,b)=>a+b,0),2);
+ assert.ok(Object.keys(r.treasure).every(k=>['coupe:0','medaillon:0'].includes(k)),'trésors de sa tranche');
+ // Boss mondial (Fenrir, niveau 10) : sa bourse d'or (350 à 525), cinq trésors et six gemmes ; plus d'objet Rare.
+ r=reward(boss,0);assert.deepEqual(r.items,[]);assert.ok(r.gold>=350&&r.gold<=525,String(r.gold));
+ assert.equal(Object.values(r.treasure).reduce((a,b)=>a+b,0),5);assert.equal(Object.values(r.gems).reduce((a,b)=>a+b,0),6);
  // Coffre secret : verrouillé sans clé des secrets ; avec une clé (consommée), un Épique du niveau de sa zone
  // (milieu de la plage) et 200 à 400 or.
  const chestLevel=run('(()=>{const spot=hiddenChestSpots.find(c=>!openedChests.includes(c.id)),at=chestPosition(spot),[lo,hi]=ZONE_LEVELS[canaanZoneIndexAt(at.x,at.y)];return Math.round((lo+hi)/2)})()');
@@ -177,9 +176,18 @@ test('Butin des monstres, élites, boss mondiaux et coffres secrets : un objet g
  r=reward('P.keys=0;'+chest,0);assert.deepEqual(r.items,[]);assert.equal(r.gold,0);assert.equal(run('openedChests.length'),opened0,'sans clé, il reste fermé');
  r=reward('P.keys=2;'+chest,0);assert.deepEqual(r.items,[['Épique',chestLevel]]);assert.equal(r.gold,200);assert.equal(run('P.keys'),1,'une clé consommée');
  r=reward('P.keys=1;'+chest,0.99);assert.deepEqual(r.items,[['Épique',chestLevel]]);assert.equal(r.gold,398);
- // Les ennemis d’une instance, même élites, ne donnent rien : le coffre du boss fait le butin.
- r=reward('instanceState={index:0,cleared:false};'+mob,0);assert.deepEqual(r.items,[]);
+ // Les ennemis d’une instance lâchent aussi trésors et gemmes, jamais d'équipement (il est dans le coffre de fin).
+ r=reward('instanceState={index:0,cleared:false};'+mob,0);assert.deepEqual(r.items,[]);assert.deepEqual(r.gems,{'rubis:0':1});
  r=reward('instanceState={index:6,cleared:false};'+elite,.46);assert.deepEqual(r.items,[]);
+ // Pièces au sol (en cuivre) : selon le niveau et la sorte du monstre ; ramassées, elles vont dans la bourse.
+ run('P.gold=0;P.copper=0;monsters=[];drops=[];const m={x:P.x+500,y:P.y,t:"Loup",hp:1,mhp:1,r:14,g:1,level:7};monsters.push(m);canaanDamageMonster(m,5)');
+ assert.equal(run('drops[0].v'),run('mobCoins(7,"normal")'));
+ run("started=true;paused=false;drops[0].x=P.x;drops[0].y=P.y;update()");assert.equal(run('canaanWallet(game.hero)'),run('mobCoins(7,"normal")'));
+ // Inventaire plein : un trésor reste au sol ; une gemme sans place dans les matériaux devient des points.
+ run('inventory=Array.from({length:BAG_LIMIT},(_,i)=>({id:"x"+i,slot:"ring",level:1,rarity:"Commun"}));game.hero.prof.treasure={};game.hero.refine=0');
+ r=reward('inventory=Array.from({length:BAG_LIMIT},(_,i)=>({id:"x"+i,slot:"ring",level:1,rarity:"Commun"}));'+mob,0);
+ assert.deepEqual(r.treasure,{},'pas de place : le trésor reste au sol');assert.deepEqual(r.gems,{'rubis:0':1},'les gemmes ont leur propre place');
+ assert.equal(errors.length,0,errors.join('\n'));
 });
 
 test('Qualité Unique et types d’armure absents du jeu et du butin',()=>{
@@ -211,14 +219,15 @@ test('Catalogues uniques : valeurs, butins et prix identiques à la référence 
  assert.deepEqual(spellValues(data.spells),spellValues(reference.spells),'valeurs de base des compétences');
  for(const key of ['instances','rarities','weapons','craft'])assert.deepEqual(data[key],reference[key],key);
  for(const [rarity,level,price] of reference.sales)assert.equal(run('gearSellValue('+JSON.stringify({id:'sale',slot:'armor',rarity,level})+')'),price);
- // Sac plein : plus d'or à la place du butin. Rare ou mieux : la sacoche de butin ; moins bon : des poudres.
+ // Inventaire plein : plus d'or à la place du butin. Rare ou mieux : la sacoche de butin ; moins bon : des points de
+ // raffinement.
  for(const [level,kind,rarity] of reference.fullBag){
-  const r=JSON.parse(run('inventory=Array(BAG_LIMIT).fill(null);game.hero.satchel=[];game.hero.prof.dust={};P.gold=0;Math.random=()=>.5;giveGear(...'+JSON.stringify([level,kind,rarity])+');JSON.stringify({gold:P.gold,satchel:game.hero.satchel.length,dust:game.hero.prof.dust})'));
+  const r=JSON.parse(run('inventory=Array(BAG_LIMIT).fill(null);game.hero.satchel=[];game.hero.refine=0;P.gold=0;Math.random=()=>.5;giveGear(...'+JSON.stringify([level,kind,rarity])+');JSON.stringify({gold:P.gold,satchel:game.hero.satchel.length,refine:game.hero.refine})'));
   assert.equal(r.gold,0,JSON.stringify([level,kind,rarity]));
-  if(rarity==='Commun'){assert.equal(r.satchel,0);assert.ok(r.dust['poussiere:0']>=1)}
-  else{assert.equal(r.satchel,1);assert.deepEqual(r.dust,{})}
+  if(rarity==='Commun'){assert.equal(r.satchel,0);assert.ok(r.refine>=1)}
+  else{assert.equal(r.satchel,1);assert.equal(r.refine,0)}
  }
- run('inventory=[];game.hero.satchel=[];game.hero.prof.dust={}');
+ run('inventory=[];game.hero.satchel=[];game.hero.refine=0');
  for(const [level,kind,rarity,expected] of reference.loot){
   const item=JSON.parse(run('inventory=[];Math.random=()=>.5;JSON.stringify(giveGear(...'+JSON.stringify([level,kind,rarity])+'))'));
   assert.deepEqual({level:item.level,rarity:item.rarity},expected);
@@ -239,19 +248,21 @@ test('Butin individuel : objets et or de chaque victime vont au héros qui l’a
  run('started=true;paused=false;game.world.instance=null;globalThis.__notes=[];globalThis.__chat=[];game.view={notify:m=>__notes.push(m),chat:(w,m)=>__chat.push(w+": "+m)}');
  run('globalThis.ally=canaanCreateHero({name:"Lina",x:P.x+400,y:P.y});game.heroes.push(ally)');
  const host=JSON.parse(run('JSON.stringify({inv:game.hero.inventory.length,gold:P.gold})'));
- // Monstre ordinaire : objet garanti pour l'allié.
+ // Monstre ordinaire : trésor et gemme pour l'allié (plus d'équipement).
  run('Math.random=()=>0.01;globalThis.wolf={t:"Loup",x:ally.player.x,y:ally.player.y,hp:1,mhp:1,r:14,g:0};game.world.monsters.push(wolf);canaanDamageMonster(wolf,5,ally)');
- assert.equal(run('ally.inventory.length'),1);assert.equal(run('ally.kills'),1);
+ assert.equal(run('ally.inventory.length'),0);assert.equal(run('ally.kills'),1);
+ assert.equal(run('CANAAN_BAG.piles(ally).filter(p=>p.kind==="treasure"||p.kind==="gem").length'),2);
  assert.equal(run('game.hero.inventory.length'),host.inv);
  assert.ok(run('__chat.some(l=>l.startsWith("Butin: Lina — 🎁"))'),'message de butin de l’allié dans le chat');assert.ok(run('!__notes.some(n=>n.startsWith("🎁"))'));
- // Boss de monde : or et objet Rare pour l'allié.
+ // Boss de monde : or, trésors et gemmes pour l'allié.
  run('globalThis.boss={t:"Fenrir",worldBoss:true,worldBossId:"fenrir",x:ally.player.x,y:ally.player.y,hp:1,mhp:1,r:30,g:0};game.world.monsters.push(boss);canaanDamageMonster(boss,5,ally)');
- assert.ok(run('ally.player.gold')>=170);assert.equal(run('ally.inventory.some(i=>i.rarity==="Rare")'),true);
+ assert.ok(run('ally.player.gold')>=170);assert.equal(run('ally.inventory.length'),0);
  assert.equal(run('P.gold'),host.gold);assert.ok(run('game.world.worldBossTimers.fenrir')>0,'le minuteur du boss reste celui du monde');
- // Sac plein (40 objets, au-delà des 20 places d’un allié) : un Commun est démantelé en poudre pour lui (plus d'or), un Rare va dans sa sacoche.
- run('ally.inventory=Array.from({length:40},(_,i)=>({id:"f"+i,slot:"ring",level:1,rarity:"Commun"}));globalThis.goldBefore=ally.player.gold;giveGear(1,"normal","Commun",ally)');
+ // Inventaire plein (40 objets, au-delà des 20 places d’un allié) : un Commun devient des points de raffinement pour lui
+ // (plus d'or), un Rare va dans sa sacoche.
+ run('ally.inventory=Array.from({length:40},(_,i)=>({id:"f"+i,slot:"ring",level:1,rarity:"Commun"}));globalThis.goldBefore=ally.player.gold;ally.refine=0;giveGear(1,"normal","Commun",ally)');
  assert.equal(run('ally.inventory.length'),40);assert.equal(run('ally.player.gold'),run('goldBefore'));
- assert.ok(run('CANAAN_BAG.count(ally,"dust","poussiere",0)')>=1);
+ assert.ok(run('ally.refine')>=1);
  run('giveGear(1,"world","Rare",ally)');assert.equal(run('ally.satchel.length'),1);assert.equal(run('ally.inventory.length'),40);
  // Sans héros précisé, rien ne change pour l'hôte.
  run('giveGear(1,"normal","Commun")');assert.equal(run('game.hero.inventory.length'),host.inv+1);
@@ -283,7 +294,22 @@ test('Règles partagées de l’économie : butin garanti d’une instance, pres
  assert.equal(E.instanceChestGold(false,false,seq([0])),400);assert.equal(E.instanceChestGold(false,false,seq([0.99999])),600);
  assert.equal(E.instanceChestGold(true,false,seq([0])),1000);assert.equal(E.instanceChestGold(true,false,seq([0.99999])),1500);
  assert.equal(E.instanceChestGold(true,true,seq([0])),1500);assert.equal(E.instanceChestGold(true,true,seq([0.99999])),2250);
- // Sac : 20 places au départ, +10 par agrandissement (neuf), 110 au plus ; un niveau invalide vaut 0.
- assert.equal(E.bagSlots(0),20);assert.equal(E.bagSlots(3),50);assert.equal(E.bagSlots(9),110);assert.equal(E.bagSlots(42),110);assert.equal(E.bagSlots('x'),20);
- assert.equal(E.BAG_MAX_LEVEL,9);
+ // Inventaire : 20 places, +30 par Sac de voyageur (quatre emplacements de sac) ; sacs inconnus ignorés.
+ assert.equal(E.inventorySlots([]),20);assert.equal(E.inventorySlots(['voyageur']),50);
+ assert.equal(E.inventorySlots(['voyageur','x',3,'voyageur','voyageur','voyageur','voyageur']),140);assert.equal(E.inventorySlots('x'),20);
+ // Ancienne sauvegarde : assez de sacs pour garder sa place (niveau 3 = 30 places de plus, niveau 9 = 90).
+ assert.deepEqual(E.legacyBags(0),[]);assert.deepEqual(E.legacyBags(1),['voyageur']);assert.equal(E.legacyBags(3).length,1);
+ assert.equal(E.legacyBags(4).length,2);assert.equal(E.inventorySlots(E.legacyBags(9)),110);assert.deepEqual(E.legacyBags('x'),[]);
+ // Monnaie : 100 cuivre = 1 argent, 100 argent = 1 or ; la bourse garde l'or entier et la petite monnaie.
+ assert.deepEqual(E.splitCoins(1234567),{gold:123,silver:45,copper:67});assert.deepEqual(E.splitCoins(-5),{gold:0,silver:0,copper:0});
+ assert.equal(E.walletCopper(2,150),20150);assert.deepEqual(E.walletFrom(20150),{gold:2,copper:150});
+ // Pièces des monstres (cuivre) : plus pour une élite, un boss, un boss mondial.
+ assert.equal(E.mobCoins(1),35);assert.equal(E.mobCoins(60),9740);assert.ok(E.mobCoins(30,'elite')>E.mobCoins(30));
+ assert.ok(E.mobCoins(30,'worldBoss')>E.mobCoins(30,'boss'));
+ // Butin : tranches de dix niveaux, gemmes plus rares plus haut, points de raffinement d'une pièce et des gemmes.
+ assert.equal(E.lootBand(1),0);assert.equal(E.lootBand(10),0);assert.equal(E.lootBand(11),1);assert.equal(E.lootBand(60),5);assert.equal(E.lootBand(99),5);
+ assert.equal(E.rollGem(5,seq([0])),'rubis');assert.equal(E.rollGem(60,seq([0.999])),'jadeite');assert.equal(E.rollGem(5,seq([0.999])),'adamante');
+ assert.equal(E.rollTreasure(55,seq([0])),'idole');assert.equal(E.rollTreasure(55,seq([0.99])),'couronne');
+ assert.ok(E.refinePointsOf(5,60)>E.refinePointsOf(3,60));assert.ok(E.refinePointsOf(2,60)>E.refinePointsOf(2,1));
+ assert.equal(E.gemPoints('perle',3),60);assert.equal(E.gemPoints('inconnu',3),0);
 });

@@ -1,9 +1,13 @@
 // Menu contextuel des objets (clic droit, ou bouton X de la manette) : équiper, Bague 2, vendre chez un marchand,
-// démanteler, manger… Remplace les petits boutons posés dans les coins des cases.
+// convertir en points de raffinement, manger, boire, emplacement rapide, raffiner l'arme… Remplace les petits
+// boutons posés dans les coins des cases.
 // Une case le demande par data-menu :
-//   gear    (data-index)   pièce du sac (hero.inventory)
+//   gear    (data-index)   pièce de l'inventaire (hero.inventory)
 //   satchel (data-id)      pièce de la sacoche de butin
-//   stack   (data-token)   pile du sac (repas, matériaux, trésors…)
+//   stack   (data-token)   pile de l'inventaire (repas, potions, gemmes, matériaux, trésors…)
+//   worn    (data-slot)    pièce portée (fiche C) : raffiner l'arme de classe, retirer une pièce
+//   good    (data-good)    article du marchand du camp : acheter 1, 5 ou 20
+//   quick                  emplacement rapide de la barre de compétences
 //   artefact (data-artefact) artéfact de l'Arène (emplacements et collection de la fiche C)
 // Chaque entrée appelle les mêmes fonctions que les clics : l'invité en ligne passe par l'hôte comme avant.
 (() => {
@@ -51,8 +55,8 @@
       });
     if (CANAAN_SALVAGE.canSalvage(item))
       list.push({
-        icon: '⚒️',
-        label: 'Démanteler',
+        icon: '⟦refine_points⟧',
+        label: tt('Convertir en points de raffinement (+{n})', { n: CANAAN_SALVAGE.itemPoints(item) }),
         danger: true,
         run: () => CANAAN_SALVAGE.salvageMine(id)
       });
@@ -62,11 +66,13 @@
     const id = String(el.dataset.id || ''),
       item = CANAAN_SALVAGE.of(game.hero).find(it => String(it.id) === id);
     if (!item) return null;
-    const list = [{ icon: '🎒', label: 'Reprendre dans le sac', run: () => CANAAN_SALVAGE.takeMine(id) }];
+    const list = [
+      { icon: '🎒', label: 'Reprendre dans l’inventaire', run: () => CANAAN_SALVAGE.takeMine(id) }
+    ];
     if (CANAAN_SALVAGE.canSalvage(item))
       list.push({
-        icon: '⚒️',
-        label: 'Démanteler',
+        icon: '⟦refine_points⟧',
+        label: tt('Convertir en points de raffinement (+{n})', { n: CANAAN_SALVAGE.itemPoints(item) }),
         danger: true,
         run: () => CANAAN_SALVAGE.salvageMine(id)
       });
@@ -74,7 +80,8 @@
   }
   // Ce qu'un clic fait d'une pile, quand il fait quelque chose.
   const USE_LABEL = {
-    meal: ['⟦prof_cooking⟧', 'Manger']
+    meal: ['⟦prof_cooking⟧', 'Manger'],
+    potion: ['🧪', 'Boire']
   };
   function stackMenu(el) {
     const token = el.dataset.token,
@@ -86,6 +93,28 @@
       const [icon, label] = USE_LABEL[p.kind];
       list.push({ icon, label, run: () => CANAAN_BAG.use(token) });
     }
+    // Repas et potions : l'emplacement rapide de la barre de compétences.
+    if (CANAAN_CONSUMABLES.fits(p))
+      list.push(
+        CANAAN_CONSUMABLES.isQuick(token)
+          ? {
+              icon: '⚡',
+              label: 'Retirer de l’emplacement rapide',
+              run: () => CANAAN_CONSUMABLES.clearQuick()
+            }
+          : {
+              icon: '⚡',
+              label: 'Placer dans l’emplacement rapide',
+              run: () => CANAAN_CONSUMABLES.setQuick(token)
+            }
+      );
+    // Gemmes : toute la pile en points de raffinement.
+    if (p.kind === 'gem')
+      list.push({
+        icon: '⟦refine_points⟧',
+        label: tt('Convertir en points de raffinement (+{n})', { n: gemPoints(p.id, p.n) }),
+        run: () => CANAAN_SALVAGE.convertMine(token)
+      });
     if (merchant() && CANAAN_BAG.sellable(p))
       list.push({
         icon: '💰',
@@ -110,7 +139,54 @@
       ]
     };
   }
-  const MENUS = { gear: gearMenu, satchel: satchelMenu, stack: stackMenu, artefact: artefactMenu };
+  // Pièce portée (fiche C) : l'arme de classe se raffine ; les autres pièces se retirent.
+  function wornMenu(el) {
+    const slot = String(el.dataset.slot || ''),
+      item = game.hero.equipment?.[slot];
+    if (!item) return null;
+    const list = [];
+    if (slot === 'weapon' && CANAAN_CLASS_WEAPON.canRefine())
+      list.push({ icon: '⚒️', label: 'Raffiner', run: () => CANAAN_CLASS_WEAPON.open() });
+    if (!isBoundItem(item)) list.push({ icon: '✖', label: 'Retirer', run: () => unequip(slot) });
+    return list.length ? { title: gearDisplayName(item), color: rarityInfo(item).color, list } : null;
+  }
+  // Article du marchand du camp : acheter une quantité.
+  function goodMenu(el) {
+    const key = String(el.dataset.good || ''),
+      g = CANAAN_SHOP.goodOf(key);
+    if (!g) return null;
+    const info = CANAAN_SHOP.goodInfo(g),
+      counts = [1, 5, 20].filter(n => n <= g.max);
+    return {
+      title: info.name,
+      color: info.color,
+      list: counts.map(n => ({
+        icon: '🛍️',
+        label: tt('Acheter ×{n} · {prix}', { n, prix: canaanCoinsText(g.price * n) }),
+        run: () => CANAAN_SHOP.buyGoodMine(key, n)
+      }))
+    };
+  }
+  // Emplacement rapide : le vider.
+  function quickMenu() {
+    if (!CANAAN_CONSUMABLES.quickRef()) return null;
+    return {
+      title: tt('Emplacement rapide'),
+      color: '#f0d070',
+      list: [
+        { icon: '✖', label: 'Retirer de l’emplacement rapide', run: () => CANAAN_CONSUMABLES.clearQuick() }
+      ]
+    };
+  }
+  const MENUS = {
+    gear: gearMenu,
+    satchel: satchelMenu,
+    stack: stackMenu,
+    worn: wornMenu,
+    good: goodMenu,
+    quick: quickMenu,
+    artefact: artefactMenu
+  };
 
   // ---------------------------------------------------------------- Fenêtre
   function open(el, x, y) {

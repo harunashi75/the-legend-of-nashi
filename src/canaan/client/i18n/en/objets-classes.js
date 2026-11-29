@@ -699,12 +699,12 @@ export default {
   '/9 équipés': '/9 equipped',
   'Elle prend ton niveau et grandit avec toi ; aucune autre arme ne peut s’équiper.':
     'It takes your level and grows with you; no other weapon can be equipped.',
-  'Elle prend ton niveau et monte de qualité avec les essences des boss de donjon et de raid.':
-    'It takes your level and gains quality with essences from dungeon and raid bosses.',
+  'Elle prend ton niveau et monte de qualité par raffinement (fiche C, clic droit sur l’arme).':
+    'It takes your level and gains quality through refinement (C sheet, right-click the weapon).',
   'Arme de classe ({classe}) : elle prend ton niveau et grandit avec toi. Impossible à retirer, vendre ou échanger.':
     'Class weapon ({classe}): it takes your level and grows with you. Cannot be removed, sold or traded.',
-  'Arme de classe ({classe}) : elle prend ton niveau, et sa qualité monte avec les essences des boss (panneau T). Impossible à retirer, vendre ou échanger.':
-    'Class weapon ({classe}): it takes your level, and its quality rises with boss essences (T panel). Cannot be removed, sold or traded.',
+  'Arme de classe ({classe}) : elle prend ton niveau, et sa qualité monte par raffinement (fiche C, clic droit sur l’arme). Impossible à retirer, vendre ou échanger.':
+    'Class weapon ({classe}): it takes your level, and its quality rises through refinement (C sheet, right-click the weapon). Cannot be removed, sold or traded.',
   'Chaque classe a désormais sa propre arme : {n} ancienne(s) arme(s) échangée(s) contre {or} or.':
     'Each class now has its own weapon: {n} old weapon(s) exchanged for {or} gold.',
   'Impossible d’améliorer ton arme en combat.': 'You can’t upgrade your weapon in combat.',

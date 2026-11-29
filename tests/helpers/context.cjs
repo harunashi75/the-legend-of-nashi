@@ -81,6 +81,12 @@ function game() {
   // game.hero (canaan-game-state) relié aux doubles de ce contexte de test.
   linkGameState(g);
   g.game.hero.level = 10;g.game.hero.exp = 0;
+  // Points de raffinement (salvage.js) : un compteur sur le héros, comme le vrai module.
+  g.CANAAN_REFINE={points:h=>(h.refine=Math.max(0,Math.floor(h.refine||0))),addPoints(h,n){h.refine=(h.refine||0)+n;return n},
+    spend(h,n){if((h.refine||0)<n)return false;h.refine-=n;return true},
+    import(h,n){h.refine=Math.max(0,Math.floor(Number(n)||0))+(h.legacyRefine||0);delete h.legacyRefine;return h.refine}};
+  // Bourse en pièces (game-state.js) : l'or seul suffit à ces tests.
+  g.canaanCoinsHtml=c=>'<span class="coin coin-gold">'+Math.floor(c/10000)+'</span>';
   vm.createContext(g);
   vm.runInContext(script('canaan-modules'),g);
   vm.runInContext(section('function currentWeaponType()', "// Étape du pipeline : effets des sorts d'armes sur les monstres."), g);
@@ -127,7 +133,8 @@ function storageGame() {
   g.location={reload(){g.reloadCount++}};
   // Normalisation : comme le moteur d'objets, un ancien iLvl devient un niveau, puis les secondaires sont tirées.
   g.CANAAN_GEAR_ENGINE={normalize:it=>{if(it&&it.level===undefined&&it.ilvl!==undefined)it.level=g.levelFromIlvl(it.ilvl);return g.CANAAN_STATS_PREPARE(it)},grant(){}};
-  g.CANAAN_BAG_STATE={export:()=>g.bagLevel??0,import:n=>{g.bagLevel=n??0}};
+  // Inventaire : 20 places, plus celles des sacs du héros.
+  g.updateCapacity=()=>{g.BAG_LIMIT=g.inventorySlots(g.game.hero.bags)};
   // Maison : meubles conservés du chargement à la sauvegarde (le vrai module est testé à part).
   g.CANAAN_HOUSE={layout:()=>g.savedHouse||{items:[]},load:d=>{g.savedHouse=d}};
   // Invités : conservés tels quels du chargement à la sauvegarde (le vrai module est testé à part).

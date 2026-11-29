@@ -50,8 +50,6 @@
     if (!m || game.world.instance?.arena) return;
     const level = canaanMobLevel(m),
       heroes = sharers(m, killer);
-    // Boss de donjon ou de raid : essences pour l'arme de classe de chaque héros présent.
-    CANAAN_CLASS_WEAPON.onBossKill(m, heroes);
     for (const hero of heroes) {
       const lv = clampLevel(hero.level),
         amount = m.worldBoss
@@ -69,7 +67,6 @@
     if (!d) return 0;
     const mode = instanceDifficulty(),
       level = game.world.instance?.scaledLevel || mode?.mobLevel || d.mobLevel || 1;
-    CANAAN_CLASS_WEAPON.onClear(hero);
     return grantXp(hero, clearXp(level, !!d.raid, clampLevel(hero.level)), hero.player);
   }
   // Barre d'XP et niveau de l'affichage tête haute.

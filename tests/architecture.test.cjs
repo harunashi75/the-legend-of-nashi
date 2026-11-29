@@ -65,8 +65,11 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
   // Les panneaux sont construits directement, y compris les contrôles de réserve et de vente.
   g.CANAAN_UI.openInventory();
   let html=nodes.get('window').innerHTML;
-  assert.ok(!html.includes('bag-upgrade'),'l’agrandissement du sac s’achète chez le marchand');assert.ok(!html.includes('Arme 2'),'plus d’arme de réserve');
-  // La vente se fait chez le marchand : plus de bouton 🪙 dans le sac ; chaque pièce a son menu du clic droit (démanteler…).
+  assert.ok(!html.includes('bag-upgrade'),'les sacs s’achètent chez le marchand');assert.ok(!html.includes('Arme 2'),'plus d’arme de réserve');
+  // Pied de l'inventaire : points de raffinement à gauche, bourse (or, argent, cuivre) à droite.
+  assert.ok(html.indexOf('bag-refine')>0&&html.indexOf('bag-refine')<html.indexOf('bag-gold'),'points de raffinement à gauche de la bourse');
+  assert.match(html,/coin-silver/);assert.match(html,/class="bag-slots"/);
+  // La vente se fait chez le marchand : plus de bouton 🪙 dans l'inventaire ; chaque pièce a son menu du clic droit (convertir…).
   assert.equal((html.match(/class="bag-sale"/g)||[]).length,0);assert.equal((html.match(/data-menu="gear"/g)||[]).length,1);
   assert.equal((html.match(/class="bag-cell empty"/g)||[]).length,19);
   assert.equal(g.CANAAN_UI.inspect().panel,'inventory');
@@ -125,8 +128,9 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
   // Le texte passe par l'échappement HTML même sans normalisation préalable.
   run("inventory[0].name='<img src=x onerror=alert(1)>';showGearTooltip(0,{clientX:1,clientY:1})");
   assert.ok(run("gearTooltip.innerHTML.includes('&lt;img')"));assert.ok(!run("gearTooltip.innerHTML.includes('<img')"));
-  run('P.gold=400;buyBagUpgrade()');
-  assert.equal(run('BAG_LIMIT'),30);assert.equal(run('P.gold'),0);
+  // Un Sac de voyageur acheté au marchand : +30 places (20 → 50), payé en or.
+  run('P.gold=BAGS.voyageur.price;P.copper=0;nearMerchant=()=>true;CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1);renderInventory()');
+  assert.equal(run('BAG_LIMIT'),50);assert.equal(run('P.gold'),0);
   assert.equal((nodes.get('window').innerHTML.match(/class="bag-cell empty"/g)||[]).length,run('BAG_LIMIT-inventory.length'));
   assert.equal(runtime.errors.length,0,runtime.errors.join('\n'));
   // Le parcours de récupération fonctionne aussi avec tous les modules réels chargés.
@@ -265,7 +269,7 @@ test('Nettoyage : systèmes morts absents et progression par équipement conserv
  run("inventory.length=0;const cleanupItem={id:'cleanup20',slot:'armor',rarity:'Peu commun',level:20};applyItemName(cleanupItem);CANAAN_STATS_PREPARE(cleanupItem);globalThis.cleanupBefore=JSON.stringify({name:cleanupItem.name,sec:cleanupItem.sec});inventory.push(cleanupItem);CANAAN_GEAR.normalizeAll()");
  assert.equal(run('inventory[0].level'),20);
  assert.equal(run('JSON.stringify({name:inventory[0].name,sec:inventory[0].sec})'),g.cleanupBefore);
- g.CANAAN_BAG_STATE.import(3);run('updateCapacity()');assert.equal(run('BAG_LIMIT'),50);
+ run('game.hero.bags=["voyageur"];updateCapacity()');assert.equal(run('BAG_LIMIT'),50);
  run('started=true');assert.equal(run('saveGame()'),true);
  const saved=JSON.parse(g.localStorage.getItem(g.CANAAN_PERSISTENCE.key));
  assert.equal(saved.schema,10);assert.equal(saved.version,version);
@@ -289,7 +293,7 @@ test('Systèmes regroupés : une définition par entrée, aucun ancien captureur
 });
 
 test('Surcharges consolidées : une seule définition et comportements fusionnés conservés',()=>{
- for(const name of ['drawPixelRoads','openNearbyChest','spawnWorldBosses','leaveInstance','pauseToTitle','saveGame','loadGame','drawPixelMob','heroLevel','awardBossLoot','lootRarity','openShop','buyGear','openDialog','onWorldBossKilled','renderTalents','updateZoneDisplay','updateWorld']){
+ for(const name of ['drawPixelRoads','openNearbyChest','spawnWorldBosses','leaveInstance','pauseToTitle','saveGame','loadGame','drawPixelMob','heroLevel','awardBossLoot','lootRarity','openShop','grantMobLoot','openDialog','onWorldBossKilled','renderTalents','updateZoneDisplay','updateWorld']){
   const pattern=new RegExp('(?:function\\s+'+name+'\\s*\\(|\\b'+name+'\\s*=\\s*function\\s*\\()','g');
   assert.equal([...source.matchAll(pattern)].length,1,name);
   assert.doesNotMatch(source,new RegExp('(?:const|let)\\s+\\w+\\s*=\\s*'+name+'\\s*;'),name);
@@ -386,10 +390,12 @@ test('Préférences : stockage centralisé, valeurs illisibles ignorées et écr
  const boot=require('./helpers/canaan-runtime.cjs');
  const {run,errors}=boot(source,{beforeScript(part,run){if(part[1].includes('id="canaan-modules"'))run("localStorage.setItem('canaan_audio_v1729','{\"on\":false,\"music\":61,\"fx\":12}')")}});
  assert.equal(errors.length,0,errors.join('\n'));
- assert.equal(run('JSON.stringify(Array.from(skEl.children,el=>el.dataset.skill))'),'[]','sans classe, aucune compétence');
+ // L'emplacement rapide (repas, potion) se raccroche au bout de la barre ; il n'est pas une compétence.
+ const skills="JSON.stringify(Array.from(skEl.children).filter(el=>el.id!=='quickSlot').map(el=>el.dataset.skill))";
+ assert.equal(run(skills),'[]','sans classe, aucune compétence');
  // Une classe : ses quatre compétences, puis la case du sort de classe (F).
  run('CANAAN_CLASS_STATE.import({id:"guerrier",talents:[]})');
- assert.equal(run('JSON.stringify(Array.from(skEl.children,el=>el.dataset.skill))'),'[0,1,2,3,null]');
+ assert.equal(run(skills),'[0,1,2,3,null]');
  assert.equal(run("document.getElementById('musicVolume').value"),61);
  assert.equal(run("document.getElementById('sfxVolume').value"),12);
 });

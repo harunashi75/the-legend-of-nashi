@@ -510,45 +510,27 @@ export const CRAFT_WEAPONS = Object.freeze([]);
 // Armes magiques : leurs coups utilisent la Puissance magique.
 export const MAGIC_WEAPONS = Object.freeze(['wildstaff', 'staff', 'lute', 'grimoire']);
 
-// ---------------------------------------------------------------- Montée en qualité des armes de classe
-// Essences lâchées par les boss (une par boss vaincu et par héros, plus au coffre final) : celles des donjons, des
-// raids et du dernier raid en mode héroïque. Elles se gardent dans hero.essences et ne prennent pas de place.
-export const WEAPON_ESSENCES = Object.freeze({
-  shard: Object.freeze({
-    name: 'Éclat des profondeurs',
-    icon: '💎',
-    color: '#58a8ff',
-    source: 'Boss de donjon'
-  }),
-  seal: Object.freeze({
-    name: 'Sceau des conquérants',
-    icon: '🏆',
-    color: '#bc80ff',
-    source: 'Boss de raid'
-  }),
-  aurora: Object.freeze({
-    name: 'Fragment d’Aurore',
-    icon: '🌅',
-    color: '#ff983d',
-    source: 'Boss du Jugement de Célestia en héroïque'
-  })
-});
-// Qualités de l'arme de classe (rang dans GEAR_RARITIES) : Commun au départ, Peu commun d'office au niveau 10 ;
-// chaque marche suivante demande un niveau, des essences et de l'or.
-export const CLASS_WEAPON_FREE = Object.freeze({ level: 10, tier: 1 });
-/** @type {ReadonlyArray<Readonly<{ tier: number, level: number, essence: string, count: number, gold: number }>>} */
+// ---------------------------------------------------------------- Raffinement des armes de classe
+// L'arme de classe monte de qualité par raffinement (fiche C, clic droit sur l'arme) : chaque marche demande un
+// niveau, des points de raffinement et de l'or, et ne réussit qu'avec une chance (chance, de 0 à 1). Un échec consomme
+// le coût, l'arme garde sa qualité. Les points de raffinement s'obtiennent en convertissant l'équipement et les
+// gemmes (clic droit dans l'inventaire).
+/** @type {ReadonlyArray<Readonly<{ tier: number, level: number, points: number, gold: number, chance: number }>>} */
 export const CLASS_WEAPON_UPGRADES = Object.freeze([
-  Object.freeze({ tier: 2, level: 15, essence: 'shard', count: 8, gold: 400 }),
-  Object.freeze({ tier: 3, level: 40, essence: 'seal', count: 10, gold: 1500 }),
-  Object.freeze({ tier: 4, level: 58, essence: 'aurora', count: 10, gold: 4000 }),
-  Object.freeze({ tier: 5, level: 60, essence: 'aurora', count: 25, gold: 10000 })
+  Object.freeze({ tier: 1, level: 10, points: 100, gold: 20, chance: 1 }),
+  Object.freeze({ tier: 2, level: 15, points: 500, gold: 200, chance: 0.8 }),
+  Object.freeze({ tier: 3, level: 40, points: 2000, gold: 1000, chance: 0.6 }),
+  Object.freeze({ tier: 4, level: 58, points: 5000, gold: 3000, chance: 0.4 }),
+  Object.freeze({ tier: 5, level: 60, points: 10000, gold: 8000, chance: 0.25 })
 ]);
-// Essences gagnées par boss vaincu (chaque héros) et au coffre final, selon l'instance.
-export const ESSENCE_DROPS = Object.freeze({
-  dungeon: Object.freeze({ boss: { shard: 1 }, chest: { shard: 2 } }),
-  raid: Object.freeze({ boss: { seal: 1 }, chest: { seal: 2 } }),
-  raidHeroic: Object.freeze({ boss: { seal: 1, aurora: 1 }, chest: { seal: 2, aurora: 3 } })
-});
+// Anciennes essences des boss (avant le raffinement) : celles d'une sauvegarde sont converties une fois en points de
+// raffinement, à ce prix l'unité.
+export const LEGACY_ESSENCE_POINTS = Object.freeze({ shard: 60, seal: 200, aurora: 600 });
+// Points de raffinement d'une pièce d'équipement convertie, selon sa qualité (rang : Commun 0 … Mythique 5), avant le
+// facteur de son niveau (refinePointsOf, shared/rules/economy.js).
+export const REFINE_GEAR_POINTS = Object.freeze([4, 10, 25, 60, 140, 320]);
+// Points de raffinement plafonnés (un compteur, sans place prise dans l'inventaire).
+export const REFINE_POINTS_MAX = 9999999;
 
 // Emplacements actifs. L'ancienne arme de réserve (weapon2) n'existe plus : elle n'est lue que dans les anciennes
 // sauvegardes (remboursée en or). Deux bagues : la seconde (ring2) porte un objet d'emplacement « ring » et compte comme la première.

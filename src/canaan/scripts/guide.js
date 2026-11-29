@@ -95,7 +95,7 @@
       when: hero => upgrades(hero).length > 0,
       text: () =>
         tt(
-          'Tu as trouvé un équipement meilleur que le tien ! Ouvre ton sac ({i}) et clique dessus pour l’équiper : le ▲ vert marque ce qui est mieux que ce que tu portes.',
+          'Tu as trouvé un équipement meilleur que le tien ! Ouvre ton inventaire ({i}) et clique dessus pour l’équiper : le ▲ vert marque ce qui est mieux que ce que tu portes.',
           { i: key('inventory') }
         )
     },
@@ -117,7 +117,7 @@
       text: hero => {
         const b = bagLoad(hero);
         return tt(
-          'Ton sac se remplit ({n} / {max}) ! Lira rachète ton butin à l’Échoppe du Camp de l’Aurore (la bourse 💰 sur la carte, {m}). Tu peux aussi démanteler une pièce (clic droit).',
+          'Ton inventaire se remplit ({n} / {max}) ! Lira rachète tes trésors à l’Échoppe du Camp de l’Aurore (la bourse 💰 sur la carte, {m}). Tu peux aussi convertir une pièce en points de raffinement (clic droit).',
           { n: b.used, max: b.limit, m: key('map') }
         );
       }
@@ -127,7 +127,7 @@
       when: hero => !game.world.instance && !canaanUnder() && shops().some(s => near(hero.player, s, 5)),
       text: () =>
         tt(
-          'Voici l’Échoppe de Lira, la marchande du camp : entre ({e}) pour vendre ton butin, acheter des potions et agrandir ton sac.',
+          'Voici l’Échoppe de Lira, la marchande du camp : entre ({e}) pour vendre tes trésors, acheter des potions, des repas et des sacs.',
           { e: key('interact') }
         )
     },

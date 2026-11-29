@@ -25,6 +25,7 @@ const BASE_ACTIONS = [
   ['skill3', 'Compétence 3', ['3'], 'Combat'],
   ['skill4', 'Compétence 4', ['4'], 'Combat'],
   ['special', 'Sort de classe', ['f'], 'Combat'],
+  ['quickSlot', 'Emplacement rapide (repas, potion)', ['5'], 'Combat'],
   ['interact', 'Interagir', ['e'], 'Combat'],
   ['talents', 'Classe et talents', ['t'], 'Menus'],
   ['inventory', 'Inventaire', ['i'], 'Menus'],

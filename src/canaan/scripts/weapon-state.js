@@ -42,7 +42,8 @@ function refreshWeaponBar() {
     skEl.appendChild(el);
     skill.el = el;
   });
-  // Élément de la classe sur chaque compétence, et la case du sort spécial (F).
+  // Élément de la classe sur chaque compétence, et la case du sort spécial (F). L'emplacement rapide (repas ou
+  // potion, bag.js) s'y raccroche ensuite tout seul.
   CANAAN_CLASS.decorateSkillBar(skEl);
 }
 

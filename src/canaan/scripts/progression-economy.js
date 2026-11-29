@@ -4,8 +4,9 @@
 function heroLevel(hero = game.hero) {
   return clampLevel(hero.level);
 }
-// Coffre de boss d'instance : la récompense de l'instance à coup sûr (celle de la difficulté jouée pour une instance à
-// difficultés). Les créatures lâchent des objets, les boss mondiaux un objet Rare (grantSourceReward).
+// Coffre de fin d'instance : la récompense de l'instance (celle de la difficulté jouée pour une instance à
+// difficultés). Les créatures et les boss ne lâchent plus d'équipement : des trésors, des gemmes et des pièces
+// (grantMobLoot).
 function dropTierGear(index, hero = game.hero) {
   const d = instances[index];
   if (!d) return false;
@@ -37,6 +38,49 @@ function prestigeRoll(kind) {
 function awardBossLoot(source, index, hero = game.hero) {
   if (source === 'dungeon') dropTierGear(index, hero);
 }
+// Équipement du coffre de fin d'instance pour un héros : une pièce garantie, puis une chance par autre boss vaincu
+// (DUNGEON_BOSS_DROP_CHANCE), comme quand chaque boss en lâchait une.
+function grantChestGear(index, hero, bosses) {
+  let pieces = 1;
+  for (let i = 1; i < Math.max(1, bosses); i++) if (Math.random() < DUNGEON_BOSS_DROP_CHANCE) pieces++;
+  for (let i = 0; i < pieces; i++) dropTierGear(index, hero);
+  return pieces;
+}
+// Butin d'un ennemi pour un héros (kind : normal, elite, boss, worldBoss ; MOB_LOOT) : des trésors à vendre dans
+// l'inventaire et des gemmes de raffinement dans les matériaux. Inventaire plein : le trésor reste au sol ; matériaux
+// pleins : la gemme est convertie tout de suite en points de raffinement (rien n'est perdu).
+function grantMobLoot(hero, kind, level) {
+  const table = MOB_LOOT[kind];
+  if (!table) return null;
+  const loot = mobLoot(table, level, Math.random),
+    parts = [];
+  let lost = 0,
+    points = 0;
+  for (const [id, n] of Object.entries(loot.treasure)) {
+    if (!CANAAN_BAG.room(hero, 'treasure', id, 0, n)) {
+      lost += n;
+      continue;
+    }
+    CANAAN_BAG.add(hero, 'treasure', id, 0, n);
+    parts.push(PROF_TREASURES[id].icon + ' ' + PROF_TREASURES[id].name + (n > 1 ? ' ×' + n : ''));
+  }
+  for (const [id, n] of Object.entries(loot.gem)) {
+    const gem = REFINE_GEMS[id];
+    if (CANAAN_BAG.room(hero, 'gem', id, 0, n)) CANAAN_BAG.add(hero, 'gem', id, 0, n);
+    else points += CANAAN_REFINE.addPoints(hero, gemPoints(id, n));
+    parts.push(gem.icon + ' ' + gem.name + (n > 1 ? ' ×' + n : ''));
+  }
+  if (parts.length) canaanLootNotice(hero, '🎁 ' + parts.join(' · '));
+  if (lost)
+    canaanLootNotice(hero, '🎒 ' + tt('Inventaire plein : {n} trésor(s) laissé(s) au sol.', { n: lost }));
+  if (points)
+    canaanLootNotice(
+      hero,
+      '⟦refine_points⟧ ' +
+        tt('Matériaux pleins : gemmes converties (+{n} points de raffinement).', { n: points })
+    );
+  return loot;
+}
 // Récompense d'une source pour un héros (l'hôte par défaut), du niveau donné (celui du monstre, du boss ou de la
 // zone du coffre), dans son sac : objet garanti, ou tiré (chance puis qualité) pour les monstres. Règle :
 // sourceDrop (shared/rules/economy.js).
@@ -50,40 +94,8 @@ function gearItemLevel(item) {
   return itemLevel(item);
 }
 
-function shopPrice() {
-  return shopPriceAt(heroLevel());
-}
 function openShop(n) {
   return CANAAN_SHOP.open(n);
-}
-// Acheter l'équipement vert du marchand pour un héros (l'hôte, ou un invité en ligne à sa demande).
-function buyGearFor(hero) {
-  const cost = shopPriceAt(heroLevel(hero)),
-    say = text => (hero === game.hero ? toast(text) : canaanLootNotice(hero, text));
-  if (!nearMerchant(hero)) {
-    say('🛍️ Va voir un marchand pour acheter.');
-    return false;
-  }
-  if (canaanBagUsed(hero) >= canaanBagLimit(hero)) {
-    say('Sac plein');
-    return false;
-  }
-  if (hero.player.gold < cost) {
-    say('Or insuffisant');
-    return false;
-  }
-  hero.player.gold -= cost;
-  giveGear(heroLevel(hero), 'normal', 'Peu commun', hero);
-  return true;
-}
-function buyGear() {
-  if (game.mode === 'guest') {
-    closePanels();
-    return CANAAN_NET.requestAction({ op: 'buy-gear' });
-  }
-  if (!buyGearFor(game.hero)) return;
-  closePanels();
-  saveGame();
 }
 
 // Le butin est enregistré dans la sauvegarde centrale (sauvegarde groupée, peu après).
@@ -115,21 +127,21 @@ game.world.npcs.push({
   color: '#f2c87b',
   village: CANAAN_CAMP.name
 });
-// Boss mondiaux : or selon leur niveau et objet Rare garanti.
+// Boss mondiaux : or selon leur niveau, trésors et gemmes (plus d'équipement).
 function onWorldBossKilled(m, hero = game.hero) {
   // Boss d'une extension : sa propre récompense (chaque participant) et son propre délai de réapparition.
   if (CANAAN_EXT.bossKilled(m, hero)) return;
   game.world.worldBossTimers[m.worldBossId] = Date.now() + BOSS_RESPAWN_MS;
   const gold = worldBossGold(canaanMobLevel(m), Math.random);
   hero.player.gold += gold;
-  grantSourceReward('worldBoss', hero, canaanMobLevel(m));
+  grantMobLoot(hero, 'worldBoss', canaanMobLevel(m));
   canaanLootNotice(hero, '🏆 ' + m.t + ' : +' + gold + ' or !');
   chat(
     'Boss mondial',
     m.t +
       ' vaincu ! ' +
       gold +
-      ' or et un objet Rare reçus. Réapparition dans ' +
+      ' or, des trésors et des gemmes reçus. Réapparition dans ' +
       Math.round(BOSS_RESPAWN_MS / 60000) +
       ' minutes.'
   );

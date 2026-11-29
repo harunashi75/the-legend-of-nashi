@@ -58,7 +58,7 @@ test('Jalon de la phase 5 : l’invité combat chez l’hôte et voit tout de lu
   assert.equal(host.run(G+'.equipment.helm.id'),'casque-lina');
   // Combat partagé : un monstre de l'hôte, frappé par l'invité ; chiffres et éclats chez l'invité, butin et victime pour lui.
   // Ce jalon vérifie le réseau : la règle « chaque héros à son niveau » (testée à part) est neutralisée. Une élite
-  // lâche toujours un objet (un monstre ordinaire, 38 % du temps).
+  // lâche toujours deux trésors et deux gemmes.
    host.run('globalThis.mob={t:"Loup",x:'+G+'.player.x+70,y:'+G+'.player.y,hp:40,mhp:40,r:14,cd:1e9,g:9,level:1,elite:true,_levelHp:true};game.world.monsters.push(mob)');
   await step(8);
   assert.equal(guest.run('game.world.monsters.some(m=>m.k==='+host.run('mob.netId')+'&&m.t==="Loup")'),true);
@@ -72,10 +72,12 @@ test('Jalon de la phase 5 : l’invité combat chez l’hôte et voit tout de lu
   assert.equal(combatHud(),'En combat','le combat de l’invité est transmis par l’hôte');
   assert.equal(guest.run('game.world.monsters.some(m=>m.k==='+host.run('mob.netId')+')'),false,'le monstre disparaît chez l’invité');
   assert.ok(guest.run('floaters.length')>floaters0,'chiffres de dégâts affichés chez l’invité');
-  // Butin individuel annoncé sur l'écran de l'invité, rangé dans son sac (chez l'hôte, puis chez lui).
-  assert.ok(guest.run('__toasts.some(t=>t.startsWith("🎁"))'),'objet obtenu annoncé à l’invité');
+  // Butin individuel annoncé sur l'écran de l'invité, rangé dans son inventaire (chez l'hôte, puis chez lui).
+  assert.ok(guest.run('__toasts.some(t=>t.startsWith("🎁"))'),'butin annoncé à l’invité');
   assert.equal(guest.run('game.hero.inventory.length'),host.run(G+'.inventory.length'));
-  assert.equal(host.run('game.hero.inventory.some(i=>i.id==='+JSON.stringify(host.run(G+'.inventory.at(-1).id'))+')'),false,'rien dans le sac de l’hôte');
+  const guestLoot=host.run('JSON.stringify(['+G+'.prof.treasure,'+G+'.prof.gems])');
+  assert.notEqual(guestLoot,'[{},{}]','trésors et gemmes pour l’invité');assert.equal(guest.run('JSON.stringify([game.hero.prof.treasure,game.hero.prof.gems])'),guestLoot);
+  assert.equal(host.run('JSON.stringify([game.hero.prof.treasure,game.hero.prof.gems])'),'[{},{}]','rien pour l’hôte');
   // Roulade : prédite chez l’invité, exécutée chez l’hôte avec sa recharge ; invulnérable pendant le roulé.
   const x0=guest.run('P.x');guest.run('canaanDodge(1,0)');
   await step(1);assert.ok(guest.run('P.x')>x0+5,'roulade prédite');
@@ -147,16 +149,21 @@ test('Jalon de la phase 5 : l’invité combat chez l’hôte et voit tout de lu
   assert.ok(host.run(G+'.player.gold')>=host.run('gold0+price0'),'or de la vente pour l’invité');assert.equal(guest.run('P.gold'),host.run(G+'.player.gold'));
   assert.ok(guest.run('__toasts.some(t=>t.startsWith("💰"))'),'vente annoncée à l’invité');
   const bagCount=host.run(G+'.inventory.length'),goldBuy=host.run(G+'.player.gold');
-  guest.run('buyGear()');guest.run('buyBagUpgrade()');await step(10);
-  assert.equal(host.run(G+'.inventory.length'),bagCount+1,'équipement acheté');assert.equal(host.run(G+'.bagLevel'),1,'sac agrandi');
-  assert.ok(host.run(G+'.player.gold')<goldBuy);assert.equal(guest.run('BAG_LIMIT'),30,'30 places chez l’invité');assert.equal(guest.run('CANAAN_BAG_VIEW().level'),1);
-  assert.equal(host.run('saveGame()'),true);assert.equal(JSON.parse(host.run('localStorage.getItem("canaan_slot_1")')).heros.invites[id].bagLevel,1,'niveau du sac sauvegardé');
+  guest.run('CANAAN_SHOP.buyGoodMine("potion:vie_mineure",3);CANAAN_SHOP.buyGoodMine("bag:voyageur",1)');await step(10);
+  assert.equal(host.run(G+'.inventory.length'),bagCount,'plus d’équipement chez le marchand');
+  assert.equal(host.run('CANAAN_BAG.count('+G+',"potion","vie_mineure",0)'),3,'potions achetées');assert.equal(host.run(G+'.bags.length'),1,'sac acheté');
+  assert.ok(host.run(G+'.player.gold')<goldBuy);assert.equal(guest.run('BAG_LIMIT'),50,'50 places chez l’invité');
+  assert.equal(guest.run('CANAAN_BAG.count(game.hero,"potion","vie_mineure",0)'),3);
+  // Boire : l'hôte décide (une potion consommée, délai partagé renvoyé à l'invité).
+  guest.run('CANAAN_CONSUMABLES.drink("vie_mineure")');await step(8);
+  assert.equal(host.run('CANAAN_BAG.count('+G+',"potion","vie_mineure",0)'),2,'une potion bue chez l’hôte');assert.ok(guest.run('CANAAN_CONSUMABLES.cooldownOf()')>0);
+  assert.equal(host.run('saveGame()'),true);assert.equal(JSON.stringify(JSON.parse(host.run('localStorage.getItem("canaan_slot_1")')).heros.invites[id].sacs),'["voyageur"]','sacs sauvegardés');
   // Plus de forge : une ancienne demande d'amélioration ou de passif est refusée par l'hôte.
   guest.run('CANAAN_NET.requestAction({op:"upgrade",id:String(game.hero.equipment.weapon.id)});CANAAN_NET.requestAction({op:"passive",id:String(game.hero.equipment.weapon.id),passive:"lifesteal"})');await step(10);
   assert.equal(host.run('Object.hasOwn('+G+'.equipment.weapon,"upgrade")||Object.hasOwn('+G+'.equipment.weapon,"craftPassive")'),false,'aucune amélioration chez l’hôte');
   host.run('game.hero.inventory.push({id:"epee-hote",name:"Épée de l’hôte",slot:"weapon",ilvl:30,rarity:"Rare",weaponType:"sword"})');
   // Loin du marchand, l'hôte refuse la vente ; une demande pour un objet d'un autre héros est ignorée.
-  host.run(G+'.player.x=shop.x+3000');await step(12);
+  host.run(G+'.player.x=shop.x+3000;'+G+'.inventory.push({id:"casque-loin",name:"Casque",slot:"helm",ilvl:5,rarity:"Commun"})');await step(12);
   const count0=host.run(G+'.inventory.length');guest.run('CANAAN_NET.requestAction({op:"sell",id:String(game.hero.inventory[0].id)})');
   guest.run('CANAAN_NET.requestAction({op:"upgrade",id:"epee-hote"})');await step(8);
   assert.equal(host.run(G+'.inventory.length'),count0,'pas de vente loin du marchand');

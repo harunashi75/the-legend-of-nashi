@@ -202,15 +202,27 @@ test('Sac unifié, boutique à deux fenêtres et échange de piles : poissons, v
  run('canaanSortBag()');assert.equal(run('game.hero.inventory.map(i=>i.id).join("")'),'cebda');
  assert.deepEqual(n.sanitizeAction({op:'bag-sort',x:1}),{op:'bag-sort'});
  run('game.hero.inventory=[]');
- // Boutique : un objet Peu commun du niveau du héros par emplacement, à choisir (plus d'armes : chaque classe a la sienne).
+ // Marchand du camp : plus d'équipement ; des potions, des repas de départ, des sacs et la pelle.
+ assert.deepEqual(n.sanitizeAction({op:'shop-good',good:'potion:vie',count:5,gold:9}),{op:'shop-good',good:'potion:vie',count:5});
+ assert.equal(n.sanitizeAction({op:'shop-good',good:'gear:helm',count:1}),null);assert.equal(n.sanitizeAction({op:'shop-good',good:'potion:vie',count:21}),null);
  run('const m=game.world.npcs.find(n=>n.type==="shop");P.x=m.x;P.y=m.y+30;openShop(m)');
- assert.equal(run('CANAAN_SHOP.stock(game.hero).length'),7);
- assert.ok(run('CANAAN_SHOP.stock(game.hero).every(i=>i.rarity==="Peu commun"&&i.level===20&&i.slot!=="weapon")'));
- assert.deepEqual(JSON.parse(run('JSON.stringify([...new Set(CANAAN_SHOP.stock(game.hero).map(i=>i.slot))])')).length,7);
+ assert.equal(run('CANAAN_SHOP.stock(game.hero).length'),0,'plus d’équipement chez le marchand du camp');
  const panel=run('document.getElementById("window").innerHTML');assert.match(panel,/class="shop-panel shop-columns[ "]/);assert.match(panel,/shop-side bag-side/);
- const want=run('CANAAN_SHOP.stock(game.hero)[2].slot'),gold0=run('P.gold');
- assert.equal(run('CANAAN_SHOP.buy(game.hero,2)'),true);assert.equal(run('game.hero.inventory.at(-1).slot'),want);assert.equal(run('P.gold'),gold0-run('shopPriceAt(20)'));
- assert.equal(run('CANAAN_SHOP.stock(game.hero)[2].slot'),want,'remplacé par un objet du même genre');
+ for(const good of ['potion:vie_mineure','potion:mana','meal:soupe','bag:voyageur','tool:pelle'])assert.match(panel,new RegExp('data-good="'+good+'"'),good);
+ // Potions : payées en argent et cuivre (25 argent la mineure) ; un repas de départ est Commun.
+ run('P.gold=1;P.copper=0');assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"potion:vie_mineure",3)'),true);
+ assert.equal(run('CANAAN_BAG.count(game.hero,"potion","vie_mineure",0)'),3);assert.equal(run('canaanWallet(game.hero)'),10000-3*2500);
+ assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"potion:vie_mineure",2)'),false,'bourse trop légère');assert.equal(run('canaanWallet(game.hero)'),2500);
+ run('P.gold=10000');assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"meal:soupe",2)'),true);assert.equal(run('CANAAN_BAG.count(game.hero,"meal","soupe",0)'),2);
+ // Sacs : chacun ajoute 30 places, quatre emplacements au plus.
+ for(let i=0;i<4;i++)assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1)'),true);
+ assert.equal(run('BAG_LIMIT'),140);assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1)'),false,'emplacements de sac pleins');
+ run('game.hero.bags=[];updateCapacity();P.gold=20000');
+ // Pelle : un objet de l'inventaire qui prend une case ; une seule.
+ run('game.hero.prof.shovel=0');const used0=run('canaanBagUsed(game.hero)');
+ assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"tool:pelle",1)'),true);assert.equal(run('canaanBagUsed(game.hero)'),used0+1);
+ assert.equal(run('CANAAN_BAG.room(game.hero,"tool","pelle",0,1)'),false);assert.equal(run('CANAAN_SHOP.sellStack(game.hero,"tool:pelle:0*1")'),false,'la pelle ne se vend pas');
+ run('game.hero.prof.shovel=0;game.hero.prof.potions={};delete game.hero.prof.meals["soupe:0"]');
  // Vendre une pile.
  const g1=run('P.gold');assert.equal(run('CANAAN_SHOP.sellStack(game.hero,"fish:gardon:1*100")'),true);
  assert.equal(run('CANAAN_BAG.count(game.hero,"fish","gardon",1)'),130);assert.equal(run('P.gold'),g1+100*run('CANAAN_BAG.unitPrice({kind:"fish",q:1})'));
@@ -265,64 +277,75 @@ test('Banque de 500 places par joueur et Voile d’ombre : déposer, reprendre, 
  assert.equal(errors.length,0,errors.join('\n'));
 });
 
-test('Démantèlement, poudres et sacoche de butin : rien n’est perdu ni changé en or quand le sac est plein',async()=>{
+test('Conversion en points de raffinement et sacoche de butin : rien n’est perdu ni changé en or quand l’inventaire est plein',async()=>{
  const url=f=>require('node:url').pathToFileURL(path.join(__dirname,'..','src','canaan','shared',f)).href;
- const {salvageYield}=await import(url('rules/professions.js')),n=await import(url('net/messages.js'));
- // Rendement : la qualité choisit la poudre.
- assert.deepEqual(salvageYield(0,()=>0.99),{poussiere:2});assert.deepEqual(salvageYield(2,()=>0.5),{essence:1,poussiere:2});
- assert.deepEqual(salvageYield(5,()=>0),{eclat:2});assert.deepEqual(salvageYield(9,()=>0.99),{eclat:2});
- // Actions d'un invité : identifiants courts ; l'enchanteur n'existe plus.
+ const E=await import(url('rules/economy.js')),n=await import(url('net/messages.js'));
+ // Points : selon la qualité et le niveau de la pièce ; les gemmes ont leur prix.
+ assert.ok(E.refinePointsOf(3,30)>E.refinePointsOf(2,30));assert.equal(E.gemPoints('jadeite',2),600);
+ // Actions d'un invité : identifiants courts, piles de gemmes ; l'enchanteur n'existe plus.
  assert.deepEqual(n.sanitizeAction({op:'salvage',id:'abc'}),{op:'salvage',id:'abc'});assert.equal(n.sanitizeAction({op:'salvage'}),null);
  assert.deepEqual(n.sanitizeAction({op:'satchel-take',id:'abc'}),{op:'satchel-take',id:'abc'});
+ assert.deepEqual(n.sanitizeAction({op:'convert-stack',token:'gem:rubis:0*12'}),{op:'convert-stack',token:'gem:rubis:0*12'});
  assert.equal(n.sanitizeAction({op:'enchant-reroll',ref:'helm',stat:'crit'}),null);
- assert.ok(n.STACK_TOKEN.test('dust:essence:0*12'));
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
- run('started=true;paused=false;toast=()=>{};game.hero.level=30;game.hero.inventory=[];game.hero.satchel=[];game.hero.prof.dust={};BAG_LIMIT=10;game.hero.bagLimit=10;P.gold=0');
- // Démanteler une pièce Rare du sac : une essence et de la poussière, rangées avec les matériaux.
- run('giveGear(30,"world","Rare");globalThis.rare=game.hero.inventory[0]');
+ run('started=true;paused=false;toast=()=>{};game.hero.level=30;game.hero.inventory=[];game.hero.satchel=[];game.hero.refine=0;BAG_LIMIT=10;P.gold=0');
+ // Convertir une pièce Rare de l'inventaire : des points de raffinement (un compteur, sans place prise).
+ run('giveGear(30,"world","Rare");globalThis.rare=game.hero.inventory[0];globalThis.rarePts=CANAAN_SALVAGE.itemPoints(rare)');
  assert.equal(run('CANAAN_SALVAGE.salvage(game.hero,rare.id)'),true);assert.equal(run('game.hero.inventory.length'),0);
- assert.ok(run('CANAAN_BAG.count(game.hero,"dust","essence",0)')>=1);assert.ok(run('CANAAN_BAG.tiles(game.hero,"mat").some(p=>p.kind==="dust")'));
- assert.equal(run('CANAAN_BAG.parse("dust:essence:0*1").kind'),'dust');assert.ok(run('CANAAN_BAG.unitPrice({kind:"dust",id:"eclat",q:0,n:1})')>run('CANAAN_BAG.unitPrice({kind:"dust",id:"essence",q:0,n:1})'));
- // Une arme liée ne se démantèle pas.
- run('game.hero.inventory.push({id:"lie",slot:"weapon",weaponType:"sword",rarity:"Relique",level:30})');
+ assert.equal(run('game.hero.refine'),run('rarePts'));assert.equal(run('rarePts'),run('refinePointsOf(2,30)'));
+ // Gemmes : toute la pile convertie d'un coup.
+ run('CANAAN_BAG.add(game.hero,"gem","perle",0,4)');assert.equal(run('CANAAN_SALVAGE.convertStack(game.hero,"gem:perle:0*4")'),true);
+ assert.equal(run('game.hero.refine'),run('rarePts')+80);assert.equal(run('CANAAN_BAG.count(game.hero,"gem","perle",0)'),0);
+ assert.equal(run('CANAAN_SALVAGE.convertStack(game.hero,"gem:perle:0*1")'),false,'plus de perle');
+ assert.equal(run('CANAAN_SHOP.sellStack(game.hero,"gem:rubis:0*1")'),false,'les gemmes ne se vendent pas');
+ // Une arme de classe ne se convertit pas.
+ run('game.hero.inventory.push({id:"lie",slot:"weapon",weaponType:"sword",rarity:"Relique",level:30,bound:"guerrier"})');
  assert.equal(run('CANAAN_SALVAGE.salvage(game.hero,"lie")'),false);assert.equal(run('game.hero.inventory.length'),1);
- // Sac plein : un Commun part en poudre, un Rare ou mieux attend dans la sacoche ; jamais d'or à la place.
- run('game.hero.inventory=Array.from({length:10},(_,i)=>({id:"f"+i,slot:"ring",level:1,rarity:"Commun"}));game.hero.prof.dust={}');
- assert.equal(run('giveGear(30,"normal","Commun")'),null);assert.ok(run('CANAAN_BAG.count(game.hero,"dust","poussiere",0)')>=1);
+ // Inventaire plein : un Commun devient des points, un Rare ou mieux attend dans la sacoche ; jamais d'or à la place.
+ run('game.hero.inventory=Array.from({length:10},(_,i)=>({id:"f"+i,slot:"ring",level:1,rarity:"Commun"}));globalThis.pts=game.hero.refine');
+ assert.equal(run('giveGear(30,"normal","Commun")'),null);assert.ok(run('game.hero.refine')>run('pts'));
  run('globalThis.myth=giveGear(30,"tier","Mythique")');assert.equal(run('game.hero.satchel.length'),1);assert.equal(run('game.hero.satchel[0]===myth'),true);
  assert.equal(run('P.gold'),0);assert.equal(run('game.hero.inventory.length'),10);
- // Sacoche pleine (10 places) : le butin suivant est démantelé, même Rare.
+ // Sacoche pleine (10 places) : le butin suivant est converti, même Rare.
  for(let i=0;i<9;i++)run('giveGear(30,"world","Rare")');assert.equal(run('game.hero.satchel.length'),10);
- run('globalThis.ess=CANAAN_BAG.count(game.hero,"dust","essence",0)');assert.equal(run('giveGear(30,"world","Rare")'),null);
- assert.ok(run('CANAAN_BAG.count(game.hero,"dust","essence",0)')>run('ess'));assert.equal(run('game.hero.satchel.length'),10);
- // Reprendre : il faut une case libre ; on en libère une en démantelant.
+ run('globalThis.pts=game.hero.refine');assert.equal(run('giveGear(30,"world","Rare")'),null);
+ assert.ok(run('game.hero.refine')>run('pts'));assert.equal(run('game.hero.satchel.length'),10);
+ // Reprendre : il faut une case libre ; on en libère une en convertissant.
  assert.equal(run('CANAAN_SALVAGE.take(game.hero,myth.id)'),false);
  assert.equal(run('CANAAN_SALVAGE.salvage(game.hero,"f0")'),true);assert.equal(run('CANAAN_SALVAGE.take(game.hero,myth.id)'),true);
  assert.equal(run('game.hero.inventory.at(-1)===myth&&game.hero.satchel.length===9'),true);
- // Le sac (I) : chaque pièce a son menu du clic droit, et la sacoche s'affiche quand elle n'est pas vide.
+ // L'inventaire (I) : chaque pièce a son menu du clic droit, la sacoche s'affiche quand elle n'est pas vide, et les
+ // points de raffinement sont au pied, à gauche de la bourse.
  run('renderInventory()');const html=run('document.getElementById("window").innerHTML');
  assert.match(html,/data-menu="gear" data-index="0"/);assert.match(html,/Sacoche de butin <small>9 \/ 10/);assert.match(html,/data-action="satchelTake" data-menu="satchel"/);
  assert.doesNotMatch(html,/bag-salvage|weapon-reserve/,'plus de petits boutons dans les coins des cases');
- // Menu du clic droit : équiper et démanteler ; une bague a aussi « Bague 2 » ; vendre seulement près d'un marchand.
- const entries=menu=>JSON.parse(run('JSON.stringify(CANAAN_ITEM_MENU.entriesFor({dataset:'+JSON.stringify(menu)+'}))'));
+ assert.match(html,/bag-refine[^>]*>⟦refine_points⟧ [\d\s\u202f]+</);
+ // Menu du clic droit : équiper et convertir ; une bague a aussi « Bague 2 » ; vendre seulement près d'un marchand.
+ const entries=menu=>JSON.parse(run('JSON.stringify(CANAAN_ITEM_MENU.entriesFor({dataset:'+JSON.stringify(menu)+'}))')).map(e=>e.replace(/\(\+\d+\)/,'(+N)'));
  assert.equal(run('game.hero.inventory[0].slot'),'ring');
- assert.deepEqual(entries({menu:'gear',index:'0'}),['Équiper (Bague 1)','Équiper en Bague 2','Démanteler']);
- assert.deepEqual(entries({menu:'satchel',id:run('game.hero.satchel[0].id')}),['Reprendre dans le sac','Démanteler']);
+ assert.deepEqual(entries({menu:'gear',index:'0'}),['Équiper (Bague 1)','Équiper en Bague 2','Convertir en points de raffinement (+N)']);
+ assert.deepEqual(entries({menu:'satchel',id:run('game.hero.satchel[0].id')}),['Reprendre dans l’inventaire','Convertir en points de raffinement (+N)']);
  run('globalThis.ring=game.hero.inventory[0];game.hero.inventory[0]={id:"w1",slot:"helm",level:1,rarity:"Commun"}');
- assert.deepEqual(entries({menu:'gear',index:'0'}),['Équiper','Démanteler']);
+ assert.deepEqual(entries({menu:'gear',index:'0'}),['Équiper','Convertir en points de raffinement (+N)']);
  run('globalThis.nearMerchantWas=nearMerchant;nearMerchant=()=>true');
- assert.deepEqual(entries({menu:'gear',index:'0'}).map(e=>e.replace(/· \d+ or/,'· N or')),['Équiper','Vendre · N or','Démanteler']);
+ assert.deepEqual(entries({menu:'gear',index:'0'}).map(e=>e.replace(/· \d+ or/,'· N or')),['Équiper','Vendre · N or','Convertir en points de raffinement (+N)']);
  run('nearMerchant=nearMerchantWas;game.hero.inventory[0]=ring');
- // Choisir « Démanteler » dans le menu réduit la pièce en poudre.
+ // Gemmes, potions et repas : convertir, boire ou manger, et l'emplacement rapide.
+ run('CANAAN_BAG.add(game.hero,"gem","rubis",0,5);CANAAN_BAG.add(game.hero,"potion","vie",0,2)');
+ assert.deepEqual(entries({menu:'stack',token:'gem:rubis:0*5'}),['Convertir en points de raffinement (+N)']);
+ assert.deepEqual(entries({menu:'stack',token:'potion:vie:0*2'}),['Boire','Placer dans l’emplacement rapide']);
+ // Choisir « Convertir » dans le menu change la pièce en points.
  run('CANAAN_ITEM_MENU.open({dataset:{menu:"gear",index:"1"}},10,10)');assert.equal(run('CANAAN_ITEM_MENU.isOpen()'),true);
  run('CANAAN_ITEM_MENU.choose(1)');assert.equal(run('CANAAN_ITEM_MENU.isOpen()'),false);
  assert.equal(run('game.hero.inventory.some(it=>it.id==="f2")'),false);
  run('game.hero.inventory.splice(1,0,{id:"f2",slot:"ring",level:1,rarity:"Commun"})');
- // Clé des secrets : même sac plein, elle est gardée.
+ // Clé des secrets : même inventaire plein, elle est gardée.
  run('game.hero.player.keys=0;CANAAN_BAG.add(game.hero,"key","secret",0,1)');assert.equal(run('game.hero.player.keys'),1);
- // Sauvegarde : la sacoche et les poudres reviennent au chargement.
- run('game.hero.prof.dust={"eclat:0":2}');assert.equal(run('saveGame()'),true);
- run('game.hero.satchel=[];game.hero.prof.dust={}');assert.equal(run('loadGame()'),true);
- assert.equal(run('game.hero.satchel.length'),9);assert.equal(run('CANAAN_BAG.count(game.hero,"dust","eclat",0)'),2);
+ // Sauvegarde : la sacoche et les points reviennent ; d'anciennes poudres deviennent des points au chargement.
+ run('globalThis.pts=game.hero.refine');assert.equal(run('saveGame()'),true);
+ run('{const d=JSON.parse(localStorage.getItem(CANAAN_PERSISTENCE.key));d.heros.hote.prof.dust={"eclat:0":2};localStorage.setItem(CANAAN_PERSISTENCE.key,JSON.stringify(d))}');
+ run('game.hero.satchel=[];game.hero.refine=0');assert.equal(run('loadGame()'),true);
+ assert.equal(run('game.hero.satchel.length'),9);assert.equal(run('game.hero.refine'),run('pts')+180);
+ assert.deepEqual(JSON.parse(run('JSON.stringify(game.hero.prof.dust)')),{});
  assert.equal(errors.length,0,errors.join('\n'));
 });

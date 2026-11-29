@@ -154,13 +154,13 @@ test('Interface générée : actions autorisées, catalogue officiel, musique et
 
  // Exécuter chaque action réelle avec ses attributs, sur des doublures des fonctions du jeu.
  const actionCalls=[];g.actionCalls=actionCalls;
- const stubbed=['togglePause','pauseOpenPanel','pauseToTitle','startGame','toggleMap','enterInstance','renderInventory','renderCharacter','unequip','buyGear'];
+ const stubbed=['togglePause','pauseOpenPanel','pauseToTitle','startGame','toggleMap','enterInstance','renderInventory','renderCharacter','unequip'];
  run('globalThis.realActions={'+stubbed.join(',')+',restartFresh:CANAAN_PERSISTENCE.restartFresh}');
  run(`for(const name of ['togglePause','pauseSave','pauseOpenPanel','pauseToTitle','startGame','toggleTalents','toggleInventory','toggleCharacter','toggleWardrobe','toggleMap','toggleGroup','toggleTrade','toggleProfessions','enterInstance','buyBagUpgrade','hideGearTooltip','equipBagIndex','sellInventoryCell','sellAllCommon','unequip','renderInventory','renderCharacter','chooseClass','equipTalent','unequipTalent','pickClass','classPage','classPageTo','toggleJournal','buyGear','closePanels','openSettings','closeSettings','settingsToggle','settingsStep','settingsRestart','settingsTab','keybindReset','quitGame'])
   globalThis[name]=(...args)=>actionCalls.push([name,...args]);
   togglePause=globalThis.togglePause;pauseOpenPanel=globalThis.pauseOpenPanel;pauseToTitle=globalThis.pauseToTitle;startGame=globalThis.startGame;
   toggleMap=globalThis.toggleMap;enterInstance=globalThis.enterInstance;renderInventory=globalThis.renderInventory;
-  renderCharacter=globalThis.renderCharacter;unequip=globalThis.unequip;buyGear=globalThis.buyGear;
+  renderCharacter=globalThis.renderCharacter;unequip=globalThis.unequip;
   CANAAN_PERSISTENCE.restartFresh=()=>actionCalls.push(['restartFresh'])`);
  const html=source.slice(source.indexOf('<body'),source.indexOf('<script',source.indexOf('<body')));
  const dataset=tag=>Object.fromEntries([...tag.matchAll(/\bdata-([a-z-]+)="([^"]*)"/g)].map(([,key,value])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value]));

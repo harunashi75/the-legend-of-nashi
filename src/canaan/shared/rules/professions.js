@@ -21,6 +21,7 @@ import {
   PROF_SKILLS,
   PROF_TREASURES
 } from '../data/professions.js';
+import { POTIONS, REFINE_GEMS } from '../data/economy.js';
 
 // Ingrédients demandés par un repas de cette recette (1 par défaut, 2 pour les festins).
 /**
@@ -57,7 +58,9 @@ export function profIngredientKind(id) {
  * @property {Record<string, number>} herb
  * @property {Record<string, number>} treasure trésors enfouis (à vendre)
  * @property {Record<string, number>} hide peaux et cuirs (travail du cuir)
- * @property {Record<string, number>} dust poudres d'enchantement (pièces démantelées, à vendre)
+ * @property {Record<string, number>} dust poudres d'enchantement (anciennes ; converties en points de raffinement)
+ * @property {Record<string, number>} gems gemmes de raffinement (lâchées par les monstres)
+ * @property {Record<string, number>} potions potions (achetées au marchand)
  * @property {Record<string, number>} finds reliques trouvées en creusant (relique → nombre)
  * @property {number} shovel 1 quand le héros possède la pelle
  * @property {Record<string, { n: number, best: number }>} codex
@@ -82,6 +85,8 @@ export function profFresh() {
     treasure: {},
     dust: {},
     hide: {},
+    gems: {},
+    potions: {},
     finds: {},
     shovel: 0,
     codex: {},
@@ -296,7 +301,7 @@ export function profSanitize(raw) {
     }
   // Qualités au format actuel (qv 2) ; une ancienne sauvegarde est convertie.
   const convert = raw.qv !== 2;
-  /** @type {ReadonlyArray<readonly ['fish' | 'meat' | 'meals' | 'herb' | 'treasure' | 'dust' | 'hide', object]>} */
+  /** @type {ReadonlyArray<readonly ['fish' | 'meat' | 'meals' | 'herb' | 'treasure' | 'dust' | 'hide' | 'gems' | 'potions', object]>} */
   const bags = [
     ['fish', PROF_FISH],
     ['meat', PROF_MEAT],
@@ -304,7 +309,9 @@ export function profSanitize(raw) {
     ['herb', PROF_HERBS],
     ['treasure', PROF_TREASURES],
     ['dust', PROF_DUSTS],
-    ['hide', PROF_HIDES]
+    ['hide', PROF_HIDES],
+    ['gems', REFINE_GEMS],
+    ['potions', POTIONS]
   ];
   for (const [bag, known] of bags)
     if (raw[bag] && typeof raw[bag] === 'object')
@@ -313,7 +320,7 @@ export function profSanitize(raw) {
           count = Math.floor(Number(n));
         if (!Object.hasOwn(known, id) || !/^[0-7]$/.test(qs) || !(count > 0)) continue;
         const q =
-            bag === 'treasure' || bag === 'dust'
+            bag === 'treasure' || bag === 'dust' || bag === 'gems' || bag === 'potions'
               ? 0
               : convert
                 ? PROF_OLD_QUALITY[Number(qs)]

@@ -1197,9 +1197,10 @@ function update() {
     const finder = game.heroes.find(
       h => !h.player.dead && Math.hypot(d.x - h.player.x, d.y - h.player.y) < 30
     );
+    // Pièces des monstres : leur valeur est en cuivre (or, argent et cuivre à l'affichage).
     if (finder) {
-      finder.player.gold += d.v;
-      canaanLootNotice(finder, '+' + d.v + ' or');
+      canaanEarn(finder, d.v);
+      canaanLootNotice(finder, '+' + canaanCoinsText(d.v));
       d.life = 0;
     }
   });
@@ -1283,7 +1284,13 @@ function updateView() {
           : game.hero.name || 'Héros';
   // Niveau et barre d'XP.
   CANAAN_PROGRESSION.hud();
-  document.getElementById('gold').textContent = P.gold;
+  // Bourse (or, argent, cuivre) : redessinée seulement quand elle change.
+  const wallet = canaanWallet(game.hero),
+    goldEl = document.getElementById('gold');
+  if (goldEl.dataset.wallet !== String(wallet)) {
+    goldEl.dataset.wallet = String(wallet);
+    goldEl.innerHTML = canaanCoinsHtml(wallet, true);
+  }
 }
 function draw() {
   resetCanaanLights();

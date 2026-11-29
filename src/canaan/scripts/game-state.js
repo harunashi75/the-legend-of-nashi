@@ -104,6 +104,8 @@ function canaanCreateHero({ name = 'Allié', x, y, equipment = {} }) {
       mp: CANAAN_BASE_MANA,
       mmp: CANAAN_BASE_MANA,
       gold: 0,
+      // Petite monnaie : argent et cuivre (0 à 9 999 cuivre ; 100 cuivre = 1 argent, 100 argent = 1 or).
+      copper: 0,
       face: 1,
       anim: 0,
       atk: 0,
@@ -124,8 +126,10 @@ function canaanCreateHero({ name = 'Allié', x, y, equipment = {} }) {
       ring2: null,
       ...equipment
     },
-    // Niveau du sac d'un allié : 0 = 10 places, jusqu'à 9 = 100 places (comme l'hôte, mêmes prix).
-    bagLevel: 0,
+    // Sacs portés (BAGS, 4 au plus) : chacun ajoute ses places aux 20 de l'inventaire.
+    bags: [],
+    // Points de raffinement (conversion de l'équipement et des gemmes) : ils raffinent l'arme de classe.
+    refine: 0,
     kills: 0,
     intent: { dx: 0, dy: 0, attack: null, skill: null, aimX: x, aimY: y },
     classe: { id: null, talents: [] },
@@ -137,13 +141,60 @@ function canaanCreateHero({ name = 'Allié', x, y, equipment = {} }) {
   hero.player.mhp = hero.player.hp = characterStats(hero).maxHp;
   return hero;
 }
-// Capacité du sac d'un héros : celle de l'hôte suit ses agrandissements (BAG_LIMIT) ; un allié commence comme lui
-// et s'agrandit de la même façon (bagSlots, shared/rules/economy.js).
-function canaanBagLevel(hero) {
-  return clampBagLevel(hero.bagLevel);
-}
+// Places de l'inventaire d'un héros : 20, plus celles de ses sacs (inventorySlots, shared/rules/economy.js). Celles
+// du héros affiché sont tenues à jour dans BAG_LIMIT (updateCapacity, à chaque changement de sacs).
 function canaanBagLimit(hero) {
-  return hero === game.hero ? BAG_LIMIT : bagSlots(canaanBagLevel(hero));
+  return hero === game.hero ? BAG_LIMIT : inventorySlots(hero.bags);
+}
+// ---------------------------------------------------------------- Bourse : or, argent et cuivre
+// L'or reste un entier (player.gold, les prix sont en or) ; l'argent et le cuivre sont la petite monnaie
+// (player.copper, 0 à 9 999 cuivre). Ces aides comptent la bourse en cuivre.
+function canaanWallet(hero) {
+  return walletCopper(hero.player.gold, hero.player.copper);
+}
+function canaanSetWallet(hero, total) {
+  const w = walletFrom(total);
+  hero.player.gold = w.gold;
+  hero.player.copper = w.copper;
+}
+// Gagner des pièces (en cuivre).
+function canaanEarn(hero, copper) {
+  if (copper > 0) canaanSetWallet(hero, canaanWallet(hero) + Math.floor(copper));
+}
+// Payer une somme en cuivre : false (rien ne change) si la bourse ne suffit pas.
+function canaanPay(hero, copper) {
+  const cost = Math.max(0, Math.floor(copper)),
+    have = canaanWallet(hero);
+  if (have < cost) return false;
+  canaanSetWallet(hero, have - cost);
+  return true;
+}
+// Une somme en texte : « 1 or 20 argent 5 cuivre » (les parties nulles sont omises ; « 0 cuivre » pour rien).
+function canaanCoinsText(copper) {
+  const c = splitCoins(copper),
+    parts = [];
+  if (c.gold) parts.push(tt('{n} or', { n: c.gold.toLocaleString('fr-FR') }));
+  if (c.silver) parts.push(tt('{n} argent', { n: c.silver }));
+  if (c.copper || !parts.length) parts.push(tt('{n} cuivre', { n: c.copper }));
+  return parts.join(' ');
+}
+// Une somme en pièces colorées (or, argent, cuivre), pour l'interface. Prix (par défaut) : seules les parties non
+// nulles ; bourse (full) : l'argent et le cuivre toujours, l'or dès qu'il y en a.
+function canaanCoinsHtml(copper, full = false) {
+  const c = splitCoins(copper),
+    coin = (n, kind, name) =>
+      '<span class="coin coin-' +
+      kind +
+      '" title="' +
+      tt(name) +
+      '">' +
+      n.toLocaleString('fr-FR') +
+      '</span>';
+  let html = '';
+  if (c.gold) html += coin(c.gold, 'gold', 'Or');
+  if (c.silver || full) html += coin(c.silver, 'silver', 'Argent');
+  if (c.copper || full || !html) html += coin(c.copper, 'copper', 'Cuivre');
+  return '<span class="coins">' + html + '</span>';
 }
 // Message de butin : à l'écran pour l'hôte, dans le chat pour un allié.
 // Un invité en ligne reçoit aussi le message sur son écran (game.view.remote, branché par canaan-net).

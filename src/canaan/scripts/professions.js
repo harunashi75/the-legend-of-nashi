@@ -883,7 +883,8 @@
     );
   }
   // Liste des métiers, à gauche de la fenêtre (comme le livre des métiers des grands MMO) : la récolte, puis
-  // l'artisanat ; chacun avec son niveau. La cuisine réunit la préparation des repas et le garde-manger.
+  // l'artisanat ; chacun avec son niveau. Les repas préparés sont des objets de l'inventaire (I), qui se mangent de là
+  // ou depuis l'emplacement rapide de la barre de compétences.
   /** @type {[string, string[][]][]} */
   const NAV = [
     [
@@ -932,55 +933,6 @@
       '</nav>'
     );
   }
-  // Garde-manger, sous les recettes de l'onglet Cuisine : bonus en cours et repas du sac, à manger.
-  function tabMeals() {
-    const meals = stock(myProf().meals, id => RECIPES[id]),
-      live = myLive();
-    const active = [];
-    if (live.food)
-      active.push(
-        '✨ ' +
-          RECIPES[live.food.recipe].name +
-          ' (' +
-          qualityName(live.food.q) +
-          ') : encore ' +
-          live.food.left +
-          ' s'
-      );
-    if (live.hot) active.push('💚 ' + RECIPES[live.hot.recipe].name + ' : encore ' + live.hot.left + ' s');
-    if (live.cd) active.push('⏳ Repas rapide (PV, mana) dans ' + live.cd + ' s');
-    return (
-      (active.length
-        ? '<div class="prof-active">' + active.map(a => '<p>' + esc(a) + '</p>').join('') + '</div>'
-        : '') +
-      tips(['⏳ PV / mana : 20 s entre deux', '✨ Un seul bonus à la fois']) +
-      (meals.length
-        ? '<div class="prof-grid meals">' +
-          meals
-            .map(
-              x =>
-                '<div class="prof-item"><span style="color:' +
-                qualityColor(x.q) +
-                '">' +
-                esc(RECIPES[x.id].name) +
-                '</span><small>' +
-                esc(qualityName(x.q)) +
-                ' · ' +
-                esc(effect(x.id, x.q, game.hero).text) +
-                '</small>' +
-                '<b>× ' +
-                x.n +
-                '</b><button type="button" data-action="profEat" data-recipe="' +
-                x.id +
-                '" data-quality="' +
-                x.q +
-                '">Manger</button></div>'
-            )
-            .join('') +
-          '</div>'
-        : '<p class="prof-empty">Ton garde-manger est vide : pêche, puis cuisine près d’un feu.</p>')
-    );
-  }
   let shown = '';
   function render() {
     if (!modalOpen() || !document.querySelector('#window .prof-panel')) return;
@@ -1001,7 +953,7 @@
               ? CANAAN_GATHER.tabs.herbalism(helpers)
               : ui.tab === 'cuir'
                 ? CANAAN_LEATHER.tab(helpers)
-                : tabCooking() + '<h3>🍽️ Garde-manger</h3>' + tabMeals()) +
+                : tabCooking()) +
         '</div></div></div>'
     );
   }

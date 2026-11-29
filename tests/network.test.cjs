@@ -22,7 +22,8 @@ test('Protocole du coopératif : codes de salon, intentions vérifiées, pseudos
  assert.equal(n.sanitizeAction({op:'switch',id:'x'}),null,'plus d’arme de réserve');
  assert.equal(n.sanitizeAction({op:'reserve',id:'x'}),null);
  assert.deepEqual(n.sanitizeAction({op:'weapon-upgrade',x:1}),{op:'weapon-upgrade'});
- assert.deepEqual(n.sanitizeAction({op:'sell',id:'g1',gold:9e9}),{op:'sell',id:'g1'});assert.deepEqual(n.sanitizeAction({op:'bag-upgrade',level:9}),{op:'bag-upgrade'});
+ assert.deepEqual(n.sanitizeAction({op:'sell',id:'g1',gold:9e9}),{op:'sell',id:'g1'});assert.equal(n.sanitizeAction({op:'bag-upgrade',level:9}),null,'plus d’agrandissement du sac');
+ assert.deepEqual(n.sanitizeAction({op:'drink',potion:'vie_mineure',x:1}),{op:'drink',potion:'vie_mineure'});assert.equal(n.sanitizeAction({op:'drink',potion:'<b>'}),null);
  // Plus de forge : les anciennes actions d'amélioration et de passif sont refusées.
  assert.equal(n.sanitizeAction({op:'passive',id:'g1',passive:'lifesteal'}),null);assert.equal(n.sanitizeAction({op:'upgrade',id:'g1'}),null);
  for(const bad of [{op:'equip'},{op:'equip',id:5},{op:'unequip',slot:'__proto__'},{op:'pirate',id:'a'},{op:'passive',id:'a',passive:'<x>'},null,'equip'])assert.equal(n.sanitizeAction(bad),null,JSON.stringify(bad));

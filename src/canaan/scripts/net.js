@@ -427,6 +427,8 @@
             ].map(k => [k, Math.round((st[k] || 0) * 10) / 10])
           ))(CANAAN_SKILLS.state(hero)),
         dodge: Math.round(CANAAN_COMBAT.dodgeState(hero).ready * 10) / 10,
+        // Délai des potions (secondes), pour l'emplacement rapide de l'invité.
+        potionCd: CANAAN_CONSUMABLES.view(hero),
         effects: CANAAN_BUFF_BAR.view(hero),
         inCombat: CANAAN_ARTEFACTS.inCombat(hero),
         revive: p.dead && hero.reviveAt ? Math.max(0, Math.ceil((hero.reviveAt - time) / 60)) : 0
@@ -436,7 +438,8 @@
       equipment: hero.equipment,
       satchel: CANAAN_SALVAGE.of(hero),
       limit: canaanBagLimit(hero),
-      bagLevel: canaanBagLevel(hero),
+      bags: cleanBags(hero.bags),
+      refine: CANAAN_REFINE.points(hero),
       classe: { id: hero.classe.id, talents: hero.classe.talents },
       armeClasse: CANAAN_CLASS_WEAPON.export(hero),
       quetes: hero.quetes,
@@ -477,10 +480,13 @@
   function heroAction(hero, action) {
     if (!action) return false;
     if (action.op.startsWith('trade-')) return CANAAN_TRADE.handle(hero, action);
-    if (action.op === 'shop-buy' || action.op === 'sell-stack') return CANAAN_SHOP.handle(hero, action);
+    if (action.op === 'shop-buy' || action.op === 'shop-good' || action.op === 'sell-stack')
+      return CANAAN_SHOP.handle(hero, action);
+    if (action.op === 'drink') return CANAAN_CONSUMABLES.handle(hero, action);
     if (action.op === 'bank-deposit' || action.op === 'bank-withdraw')
       return CANAAN_BANK.handle(hero, action);
-    if (action.op === 'salvage' || action.op === 'satchel-take') return CANAAN_SALVAGE.handle(hero, action);
+    if (action.op === 'salvage' || action.op === 'convert-stack' || action.op === 'satchel-take')
+      return CANAAN_SALVAGE.handle(hero, action);
     if (action.op.startsWith('house-')) return CANAAN_HOUSE.handle(hero, action);
     if (['fish', 'cook', 'eat', 'hunt', 'gather', 'leather-tan', 'leather-saddle'].includes(action.op))
       return CANAAN_PROF.handle(hero, action);
@@ -501,8 +507,6 @@
     if (action.op === 'ext') return CANAAN_EXT.handle(hero, action);
     if (action.op === 'sell') return sellItemFor(hero, action.id);
     if (action.op === 'sell-common') return sellCommonFor(hero);
-    if (action.op === 'buy-gear') return buyGearFor(hero);
-    if (action.op === 'bag-upgrade') return buyBagUpgradeFor(hero);
     if (action.op === 'bag-sort') return CANAAN_BAG.sortGear(hero);
     if (action.op === 'dig' || action.op === 'shovel-buy') return CANAAN_DIG.handle(hero, action);
     return CANAAN_EQUIPMENT.heroAction(hero, action);
@@ -719,7 +723,7 @@
         if ((game.hero.look?.wear || '') !== wear) game.hero.look = sanitizeLook({ ...game.hero.look, wear });
       }
       const p = hero.player;
-      for (const key of ['hp', 'mhp', 'mp', 'mmp', 'gold', 'keys', 'vx', 'vy', 'face', 'atk'])
+      for (const key of ['hp', 'mhp', 'mp', 'mmp', 'gold', 'copper', 'keys', 'vx', 'vy', 'face', 'atk'])
         if (Number.isFinite(h[key])) p[key] = h[key];
       p.dead = !!h.dead;
       p.form = h.form ? 'feral' : null;
@@ -830,6 +834,7 @@
     }
     if (Number.isFinite(me.special)) CANAAN_CLASS.setGuestSpecial(me.special);
     if (me.trade && typeof me.trade === 'object') CANAAN_TRADE.applyRemote(me.trade);
+    CANAAN_CONSUMABLES.applyRemote(me.potionCd);
     if (me.shop !== undefined) CANAAN_SHOP.applyRemote(me.shop);
     if (me.bank !== undefined) CANAAN_BANK.applyRemote(me.bank);
     if (me.ach && typeof me.ach === 'object') CANAAN_ACHIEVEMENTS.applyRemote(me.ach);
@@ -845,8 +850,9 @@
         })
       );
       game.hero.satchel = CANAAN_SALVAGE.sanitize(bag.satchel);
-      if (Number.isInteger(bag.limit)) game.hero.bagLimit = Math.max(10, Math.min(100, bag.limit));
-      if (Number.isInteger(bag.bagLevel)) game.hero.bagLevel = canaanBagLevel({ bagLevel: bag.bagLevel });
+      game.hero.bags = cleanBags(bag.bags);
+      if (Number.isInteger(bag.refine))
+        game.hero.refine = Math.max(0, Math.min(REFINE_POINTS_MAX, bag.refine));
       applyClassAndArtefacts(bag);
       if (bag.prof && typeof bag.prof === 'object') game.hero.prof = CANAAN_PROF.sanitize(bag.prof);
       if (bag.skins && typeof bag.skins === 'object') CANAAN_WARDROBE.applyRemote(bag.skins);
@@ -873,6 +879,7 @@
       )
         refreshGearPanel();
       if (modalOpen() && document.querySelector('#window .classes')) renderTalents();
+      CANAAN_CLASS_WEAPON.refresh();
     }
     if (Number.isFinite(me.x) && Number.isFinite(me.y)) correct(me);
   }

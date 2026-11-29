@@ -5,7 +5,6 @@
 import {
   ACTIVE_GEAR_SLOTS,
   BOUND_RARITY,
-  CLASS_WEAPON_FREE,
   CLASS_WEAPON_UPGRADES,
   GEAR_RARITIES,
   LEGACY_RARITY,
@@ -149,20 +148,17 @@ export function relicName(type, level) {
 export function isBoundItem(item) {
   return !!item && typeof item.bound === 'string' && item.bound.length > 0;
 }
-// Rang de qualité (0 Commun … 5 Mythique) de l'arme d'une classe : celui gagné avec les essences, et au moins Peu
-// commun à partir du niveau 10.
+// Rang de qualité (0 Commun … 5 Mythique) de l'arme d'une classe : celui gagné par raffinement.
 /**
- * @param {unknown} level niveau du héros
+ * @param {unknown} level niveau du héros (gardé pour la signature ; la qualité ne vient plus du niveau)
  * @param {unknown} earned rang gagné (hero.weaponTiers[classe])
  * @returns {number}
  */
 export function classWeaponTier(level, earned) {
-  const top = GEAR_RARITIES.length - 1,
-    got = Math.max(0, Math.min(top, Math.floor(Number(earned) || 0))),
-    free = clampLevel(level) >= CLASS_WEAPON_FREE.level ? CLASS_WEAPON_FREE.tier : 0;
-  return Math.max(got, free);
+  const top = GEAR_RARITIES.length - 1;
+  return Math.max(0, Math.min(top, Math.floor(Number(earned) || 0)));
 }
-// Prochaine marche de qualité de l'arme de classe (ou null au Mythique) : niveau, essences et or demandés.
+// Prochaine marche de qualité de l'arme de classe (ou null au Mythique) : niveau, points, or et chance.
 /**
  * @param {number} tier rang actuel
  */

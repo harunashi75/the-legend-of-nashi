@@ -87,7 +87,8 @@ export function freshHero({ spawn, baseMana, look, classe = null, name = '' }) {
     kills: 0,
     inventory: [{ id: 'armor1', name: 'Tunique du voyageur', slot: 'armor', level: 1, rarity: 'Commun' }],
     equipment: Object.fromEntries(SAVED_GEAR_SLOTS.map(slot => [slot, null])),
-    bagLevel: 0,
+    sacs: [],
+    raffinement: 0,
     // Classe et talents équipés (5 au plus, selon le niveau).
     classe: { id: knownClass(classe), talents: [] },
     artefacts: { ranks: {}, equipped: [null, null, null, null] },

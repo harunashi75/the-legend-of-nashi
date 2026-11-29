@@ -144,7 +144,6 @@
         actionInteger(element, 'instance'),
         element.dataset.difficulty === undefined ? null : actionText(element, 'difficulty')
       ),
-    buyBagUpgrade: () => buyBagUpgrade(),
     buyShovel: () => CANAAN_DIG.buyMine(),
     hideGearTooltip: () => hideGearTooltip(),
     equipBagIndex: element => {
@@ -158,6 +157,9 @@
     // Sac unifié et boutique : utiliser une pile (repas), acheter au marchand, vendre une pile.
     useBagStack: element => CANAAN_BAG.use(element.dataset.token),
     shopBuy: element => CANAAN_SHOP.buyAt(actionInteger(element, 'index')),
+    // Marchand du camp : un article (Maj + clic : cinq).
+    shopGood: (element, event) =>
+      CANAAN_SHOP.buyGoodMine(element.dataset.good, event && event.shiftKey ? 5 : 1),
     shopSellStack: element => CANAAN_SHOP.sellToken(element.dataset.token),
     // Travail du cuir (panneau P) : tanner des peaux, coudre une selle.
     leatherTan: element =>
@@ -185,7 +187,6 @@
     pickClass: element => pickClass(actionInteger(element, 'open')),
     classPage: element => classPage(actionInteger(element, 'step')),
     classPageTo: element => classPageTo(actionInteger(element, 'page')),
-    buyGear: () => buyGear(),
     // Artéfacts de l'Arène (fiche C) : équiper ou retirer depuis la collection, retirer depuis un emplacement.
     toggleArtefact: element => {
       hideGearTooltip();
@@ -297,7 +298,7 @@
 
   // Survol délégué : les événements pointerover/out remontent depuis les panneaux dynamiques.
   const CANAAN_HOVER_SELECTOR =
-    '[data-tooltip-index],[data-tooltip-slot],[data-tooltip-artefact],[data-tooltip-skill],[data-tooltip-stack],[data-tooltip-shop],[data-tooltip-trade],[data-tooltip-bank],[data-tooltip-satchel],[data-map-instance]';
+    '[data-tooltip-index],[data-tooltip-slot],[data-tooltip-artefact],[data-tooltip-skill],[data-tooltip-stack],[data-tooltip-shop],[data-tooltip-trade],[data-tooltip-bank],[data-tooltip-satchel],[data-tooltip-good],[data-map-instance]';
   function canaanHover(event, enter) {
     const element = eventClosest(event, CANAAN_HOVER_SELECTOR);
     if (!element || (event.relatedTarget && element.contains(event.relatedTarget))) return;
@@ -310,6 +311,8 @@
       CANAAN_BAG.showTooltip(element.dataset.tooltipStack, event);
     else if (element.dataset.tooltipShop !== undefined)
       CANAAN_SHOP.showTooltip(Number(element.dataset.tooltipShop), event);
+    else if (element.dataset.tooltipGood !== undefined)
+      CANAAN_SHOP.showGoodTooltip(element.dataset.tooltipGood, event);
     else if (element.dataset.tooltipTrade !== undefined)
       CANAAN_TRADE.showTooltip(element.dataset.tooltipTrade, event);
     else if (element.dataset.tooltipBank !== undefined)
@@ -328,7 +331,7 @@
     if (
       eventClosest(
         event,
-        '[data-tooltip-index],[data-tooltip-slot],[data-tooltip-artefact],[data-tooltip-skill],[data-tooltip-stack],[data-tooltip-shop],[data-tooltip-trade],[data-tooltip-bank],[data-tooltip-satchel]'
+        '[data-tooltip-index],[data-tooltip-slot],[data-tooltip-artefact],[data-tooltip-skill],[data-tooltip-stack],[data-tooltip-shop],[data-tooltip-trade],[data-tooltip-bank],[data-tooltip-satchel],[data-tooltip-good]'
       )
     )
       moveGearTooltip(event);

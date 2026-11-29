@@ -170,7 +170,6 @@ export default {
   'Gardien du sceau': 'Seal guardian',
   '{nom} vaincu : clé des secrets dans ton sac ! Elle ouvre un coffre secret de l’île ({n}).':
     '{nom} defeated: key of secrets in your bag! It opens a secret chest on the island ({n}).',
-  '{nom} : pas d’équipement cette fois.': '{nom}: no gear this time.',
   '{nom} vaincu ({n}/{m}) — la barrière se dissipe.': '{nom} defeated ({n}/{m}) — the barrier fades.',
   '{nom} vaincu ({n}/{m}) — la herse se lève.': '{nom} defeated ({n}/{m}) — the portcullis rises.',
   'Ouvre d’abord le coffre des boss, juste à côté !': 'Open the bosses’ chest first, right next to it!',

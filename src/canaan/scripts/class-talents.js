@@ -1543,7 +1543,7 @@
           escape(
             c.relic
               ? 'Elle prend ton niveau et grandit avec toi ; aucune autre arme ne peut s’équiper.'
-              : 'Elle prend ton niveau et monte de qualité avec les essences des boss de donjon et de raid.'
+              : 'Elle prend ton niveau et monte de qualité par raffinement (fiche C, clic droit sur l’arme).'
           ) +
           spellList(weapon) +
           (c.id === 'druide'
@@ -1631,7 +1631,6 @@
       ' ' +
       specialCost(c) +
       '.</span></div></div>' +
-      CANAAN_CLASS_WEAPON.panelHtml(hero) +
       '<div class="talent-slots">';
     for (let s = 0; s < TALENT_SLOT_LEVELS.length; s++) {
       const i = k.talents[s];

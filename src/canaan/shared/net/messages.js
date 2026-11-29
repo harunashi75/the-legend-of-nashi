@@ -184,7 +184,8 @@ export function sanitizeIntent(raw) {
 // Action demandée par un invité (équipement, classe et talents, artéfacts) : l'hôte vérifie ensuite qu'elle est permise à son héros.
 const GEAR_SLOT = /^[a-z][a-z0-9]{1,15}$/;
 // Repère d'une pile du sac (voir scripts/bag.js).
-export const STACK_TOKEN = /^(fish|meat|meal|herb|key|treasure|dust|hide):[a-z_]{2,32}:[0-7]\*\d{1,3}$/;
+export const STACK_TOKEN =
+  /^(fish|meat|meal|herb|key|treasure|dust|hide|gem|potion|tool):[a-z_]{2,32}:[0-7]\*\d{1,3}$/;
 /**
  * @param {any} raw action reçue d'un invité (non fiable : chaque champ est vérifié)
  * @returns {Record<string, any> | null} action mise en forme, ou null si elle est invalide
@@ -248,16 +249,28 @@ export function sanitizeAction(raw) {
   if (r.op === 'shop-buy')
     return Number.isInteger(r.index) && r.index >= 0 && r.index < 64 ? { op: r.op, index: r.index } : null;
   // Pile du sac (poissons, viandes, repas…) : « genre:id:qualité*nombre ».
-  if (r.op === 'sell-stack')
+  if (r.op === 'sell-stack' || r.op === 'convert-stack')
     return typeof r.token === 'string' && STACK_TOKEN.test(r.token) ? { op: r.op, token: r.token } : null;
+  // Marchand du camp : un article (potion, repas, sac, pelle) et sa quantité (1 à 20).
+  if (r.op === 'shop-good')
+    return typeof r.good === 'string' &&
+      /^(potion|meal|bag|tool):[a-z_]{2,32}$/.test(r.good) &&
+      Number.isInteger(r.count) &&
+      r.count >= 1 &&
+      r.count <= 20
+      ? { op: r.op, good: r.good, count: r.count }
+      : null;
+  // Boire une potion de l'inventaire.
+  if (r.op === 'drink')
+    return typeof r.potion === 'string' && /^[a-z_]{2,32}$/.test(r.potion)
+      ? { op: r.op, potion: r.potion }
+      : null;
   // Donjon : E devant un mur fissuré, un brasero, un levier, une stèle ou une porte scellée (l'hôte vérifie).
   if (
     r.op === 'sell-common' ||
-    r.op === 'bag-upgrade' ||
     r.op === 'bag-sort' ||
     r.op === 'shovel-buy' ||
     r.op === 'dig' ||
-    r.op === 'buy-gear' ||
     r.op === 'open-chest' ||
     r.op === 'dungeon-use'
   )
@@ -374,6 +387,8 @@ export function heroSnapshot(id, hero) {
     mp: Math.floor(finite(p.mp)),
     mmp: round(p.mmp),
     gold: Math.floor(finite(p.gold)),
+    // Petite monnaie (argent et cuivre, 0 à 9 999 cuivre).
+    copper: Math.floor(finite(p.copper)),
     // Clés des secrets (boss cachés des donjons), pour les coffres secrets de l'île.
     keys: Math.floor(finite(p.keys)),
     dead: !!p.dead,

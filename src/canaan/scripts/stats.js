@@ -73,7 +73,19 @@
       hero.kills++;
       chat('Système', m.t + ' vaincu ! Ramasse le butin.');
       burst(m.x, m.y, '#ffd54a', 24);
-      if (m.g > 0) game.world.drops.push({ x: m.x, y: m.y, t: 'or', v: Math.round(m.g), life: 600 });
+      // Pièces au sol (en cuivre) : selon le niveau et la sorte du monstre (mobCoins) ; m.g = 0 : rien (invocations,
+      // clones, renforts).
+      if (m.g > 0)
+        game.world.drops.push({
+          x: m.x,
+          y: m.y,
+          t: 'or',
+          v: mobCoins(
+            canaanMobLevel(m),
+            m.worldBoss ? 'worldBoss' : m.boss ? 'boss' : m.elite ? 'elite' : 'normal'
+          ),
+          life: 600
+        });
       const idx = game.world.monsters.indexOf(m);
       if (idx >= 0) game.world.monsters.splice(idx, 1);
     }
@@ -243,7 +255,7 @@
     const base = validSecondaries(item.sec) ? item.sec : {};
     for (const [key, value] of Object.entries(base))
       html += '<div class="stat-line secondary">+' + value + ' ' + label(key) + '</div>';
-    // Arme de classe : elle suit le niveau du héros et ne le quitte pas ; sa qualité monte avec les essences.
+    // Arme de classe : elle suit le niveau du héros et ne le quitte pas ; sa qualité monte par raffinement.
     if (isBoundItem(item)) {
       const c = classById(item.bound);
       html +=
@@ -253,7 +265,7 @@
         tt(
           c?.relic
             ? 'Arme de classe ({classe}) : elle prend ton niveau et grandit avec toi. Impossible à retirer, vendre ou échanger.'
-            : 'Arme de classe ({classe}) : elle prend ton niveau, et sa qualité monte avec les essences des boss (panneau T). Impossible à retirer, vendre ou échanger.',
+            : 'Arme de classe ({classe}) : elle prend ton niveau, et sa qualité monte par raffinement (fiche C, clic droit sur l’arme). Impossible à retirer, vendre ou échanger.',
           { classe: tt(c?.name || '') }
         ) +
         '</div>';

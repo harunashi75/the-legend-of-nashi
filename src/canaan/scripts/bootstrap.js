@@ -177,10 +177,10 @@
     {
       name: 'sac',
       exports: {
-        CANAAN_BAG_VIEW: 'function',
-        'CANAAN_BAG_STATE.export': 'function',
-        'CANAAN_BAG_STATE.import': 'function',
-        buyBagUpgrade: 'function'
+        updateCapacity: 'function',
+        canaanBagLimit: 'function',
+        'CANAAN_REFINE.points': 'function',
+        'CANAAN_CONSUMABLES.useQuick': 'function'
       }
     },
     {

@@ -70,13 +70,13 @@ test('Métiers : pêche dans l’eau profonde, qualités selon le niveau, cuisin
  const saved=JSON.parse(run('localStorage.getItem("canaan_slot_"+CANAAN_PERSISTENCE.slot)')).heros.hote.prof;
  assert.ok(saved.fishing.level>=20);assert.ok(saved.cooking.level>=15);assert.ok(saved.fish['truite:2']>=1||saved.meals['grillade:2']===undefined);
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_PROF.sanitize({fishing:{level:99,exp:-5},cooking:{level:"x"},fish:{"requin:3":2,"thon:9":1,"thon:2":3.7,"__proto__:1":1},meals:{"soupe:1":2}}))')),
-  {fishing:{level:40,exp:0},cooking:{level:1,exp:0},hunting:{level:1,exp:0},herbalism:{level:1,exp:0},leatherworking:{level:1,exp:0},fish:{'thon:2':3},meat:{},meals:{'soupe:1':2},herb:{},treasure:{},dust:{},hide:{},finds:{},shovel:0,codex:{},qv:2});
+  {fishing:{level:40,exp:0},cooking:{level:1,exp:0},hunting:{level:1,exp:0},herbalism:{level:1,exp:0},leatherworking:{level:1,exp:0},fish:{'thon:2':3},meat:{},meals:{'soupe:1':2},herb:{},treasure:{},dust:{},hide:{},gems:{},potions:{},finds:{},shovel:0,codex:{},qv:2});
  // Ancienne sauvegarde à huit qualités : Héroïque devient Épique, Céleste devient Mythique (une seule fois).
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_PROF.sanitize({fish:{"thon:4":1,"carpe:7":2}}).fish)')),{'thon:3':1,'carpe:5':2});
  assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_PROF.sanitize({qv:2,fish:{"thon:4":1}}).fish)')),{'thon:4':1});
  // Fenêtre P : trois onglets.
  run('toggleProfessions()');const html=()=>g.document.getElementById('window').innerHTML;
- assert.match(html(),/Tes poissons sont des objets de ton sac/);assert.doesNotMatch(html(),/Bourriche/);run('CANAAN_PROF.actions.tab("cuisine")');assert.match(html(),/Soupe de gardon/);run('CANAAN_PROF.actions.tab("repas")');assert.match(html(),/Manger|garde-manger/);assert.match(html(),/class="on" data-action="profTab" data-tab="cuisine"/,'Repas fait partie de la Cuisine');assert.match(html(),/prof-nav[^]*Récolte[^]*data-tab="peche"[^]*Artisanat[^]*data-tab="cuisine"/);
+ assert.match(html(),/Tes poissons sont des objets de ton sac/);assert.doesNotMatch(html(),/Bourriche/);run('CANAAN_PROF.actions.tab("cuisine")');assert.match(html(),/Soupe de gardon/);run('CANAAN_PROF.actions.tab("repas")');assert.doesNotMatch(html(),/Garde-manger|data-action="profEat"/,'les repas se mangent depuis l’inventaire ou l’emplacement rapide');assert.match(html(),/class="on" data-action="profTab" data-tab="cuisine"/,'Repas fait partie de la Cuisine');assert.match(html(),/prof-nav[^]*Récolte[^]*data-tab="peche"[^]*Artisanat[^]*data-tab="cuisine"/);
  assert.equal(errors.length,0,errors.join('\n'));
 });
 
@@ -334,7 +334,9 @@ test('Fouilles : pelle achetée chez le marchand, coup de pelle minuté, trou au
  run('{const m=game.world.npcs.find(n=>n.type==="shop");P.x=m.x;P.y=m.y+40};P.gold=CANAAN_DIG.PRICE-1');assert.equal(run('CANAAN_DIG.buy(game.hero)'),false,'pas assez d’or');
  run('P.gold=CANAAN_DIG.PRICE+50');assert.equal(run('CANAAN_DIG.buy(game.hero)'),true);assert.equal(run('P.gold'),50);
  assert.equal(run('game.hero.prof.shovel'),1);assert.equal(run('CANAAN_DIG.buy(game.hero)'),false,'déjà une pelle');
- run('CANAAN_SHOP.open(game.world.npcs.find(n=>n.type==="shop"))');assert.match(run('document.getElementById("window").innerHTML'),/Tu as ta pelle/);run('closePanels()');
+ // La pelle est un objet de l'inventaire (une case) ; chez le marchand, l'article est grisé une fois possédé.
+ assert.equal(run('CANAAN_BAG.count(game.hero,"tool","pelle",0)'),1);
+ run('CANAAN_SHOP.open(game.world.npcs.find(n=>n.type==="shop"))');assert.match(run('document.getElementById("window").innerHTML'),/data-good="tool:pelle"[^>]*disabled/);run('closePanels()');
  // Le sol dur (route) ne se creuse pas.
  assert.equal(run('{let r=null;for(let y=5;y<MAPH-5&&!r;y++)for(let x=5;x<MAPW-5;x++)if(tileAt(x,y)===2&&!BRIDGE_TILES.has(y*MAPW+x)){r=CANAAN_DIG.blocked((x+0.5)*TS,(y+0.5)*TS);break}r}'),'ground');
  // Un endroit libre dans les Plaines, devant le héros.
@@ -345,7 +347,7 @@ test('Fouilles : pelle achetée chez le marchand, coup de pelle minuté, trou au
  for(let i=0;i<70;i++)run('time++;simulateStep()');assert.equal(run('CANAAN_DIG.holes().length'),0,'pas avant la fin');
  for(let i=0;i<12;i++)run('time++;simulateStep()');assert.equal(run('CANAAN_DIG.holes().length'),1,'un trou au sol');
  const pile=JSON.parse(run('JSON.stringify(CANAAN_BAG.tiles(game.hero,"main").find(p=>p.kind==="treasure"))'));assert.ok(pile&&pile.q===0&&pile.n===1,JSON.stringify(pile));
- assert.equal(run('CANAAN_BAG.tiles(game.hero,"main").length'),1,'un trésor prend une case du sac');
+ assert.equal(run('CANAAN_BAG.tiles(game.hero,"main").length'),2,'la pelle et le trésor prennent chacun une case');
  // Même endroit : déjà creusé.
  assert.equal(run('{const s=CANAAN_DIG.spotOf(game.hero);CANAAN_DIG.blocked(s.x,s.y)}'),'hole');assert.equal(run('CANAAN_DIG.start(game.hero)'),false);
  // Une relique des Plaines (tirage forcé), ailleurs ; puis de l'or.

@@ -151,6 +151,7 @@ window.CANAAN_PERSISTENCE = {
         hp: p.hp,
         mp: p.mp,
         gold: p.gold,
+        ...(p.copper > 0 ? { copper: Math.floor(p.copper) } : {}),
         ...(p.keys > 0 ? { keys: Math.floor(p.keys) } : {})
       },
       level: clampLevel(hero.level),
@@ -161,9 +162,12 @@ window.CANAAN_PERSISTENCE = {
       bank: CANAAN_BANK.export(hero),
       // Sacoche de butin : gardée seulement quand elle contient quelque chose.
       ...(CANAAN_SALVAGE.of(hero).length ? { sacoche: CANAAN_SALVAGE.export(hero) } : {}),
-      bagLevel: window.CANAAN_BAG_STATE.export(),
+      // Sacs portés (chacun ajoute ses places à l'inventaire), points de raffinement, emplacement rapide.
+      sacs: cleanBags(hero.bags),
+      raffinement: CANAAN_REFINE.points(hero),
+      ...(hero.quick ? { rapide: hero.quick } : {}),
       classe: window.CANAAN_CLASS_STATE.export(),
-      // Arme de classe : rangs de qualité gagnés et essences des boss.
+      // Arme de classe : rangs de qualité gagnés par raffinement.
       armeClasse: CANAAN_CLASS_WEAPON.export(hero),
       artefacts: window.CANAAN_ARTEFACTS_STATE.export(),
       arena: window.CANAAN_ARENA_STATE.export(),
@@ -372,6 +376,7 @@ window.CANAAN_PERSISTENCE = {
       P.y = home.y;
     }
     P.gold = nonnegative(p.gold);
+    P.copper = Math.min(COPPER_PER_GOLD - 1, nonnegative(p.copper));
     P.keys = nonnegative(p.keys);
     game.hero.kills = nonnegative(h.kills);
     // Nom choisi à la création (« Héros » pour les aventures d'avant les noms).
@@ -438,7 +443,10 @@ window.CANAAN_PERSISTENCE = {
         'L’artisanat a disparu : tes anciens matériaux de forge ont été échangés contre ' + refund + ' or.'
       );
     }
-    window.CANAAN_BAG_STATE.import(h.bagLevel);
+    // Sacs ; une ancienne sauvegarde (agrandissements du sac) reçoit assez de sacs pour garder sa place.
+    game.hero.bags = Array.isArray(h.sacs) ? cleanBags(h.sacs) : legacyBags(h.bagLevel);
+    game.hero.quick = typeof h.rapide === 'string' && h.rapide.length <= 48 ? h.rapide : '';
+    updateCapacity();
     window.CANAAN_GEAR.normalizeAll();
     // Niveau et XP. Ancienne aventure (avant les niveaux) : l'iLvl des objets devient leur niveau, et le héros prend
     // le niveau de sa meilleure pièce portée, pour pouvoir garder son équipement.
@@ -457,6 +465,8 @@ window.CANAAN_PERSISTENCE = {
     // Classe et talents ; une aventure d'avant les classes (anciennes voies) choisit sa classe en arrivant. L'arme de
     // classe se règle sur la qualité gagnée (lue avant) ; les anciennes armes sont rendues en or.
     CANAAN_CLASS_WEAPON.import(game.hero, h.armeClasse);
+    // Points de raffinement (après les métiers et l'arme : les anciennes poudres et essences s'y ajoutent).
+    CANAAN_REFINE.import(game.hero, h.raffinement);
     window.CANAAN_CLASS_STATE.import(h.classe);
     if (h.ways && !h.classe)
       chat('Système', 'Les voies sont remplacées par les classes : choisis ta classe et tes talents (T).');

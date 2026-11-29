@@ -1429,4 +1429,275 @@ Object.assign(A, {
     s(star(4, 3.6, 1.1, 26, 6), '#fff6d8') +
     hi('M11 12 L14.5 5.5')
 });
+
+// ---------------------------------------------------------------- Raffinement, gemmes, potions, sacs, trésors des monstres
+/** Gemme taillée : couleur claire, ombre, éclat. @param {string} f @param {string} d @param {string} glint */
+const facetGem = (f, d, glint = '#ffffff') =>
+  p('M9 6 L23 6 L29 13 L16 29 L3 13 Z', f) +
+  s('M16 13 L29 13 L16 29 Z', d) +
+  l('M3 13 L29 13 M9 6 L12.5 13 L16 6 L19.5 13 L23 6 M12.5 13 L16 29 L19.5 13', INK, 0.9).replace(
+    '/>',
+    ' opacity=".45"/>'
+  ) +
+  s(star(4, 3.4, 1, 25, 5), glint) +
+  hi('M7.5 11.5 L10 7.5');
+/** Fiole de potion : taille (0 mineure, 1 normale, 2 majeure), liquide et son ombre. */
+const flask = (/** @type {number} */ size, /** @type {string} */ f, /** @type {string} */ d) => {
+  const w = [8, 10, 12][size],
+    top = [12, 10, 8][size],
+    x0 = 16 - w,
+    x1 = 16 + w;
+  return (
+    r(13, top - 6, 6, 4, WOD, 1) +
+    p(
+      'M13.5 ' +
+        (top - 2) +
+        ' L18.5 ' +
+        (top - 2) +
+        ' L18.5 ' +
+        (top + 2) +
+        ' C' +
+        (x1 - 1) +
+        ' ' +
+        (top + 4) +
+        ' ' +
+        x1 +
+        ' 18 ' +
+        x1 +
+        ' 21 C' +
+        x1 +
+        ' 26.5 21.5 29.5 16 29.5 C10.5 29.5 ' +
+        x0 +
+        ' 26.5 ' +
+        x0 +
+        ' 21 C' +
+        x0 +
+        ' 18 ' +
+        (x0 + 1) +
+        ' ' +
+        (top + 4) +
+        ' 13.5 ' +
+        (top + 2) +
+        ' Z',
+      '#e8f2ff'
+    ) +
+    p(
+      'M' +
+        (x0 + 1.2) +
+        ' 19.5 C' +
+        (x0 + 5) +
+        ' 17.5 ' +
+        (x1 - 5) +
+        ' 17.5 ' +
+        (x1 - 1.2) +
+        ' 19.5 C' +
+        (x1 - 0.6) +
+        ' 25.5 21 28.2 16 28.2 C11 28.2 ' +
+        (x0 + 0.6) +
+        ' 25.5 ' +
+        (x0 + 1.2) +
+        ' 19.5 Z',
+      f
+    ) +
+    s(
+      'M16 18 C' +
+        (x1 - 4) +
+        ' 18 ' +
+        (x1 - 1.5) +
+        ' 18.8 ' +
+        (x1 - 1.2) +
+        ' 19.5 C' +
+        (x1 - 0.6) +
+        ' 25.5 21 28.2 16 28.2 Z',
+      d
+    ) +
+    dot(12.5, 23, 1.1, '#ffffff', 0.8) +
+    (size === 2 ? s(star(4, 3, 1, 24.5, top - 1), '#fff6c8') : '') +
+    hi(
+      'M' +
+        (x0 + 2.5) +
+        ' ' +
+        (top + 6) +
+        ' C' +
+        (x0 + 1.5) +
+        ' ' +
+        (top + 8) +
+        ' ' +
+        (x0 + 1.2) +
+        ' 17 ' +
+        (x0 + 1.4) +
+        ' 18'
+    )
+  );
+};
+Object.assign(A, {
+  // Points de raffinement : marteau de forgeron sur une étincelle violette.
+  refine_points:
+    s(star(8, 13, 5.5, 16, 17), '#7a4ae0') +
+    s(star(8, 9, 3.8, 16, 17), '#c6a4ff') +
+    g(
+      'rotate(-35 16 16)',
+      r(14.6, 10, 2.8, 18, WO, 1) +
+        r(9, 4.5, 14, 6.5, STM, 1.5) +
+        s('M16 4.5 L23 4.5 L23 11 L16 11 Z', STD) +
+        hi('M10.5 6.5 L15 6.5')
+    ) +
+    dot(25, 6, 1.2, '#fff6ff') +
+    dot(6, 24, 1, '#fff6ff'),
+  // Gemmes de raffinement.
+  gem_rubis: facetGem('#ff5a6a', '#b8202e', '#ffe0e4'),
+  gem_perle:
+    p('M6 25 C9 21.5 23 21.5 26 25 C23 28 9 28 6 25 Z', '#8a6a4a') +
+    c(16, 16, 9, '#f6f0e4') +
+    s('M16 7 C21 7 25 11 25 16 C25 21 21 25 16 25 C20 22.5 22 19.5 22 16 C22 12 20 9 16 7 Z', '#d4c8b4') +
+    dot(12.5, 12.5, 2.8, '#ffffff', 0.85) +
+    dot(19, 20, 1.2, '#e8d8ff', 0.7),
+  gem_adamante:
+    p('M16 2 L26 10 L26 22 L16 30 L6 22 L6 10 Z', '#bfe4ff') +
+    s('M16 2 L26 10 L26 22 L16 30 Z', '#6aa8e0') +
+    l('M6 10 L16 16 L26 10 M16 16 L16 30', INK, 0.9).replace('/>', ' opacity=".4"/>') +
+    s(star(4, 3.6, 1.1, 24, 5), '#ffffff') +
+    hi('M9 11 L13 8.5'),
+  gem_opale:
+    e(16, 16, 11, 13, '#c6a4ff') +
+    s('M16 3 C22 3 27 9 27 16 C27 23 22 29 16 29 C20.5 26 23 21.5 23 16 C23 10.5 20.5 6 16 3 Z', '#8a62d8') +
+    dot(12, 12, 2.6, '#8affd8', 0.75) +
+    dot(18.5, 18, 2.2, '#ff9ad8', 0.7) +
+    dot(13.5, 21, 1.6, '#ffe08a', 0.75) +
+    hi('M9 10 C10 7.5 12 6 14 5.5'),
+  gem_jadeite:
+    p('M5 16 C5 9 10 5 16 5 C22 5 27 9 27 16 C27 23 22 27 16 27 C10 27 5 23 5 16 Z', '#4fd89a') +
+    s('M16 5 C22 5 27 9 27 16 C27 23 22 27 16 27 C20 24 22 20 22 16 C22 11 20 7.5 16 5 Z', '#1f8a5a') +
+    '<circle cx="16" cy="16" r="5" fill="none" stroke="#c8ffe0" stroke-width="1.4" opacity=".7"/>' +
+    s(star(4, 3.4, 1, 24, 6), '#eafff2') +
+    hi('M8.5 12 C9.5 9.5 11.5 8 14 7.3'),
+  // Potions de vie (rouges) et de mana (bleues), mineure, normale, majeure.
+  potion_vie_mineure: flask(0, RE, RED),
+  potion_vie: flask(1, RE, RED),
+  potion_vie_majeure: flask(2, '#ff3a5a', '#a01030'),
+  potion_mana_mineure: flask(0, BL, BLD),
+  potion_mana: flask(1, BL, BLD),
+  potion_mana_majeure: flask(2, '#5a7aff', '#2a3aa8'),
+  // Sac de voyageur : besace de cuir à rabat et boucle de laiton.
+  bag_voyageur:
+    L('M10 11 C10 4 22 4 22 11', LED, 2) +
+    p(
+      'M5 12 C5 10 7 9.5 9 9.5 L23 9.5 C25 9.5 27 10 27 12 L27.5 26 C27.5 28 26 29 24 29 L8 29 C6 29 4.5 28 4.5 26 Z',
+      LE
+    ) +
+    s('M16 9.5 L23 9.5 C25 9.5 27 10 27 12 L27.5 26 C27.5 28 26 29 24 29 L16 29 Z', LED) +
+    p('M5 12 C5 10 7 9.5 9 9.5 L23 9.5 C25 9.5 27 10 27 12 L26.5 18 C22 20 10 20 5.5 18 Z', '#a8743f') +
+    r(13.5, 16.5, 5, 4.5, GO, 1) +
+    s('M16 16.5 L18.5 16.5 L18.5 21 L16 21 Z', GOM) +
+    l('M7 24 L25 24', '#5a3820', 1) +
+    hi('M7.5 12.5 L13 12'),
+  // Trésors lâchés par les monstres (deux par tranche de niveau).
+  treasure_breloque:
+    L('M16 3 L16 9', '#b0703a', 1.4) +
+    c(16, 4, 2, '#c8804a') +
+    p('M16 9 L24 17 L16 29 L8 17 Z', '#d08a4a') +
+    s('M16 9 L24 17 L16 29 Z', '#9a5a2a') +
+    c(16, 17.5, 2.6, '#6ad8c0') +
+    hi('M11 15.5 L14.5 12'),
+  treasure_de_argent:
+    p('M9 12 C9 7 23 7 23 12 L24 27 C24 29 8 29 8 27 Z', ST) +
+    s('M16 7.3 C20 7.5 23 9 23 12 L24 27 C24 28.5 20 29 16 29 Z', STM) +
+    dot(12, 15, 0.9, STD) +
+    dot(16, 15, 0.9, STD) +
+    dot(20, 15, 0.9, STD) +
+    dot(12, 19, 0.9, STD) +
+    dot(16, 19, 0.9, STD) +
+    dot(20, 19, 0.9, STD) +
+    l('M8.5 24 L23.5 24', STD, 1.2) +
+    hi('M11 10 C12 9 13.5 8.5 15 8.3'),
+  treasure_coupe:
+    p('M6 6 L26 6 C26 14 22 18 16 18 C10 18 6 14 6 6 Z', '#a8b0b8') +
+    s('M16 6 L26 6 C26 14 22 18 16 18 Z', '#788088') +
+    r(14.5, 18, 3, 6, '#8a929a', 0.5) +
+    p('M9 28 C9 25 23 25 23 28 Z', '#a8b0b8') +
+    l('M7.5 9 L24.5 9', '#5a6068', 1) +
+    hi('M9 11 C10 14 12 15.5 14 16'),
+  treasure_medaillon:
+    L('M9 3 C9 8 23 8 23 3', GOM, 1.4) +
+    c(16, 18, 10, GO) +
+    '<circle cx="16" cy="18" r="7" fill="none" stroke="' +
+    GOD +
+    '" stroke-width="1.2"/>' +
+    p(
+      'M16 13 L17.6 16.4 L21.2 16.8 L18.5 19.2 L19.3 22.8 L16 21 L12.7 22.8 L13.5 19.2 L10.8 16.8 L14.4 16.4 Z',
+      GOM
+    ) +
+    hi('M8.5 14 C9.5 11.5 11.5 10 14 9.5'),
+  treasure_statuette:
+    r(9, 25, 14, 4, '#8a7058', 1) +
+    p(
+      'M12 25 L13 16 C11 15 11 11 13 9.5 C12.5 6 14 4 16 4 C18 4 19.5 6 19 9.5 C21 11 21 15 19 16 L20 25 Z',
+      '#f2ead8'
+    ) +
+    s('M16 4 C18 4 19.5 6 19 9.5 C21 11 21 15 19 16 L20 25 L16 25 Z', '#cfc2a4') +
+    c(16, 7, 2.6, '#f2ead8') +
+    hi('M13.5 12 L13.5 21'),
+  treasure_calice:
+    p('M7 4 L25 4 C25 12 21 16 16 16 C11 16 7 12 7 4 Z', GO) +
+    s('M16 4 L25 4 C25 12 21 16 16 16 Z', GOM) +
+    c(11.5, 8.5, 1.4, RE) +
+    c(16, 10, 1.4, BL) +
+    c(20.5, 8.5, 1.4, GR) +
+    r(14.5, 16, 3, 7, GOM, 0.5) +
+    p('M8 29 C8 25 24 25 24 29 Z', GO) +
+    hi('M9.5 6.5 C10 10 12 13 14 14'),
+  treasure_broche:
+    p('M16 4 L19 11 L27 12 L21 17.5 L23 26 L16 21.5 L9 26 L11 17.5 L5 12 L13 11 Z', ST) +
+    s('M16 4 L19 11 L27 12 L21 17.5 L23 26 L16 21.5 Z', STM) +
+    c(16, 15, 3.4, '#4ab8e0') +
+    dot(14.8, 13.8, 1, '#ffffff') +
+    hi('M10 12.5 L13.5 12'),
+  treasure_miroir:
+    L('M16 22 L16 30', GOM, 2.4) +
+    e(16, 12, 9.5, 10.5, GO) +
+    e(16, 12, 7, 8, '#bfe0f0') +
+    s(
+      'M16 4 C19.8 4 23 7.6 23 12 C23 16.4 19.8 20 16 20 C18.5 17.5 19.5 15 19.5 12 C19.5 8.5 18.5 6 16 4 Z',
+      '#8ab8d0'
+    ) +
+    l('M11 9 L14 6.5 M11.5 13 L16.5 8', '#ffffff', 1.2).replace('/>', ' opacity=".8"/>'),
+  treasure_masque:
+    p('M5 9 C5 5 27 5 27 9 C27 19 22 27 16 27 C10 27 5 19 5 9 Z', '#d8b070') +
+    s('M16 5.5 C22 5.6 27 6.5 27 9 C27 19 22 27 16 27 Z', '#a8803a') +
+    p('M8.5 12 C9.5 10 13 10 14 12.5 C12.5 14.5 9.5 14.5 8.5 12 Z', '#2a1a10') +
+    p('M23.5 12 C22.5 10 19 10 18 12.5 C19.5 14.5 22.5 14.5 23.5 12 Z', '#2a1a10') +
+    l('M12 20 C14 22 18 22 20 20', '#5a3010', 1.4) +
+    l('M5.5 9 L2 6 M26.5 9 L30 6', '#c84a4a', 1.6) +
+    hi('M8 8 L13 7'),
+  treasure_diademe:
+    p('M3 22 C8 18 24 18 29 22 L27 26 C22 23 10 23 5 26 Z', ST) +
+    p('M8 20 L11 11 L14 18 L16 7 L18 18 L21 11 L24 20 Z', ST) +
+    s('M16 7 L18 18 L21 11 L24 20 L16 19.5 Z', STM) +
+    c(16, 9.5, 2, '#c6a4ff') +
+    c(11, 13, 1.4, '#4ab8e0') +
+    c(21, 13, 1.4, '#4ab8e0') +
+    hi('M6 22.5 C10 21 13 20.5 15 20.5'),
+  treasure_idole:
+    r(9, 26, 14, 3.5, GOD, 1) +
+    p(
+      'M11 26 L12 18 C9 17 9 13 11.5 12 C10.5 7 13 4 16 4 C19 4 21.5 7 20.5 12 C23 13 23 17 20 18 L21 26 Z',
+      GO
+    ) +
+    s('M16 4 C19 4 21.5 7 20.5 12 C23 13 23 17 20 18 L21 26 L16 26 Z', GOM) +
+    dot(14, 9, 1.1, RE) +
+    dot(18, 9, 1.1, RE) +
+    l('M13.5 21 L18.5 21', GOD, 1) +
+    hi('M12.5 13 L12.5 17'),
+  treasure_couronne:
+    p('M4 24 L6 9 L11 16 L16 6 L21 16 L26 9 L28 24 Z', GO) +
+    s('M16 6 L21 16 L26 9 L28 24 L16 24 Z', GOM) +
+    r(4, 23, 24, 5, GOM, 1) +
+    c(16, 25.5, 1.7, RE) +
+    c(9.5, 25.5, 1.3, BL) +
+    c(22.5, 25.5, 1.3, GR) +
+    c(6, 9, 1.4, '#fff2c0') +
+    c(16, 6, 1.6, '#fff2c0') +
+    c(26, 9, 1.4, '#fff2c0') +
+    hi('M7 21 L8.5 13')
+});
 export const CANAAN_ICON_ART = Object.freeze(A);

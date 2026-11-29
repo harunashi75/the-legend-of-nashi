@@ -184,7 +184,6 @@ export default {
   'Compagnons': 'Companions',
   'Récolte': 'Gathering',
   'Artisanat': 'Crafting',
-  'Garde-manger': 'Pantry',
   'Métiers': 'Professions',
   'Journal de quêtes': 'Quest log',
   'Collections': 'Collections',
@@ -347,7 +346,6 @@ export default {
     'Appearance saved: your friends will see it in game.',
 
   // ------------------------------------------------------------ Sac, matériaux et personnage
-  'Capacité du sac : {n} / {m}': 'Bag capacity: {n} / {m}',
   'Amélioration permanente : +{n} emplacements par achat': 'Permanent upgrade: +{n} slots per purchase',
   '{n}/{m} améliorations': '{n}/{m} upgrades',
   'Capacité maximale atteinte': 'Maximum capacity reached',
@@ -365,24 +363,28 @@ export default {
   'Matériaux — {n}/{max} emplacements': 'Materials — {n}/{max} slots',
   'Sac — {n}/{max} emplacements': 'Bag — {n}/{max} slots',
   'Survole un objet pour afficher son comparatif.': 'Hover over an item to compare it.',
-  'Clique pour l’équiper (un repas se mange).': 'Click to equip it (a meal is eaten).',
+  'Clique pour l’équiper (un repas se mange, une potion se boit).':
+    'Click to equip it (a meal is eaten, a potion is drunk).',
+  'Clic droit : Bague 2, vendre chez un marchand, convertir en points de raffinement, placer dans l’emplacement rapide.':
+    'Right-click: Ring 2, sell at a merchant, convert into refinement points, place in the quick slot.',
   'Marchand proche : vente disponible.': 'Merchant nearby: selling available.',
   'Pour vendre, rends-toi chez un marchand et appuie sur E.': 'To sell, go to a merchant and press E.',
   'Vente chez un marchand (E).': 'Sell at a merchant (E).',
-  'Leurs {n} cases de 100 ne prennent pas la place du sac.': 'Their {n} slots of 100 take no bag space.',
+  'Leurs {n} cases de 100 ne prennent pas la place de l’inventaire.':
+    'Their {n} slots of 100 take no inventory space.',
   'Autre': 'Other',
   'Libres': 'Free',
-  'trésors déterrés': 'dug-up treasures',
-  'clés, repas': 'keys, meals',
-  'herbes, poissons, viandes, peaux, poudres': 'herbs, fish, meat, hides, dusts',
+  'trésors à vendre': 'treasures to sell',
+  'outils, clés, potions, repas': 'tools, keys, potions, meals',
+  'herbes, poissons, viandes, peaux, gemmes': 'herbs, fish, meat, hides, gems',
   'Rien pour l’instant.': 'Nothing yet.',
   'Trier': 'Sort',
   'Ranger l’équipement : par emplacement, qualité puis niveau':
     'Tidy the equipment: by slot, quality, then level',
-  'Sac plein : démantèle (clic droit), vends ou dépose des objets, ou agrandis ton sac chez un marchand.':
-    'Bag full: salvage (right click), sell or deposit items, or enlarge your bag at a merchant.',
-  'Le butin Rare ou mieux attend dans la sacoche ; le reste est démantelé tout seul.':
-    'Rare or better loot waits in the satchel; the rest is salvaged automatically.',
+  'Inventaire plein : convertis (clic droit), vends ou dépose des objets, ou achète un sac chez un marchand.':
+    'Inventory full: convert (right-click), sell or deposit items, or buy a bag from a merchant.',
+  'Le butin Rare ou mieux attend dans la sacoche ; le reste est converti tout seul en points de raffinement.':
+    'Rare or better loot waits in the satchel; the rest is converted into refinement points automatically.',
   'Démanteler : la pièce devient de la poudre d’enchantement, même en donjon.':
     'Salvage: the piece turns into enchanting dust, even in a dungeon.',
   // Démantèlement et sacoche de butin (salvage.js)
@@ -391,26 +393,27 @@ export default {
   '+{n} Poussière d’enchantement': '+{n} Enchanting Dust',
   '+{n} Essence d’enchantement': '+{n} Enchanting Essence',
   '+{n} Éclat d’enchantement': '+{n} Enchanting Shard',
-  'Sac plein : {nom} rangé dans ta sacoche de butin.': 'Bag full: {nom} stored in your loot satchel.',
+  'Inventaire plein : {nom} rangé dans ta sacoche de butin.':
+    'Inventory full: {nom} stored in your loot satchel.',
   'Sac plein : {nom} démantelé automatiquement': 'Bag full: {nom} salvaged automatically',
-  'Sac plein : démantèle, vends ou dépose un objet pour reprendre ce butin.':
-    'Bag full: salvage, sell or deposit an item to take this loot back.',
-  'Démanteler {nom} ({qualite}, niveau {n}) en poudres d’enchantement ?':
-    'Salvage {nom} ({qualite}, level {n}) into enchanting dust?',
-  'Démanteler un objet précieux': 'Salvage a precious item',
-  'Démanteler': 'Salvage',
+  'Inventaire plein : convertis, vends ou dépose un objet pour reprendre ce butin.':
+    'Inventory full: convert, sell or deposit an item to take this loot back.',
+  'Convertir {nom} ({qualite}, niveau {n}) en {m} points de raffinement ?':
+    'Convert {nom} ({qualite}, level {n}) into {m} refinement points?',
+  'Convertir un objet précieux': 'Convert a precious item',
+  'Convertir': 'Convert',
   'cliquer pour le reprendre dans le sac': 'click to take it back into the bag',
   'Sacoche de butin': 'Loot satchel',
   'butin Rare ou mieux gardé quand le sac était plein': 'Rare or better loot kept while the bag was full',
-  'Clique une pièce pour la reprendre dans le sac (il faut une case libre) ; clic droit pour la démanteler.':
-    'Click a piece to take it back into the bag (a free slot is needed); right click to salvage it.',
+  'Clique une pièce pour la reprendre dans l’inventaire (il faut une case libre) ; clic droit pour la convertir.':
+    'Click a piece to take it back into the inventory (a free slot is needed); right-click to convert it.',
   'Clic droit : Bague 2, vendre chez un marchand, démanteler.':
     'Right click: Ring 2, sell at a merchant, salvage.',
   // Menu du clic droit sur un objet (item-menu.js)
   'Équiper (Arme 1)': 'Equip (Weapon 1)',
   'Équiper en Arme 2': 'Equip as Weapon 2',
   'Vendre ×{n}': 'Sell ×{n}',
-  'Reprendre dans le sac': 'Take back into the bag',
+  'Reprendre dans l’inventaire': 'Take back into the inventory',
   'Vendre les objets communs': 'Sell common items',
   'arme liée, elle grandit avec toi': 'bound weapon, it grows with you',
   'Q pour changer': 'Q to switch',
@@ -422,9 +425,6 @@ export default {
   'Garde-robe (V)': 'Wardrobe (V)',
   'Niveau maximum': 'Maximum level',
   'Sac plein ! Vends un objet au marchand.': 'Bag full! Sell an item to the merchant.',
-  'Ton sac est déjà au maximum !': 'Your bag is already at maximum!',
-  'Il te manque {n} or pour agrandir ton sac.': 'You need {n} more gold to enlarge your bag.',
-  'Sac agrandi : {n} emplacements !': 'Bag enlarged: {n} slots!',
 
   // ------------------------------------------------------------ Combat et état du héros
   'ÉTOURDI {n}s': 'STUNNED {n}s',
@@ -557,8 +557,8 @@ export default {
   '{n} places libres': '{n} free slots',
   'Clic : reprendre dans ton sac': 'Click: take back into your bag',
   'Clic : déposer à la banque': 'Click: deposit in the bank',
-  'Ton sac': 'Your bag',
-  'Ton sac est vide.': 'Your bag is empty.',
+  'Ton inventaire': 'Your inventory',
+  'Ton inventaire est vide.': 'Your inventory is empty.',
   'Objets': 'Items',
 
   // ------------------------------------------------------------ Équipement
@@ -698,14 +698,14 @@ export default {
   'Clic : vendre': 'Click: sell',
   'Clic : acheter': 'Click: buy',
   'Survol : comparer': 'Hover: compare',
-  'Équipement Peu commun de ton niveau.': 'Uncommon gear of your level.',
+  'Potions, repas de départ, sacs et pelle.': 'Potions, starter meals, bags and shovel.',
   'Survole un objet pour le comparer, clique pour l’acheter.':
     'Hover over an item to compare it, click to buy it.',
   'Thalion, l’armurier': 'Thalion, the armorer',
   '« Un équipement taillé par les elfes, de niveau 60. Choisis ta pièce, je m’occupe du reste. »':
     '“Elf-crafted gear, level 60. Pick your piece, I’ll take care of the rest.”',
   'Va voir un marchand pour acheter.': 'Visit a merchant to buy.',
-  'Sac plein : vends d’abord un objet.': 'Bag full: sell an item first.',
+  'Inventaire plein : vends d’abord un objet.': 'Inventory full: sell an item first.',
   'Or insuffisant ({n} or).': 'Not enough gold ({n} gold).',
   '{objet} acheté ({n} or).': '{objet} bought ({n} gold).',
   '{nom} : ne se vend pas.': '{nom}: cannot be sold.',
@@ -716,8 +716,8 @@ export default {
   'Clique un objet pour le vendre ; clic droit pour plus d’options. Or :':
     'Click an item to sell it; right click for more options. Gold:',
   'Approche-toi du marchand pour voir sa marchandise.': 'Go up to the merchant to see the wares.',
-  'Pour devenir plus fort, il faut trouver mieux : monstres, boss mondiaux, donjons et raids lâchent des équipements toujours plus puissants.':
-    'To get stronger, you need better finds: monsters, world bosses, dungeons and raids drop ever more powerful gear.',
+  'L’équipement vient des coffres de fin de donjon et de raid ; les monstres lâchent des trésors à vendre et des gemmes de raffinement.':
+    'Gear comes from end-of-dungeon and raid chests; monsters drop treasures to sell and refinement gems.',
 
   // ------------------------------------------------------------ Carte
   'Raid': 'Raid',
@@ -858,14 +858,14 @@ export default {
     'Quest accepted! Its next step is in the box on the right. The journal ({l}) tells all your quests and lets you track another one.',
   'Coucou, c’est Lumi ! Je reste avec toi : je vole toujours du côté où tu dois aller, et je te soufflerai des conseils en chemin.':
     'Hi, I’m Lumi! I’m staying with you: I always fly towards where you need to go, and I’ll whisper tips along the way.',
-  'Tu as trouvé un équipement meilleur que le tien ! Ouvre ton sac ({i}) et clique dessus pour l’équiper : le ▲ vert marque ce qui est mieux que ce que tu portes.':
-    'You found gear better than yours! Open your bag ({i}) and click it to equip it: the green ▲ marks what beats what you wear.',
+  'Tu as trouvé un équipement meilleur que le tien ! Ouvre ton inventaire ({i}) et clique dessus pour l’équiper : le ▲ vert marque ce qui est mieux que ce que tu portes.':
+    'You found gear better than yours! Open your inventory ({i}) and click it to equip it: the green ▲ marks what beats what you wear.',
   'Tu as un talent à choisir ! Ouvre Classe et talents ({t}) : le bouton garde un point doré tant qu’une case est libre.':
     'You have a talent to choose! Open Class and talents ({t}): the button keeps a golden dot while a slot is free.',
-  'Ton sac se remplit ({n} / {max}) ! Lira rachète ton butin à l’Échoppe du Camp de l’Aurore (la bourse 💰 sur la carte, {m}). Tu peux aussi démanteler une pièce (clic droit).':
-    'Your bag is filling up ({n} / {max})! Lira buys your loot at her stall in Dawn Camp (the 💰 purse on the map, {m}). You can also salvage an item (right click).',
-  'Voici l’Échoppe de Lira, la marchande du camp : entre ({e}) pour vendre ton butin, acheter des potions et agrandir ton sac.':
-    'Here is Lira’s Stall, the camp merchant: go in ({e}) to sell your loot, buy potions and enlarge your bag.',
+  'Ton inventaire se remplit ({n} / {max}) ! Lira rachète tes trésors à l’Échoppe du Camp de l’Aurore (la bourse 💰 sur la carte, {m}). Tu peux aussi convertir une pièce en points de raffinement (clic droit).':
+    'Your inventory is filling up ({n} / {max})! Lira buys your treasures at the Dawn Camp Shop (the 💰 purse on the map, {m}). You can also convert a piece into refinement points (right-click).',
+  'Voici l’Échoppe de Lira, la marchande du camp : entre ({e}) pour vendre tes trésors, acheter des potions, des repas et des sacs.':
+    'Here is Lira’s Shop, the camp merchant: go in ({e}) to sell your treasures and buy potions, meals and bags.',
   'Un donjon est à ta portée : {nom} (niveau {n}). Son portail est sur la carte ({m}). Le meilleur butin s’y trouve : emmène des compagnons ou des amis !':
     'A dungeon is within reach: {nom} (level {n}). Its portal is on the map ({m}). The best loot is there: bring companions or friends!'
 };

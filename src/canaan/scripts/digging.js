@@ -1,6 +1,6 @@
 // Fouilles : la pelle et ce qu'on déterre.
-// - La pelle s'achète une seule fois chez un marchand (Camp de l'Aurore et villages) ; elle est rangée dans les métiers
-//   du héros (prof.shovel), donc sauvegardée et envoyée à un invité avec son sac.
+// - La pelle s'achète chez un marchand (Camp de l'Aurore et villages) ; c'est un objet de l'inventaire qui prend une
+//   case (repère tool:pelle, compté depuis prof.shovel), sauvegardé et envoyé à un invité avec son inventaire.
 // - E sur la terre, l'herbe ou le sable de l'île (quand rien d'autre n'est à portée) : le héros creuse devant lui,
 //   dans la direction où il regarde. Un coup de pelle dure 1,3 s (travail minuté de gathering.js : bouger
 //   l'interrompt) ; le sol se creuse peu à peu, puis un petit trou reste là un moment. On ne creuse pas deux fois au
@@ -12,7 +12,10 @@
 (() => {
   'use strict';
   const PRICE = PROF_SHOVEL_PRICE;
-  const TREASURES = PROF_TREASURES;
+  // Trésors enfouis : ceux du catalogue sans tranche de butin (les autres tombent des monstres).
+  const TREASURES = Object.fromEntries(
+    Object.entries(PROF_TREASURES).filter(([, t]) => /** @type {any} */ (t).band === undefined)
+  );
   const RELICS = PROF_RELICS;
   // Sol meuble où la pelle s'enfonce (herbe, sable, terre, sous-bois, feuilles…) : ni route, ni eau, ni roche.
   const DIGGABLE = new Set([1, 3, 5, 10, 11, 16, 17, 50, 51]);
@@ -79,6 +82,8 @@
     const prof = profOf(hero);
     if (prof.shovel) return (tell(hero, '🪏 Tu as déjà ta pelle.'), false);
     if (!nearMerchant(hero)) return (tell(hero, '🛍️ Va voir un marchand pour acheter la pelle.'), false);
+    if (!CANAAN_BAG.room(hero, 'tool', 'pelle', 0, 1))
+      return (tell(hero, '🎒 Inventaire plein : libère une case pour la pelle.'), false);
     if (hero.player.gold < PRICE)
       return (
         tell(hero, '🪙 Il te manque ' + (PRICE - Math.floor(hero.player.gold)) + ' or pour la pelle.'),

@@ -19,7 +19,7 @@
     const type = canaanMobTypes().find(t => t.name === m.t);
     m.level = level;
     m.mhp = m.hp = mobHealth(level, !!m.elite, type?.hp || 100);
-    m.g = mobGold(level, !!m.elite);
+    m.g = mobCoins(level, m.elite ? 'elite' : 'normal');
   }
   // Instance en cours : niveau de ses ennemis (et de ses boss, un peu plus haut).
   function instanceLevel(boss = false) {

@@ -1,12 +1,12 @@
 // Boutique d'un marchand (touche E) : deux fenêtres côte à côte, comme dans un MMORPG.
-// À gauche, la marchandise, objet par objet (survol : statistiques et comparaison ; un objet acheté est aussitôt
-// remplacé par un autre du même genre). À droite, le sac : un clic vend l'objet ou la pile (poissons, viandes, repas…).
-// - Marchand du Camp de l'Aurore (et des villages) : un objet Peu commun du niveau du héros pour chaque emplacement et
-//   chaque famille d'arme.
-// - Thalion, l'armurier de Sylvaëlle : équipement elfique de niveau 60, Rare ou Épique, pour chaque emplacement et
-//   chaque famille d'arme.
-// L'hôte garde la marchandise de chaque héros et vérifie tout (marchand à portée, or, place) ; un invité reçoit la
-// sienne dans son message privé et envoie ses achats et ventes (actions shop-buy et sell-stack).
+// À gauche, la marchandise. À droite, l'inventaire : un clic vend l'objet ou la pile (trésors, poissons, viandes…).
+// - Marchand du Camp de l'Aurore (et des villages) : plus d'équipement ; des potions de vie et de mana, quelques repas
+//   de départ, des sacs (chacun ajoute ses places à l'inventaire) et la pelle (GOODS). Clic : acheter un ;
+//   Maj + clic : cinq ; clic droit : choisir la quantité.
+// - Thalion, l'armurier de Sylvaëlle : équipement elfique de niveau 60, Rare ou Épique, pour chaque emplacement (survol
+//   : statistiques et comparaison ; un objet acheté est aussitôt remplacé par un autre du même genre).
+// L'hôte garde la marchandise de chaque héros et vérifie tout (marchand à portée, bourse, place) ; un invité reçoit
+// celle de l'armurier dans son message privé et envoie ses achats et ventes (actions shop-buy, shop-good, sell-stack).
 (() => {
   'use strict';
   const SLOTS = ['helm', 'shoulders', 'armor', 'gloves', 'boots', 'neck', 'ring'];
@@ -38,10 +38,11 @@
   const SHOPS = {
     camp: {
       level: hero => heroLevel(hero),
-      offers: hero => [{ rarity: 'Peu commun', price: shopPriceAt(heroLevel(hero)) }],
+      offers: () => [],
       slots: SLOTS,
       near: hero => nearMerchant(hero),
-      intro: 'Équipement Peu commun de ton niveau. Survole un objet pour le comparer, clique pour l’acheter.'
+      intro:
+        'Potions, repas de départ, sacs et pelle. Clic : acheter un · Maj + clic : cinq · clic droit : quantité.'
     },
     elfe: {
       level: () => 60,
@@ -78,6 +79,100 @@
     return s;
   }
   const stock = (hero, kind) => shelf(hero, kind).items;
+
+  // ---------------------------------------------------------------- Marchandise du marchand du camp
+  // Chaque article : repère (« potion:vie », « meal:soupe », « bag:voyageur », « tool:pelle »), genre, prix en cuivre.
+  const GOODS = [
+    ...Object.entries(POTIONS).map(([id, po]) => ({
+      key: 'potion:' + id,
+      kind: 'potion',
+      id,
+      group: 'potion',
+      price: po.price,
+      level: po.level,
+      max: 20
+    })),
+    ...VENDOR_MEALS.map(m => ({
+      key: 'meal:' + m.recipe,
+      kind: 'meal',
+      id: m.recipe,
+      group: 'meal',
+      price: m.price,
+      level: 1,
+      max: 20
+    })),
+    ...Object.entries(BAGS).map(([id, b]) => ({
+      key: 'bag:' + id,
+      kind: 'bag',
+      id,
+      group: 'bag',
+      price: b.price * COPPER_PER_GOLD,
+      level: 1,
+      max: 1
+    })),
+    {
+      key: 'tool:pelle',
+      kind: 'tool',
+      id: 'pelle',
+      group: 'tool',
+      price: PROF_SHOVEL_PRICE * COPPER_PER_GOLD,
+      level: 1,
+      max: 1
+    }
+  ];
+  const goodOf = key => GOODS.find(g => g.key === key) || null;
+  // Nom, icône et couleur d'un article.
+  function goodInfo(g) {
+    if (g.kind === 'bag') {
+      const b = BAGS[g.id];
+      return {
+        name: b.name,
+        icon: '⟦bag_' + g.id + '⟧',
+        color: '#d8a868',
+        desc: tt('+{n} places dans l’inventaire. {m} emplacements de sac au plus.', {
+          n: b.slots,
+          m: BAG_SLOTS
+        })
+      };
+    }
+    const it = CANAAN_BAG.info({ kind: g.kind, id: g.id, q: 0, n: 1 });
+    return { name: it.name, icon: it.icon, color: it.color, desc: it.desc };
+  }
+  // Acheter count exemplaires d'un article (l'hôte décide).
+  function buyGood(hero, key, count = 1) {
+    const g = goodOf(key);
+    if (!g) return false;
+    if (!SHOPS.camp.near(hero) || SHOPS.elfe.near(hero))
+      return (say(hero, '🛍️ Va voir un marchand pour acheter.'), false);
+    const n = Math.max(1, Math.min(g.max, Math.floor(count) || 1)),
+      cost = g.price * n,
+      name = goodInfo(g).name;
+    if (g.kind === 'tool') return CANAAN_DIG.buy(hero);
+    if (g.kind === 'bag') {
+      const bags = cleanBags(hero.bags);
+      if (bags.length >= BAG_SLOTS)
+        return (say(hero, '🎒 ' + tt('Tes {n} emplacements de sac sont pleins.', { n: BAG_SLOTS })), false);
+      if (!canaanPay(hero, cost))
+        return (say(hero, '🪙 ' + tt('Il te faut {prix}.', { prix: canaanCoinsText(cost) })), false);
+      hero.bags = [...bags, g.id];
+      if (hero === game.hero) updateCapacity();
+      hero.netBag = null;
+      say(
+        hero,
+        '🎒 ' + tt('{nom} acheté : {n} places dans ton inventaire.', { nom: name, n: canaanBagLimit(hero) })
+      );
+      window.CANAAN_PERSISTENCE.requestSave();
+      return true;
+    }
+    if (!CANAAN_BAG.room(hero, g.kind, g.id, 0, n))
+      return (say(hero, '🎒 Inventaire plein : vends d’abord un objet.'), false);
+    if (!canaanPay(hero, cost))
+      return (say(hero, '🪙 ' + tt('Il te faut {prix}.', { prix: canaanCoinsText(cost) })), false);
+    CANAAN_BAG.add(hero, g.kind, g.id, 0, n);
+    say(hero, '🛍️ ' + name + ' ×' + n + ' · ' + canaanCoinsText(cost));
+    window.CANAAN_PERSISTENCE.requestSave();
+    return true;
+  }
 
   // ---------------------------------------------------------------- Hôte : règles
   function buy(hero, index) {
@@ -119,6 +214,7 @@
   }
   function handle(hero, action) {
     if (action.op === 'shop-buy') return buy(hero, action.index);
+    if (action.op === 'shop-good') return buyGood(hero, action.good, action.count);
     if (action.op === 'sell-stack') return sellStack(hero, action.token);
     return false;
   }
@@ -156,8 +252,91 @@
       '</span></div>'
     );
   }
-  // Sac du joueur dans la boutique : un clic vend (équipement ou pile) ; une pile qui ne se vend pas (clés des
-  // secrets) reste visible, sans action de vente.
+  // Case d'un article du marchand du camp : icône, nom, prix ; grisée au-dessus du niveau du héros ou hors de la
+  // bourse ; un sac montre les emplacements déjà pris.
+  function goodCell(g) {
+    const it = goodInfo(g),
+      wallet = canaanWallet(game.hero),
+      owned =
+        g.kind === 'bag'
+          ? cleanBags(game.hero.bags).length >= BAG_SLOTS
+          : g.kind === 'tool' && CANAAN_DIG.has(game.hero),
+      low = clampLevel(game.hero.level) < g.level;
+    return (
+      '<div class="shop-item shop-good' +
+      (owned || low ? ' off' : '') +
+      '"><button type="button" class="bag-cell stack-cell" style="border-color:' +
+      it.color +
+      ';--rarity:' +
+      it.color +
+      '" data-action="shopGood" data-good="' +
+      esc(g.key) +
+      '" data-menu="good" data-tooltip-good="' +
+      esc(g.key) +
+      '"' +
+      (owned ? ' disabled' : '') +
+      '><span class="bag-icon">' +
+      it.icon +
+      '</span><span class="bag-name">' +
+      esc(it.name) +
+      '</span>' +
+      (low ? '<span class="bag-ilvl too-high">' + g.level + '</span>' : '') +
+      '</button><span class="shop-price' +
+      (wallet < g.price ? ' poor' : '') +
+      '">' +
+      (owned ? '✓' : canaanCoinsHtml(g.price)) +
+      '</span></div>'
+    );
+  }
+  const GROUPS = [
+    ['potion', '🧪', 'Potions'],
+    ['meal', '⟦prof_cooking⟧', 'Repas de départ'],
+    ['bag', '🎒', 'Sacs'],
+    ['tool', '⟦tool_shovel⟧', 'Outils']
+  ];
+  function goodsHTML() {
+    const bags = cleanBags(game.hero.bags).length;
+    return GROUPS.map(([group, icon, title]) => {
+      const cells = GOODS.filter(g => g.group === group).map(goodCell);
+      return (
+        '<h3 class="bag-subhead">' +
+        icon +
+        ' ' +
+        esc(title) +
+        (group === 'bag'
+          ? ' <small>' + esc(tt('emplacements {n} / {m}', { n: bags, m: BAG_SLOTS })) + '</small>'
+          : '') +
+        '</h3><div class="modern-bag shop-stock">' +
+        cells.join('') +
+        '</div>'
+      );
+    }).join('');
+  }
+  // Survol d'un article : sa description et son prix.
+  function showGoodTooltip(key, event) {
+    const g = goodOf(key);
+    if (!g) return hideGearTooltip();
+    const it = goodInfo(g);
+    gearTooltip.innerHTML =
+      '<div class="tooltip-name skill-tip-head" style="color:' +
+      it.color +
+      '"><span class="skill-tip-icon">' +
+      CANAAN_ICONS.html(it.icon) +
+      '</span>' +
+      esc(it.name) +
+      '</div><div class="skill-tip-desc">' +
+      esc(it.desc) +
+      '</div><div class="skill-tip-meta">' +
+      esc(tt('Prix')) +
+      ' : ' +
+      canaanCoinsHtml(g.price) +
+      (g.level > 1 ? ' · ' + esc(tt('niveau {n}', { n: g.level })) : '') +
+      '</div>';
+    gearTooltip.style.display = 'block';
+    moveGearTooltip(event);
+  }
+  // Inventaire du joueur dans la boutique : un clic vend (équipement ou pile) ; une pile qui ne se vend pas (clés,
+  // gemmes, potions, pelle) reste visible, sans action de vente.
   function bagSide() {
     return canaanBagColumn(game.hero, {
       gearAttrs: (item, i) =>
@@ -182,6 +361,7 @@
           : 'title="Ne se vend pas"',
       hint: 'Clic : vendre · Clic droit : options',
       foot:
+        canaanRefineTag() +
         '<button type="button" data-action="sellAllCommon">💰 Vendre les objets communs</button>' +
         canaanGoldTag()
     });
@@ -193,9 +373,11 @@
       myStock()?.items?.map(i => i.id),
       game.hero.inventory.map(i => i.id),
       CANAAN_BAG.tiles(game.hero).map(p => CANAAN_BAG.token(p)),
-      Math.floor(P.gold),
+      canaanWallet(game.hero),
       canaanBagLimit(game.hero),
-      CANAAN_DIG.has(game.hero)
+      CANAAN_DIG.has(game.hero),
+      game.hero.level,
+      game.hero.refine
     ]);
   // Rayons de la marchandise : un par qualité et par prix (chez l'armurier elfe, Rare puis Épique).
   function shelvesHTML(s) {
@@ -233,19 +415,22 @@
     const name = shop.name || merchant?.name || 'Marchand',
       place = shop.place || merchant?.village || CANAAN_CAMP.name;
     const stock = s
-      ? shelvesHTML(s) +
-        (elfe ? '' : '<h3 class="bag-subhead">⚒️ Services</h3>' + bagUpgradeHTML() + CANAAN_DIG.shopHTML())
+      ? elfe
+        ? shelvesHTML(s)
+        : goodsHTML()
       : '<p class="muted">Approche-toi du marchand pour voir sa marchandise.</p>';
     modernPanel(
       rpgHeader((elfe ? '🏹 ' : '🛍️ ') + esc(name) + ' <small>' + esc(place) + '</small>') +
         '<div class="shop-panel shop-columns npc-panel" data-panel-size="md">' +
         canaanNpcColumn(
           '',
-          '⚔️ Marchandise <small>' + (s ? s.items.length : 0) + '</small>',
+          '⚔️ Marchandise <small>' + (s ? (elfe ? s.items.length : GOODS.length) : 0) + '</small>',
           s ? esc(shop.intro) : '',
           stock,
           'npc-stock',
-          '<span class="muted" title="Pour devenir plus fort, il faut trouver mieux : monstres, boss mondiaux, donjons et raids lâchent des équipements toujours plus puissants.">Clic : acheter · Survol : comparer</span>'
+          elfe
+            ? '<span class="muted">Clic : acheter · Survol : comparer</span>'
+            : '<span class="muted" title="L’équipement vient des coffres de fin de donjon et de raid ; les monstres lâchent des trésors à vendre et des gemmes de raffinement.">Clic : acheter · Maj + clic : ×5</span>'
         ) +
         bagSide() +
         '</div>'
@@ -297,6 +482,12 @@
       render();
     },
     buyAt: index => act({ op: 'shop-buy', index }),
+    GOODS,
+    goodOf,
+    goodInfo,
+    buyGood,
+    showGoodTooltip,
+    buyGoodMine: (key, count = 1) => act({ op: 'shop-good', good: String(key), count }),
     sellToken: text => act({ op: 'sell-stack', token: text })
   });
 })();

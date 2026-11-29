@@ -45,8 +45,9 @@
     window.CANAAN_STATS_PREPARE(item);
     return item;
   }
-  // Crée un objet du niveau donné et le dépose dans le sac du héros (l'hôte par défaut). Sac plein : rangé dans la
-  // sacoche de butin (Rare ou mieux) ou démantelé en poudres (salvage.js) ; renvoie null s'il a été démantelé.
+  // Crée un objet du niveau donné et le dépose dans l'inventaire du héros (l'hôte par défaut). Inventaire plein :
+  // rangé dans la sacoche de butin (Rare ou mieux) ou converti en points de raffinement (salvage.js) ; renvoie null
+  // s'il a été converti.
   // guaranteed : qualité imposée ; sinon selon la source (monstre : Commun ou Peu commun).
   function giveGear(level, source = 'normal', guaranteed = null, hero = game.hero, slot = null) {
     // createRawGear fournit l'objet brut ; ce moteur le normalise puis le dépose (slot : pièce choisie).
@@ -62,7 +63,7 @@
     }
     normalizeItem(item);
     const where = CANAAN_SALVAGE.deliver(hero, item);
-    if (where === 'dust') return null;
+    if (where === 'points') return null;
     if (where === 'bag')
       canaanLootNotice(hero, '🎁 ' + item.rarity + ' niv. ' + item.level + ' : ' + item.name);
     // Sauvegarde différée : une seule écriture pour tout un butin, après les ajustements des appelants.

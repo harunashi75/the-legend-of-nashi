@@ -168,12 +168,15 @@ test('Boss d’instance : butin, clé des secrets, coffre et portail de retour',
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);
  run('started=true;paused=false;game.hero.level=10;recomputeStats();enterInstance(0)');
  const E=explorer(run);
- // Boss : 61 % de chance d'équipement par héros ; sa mort lève la herse de sa salle.
+ // Boss : des trésors à vendre et des gemmes de raffinement pour chaque héros (plus d'équipement : il est dans le
+ // coffre de fin) ; sa mort lève la herse de sa salle.
  const gates=()=>run('world.flat().filter(t=>t===19).length');
  const kill=(name,r)=>run('{const real=Math.random;Math.random=()=>'+r+';const m=monsters.find(m=>m.t==='+JSON.stringify(name)+');m.hp=0;recordKill(m);monsters=monsters.filter(o=>o!==m);Math.random=real}');
  run('inventory.length=0');E.solve(0);const g0=gates();
- kill('Grignotte, Reine des Rats',0.1);assert.equal(run('inventory.filter(i=>i.origin==="donjon").length'),1,'chanceux : un équipement');assert.ok(gates()<g0);
- E.solve(1);kill('Le Fossoyeur Bossu',0.9);assert.equal(run('inventory.filter(i=>i.origin==="donjon").length'),1,'pas de chance : rien');
+ const loot=()=>JSON.parse(run('JSON.stringify(CANAAN_BAG.piles(game.hero).filter(p=>p.kind==="treasure"||p.kind==="gem").reduce((n,p)=>n+p.n,0))'));
+ kill('Grignotte, Reine des Rats',0.1);assert.equal(run('inventory.filter(i=>i.origin==="donjon").length'),0,'plus d’équipement sur les boss');
+ assert.ok(loot()>=6,'trois trésors et trois gemmes');assert.ok(gates()<g0);
+ E.solve(1);const before=loot();kill('Le Fossoyeur Bossu',0.9);assert.ok(loot()>before,'chaque boss donne son butin');
  // Le boss caché donne une clé des secrets.
  const w=JSON.parse(run('JSON.stringify('+E.plan+'.secretWalls[0].cells[1])'));E.standBy(w[0],w[1]);run('CANAAN_DUNGEON_EXPLORE.interact()');
  run('P.keys=0');kill('Le Rat-Roi aux Mille Queues',0.1);assert.equal(run('P.keys'),1);assert.equal(run('instanceState.cleared'),false);
@@ -195,7 +198,9 @@ test('Boss d’instance : butin, clé des secrets, coffre et portail de retour',
  assert.equal(run('[20,21].includes(world['+exit.y+']['+exit.x+'])'),true,'sur le sol');
  E.walk(exit.x,exit.y);assert.equal(run('CANAAN_DUNGEON_EXPLORE.exitNear(P)'),true);
  assert.equal(run('CANAAN_DUNGEON_EXPLORE.takeExit()'),true);assert.equal(run('!!instanceState'),true,'coffre pas encore ouvert : on reste');
- run('P.x=chests[0].x*TS;P.y=chests[0].y*TS;openNearbyChest()');E.walk(exit.x,exit.y);
+ // Coffre de fin : l'équipement de l'instance (une pièce garantie, puis une chance par autre boss vaincu).
+ run('P.x=chests[0].x*TS;P.y=chests[0].y*TS;openNearbyChest()');
+ assert.ok(run('inventory.filter(i=>i.origin==="donjon").length')>=1,'le coffre donne l’équipement');E.walk(exit.x,exit.y);
  assert.equal(run('CANAAN_DUNGEON_EXPLORE.takeExit()'),true);assert.equal(run('instanceState'),null,'sorti par le portail');
  assert.equal(run('world'),run('overworld'));
  // Raid : six boss ; les deux boss cachés attendent l'ouverture de leur passage.
@@ -231,10 +236,10 @@ test('Groupe en instance : entrée et sortie ensemble, allié à terre relevé, 
  assert.equal(run('!!game.world.instance'),true);
  assert.ok(run('game.heroes.every(h=>Math.hypot(h.player.x-P.x,h.player.y-P.y)<3*TS&&canWalk(h.player.x,h.player.y))'),'tout le groupe à l’entrée');
  assert.equal(run('game.heroes[2].player.dead'),false);assert.equal(run('game.heroes[2].player.hp===game.heroes[2].player.mhp'),true);
- // Coffre de fin : une bourse d'or pour chaque héros, quel que soit celui qui l'ouvre (l'équipement vient des boss).
+ // Coffre de fin : une bourse d'or et l'équipement de l'instance pour chaque héros, quel que soit celui qui l'ouvre.
  run('globalThis.__gold0=game.heroes.map(h=>h.player.gold);game.world.monsters=[];game.world.instance.cleared=true;spawnRewardChest();const c=game.world.chests[0];game.heroes[1].player.x=c.x*TS;game.heroes[1].player.y=c.y*TS');
  assert.equal(run('openNearbyChest(game.heroes[1])'),true);assert.equal(run('openNearbyChest(game.heroes[1])'),false,'une seule ouverture');
- assert.ok(run('game.heroes.every(h=>!h.inventory.some(i=>i.origin==="donjon")&&h.player.gold-__gold0[game.heroes.indexOf(h)]>=60)'));
+ assert.ok(run('game.heroes.every(h=>(h.inventory.some(i=>i.origin==="donjon")||CANAAN_SALVAGE.of(h).length>0)&&h.player.gold-__gold0[game.heroes.indexOf(h)]>=60)'));
  run('leaveInstance()');assert.equal(run('game.world.instance'),null);
  assert.ok(run('game.heroes.every(h=>Math.hypot(h.player.x-game.world.returnPos.x,h.player.y-game.world.returnPos.y)<3*TS)'),'tout le groupe ressort');
  assert.equal(errors.length,0,errors.join('\n'));
@@ -249,7 +254,7 @@ test('Jalon de la phase 2 : quatre héros explorent un donjon sans écran, énig
  assert.ok(r.phases.includes('exploration'),r.phases.join());assert.equal(r.phases.at(-1),'sortie');assert.equal(run('canaanGroupBot.state.done'),true);
  assert.equal(run('game.world.instance'),null,'le groupe est ressorti');assert.ok(r.seconds<700,'terminé en '+r.seconds+' s');
  assert.ok(r.heroes.every(h=>!h.dead),'personne n’est tombé');
- // Butin : 61 % par boss et par héros (0 à 3 objets), la bourse du coffre et une clé des secrets pour chacun.
+ // Butin : l'équipement du coffre (1 à 3 objets), la bourse du coffre et une clé des secrets pour chacun.
  assert.ok(r.heroes.every(h=>h.relics.length<=3&&h.relics.every(x=>/^Rare (7|8|9|10)$/.test(x))&&h.purse>=60&&h.keys===1),JSON.stringify(r.heroes));
  assert.ok(r.heroes.reduce((n,h)=>n+h.kills,0)>=r.foes,'tous les ennemis, les boss et leurs renforts sont abattus');
  assert.ok(r.heroes.slice(1).some(h=>h.kills>0),'les alliés participent');

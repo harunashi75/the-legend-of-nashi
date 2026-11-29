@@ -158,6 +158,7 @@
           hp: p.hp,
           mp: p.mp,
           gold: p.gold,
+          ...(p.copper > 0 ? { copper: Math.floor(p.copper) } : {}),
           ...(p.keys > 0 ? { keys: Math.floor(p.keys) } : {})
         },
         kills: hero.kills,
@@ -167,9 +168,8 @@
         equipment: hero.equipment,
         bank: CANAAN_BANK.export(hero),
         ...(CANAAN_SALVAGE.of(hero).length ? { sacoche: CANAAN_SALVAGE.export(hero) } : {}),
-        bagLevel: canaanBagLevel(hero),
-        // Version du niveau de sac : sans elle, un niveau 3 venait du départ à 40 places (ancienne règle).
-        bagVersion: 2,
+        sacs: cleanBags(hero.bags),
+        raffinement: CANAAN_REFINE.points(hero),
         classe: { id: hero.classe.id, talents: [...hero.classe.talents] },
         armeClasse: CANAAN_CLASS_WEAPON.export(hero),
         artefacts: CANAAN_ARTEFACTS.clean(hero.artefacts),
@@ -234,22 +234,25 @@
         d.level ?? Math.max(1, ...Object.values(hero.equipment).filter(Boolean).map(itemLevel))
       );
       hero.exp = Math.min(count(d.exp), Math.max(0, xpToNext(hero.level) - 1));
-      // Ancienne règle (sans bagVersion) : tout allié avait 40 places (niveau 3) sans rien acheter → 10 places.
-      hero.bagLevel = canaanBagLevel({
-        bagLevel: d.bagVersion === 2 ? d.bagLevel : Math.max(0, (Number(d.bagLevel) || 0) - 3)
-      });
+      // Sacs ; ancienne sauvegarde : assez de sacs pour garder sa place (ancienne règle sans bagVersion : tout allié
+      // avait 40 places, niveau 3, sans rien acheter).
+      hero.bags = Array.isArray(d.sacs)
+        ? cleanBags(d.sacs)
+        : legacyBags(d.bagVersion === 2 ? d.bagLevel : Math.max(0, (Number(d.bagLevel) || 0) - 3));
       // Anciens matériaux de forge, Runes et anciens objets artéfact (supprimés) : rendus en or.
       hero.player.gold =
         count(p.gold) +
         legacyMaterialGold(d.materials, LEGACY_MATERIAL_GOLD) +
         CANAAN_ARTEFACTS.legacyRefund(d).gold;
       hero.player.keys = count(p.keys);
+      hero.player.copper = Math.min(COPPER_PER_GOLD - 1, count(p.copper));
       hero.player.mhp = characterStats(hero).maxHp;
       hero.player.hp = Math.max(1, Math.min(hero.player.mhp, Number(p.hp) || hero.player.mhp));
       // Classe et artéfacts agissent en combat : mêmes vérifications que pour l'hôte (classe connue, talents
       // différents dans la limite des emplacements, artéfacts connus, possédés et jamais deux fois).
       CANAAN_CLASS.setClasse(hero, d.classe);
       CANAAN_CLASS_WEAPON.import(hero, d.armeClasse);
+      CANAAN_REFINE.import(hero, d.raffinement);
       // Compagnon d'avant les classes : il en reçoit une, avec ses talents.
       if (hero.local && !hero.classe.id) giveClass(hero);
       // Arme de classe au niveau et à la qualité du héros ; ses anciennes armes sont rendues en or.

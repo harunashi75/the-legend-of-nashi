@@ -85,8 +85,6 @@ export default {
   'PV / mana : 20 s entre deux': 'HP / mana: 20 s between two',
   'Un seul bonus à la fois': 'Only one bonus at a time',
   'Manger': 'Eat',
-  'Ton garde-manger est vide : pêche, puis cuisine près d’un feu.':
-    'Your pantry is empty: fish, then cook near a fire.',
   'Cuisiner': 'Cook',
   'Déjà cueillie : elle repousse bientôt.': 'Already picked: it will grow back soon.',
   'Sac plein : fais de la place pour récolter.': 'Bag full: make room to gather.',
@@ -123,8 +121,6 @@ export default {
   'Pelle de fouilleur': 'Digger’s shovel',
   'Creuse la terre, l’herbe et le sable de l’île (touche E) : de l’or, des trésors à vendre et des reliques à collectionner (touche V).':
     'Dig the island’s soil, grass and sand (E key): gold, treasures to sell and relics to collect (V key).',
-  'Tu as ta pelle': 'You have your shovel',
-  'Acheter la pelle': 'Buy the shovel',
   'Fouilles': 'Digging',
   'Reliques trouvées': 'Relics found',
   'ta pelle est prête : E sur la terre, l’herbe ou le sable de l’île.':
@@ -399,8 +395,8 @@ export default {
   '+{n} PV': '+{n} HP',
   '+{n} mana': '+{n} mana',
   '{nom} vaincu !': '{nom} defeated!',
-  '{nom} vaincu ! {n} or et un objet Rare reçus. Réapparition dans {m} minutes.':
-    '{nom} defeated! {n} gold and a Rare item received. Respawns in {m} minutes.',
+  '{nom} vaincu ! {n} or, des trésors et des gemmes reçus. Réapparition dans {m} minutes.':
+    '{nom} defeated! {n} gold, treasures and gems received. Respawns in {m} minutes.',
   'Le héros': 'The hero',
   '{nom} remporte un objet LÉGENDAIRE : {objet} !': '{nom} wins a LEGENDARY item: {objet}!',
   'Collection complète : +2500 or': 'Collection complete: +2500 gold',
@@ -981,5 +977,121 @@ export default {
   'Être sauvé par la Couronne du Souverain en plein combat de boss.':
     'Be saved by the Sovereign’s Crown in the middle of a boss fight.',
   'Porter huit pièces Épiques ou mieux.': 'Wear eight Epic or better pieces.',
-  'Porter huit pièces Mythiques.': 'Wear eight Mythic pieces.'
+  'Porter huit pièces Mythiques.': 'Wear eight Mythic pieces.',
+  // ------------------------------------------------------------ Raffinement, monnaie, butin des monstres, potions, sacs
+  '{n} argent': '{n} silver',
+  '{n} cuivre': '{n} copper',
+  'Argent': 'Silver',
+  'Cuivre': 'Copper',
+  'tu en as {n} or': 'you have {n} gold',
+  'Prix': 'Price',
+  'Points de raffinement : convertis l’équipement et les gemmes (clic droit), puis raffine ton arme (fiche C, clic droit sur l’arme).':
+    'Refinement points: convert gear and gems (right-click), then refine your weapon (C sheet, right-click the weapon).',
+  '{n} points de raffinement': '{n} refinement points',
+  '+{n} points de raffinement': '+{n} refinement points',
+  'Convertir en points de raffinement (+{n})': 'Convert into refinement points (+{n})',
+  'Une arme de classe ne se convertit pas.': 'A class weapon cannot be converted.',
+  'Inventaire plein : {nom} converti en {n} points de raffinement.':
+    'Inventory full: {nom} converted into {n} refinement points.',
+  'butin Rare ou mieux gardé quand l’inventaire était plein':
+    'Rare or better loot kept when the inventory was full',
+  'Impossible de raffiner ton arme en combat.': 'You cannot refine your weapon in combat.',
+  'Le raffinement a échoué : ton arme reste {q}. Le coût est perdu.':
+    'Refinement failed: your weapon stays {q}. The cost is lost.',
+  'Raffinement réussi : ton arme devient {q} !': 'Refinement succeeded: your weapon becomes {q}!',
+  'Aucune arme de classe à raffiner.': 'No class weapon to refine.',
+  'Vers': 'To',
+  'Chance de réussite': 'Success chance',
+  'tu en as {n}': 'you have {n}',
+  'Échec : le coût est perdu, l’arme garde sa qualité.':
+    'Failure: the cost is lost, the weapon keeps its quality.',
+  'En cas d’échec, les points et l’or sont perdus ; l’arme garde sa qualité.':
+    'On failure, the points and gold are lost; the weapon keeps its quality.',
+  'Raffiner ({n})': 'Refine ({n})',
+  'Raffiner l’arme': 'Refine weapon',
+  'Retour à la fiche': 'Back to the sheet',
+  'Raffiner': 'Refine',
+  ' · arme de classe, elle grandit avec toi · clic droit : raffiner':
+    ' · class weapon, it grows with you · right-click: refine',
+  'Gemme de raffinement': 'Refinement gem',
+  'Rubis': 'Ruby',
+  'Perle': 'Pearl',
+  'Adamante': 'Adamant',
+  'Opale': 'Opal',
+  'Jadéite': 'Jadeite',
+  'Clic droit : convertir en points de raffinement ({n} points chacune). Les points raffinent ton arme (fiche C, clic droit sur l’arme).':
+    'Right-click: convert into refinement points ({n} points each). Points refine your weapon (C sheet, right-click the weapon).',
+  '{nom} : clic droit pour la convertir en points de raffinement.':
+    '{nom}: right-click to convert it into refinement points.',
+  'Trésor': 'Treasure',
+  'Lâché par les monstres. Le marchand le rachète {n} or.':
+    'Dropped by monsters. The merchant buys it for {n} gold.',
+  'Breloque de cuivre': 'Copper trinket',
+  'Dé à coudre en argent': 'Silver thimble',
+  'Coupe d’étain': 'Pewter cup',
+  'Médaillon gravé': 'Engraved medallion',
+  'Statuette d’ivoire': 'Ivory statuette',
+  'Calice ciselé': 'Chased chalice',
+  'Broche d’argent': 'Silver brooch',
+  'Miroir doré': 'Gilded mirror',
+  'Masque cérémoniel': 'Ceremonial mask',
+  'Diadème ancien': 'Ancient diadem',
+  'Idole d’or': 'Golden idol',
+  'Couronne des rois oubliés': 'Crown of the forgotten kings',
+  'Inventaire plein : {n} trésor(s) laissé(s) au sol.': 'Inventory full: {n} treasure(s) left on the ground.',
+  'Matériaux pleins : gemmes converties (+{n} points de raffinement).':
+    'Materials full: gems converted (+{n} refinement points).',
+  'Potion de vie mineure': 'Minor health potion',
+  'Potion de vie': 'Health potion',
+  'Potion de vie majeure': 'Major health potion',
+  'Potion de mana mineure': 'Minor mana potion',
+  'Potion de mana': 'Mana potion',
+  'Potion de mana majeure': 'Major mana potion',
+  'Potion · niveau {n}': 'Potion · level {n}',
+  'Rend {n} % de tes PV tout de suite ({s} s entre deux potions). Clic : boire.':
+    'Restores {n} % of your HP at once ({s} s between two potions). Click: drink.',
+  'Rend {n} % de ton mana tout de suite ({s} s entre deux potions). Clic : boire.':
+    'Restores {n} % of your mana at once ({s} s between two potions). Click: drink.',
+  '{nom} : niveau {n} requis.': '{nom}: level {n} required.',
+  'Encore {n} s avant une autre potion.': '{n} s more before another potion.',
+  'Boire': 'Drink',
+  'Emplacement rapide': 'Quick slot',
+  'Placer dans l’emplacement rapide': 'Place in the quick slot',
+  'Retirer de l’emplacement rapide': 'Remove from the quick slot',
+  '{nom} placé dans l’emplacement rapide ({touche}).': '{nom} placed in the quick slot ({touche}).',
+  'Emplacement rapide vide : clic droit sur un repas ou une potion de l’inventaire.':
+    'Quick slot empty: right-click a meal or a potion in the inventory.',
+  'Il ne te reste plus de {nom}.': 'You have no {nom} left.',
+  'clic ou touche : utiliser · clic droit : retirer': 'click or key: use · right-click: remove',
+  'Emplacement rapide : clic droit sur un repas ou une potion de l’inventaire pour l’y placer.':
+    'Quick slot: right-click a meal or a potion in the inventory to place it here.',
+  'Emplacement rapide (repas, potion)': 'Quick slot (meal, potion)',
+  'Outil · une case': 'Tool · one slot',
+  'Avec la pelle dans ton inventaire, appuie sur E sur la terre, l’herbe ou le sable de l’île pour creuser.':
+    'With the shovel in your inventory, press E on the island’s dirt, grass or sand to dig.',
+  'Appuie sur E sur la terre, l’herbe ou le sable de l’île pour creuser.':
+    'Press E on the island’s dirt, grass or sand to dig.',
+  'Inventaire plein : libère une case pour la pelle.': 'Inventory full: free a slot for the shovel.',
+  'Sac de voyageur': 'Traveler’s bag',
+  'Sacs': 'Bags',
+  'Potions': 'Potions',
+  'Repas de départ': 'Starter meals',
+  'Outils': 'Tools',
+  '+{n} places dans l’inventaire. {m} emplacements de sac au plus.':
+    '+{n} inventory slots. {m} bag slots at most.',
+  'Tes {n} emplacements de sac sont pleins.': 'Your {n} bag slots are full.',
+  'Il te faut {prix}.': 'You need {prix}.',
+  '{nom} acheté : {n} places dans ton inventaire.': '{nom} bought: {n} slots in your inventory.',
+  'emplacements {n} / {m}': 'slots {n} / {m}',
+  'Acheter ×{n} · {prix}': 'Buy ×{n} · {prix}',
+  'Potions, repas de départ, sacs et pelle. Clic : acheter un · Maj + clic : cinq · clic droit : quantité.':
+    'Potions, starter meals, bags and shovel. Click: buy one · Shift + click: five · right-click: quantity.',
+  'Clic : acheter · Maj + clic : ×5': 'Click: buy · Shift + click: ×5',
+  'Sacs : achète-les chez un marchand ; chacun ajoute ses places à l’inventaire.':
+    'Bags: buy them from a merchant; each adds its slots to the inventory.',
+  'Emplacement de sac libre': 'Free bag slot',
+  'Inventaire plein : convertis (clic droit), vends ou dépose des objets, ou achète un sac chez un marchand. Le butin Rare ou mieux attend dans la sacoche ; le reste est converti tout seul en points de raffinement.':
+    'Inventory full: convert (right-click), sell or deposit items, or buy a bag from a merchant. Rare or better loot waits in the satchel; the rest is converted into refinement points automatically.',
+  'Convertis l’équipement et les gemmes en points de raffinement (clic droit).':
+    'Convert gear and gems into refinement points (right-click).'
 };

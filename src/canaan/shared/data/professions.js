@@ -515,11 +515,11 @@ export const SATCHEL_SIZE = 10;
 export const SATCHEL_MIN_RARITY = 2;
 
 // ---------------------------------------------------------------- Fouilles (pelle)
-// La pelle s'achète une fois pour toutes chez le marchand du Camp de l'Aurore. Chaque coup de pelle sur la terre,
+// La pelle s'achète chez le marchand ; c'est un objet de l'inventaire (une case). Chaque coup de pelle sur la terre,
 // l'herbe ou le sable de l'île peut faire sortir un peu d'or, un trésor à vendre ou une relique à collectionner.
 export const PROF_SHOVEL_PRICE = 12000;
-// Trésors enfouis : objets du sac (matériaux, piles de 100) qui ne servent qu'à être vendus. value : prix d'une
-// unité chez le marchand ; weight : chance relative d'en trouver un.
+// Trésors : objets de l'inventaire (piles de 100) qui ne servent qu'à être vendus. value : prix d'une unité chez le
+// marchand (en or) ; weight : chance relative d'en trouver un. Sans tranche (band) : trésors enfouis (pelle).
 export const PROF_TREASURES = deepFreeze({
   tesson: { name: 'Tesson de poterie', icon: '⟦treasure_tesson⟧', value: 8, weight: 26 },
   fer_cheval: { name: 'Fer à cheval rouillé', icon: '⟦treasure_fer_cheval⟧', value: 14, weight: 20 },
@@ -530,7 +530,21 @@ export const PROF_TREASURES = deepFreeze({
   ambre: { name: 'Éclat d’ambre', icon: '⟦treasure_ambre⟧', value: 95, weight: 4 },
   pepite: { name: 'Grosse pépite d’or', icon: '⟦treasure_pepite⟧', value: 140, weight: 3 },
   ecu: { name: 'Écu des anciens rois', icon: '⟦treasure_ecu⟧', value: 200, weight: 1.5 },
-  perle: { name: 'Perle noire', icon: '⟦treasure_perle⟧', value: 280, weight: 0.8 }
+  perle: { name: 'Perle noire', icon: '⟦treasure_perle⟧', value: 280, weight: 0.8 },
+  // Trésors des monstres (band : tranche de niveau du butin, 0 pour les niveaux 1 à 10 … 5 pour 51 à 60) : ils ne
+  // sortent pas de terre ; chaque ennemi de cette tranche peut en lâcher un (le premier 3 fois sur 4).
+  breloque: { name: 'Breloque de cuivre', icon: '⟦treasure_breloque⟧', value: 6, weight: 3, band: 0 },
+  de_argent: { name: 'Dé à coudre en argent', icon: '⟦treasure_de_argent⟧', value: 13, weight: 1, band: 0 },
+  coupe: { name: 'Coupe d’étain', icon: '⟦treasure_coupe⟧', value: 16, weight: 3, band: 1 },
+  medaillon: { name: 'Médaillon gravé', icon: '⟦treasure_medaillon⟧', value: 32, weight: 1, band: 1 },
+  statuette: { name: 'Statuette d’ivoire', icon: '⟦treasure_statuette⟧', value: 32, weight: 3, band: 2 },
+  calice: { name: 'Calice ciselé', icon: '⟦treasure_calice⟧', value: 64, weight: 1, band: 2 },
+  broche: { name: 'Broche d’argent', icon: '⟦treasure_broche⟧', value: 56, weight: 3, band: 3 },
+  miroir: { name: 'Miroir doré', icon: '⟦treasure_miroir⟧', value: 112, weight: 1, band: 3 },
+  masque: { name: 'Masque cérémoniel', icon: '⟦treasure_masque⟧', value: 88, weight: 3, band: 4 },
+  diademe: { name: 'Diadème ancien', icon: '⟦treasure_diademe⟧', value: 176, weight: 1, band: 4 },
+  idole: { name: 'Idole d’or', icon: '⟦treasure_idole⟧', value: 128, weight: 3, band: 5 },
+  couronne: { name: 'Couronne des rois oubliés', icon: '⟦treasure_couronne⟧', value: 256, weight: 1, band: 5 }
 });
 // Reliques : trois par biome de l'île (zone : rang dans ZONES), à collectionner (onglet Fouilles de la touche Y).
 // Elles ne vont pas dans le sac et ne se vendent pas.

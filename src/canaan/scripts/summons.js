@@ -340,7 +340,7 @@
   };
   // ---------------------------------------------------------------- Arme de classe
   // Chaque classe a son arme (shared/data/classes.js, weapon) : elle prend le niveau du héros et ne quitte jamais sa
-  // main. Le Grimoire et la Grande hache sont des Reliques ; les autres montent de qualité avec les essences des boss
+  // main. Le Grimoire et la Grande hache sont des Reliques ; les autres montent de qualité par raffinement
   // (hero.weaponTiers : rang gagné par classe, gardé même en changeant de classe).
   const classOf = id => CLASSES.find(c => c.id === id) || null;
   const weaponDef = type => WEAPON_DEFINITIONS[type] || null;
@@ -354,7 +354,7 @@
         clean[c.id] = Math.min(GEAR_RARITIES.length - 1, raw[c.id]);
     return (hero.weaponTiers = clean);
   }
-  // Rang de qualité actuel de l'arme d'une classe (Peu commun d'office au niveau 10).
+  // Rang de qualité actuel de l'arme d'une classe (gagné par raffinement).
   const tierOf = (hero, classId) => classWeaponTier(hero.level, tiersOf(hero)[classId] || 0);
   // Qualité de l'arme d'une classe pour ce héros : Relique, ou celle de son rang.
   function rarityFor(hero, classId) {

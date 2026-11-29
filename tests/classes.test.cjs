@@ -55,14 +55,14 @@ test('Classes : neuf classes de dix talents, chacune son arme, cinq emplacements
   assert.equal(cast.weapon,'dualsword');
 });
 
-test('Arme de classe : donnée avec la classe, au niveau du héros, Commun puis Peu commun au niveau 10, Relique pour deux classes',()=>{
+test('Arme de classe : donnée avec la classe, au niveau du héros, Commun jusqu’au premier raffinement, Relique pour deux classes',()=>{
   const g=game();
   g.game.hero.level=5;g.CANAAN_CLASS_STATE.import({id:'chasseur',talents:[]});
   let w=g.equipment.weapon;assert.equal(w.weaponType,'bow');assert.equal(w.bound,'chasseur');assert.equal(w.rarity,'Commun');
   assert.equal(w.level,5);assert.equal(w.name,'Arc de chasse');same(Object.keys(w.sec),['crit','mastery']);
   g.game.hero.level=12;g.CANAAN_SUMMONS.syncPact(g.game.hero);w=g.equipment.weapon;
-  assert.equal(w.rarity,'Peu commun','Peu commun d’office au niveau 10');assert.equal(w.name,'Arc du pisteur');
-  // Qualité gagnée avec les essences : gardée par classe.
+  assert.equal(w.rarity,'Commun','plus de Peu commun d’office : la qualité vient du raffinement');assert.equal(w.name,'Arc du pisteur');
+  // Qualité gagnée par raffinement : gardée par classe.
   g.game.hero.weaponTiers={chasseur:3};g.CANAAN_SUMMONS.syncPact(g.game.hero);assert.equal(g.equipment.weapon.rarity,'Épique');
   g.CANAAN_CLASS_STATE.import({id:'invocateur',talents:[]});
   assert.equal(g.equipment.weapon.weaponType,'grimoire');assert.equal(g.equipment.weapon.rarity,'Relique');
@@ -75,24 +75,36 @@ test('Arme de classe : donnée avec la classe, au niveau du héros, Commun puis 
   assert.equal(g.equipment.weapon.bound,'chasseur');
 });
 
-test('Montée en qualité : essences des boss, niveau, or, et chaque marche jusqu’au Mythique',()=>{
+test('Raffinement : points de raffinement, niveau, or et chance de réussite ; un échec consomme le coût, jusqu’au Mythique',()=>{
   const g=game();g.game.hero.level=20;g.CANAAN_CLASS_STATE.import({id:'guerrier',talents:[]});
-  const W=g.CANAAN_CLASS_WEAPON,hero=g.game.hero;hero.player.gold=0;
-  let st=W.status(hero);assert.equal(st.tier,1);assert.equal(st.next.tier,2);assert.equal(st.next.essence,'shard');
-  assert.equal(W.upgrade(hero),false,'il manque les éclats et l’or');
-  W.grant(hero,{shard:8});hero.player.gold=400;
-  assert.equal(W.upgrade(hero),true);assert.equal(g.equipment.weapon.rarity,'Rare');same(W.essences(hero),{});
-  assert.equal(hero.player.gold,0);
-  // Épique : niveau 40 et 10 sceaux ; Légendaire et Mythique : fragments d'Aurore, niveaux 58 et 60.
-  W.grant(hero,{seal:10});hero.player.gold=1500;assert.equal(W.upgrade(hero),false,'niveau 40 requis');
-  hero.level=40;assert.equal(W.upgrade(hero),true);assert.equal(g.equipment.weapon.rarity,'Épique');
-  hero.level=60;W.grant(hero,{aurora:35});hero.player.gold=14000;
-  assert.equal(W.upgrade(hero),true);assert.equal(W.upgrade(hero),true);assert.equal(g.equipment.weapon.rarity,'Mythique');
-  assert.equal(W.status(hero).next,null);assert.equal(W.upgrade(hero),false);
-  // Sauvegarde : rangs et essences nettoyés.
-  same(W.export(hero),{tiers:{guerrier:5},essences:{}});
-  W.import(hero,{tiers:{guerrier:9,invocateur:3,inconnu:2},essences:{shard:-4,seal:2.7,aurora:'x'}});
-  same(W.export(hero),{tiers:{guerrier:5},essences:{seal:2}});
+  const W=g.CANAAN_CLASS_WEAPON,hero=g.game.hero,win=()=>0,lose=()=>0.999;hero.player.gold=0;hero.refine=0;
+  let st=W.status(hero);assert.equal(st.tier,0);assert.equal(st.next.tier,1);assert.equal(st.next.chance,1);
+  assert.equal(W.upgrade(hero,win),false,'il manque les points et l’or');assert.equal(hero.refine,0);
+  // Peu commun : 100 points, 20 or, réussite assurée.
+  hero.refine=100;hero.player.gold=20;assert.equal(W.upgrade(hero,lose),true);assert.equal(g.equipment.weapon.rarity,'Peu commun');
+  assert.equal(hero.refine,0);assert.equal(hero.player.gold,0);
+  // Rare : 80 %. Un échec consomme les points et l'or, l'arme garde sa qualité.
+  hero.refine=500;hero.player.gold=200;assert.equal(W.status(hero).next.chance,0.8);
+  assert.equal(W.upgrade(hero,lose),true,'la tentative a lieu');assert.equal(g.equipment.weapon.rarity,'Peu commun');
+  assert.equal(hero.refine,0);assert.equal(hero.player.gold,0);assert.equal(hero.lastRefine.ok,false);
+  hero.refine=500;hero.player.gold=200;assert.equal(W.upgrade(hero,win),true);assert.equal(g.equipment.weapon.rarity,'Rare');
+  assert.equal(hero.lastRefine.ok,true);
+  // Épique : niveau 40 requis ; Légendaire et Mythique : niveaux 58 et 60.
+  hero.refine=2000;hero.player.gold=1000;assert.equal(W.upgrade(hero,win),false,'niveau 40 requis');assert.equal(hero.refine,2000);
+  hero.level=40;assert.equal(W.upgrade(hero,win),true);assert.equal(g.equipment.weapon.rarity,'Épique');
+  hero.level=60;hero.refine=15000;hero.player.gold=11000;
+  assert.equal(W.upgrade(hero,win),true);assert.equal(W.upgrade(hero,win),true);assert.equal(g.equipment.weapon.rarity,'Mythique');
+  assert.equal(W.status(hero).next,null);assert.equal(W.upgrade(hero,win),false);
+  // Panneau : chance de réussite, coût en points et en or.
+  hero.level=20;hero.weaponTiers={guerrier:1};g.CANAAN_SUMMONS.syncPact(hero);
+  const html=W.panelHtml(hero);assert.match(html,/80 %/);assert.match(html,/500 points de raffinement/);assert.match(html,/coin-gold/);
+  // Sauvegarde : rangs nettoyés. Ancienne sauvegarde : essences converties en points, Peu commun gardé dès le niveau 10.
+  same(W.export(hero),{tiers:{guerrier:1}});
+  W.import(hero,{tiers:{invocateur:3,inconnu:2},essences:{shard:2,seal:1,aurora:'x'}});
+  const tiers=W.export(hero).tiers;
+  assert.equal(tiers.guerrier,1);assert.equal(tiers.invocateur,undefined,'une Relique ne garde pas de rang');
+  assert.ok(Object.values(tiers).every(t=>t===1),'Peu commun gardé pour chaque classe');
+  assert.equal(hero.legacyRefine,2*60+200);assert.equal(g.CANAAN_REFINE.import(hero,5),325);
   // Les Reliques ne montent pas de qualité.
   g.CANAAN_CLASS_STATE.import({id:'berserker',talents:[]});assert.equal(W.status(hero).relic,true);assert.equal(W.upgrade(hero),false);
 });

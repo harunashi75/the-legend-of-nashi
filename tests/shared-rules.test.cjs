@@ -111,13 +111,13 @@ test('Catalogues partagés gelés : donjons copiés pour chaque partie, monstres
  const url=f=>require('node:url').pathToFileURL(path.join(__dirname,'..','src','canaan','shared',f)).href;
  const world=await import(url('data/world.js')),economy=await import(url('data/economy.js')),classes=await import(url('data/classes.js'));
  const stats=await import(url('data/stats.js')),rules=await import(url('rules/stats.js'));
- for(const value of [world.INSTANCE_DEFS,world.INSTANCE_DEFS[9].difficulties.heroic,world.MOB_TYPES[0],world.WORLD_BOSS_DEFS[0],economy.SOURCE_REWARDS.normal,economy.LEGACY_MATERIAL_GOLD,economy.BAG_PRICES,classes.CLASSES[0].talents[0],classes.CLASSES[3].elements,classes.ELEMENTS.ice,stats.PRIMARY_STATS.attack,stats.SLOT_PROFILE.weapon,stats.ZONE_LEVELS[0],stats.QUALITY_FACTOR])
+ for(const value of [world.INSTANCE_DEFS,world.INSTANCE_DEFS[9].difficulties.heroic,world.MOB_TYPES[0],world.WORLD_BOSS_DEFS[0],economy.SOURCE_REWARDS.secretChest,economy.LEGACY_MATERIAL_GOLD,economy.BAGS,economy.REFINE_GEMS.rubis,economy.POTIONS.vie,classes.CLASSES[0].talents[0],classes.CLASSES[3].elements,classes.ELEMENTS.ice,stats.PRIMARY_STATS.attack,stats.SLOT_PROFILE.weapon,stats.ZONE_LEVELS[0],stats.QUALITY_FACTOR])
   assert.equal(Object.isFrozen(value),true);
  // Chaque partie reçoit sa propre liste de donjons, modifiable par la génération de l'île.
  const a=world.createInstances(),b=world.createInstances();
  a[0].x=42;a[9].difficulties.normal.hp=9;assert.equal(b[0].x,0);assert.equal(world.INSTANCE_DEFS[9].difficulties.normal.hp,1);
  assert.equal(Object.isFrozen(a[0]),false);assert.equal(a.length,14);assert.equal(world.WORLD_BOSS_DEFS.length,8);assert.equal(world.MOB_TYPES.length,47);
- assert.equal(world.BOSS_RESPAWN_MS,720000);assert.equal(economy.BAG_PRICES.length,9);assert.equal(classes.CLASSES.length,9);assert.deepEqual(classes.TALENT_SLOT_LEVELS,[1,10,20,30,40]);
+ assert.equal(world.BOSS_RESPAWN_MS,720000);assert.equal(economy.BAGS.voyageur.slots,30);assert.equal(economy.BAG_SLOTS,4);assert.equal(classes.CLASSES.length,9);assert.deepEqual(classes.TALENT_SLOT_LEVELS,[1,10,20,30,40]);
  assert.equal(stats.PRIMARY_KEYS.length,3);assert.equal(stats.SECONDARY_KEYS.length,6);assert.equal(stats.MAX_LEVEL,60);
  assert.deepEqual(stats.ZONE_LEVELS.map(z=>z.join('-')),['1-10','10-20','20-30','30-40','40-50','50-60','60-60']);assert.equal(rules.xpToNext(60),0);
  // Talents : un nom court par talent de chaque classe, ordre conseillé des compagnons complet, info-bulles valides.
@@ -187,9 +187,9 @@ test('Règles partagées dans Node : objets, statistiques, niveaux, XP, économi
  // Le jeu passe par ces mêmes règles : mêmes résultats que les appels directs.
  const {run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  run('game.hero.level=45;equipment={...Object.fromEntries(Object.keys(gearSlots).map(k=>[k,null])),weapon:'+JSON.stringify({id:'w',...sword,weaponType:'bow',sec})+'}');
- const game=JSON.parse(run('JSON.stringify({stats:(()=>{const s=characterStats();return {maxHp:s.maxHp,attack:s.attack,defense:s.defense}})(),sell:gearSellValue(equipment.weapon),shop:shopPrice()})'));
+ const game=JSON.parse(run('JSON.stringify({stats:(()=>{const s=characterStats();return {maxHp:s.maxHp,attack:s.attack,defense:s.defense}})(),sell:gearSellValue(equipment.weapon)})'));
  assert.deepEqual(game.stats,{maxHp:st.maxHp,attack:st.attack,defense:st.defense});
- assert.equal(game.sell,economy.sellValue({rarity:'Légendaire'},45));assert.equal(game.shop,economy.shopPriceAt(45));
+ assert.equal(game.sell,economy.sellValue({rarity:'Légendaire'},45));
 });
 
 test('Objet game : game.hero porte le héros, statistiques de n’importe quel héros, anciens noms globaux disparus du jeu',()=>{
@@ -258,7 +258,7 @@ test('Simulation sans écran : intention du héros, monstres, projectiles et but
  run('globalThis.__view=game.view;game.view={notify:m=>__messages.push(m),chat:()=>{}}');
  // Succès coupés : leurs récompenses en or fausseraient le compte (ils sont testés à part).
  run('CanaanStages.achievements={after(){}}');
- const x0=run('P.x'),gold0=run('P.gold'),hp0=run('P.hp');
+ const x0=run('P.x'),gold0=run('canaanWallet(game.hero)'),hp0=run('P.hp');
  // Plus aucun écran : tout accès au document échoue.
  const screen=g.document;g.document=new Proxy({},{get(_t,key){throw new Error('accès à l’écran pendant la simulation : document.'+String(key))}});
  try{
@@ -270,7 +270,8 @@ test('Simulation sans écran : intention du héros, monstres, projectiles et but
   for(let i=0;i<600;i++)run('time++;simulateStep();updateWorld();__minHp=Math.min(__minHp,P.hp)');
  }finally{g.document=screen}
  assert.ok(run('P.x')>x0,'le héros suit son intention');
- assert.equal(run('P.gold'),gold0+7);assert.ok(messages.includes('+7 or'),'le message passe par game.view');
+ // Pièces au sol : en cuivre (7 cuivre ici), ramassées dans la bourse.
+ assert.equal(run('canaanWallet(game.hero)'),gold0+7);assert.ok(messages.includes('+7 cuivre'),'le message passe par game.view');
  assert.ok(run('__minHp')<hp0,'le monstre a frappé');assert.equal(run('game.world.projectiles.length'),0);
  assert.equal(errors.length,0,errors.join('\n'));
  // Avec l'interface, le même relais affiche les messages à l'écran.

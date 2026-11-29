@@ -1348,8 +1348,9 @@
     // Coups reçus, or et butin du héros.
     if (watch.hp !== null && P.hp < watch.hp - 1 && !P.dead) hurtSound();
     watch.hp = P.hp;
-    if (watch.gold !== null && P.gold > watch.gold) coinSound();
-    watch.gold = P.gold;
+    const wallet = canaanWallet(game.hero);
+    if (watch.gold !== null && wallet > watch.gold) coinSound();
+    watch.gold = wallet;
     const bag = game.hero.inventory?.length || 0;
     if (watch.bag !== null && bag > watch.bag) lootSound();
     watch.bag = bag;

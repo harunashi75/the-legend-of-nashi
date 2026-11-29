@@ -114,6 +114,53 @@ svg.ico.solo {
 #hud #gold {
   color: var(--rpg-gold-bright);
 }
+/* Bourse : or, argent et cuivre, chaque somme suivie de sa pièce. */
+.coins {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  white-space: nowrap;
+}
+.coin::after {
+  content: '';
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.22em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #2a1a08;
+  vertical-align: -0.04em;
+}
+.coin-gold {
+  color: #ffd76a;
+}
+.coin-gold::after {
+  background: radial-gradient(circle at 35% 35%, #fff2b0, #e8b84a 55%, #8a5a1a);
+}
+.coin-silver {
+  color: #dfe6ee;
+}
+.coin-silver::after {
+  background: radial-gradient(circle at 35% 35%, #ffffff, #b8c2cc 55%, #5e6870);
+}
+.coin-copper {
+  color: #f0a878;
+}
+.coin-copper::after {
+  background: radial-gradient(circle at 35% 35%, #ffd2b0, #c8743e 55%, #6a3416);
+}
+/* Points de raffinement (pied de l'inventaire, à gauche de la bourse). */
+.bag-refine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: #c9b6ff;
+  white-space: nowrap;
+}
+.bag-refine .ico {
+  width: 1.2em;
+  height: 1.2em;
+}
 #zone {
   color: #b3f2c8;
 }

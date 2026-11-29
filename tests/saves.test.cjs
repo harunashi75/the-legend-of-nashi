@@ -13,17 +13,19 @@ const {
 test('Sauvegarde en donjon : reprise au portail avec or, objets, sacs et talents',()=>{
   const g=storageGame();g.setClass('druide',[0,2,4]);g.P.gold=123;g.P.hp=42;g.P.mp=31;
   g.instanceState={index:1};g.returnPos={x:700,y:900};g.P.x=5760;g.P.y=6384;
-  g.bagLevel=4;g.openedChests=['chest1'];
+  g.game.hero.bags=['voyageur','voyageur'];g.game.hero.refine=321;g.P.copper=4567;g.openedChests=['chest1'];
   g.worldBossTimers={dragon:123456};g.inventory=[{id:'loot',slot:'armor',ilvl:90}];
   assert.equal(g.saveGame(),true);const saved=JSON.parse(g.db.get(g.CANAAN_PERSISTENCE.key));
   assert.equal(saved.schema,10);assert.equal(saved.heros.hote.player.x,700);assert.equal(saved.heros.hote.player.y,900);
   assert.deepEqual(saved.monde.openedChests,['chest1']);assert.deepEqual(saved.heros.invites,{});
   assert.equal('materials' in saved.heros.hote,false,'plus de matériaux de forge');
-  g.P.gold=0;g.inventory=[];g.equipment={};
+  assert.deepEqual(saved.heros.hote.sacs,['voyageur','voyageur']);assert.equal(saved.heros.hote.raffinement,321);assert.equal(saved.heros.hote.player.copper,4567);
+  g.P.gold=0;g.P.copper=0;g.inventory=[];g.equipment={};g.game.hero.bags=[];g.game.hero.refine=0;
   assert.equal(g.loadGame(),true);
   assert.equal(g.P.x,700);assert.equal(g.P.y,900);assert.equal(g.P.hp,42);assert.equal(g.P.mp,31);
   assert.equal(g.instanceState,null);assert.equal(g.returnPos,null);assert.equal(g.world,g.overworld);
-  assert.equal(g.P.gold,123);assert.equal(g.bagLevel,4);
+  assert.equal(g.P.gold,123);assert.equal(g.P.copper,4567);assert.equal(JSON.stringify(g.game.hero.bags),'["voyageur","voyageur"]');
+  assert.equal(g.game.hero.refine,321);assert.equal(g.BAG_LIMIT,80);
   assert.equal(g.inventory[0].id,'loot');assert.equal(g.inventory[0].level,g.levelFromIlvl(90),'ancien iLvl converti');assert.equal(Object.keys(g.inventory[0].sec).length,2);
   assert.equal(JSON.stringify(g.CANAAN_CLASS.audit().talents),'[0,2,4]');assert.equal(g.CANAAN_CLASS.audit().id,'druide');assert.equal(g.worldBossTimers.dragon,123456);
 });

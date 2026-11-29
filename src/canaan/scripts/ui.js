@@ -11,34 +11,8 @@
       if (!button.hasAttribute('type')) button.type = 'button';
     });
   }
-  function bagUpgradeHTML() {
-    const state = window.CANAAN_BAG_VIEW();
-    return (
-      '<section class="bag-upgrade"><div><strong>🎒 Capacité du sac : ' +
-      state.capacity +
-      ' / ' +
-      bagSlots(BAG_MAX_LEVEL) +
-      '</strong><p>Amélioration permanente : +' +
-      BAG_STEP +
-      ' emplacements par achat · ' +
-      state.level +
-      '/' +
-      BAG_MAX_LEVEL +
-      ' améliorations</p></div>' +
-      (state.max
-        ? '<b class="bag-max">✓ Capacité maximale atteinte</b>'
-        : '<button type="button" data-action="buyBagUpgrade" ' +
-          (P.gold < state.price ? 'disabled' : '') +
-          '>＋ ' +
-          BAG_STEP +
-          ' emplacements · 🪙 ' +
-          state.price +
-          ' or</button>') +
-      '</section>'
-    );
-  }
-  // Case d'une pièce du sac : clic pour l'équiper ; clic droit pour le menu (Bague 2, vendre près d'un marchand,
-  // démanteler : item-menu.js).
+  // Case d'une pièce de l'inventaire : clic pour l'équiper ; clic droit pour le menu (Bague 2, vendre près d'un
+  // marchand, convertir en points de raffinement : item-menu.js).
   function bagCell(item, index) {
     if (!item)
       return '<div class="bag-sale-wrap"><div class="bag-cell empty" title="Emplacement vide"><span class="bag-icon">＋</span><span class="bag-name">Vide</span></div></div>';
@@ -77,9 +51,9 @@
       '</div>'
     );
   }
-  // Sac (touche I) : une seule vue, rangée par rubriques. Dans la place du sac (BAG_LIMIT) : l'équipement, les
-  // utilitaires (clés, repas) et le reste (trésors déterrés), puis ses cases libres ; ensuite les matériaux récoltés
-  // (herbes, poissons, viandes, peaux, poudres), dans leurs propres MAT_LIMIT cases.
+  // Inventaire (touche I) : une seule vue, rangée par rubriques. Dans ses places (BAG_LIMIT : 20, plus celles des
+  // sacs) : l'équipement, les utilitaires (pelle, clés, potions, repas) et le reste (trésors), puis ses cases libres ;
+  // ensuite les matériaux (herbes, poissons, viandes, peaux, gemmes), dans leurs propres MAT_LIMIT cases.
   function bagGroup(icon, title, count, cells, note = '') {
     return (
       '<h3 class="bag-subhead">' +
@@ -109,7 +83,28 @@
     modernPanel(inventoryHTML());
     prepare('inventory');
   }
-  // Contenu du sac (I), seul ou à côté de la fiche.
+  // Emplacements de sac (en tête de l'inventaire) : les sacs portés, puis les emplacements libres.
+  function bagSlotsHTML() {
+    const bags = cleanBags(game.hero.bags);
+    let html =
+      '<div class="bag-slots" title="' +
+      safeGearText(tt('Sacs : achète-les chez un marchand ; chacun ajoute ses places à l’inventaire.')) +
+      '">';
+    for (let i = 0; i < BAG_SLOTS; i++) {
+      const id = bags[i];
+      html += id
+        ? '<span class="bag-slot full" title="' +
+          safeGearText(BAGS[id].name + ' · +' + BAGS[id].slots) +
+          '">⟦bag_' +
+          id +
+          '⟧<small>' +
+          BAGS[id].slots +
+          '</small></span>'
+        : '<span class="bag-slot" title="' + safeGearText(tt('Emplacement de sac libre')) + '"></span>';
+    }
+    return html + '</div>';
+  }
+  // Contenu de l'inventaire (I), seul ou à côté de la fiche.
   function inventoryHTML() {
     updateCapacity();
     game.hero.inventory.forEach(item => window.CANAAN_GEAR.normalize(item));
@@ -131,29 +126,30 @@
       matUsed = CANAAN_BAG.matUsed(game.hero);
     return (
       rpgHeader(
-        '🎒 Sac <small>' + used + ' / ' + BAG_LIMIT + '</small>',
+        '🎒 Inventaire <small>' + used + ' / ' + BAG_LIMIT + '</small>',
         '<button type="button" class="bag-sort" data-action="sortBag" title="Ranger l’équipement : par emplacement, qualité puis niveau"' +
           (game.hero.inventory.length < 2 ? ' disabled' : '') +
           '>⇅ Trier</button>'
       ) +
       // Une ligne d'aide ; le détail au survol.
-      '<p class="bag-hint muted" title="Survole un objet pour afficher son comparatif. Clique pour l’équiper (un repas se mange). Clic droit : Bague 2, vendre chez un marchand, démanteler. Démanteler : la pièce devient de la poudre d’enchantement, même en donjon.">' +
+      '<p class="bag-hint muted" title="Survole un objet pour afficher son comparatif. Clique pour l’équiper (un repas se mange, une potion se boit). Clic droit : Bague 2, vendre chez un marchand, convertir en points de raffinement, placer dans l’emplacement rapide.">' +
       'Clic : équiper · Clic droit : options · ' +
       (merchant ? '💰 Marchand proche : vente disponible.' : '💰 Vente chez un marchand (E).') +
       '</p>' +
       '<div class="modern-body bag-panel panel-scroll" data-panel-size="bag">' +
+      bagSlotsHTML() +
       bagGroup('⚔️', 'Équipement', gear.length, gear) +
       // Artéfacts de l'Arène (non équipés) : liés au héros, sans place prise ; un clic les équipe.
       (artefacts.length ? bagGroup('🔮', 'Artéfacts', artefacts.length, artefacts, 'sans place prise') : '') +
-      bagGroup('🗝️', 'Utilitaire', util.length, util, 'clés, repas') +
-      bagGroup('💎', 'Autre', other.length, other, 'trésors déterrés') +
+      bagGroup('🗝️', 'Utilitaire', util.length, util, 'outils, clés, potions, repas') +
+      bagGroup('💎', 'Autre', other.length, other, 'trésors à vendre') +
       (free
         ? '<h3 class="bag-subhead">＋ Libres <small>' +
           free +
           '</small></h3><div class="modern-bag">' +
           Array.from({ length: free }, () => bagCell(null)).join('') +
           '</div>'
-        : '<p class="weapon-hint">🎒 Sac plein : démantèle (clic droit), vends ou dépose des objets, ou agrandis ton sac chez un marchand. Le butin Rare ou mieux attend dans la sacoche ; le reste est démantelé tout seul.</p>') +
+        : '<p class="weapon-hint">🎒 Inventaire plein : convertis (clic droit), vends ou dépose des objets, ou achète un sac chez un marchand. Le butin Rare ou mieux attend dans la sacoche ; le reste est converti tout seul en points de raffinement.</p>') +
       CANAAN_SALVAGE.section() +
       '<div class="bag-section-mat">' +
       bagGroup(
@@ -161,20 +157,21 @@
         'Matériaux',
         matUsed + ' / ' + CANAAN_BAG.MAT_LIMIT,
         mats,
-        'herbes, poissons, viandes, peaux, poudres'
+        'herbes, poissons, viandes, peaux, gemmes'
       ) +
       '<p class="muted">Leurs ' +
       CANAAN_BAG.MAT_LIMIT +
-      ' cases de 100 ne prennent pas la place du sac.</p></div>' +
+      ' cases de 100 ne prennent pas la place de l’inventaire.</p></div>' +
       '</div>' +
-      // Pied du sac, comme dans les MMO : l'or du héros (et la vente rapide près d'un marchand).
+      // Pied de l'inventaire, comme dans les MMO : les points de raffinement à gauche, la bourse (or, argent, cuivre)
+      // à droite, et la vente rapide près d'un marchand.
       '<div class="bag-foot">' +
+      canaanRefineTag() +
       (merchant
         ? '<button type="button" data-action="sellAllCommon">💰 Vendre les objets communs</button>'
-        : '<span></span>') +
-      '<span class="bag-gold">' +
-      Math.floor(P.gold).toLocaleString('fr-FR') +
-      ' or</span></div>'
+        : '') +
+      canaanGoldTag() +
+      '</div>'
     );
   }
   function charSlot(slot) {
@@ -193,7 +190,9 @@
       (rarity ? rarity.color : 'transparent') +
       '" data-tooltip-slot="' +
       slot +
-      '" data-action="' +
+      '"' +
+      (item ? ' data-menu="worn"' : '') +
+      ' data-action="' +
       (item ? 'unequip' : 'hideGearTooltip') +
       '" data-slot="' +
       slot +
@@ -203,7 +202,9 @@
           ' — ' +
           (item
             ? gearDisplayName(item) +
-              (isBoundItem(item) ? ' · arme de classe, elle grandit avec toi' : ' · cliquer pour retirer')
+              (isBoundItem(item)
+                ? ' · arme de classe, elle grandit avec toi · clic droit : raffiner'
+                : ' · cliquer pour retirer')
             : 'emplacement libre')
       ) +
       '">' +
@@ -349,8 +350,7 @@
     canaanCharacterTab: () => charTab,
     charSlot,
     showGearTooltip,
-    showEquippedTooltip,
-    bagUpgradeHTML
+    showEquippedTooltip
   });
 })();
 // Aperçu direct, utilisé une fois par rendu de la fiche personnage.

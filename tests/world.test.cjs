@@ -102,7 +102,7 @@ test('Sylvaëlle, la cité elfique : palissade sans trou, porte au niveau 60, Gr
  assert.equal(run('CANAAN_SHOP.handle(game.hero,{op:"shop-buy",index:'+helm+'})'),false,'pas assez d’or');
  // La fenêtre est celle du marchand du camp : marchandise à gauche, sac à vendre à droite.
  run('globalThis.__html="";showPanel=h=>{__html=h;document.getElementById("overlay").style.display="flex"};CANAAN_CITY.interact()');
- assert.match(run('__html'),/Thalion/);assert.match(run('__html'),/shop-columns/);assert.match(run('__html'),/data-action="shopBuy"/);assert.match(run('__html'),/Ton sac/);
+ assert.match(run('__html'),/Thalion/);assert.match(run('__html'),/shop-columns/);assert.match(run('__html'),/data-action="shopBuy"/);assert.match(run('__html'),/Ton inventaire/);
  // Atelier : apparences elfiques exclusives (jamais tirées au butin).
  assert.equal(run('SKINS.filter(s=>s.shop).length'),4);assert.equal(run('(()=>{for(let i=0;i<400;i++){const id=CANAAN_WARDROBE.roll("secretBoss",()=>Math.random()*0.18);if(id&&SKINS.find(s=>s.id===id).shop)return false}return true})()'),true);
  near('elfe_couture');run('P.gold=5000;game.hero.skins={owned:[]}');

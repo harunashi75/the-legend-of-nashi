@@ -704,8 +704,9 @@
     for (const h of members()) canaanLootNotice(h, text);
   };
   const host = () => game.mode !== 'guest' && !game.world.instance?.guestView;
-  // Mort d'un boss d'instance. Boss caché : une clé des secrets pour chaque héros. Boss : 61 % de chance d'un
-  // équipement pour chacun, puis la herse de sa salle se lève. Renvoie true au dernier boss (instance terminée).
+  // Mort d'un boss d'instance. Boss caché : une clé des secrets pour chaque héros. Boss : trésors et gemmes pour
+  // chacun (l'équipement est dans le coffre de fin), puis la herse de sa salle se lève. Renvoie true au dernier boss
+  // (instance terminée).
   function onInstanceBossDown(m) {
     const inst = game.world.instance;
     if (!inst) return false;
@@ -717,6 +718,7 @@
       // La clé va dans le sac (piles de 20), même plein : elle n'est jamais perdue.
       for (const h of members()) {
         CANAAN_BAG.add(h, 'key', 'secret', 0, 1);
+        grantMobLoot(h, 'boss', canaanMobLevel(m));
         CANAAN_WARDROBE.drop('secretBoss', h);
         CANAAN_MOUNTS.drop('secretBoss', h);
         canaanLootNotice(
@@ -732,8 +734,7 @@
       return false;
     }
     for (const h of members()) {
-      if (Math.random() < DUNGEON_BOSS_DROP_CHANCE) dropTierGear(i, h);
-      else canaanLootNotice(h, '🎲 ' + m.t + ' : pas d’équipement cette fois.');
+      grantMobLoot(h, 'boss', canaanMobLevel(m));
       // Apparence : chance propre à chaque héros (plus haute et plus belle en raid).
       CANAAN_WARDROBE.drop(instances[i].raid ? 'raid' : 'dungeon', h);
       CANAAN_MOUNTS.drop(instances[i].raid ? 'raid' : 'dungeon', h);

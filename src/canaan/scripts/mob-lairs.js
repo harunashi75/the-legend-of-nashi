@@ -279,7 +279,7 @@
         t: type.name,
         r: elite ? 19 : 16,
         cd: 0,
-        g: mobGold(level, elite),
+        g: mobCoins(level, elite ? 'elite' : 'normal'),
         mobColor: type.color,
         elite,
         zoneMob: true,

@@ -28,9 +28,12 @@ test('Chacun à son niveau : monstres à niveau fixe, chacun frappe et encaisse 
   run('started=true;globalThis.l=canaanCreateHero({name:"L",x:0,y:0})');
   // Sac : 20 places au départ ; un héros enregistré sous l'ancienne règle (40 places par défaut) revient au départ.
   assert.equal(run('canaanBagLimit(l)'),20);
-  run('CANAAN_GROUP.importGuests({"local-a":{pseudo:"A",bagLevel:3},"local-b":{pseudo:"B",bagLevel:5},"local-c":{pseudo:"C",bagLevel:2,bagVersion:2}})');
-  assert.deepEqual([run('game.guests["local-a"].bagLevel'),run('game.guests["local-b"].bagLevel'),run('game.guests["local-c"].bagLevel')],[0,2,2]);
-  assert.equal(run('CANAAN_GROUP.exportGuests(h=>h.player)["local-c"].bagVersion'),2);}
+  // Anciens agrandissements : assez de sacs de 30 places pour garder la place (ancienne règle sans bagVersion : 3
+  // niveaux offerts, retirés) ; une sauvegarde à sacs les garde tels quels.
+  run('CANAAN_GROUP.importGuests({"local-a":{pseudo:"A",bagLevel:3},"local-b":{pseudo:"B",bagLevel:5},"local-c":{pseudo:"C",bagLevel:2,bagVersion:2},"local-d":{pseudo:"D",sacs:["voyageur","x"]}})');
+  assert.deepEqual(['a','b','c','d'].map(k=>run('game.guests["local-'+k+'"].bags.length')),[0,1,1,1]);
+  assert.equal(run('canaanBagLimit(game.guests["local-d"])'),50);
+  assert.equal(run('JSON.stringify(CANAAN_GROUP.exportGuests(h=>h.player)["local-c"].sacs)'),'["voyageur"]');}
  // En ligne : l'invité ouvre un coffre caché près de lui (E) ; l'hôte vérifie, l'ouvre pour lui ; tout le monde le voit ouvert.
  const {createRelay}=require('../online/relay.cjs');
  const relay=createRelay({port:0,rate:2000});await relay.ready;const url='ws://localhost:'+relay.port;
