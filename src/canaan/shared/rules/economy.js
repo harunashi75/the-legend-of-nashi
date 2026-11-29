@@ -79,9 +79,9 @@ export function rollPrestige(kind, rng) {
   for (const [rarity, chance] of list) if (roll < (edge += chance)) return rarity;
   return null;
 }
-// Butin garanti d'un coffre de boss d'instance : récompense de l'instance (ou de la difficulté jouée), niveau tiré
-// entre le niveau requis et le niveau de butin (niveau du héros dans un donjon des Tréfonds), puis qualité, avec sa
-// chance de prestige. Les tirages se font dans cet ordre : niveau, puis prestige.
+// Butin garanti d'un coffre de boss d'instance : récompense de l'instance (ou de la difficulté jouée), au niveau de
+// l'instance (donjon niv. 7 : objet niv. 7 ; niveau du héros dans un donjon des Tréfonds), puis qualité, avec sa
+// chance de prestige.
 /**
  * @param {any} def instance (INSTANCE_DEFS)
  * @param {any} difficulty récompense de la difficulté jouée, pour une instance à difficultés (null sinon)
@@ -91,9 +91,7 @@ export function rollPrestige(kind, rng) {
  */
 export function instanceLoot(def, difficulty, heroLevel, rng) {
   const reward = def.difficulties ? difficulty || def.difficulties.normal : def;
-  const level = def.scaled
-      ? clampLevel(heroLevel)
-      : reward.level + Math.floor(rng() * (reward.dropLevel - reward.level + 1)),
+  const level = def.scaled ? clampLevel(heroLevel) : reward.level,
     rarity = rollPrestige(reward.prestige, rng) || reward.rarity;
   return { level, rarity, origin: def.raid ? 'raid' : 'donjon' };
 }

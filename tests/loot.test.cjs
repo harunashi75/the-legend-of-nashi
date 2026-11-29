@@ -20,8 +20,9 @@ test('Objets : normalisation unique, butin de chaque instance à son niveau, anc
   assert.equal(typeof g.CANAAN_GEAR.grant,'function');assert.equal(typeof g.CANAAN_LOOT.grant,'function');
   assert.equal(run('typeof rebalanceItem'), 'undefined');assert.equal(run('typeof rebalanceAllGear'),'undefined');
   g.Math=Object.create(Math);
-  // Tous les coffres d’instance sont garantis, même avec le pire tirage, au niveau de récompense de l'instance.
-  const cases=[[0,'Rare',10],[1,'Rare',16],[2,'Rare',21],[3,'Rare',28],[4,'Rare',35],[5,'Rare',40],[6,'Épique',47],[7,'Épique',52],[8,'Épique',57],[9,'Épique',60]];
+  // Tous les coffres d’instance sont garantis, même avec le pire tirage, au niveau de l'instance (donjon niv. 7 :
+  // objet niv. 7).
+  const cases=[[0,'Rare',7],[1,'Rare',13],[2,'Rare',18],[3,'Rare',25],[4,'Rare',32],[5,'Rare',37],[6,'Épique',44],[7,'Épique',49],[8,'Épique',54],[9,'Épique',58]];
   for(const [index,rarity,level] of cases){
     run('inventory=[]');let first=true;
     g.Math.random=()=>{if(first){first=false;return .999}return .2};
@@ -89,7 +90,7 @@ test('Raid 4 : Jugement de Célestia, choix Normal ou Héroïque, puissance et b
  const portal=lv=>{run('game.hero.level='+lv+';CANAAN_PORTALS.open({instance:9})');return g.document.getElementById('window').innerHTML};
  let html=portal(58);
  assert.match(html,/data-difficulty="normal" >/);assert.match(html,/data-difficulty="heroic" disabled>/);
- assert.match(html,/Épique — niveau 58 à 60/);assert.match(html,/11 % Mythique/);assert.match(html,/21 % Légendaire/);assert.match(html,/\+65 % PV et \+40 % dégâts calculés/);
+ assert.match(html,/Épique — niveau 58/);assert.doesNotMatch(html,/niveau 58 à/);assert.match(html,/11 % Mythique/);assert.match(html,/21 % Légendaire/);assert.match(html,/\+65 % PV et \+40 % dégâts calculés/);
  assert.match(portal(50),/data-difficulty="normal" disabled>/);
  assert.match(portal(60),/data-difficulty="heroic" >/);
  // Carte M : la plage de niveaux de chaque biome (1–10, 10–20 … 50–60).
@@ -127,10 +128,10 @@ test('Raid 4 : Jugement de Célestia, choix Normal ou Héroïque, puissance et b
 test('Butin de prestige : niveaux requis à butin, Légendaire et Mythique seulement au Raid 4 Héroïque et à l’arène, cases brillantes',()=>{
  const {g,run,errors}=require('./helpers/canaan-runtime.cjs')(source);assert.equal(errors.length,0,errors.join('\n'));
  assert.equal(run('GEAR_RARITIES.map(r=>r.name).join()'),'Commun,Peu commun,Rare,Épique,Légendaire,Mythique');
- // La Cave (niveau requis 7, butin 10) donne du Rare du niveau 7 au niveau 10.
+ // La Cave (niveau 7) donne toujours du Rare de niveau 7.
  const levels=new Set();
  for(let i=0;i<120;i++){run('inventory=[];dropTierGear(0)');const it=run('inventory[0]');assert.equal(it.rarity,'Rare');levels.add(it.level)}
- assert.deepEqual([...levels].sort((a,b)=>a-b),[7,8,9,10]);
+ assert.deepEqual([...levels],[7]);
  // Sources : donjons Rare, raids Épique ; seul le Raid 4 Héroïque a une chance de prestige.
  const inst=JSON.parse(run('JSON.stringify(instances)'));
  assert.ok(inst.slice(0,6).every(d=>d.rarity==='Rare'));assert.ok(inst.slice(6,9).every(d=>d.rarity==='Épique'));
@@ -280,7 +281,7 @@ test('Règles partagées de l’économie : butin garanti d’une instance, pres
  // Butin d'instance : niveau entre le niveau requis et le niveau de butin, qualité de l'instance, provenance.
  const cave=W.INSTANCE_DEFS[0];
  assert.deepEqual(E.instanceLoot(cave,null,1,seq([0])),{level:cave.level,rarity:cave.rarity,origin:'donjon'});
- assert.equal(E.instanceLoot(cave,null,1,seq([0.9999])).level,cave.dropLevel);
+ assert.equal(E.instanceLoot(cave,null,1,seq([0.9999])).level,cave.level);
  const raid=W.INSTANCE_DEFS.find(d=>d.raid&&!d.difficulties);assert.equal(E.instanceLoot(raid,null,1,seq([0])).origin,'raid');
  // Instance à difficultés : la difficulté jouée, sinon la normale ; donjon des Tréfonds : niveau du héros.
  const hard=W.INSTANCE_DEFS.find(d=>d.difficulties);
@@ -294,9 +295,9 @@ test('Règles partagées de l’économie : butin garanti d’une instance, pres
  assert.equal(E.instanceChestGold(false,false,seq([0])),400);assert.equal(E.instanceChestGold(false,false,seq([0.99999])),600);
  assert.equal(E.instanceChestGold(true,false,seq([0])),1000);assert.equal(E.instanceChestGold(true,false,seq([0.99999])),1500);
  assert.equal(E.instanceChestGold(true,true,seq([0])),1500);assert.equal(E.instanceChestGold(true,true,seq([0.99999])),2250);
- // Inventaire : 20 places, +30 par Sac de voyageur (quatre emplacements de sac) ; sacs inconnus ignorés.
+ // Inventaire : 20 places, +30 par Sac de voyageur (six emplacements de sac) ; sacs inconnus ignorés.
  assert.equal(E.inventorySlots([]),20);assert.equal(E.inventorySlots(['voyageur']),50);
- assert.equal(E.inventorySlots(['voyageur','x',3,'voyageur','voyageur','voyageur','voyageur']),140);assert.equal(E.inventorySlots('x'),20);
+ assert.equal(E.inventorySlots(['voyageur','x',3,'voyageur','voyageur','voyageur','voyageur','voyageur','voyageur','voyageur']),200);assert.equal(E.inventorySlots('x'),20);
  // Ancienne sauvegarde : assez de sacs pour garder sa place (niveau 3 = 30 places de plus, niveau 9 = 90).
  assert.deepEqual(E.legacyBags(0),[]);assert.deepEqual(E.legacyBags(1),['voyageur']);assert.equal(E.legacyBags(3).length,1);
  assert.equal(E.legacyBags(4).length,2);assert.equal(E.inventorySlots(E.legacyBags(9)),110);assert.deepEqual(E.legacyBags('x'),[]);

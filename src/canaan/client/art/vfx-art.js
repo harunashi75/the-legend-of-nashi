@@ -796,7 +796,8 @@ const GROUND = new Set([
   'poisonPool',
   'fireGround',
   'voidPool',
-  'tele'
+  'tele',
+  'levelUpGround'
 ]);
 // Particules à la naissance d'un effet.
 function start(e) {
@@ -935,6 +936,12 @@ function startBody(e) {
     case 'holyPillar':
       holyBurst(x, y, Math.min(r, 120), 26);
       break;
+    case 'levelUp':
+      // Gerbe d'étoiles dorées et d'étincelles qui jaillissent du héros.
+      spray('rune', x, y - 20, 22, { speed: 150, size: 5, life: 1.1, ay: -40, c: '#ffe08a', drag: 0.92 });
+      spray('spark', x, y - 20, 26, { speed: 260, size: 2.5, life: 0.5, c: '#fff6d0', drag: 0.9 });
+      spray('motes', x, y, 18, { speed: 60, size: 2.2, life: 1.4, ay: -70, c: '#fff4c0', radius: r * 0.8 });
+      break;
     case 'elemAvatar':
       fireBurst(x, y, 40, 14);
       iceBurst(x, y, 40, 10);
@@ -1026,6 +1033,36 @@ function tickBody(e, dt) {
     t = e.life / e.max;
   const chance = rate => R() < rate * dt;
   switch (e.shape) {
+    case 'levelUp': {
+      // Spirale de lueurs qui monte autour du héros (deux brins opposés), puis traits et étoiles qui s'élèvent.
+      e.spin = (e.spin || 0) + dt * 7;
+      const vigor = Math.min(1, t * 1.6);
+      if (R() < vigor)
+        for (const side of [0, Math.PI]) {
+          const ang = e.spin + side;
+          emit('motes', x + Math.cos(ang) * r * 0.7, y + Math.sin(ang) * r * 0.35, {
+            vy: -120,
+            ay: -30,
+            life: 1.1,
+            size: 2.4,
+            c: side ? '#fff4c0' : '#ffd76a'
+          });
+        }
+      if (chance(26 * vigor))
+        emit('glint', x + (R() - 0.5) * r * 1.2, y + (R() - 0.5) * r * 0.4, {
+          vy: -260 - R() * 120,
+          life: 0.55,
+          c: R() < 0.5 ? '#ffe9a0' : '#ffffff'
+        });
+      if (chance(6 * vigor))
+        emit('rune', x + (R() - 0.5) * r, y - R() * 60, {
+          vy: -50,
+          size: 4,
+          life: 1.2,
+          c: '#ffe08a'
+        });
+      break;
+    }
     case 'bloom':
       if (chance(10))
         emit('petal', x + (R() - 0.5) * r * 1.6, y + (R() - 0.5) * r * 0.8, {

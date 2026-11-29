@@ -214,9 +214,9 @@ test('Sac unifié, boutique à deux fenêtres et échange de piles : poissons, v
  assert.equal(run('CANAAN_BAG.count(game.hero,"potion","vie_mineure",0)'),3);assert.equal(run('canaanWallet(game.hero)'),10000-3*2500);
  assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"potion:vie_mineure",2)'),false,'bourse trop légère');assert.equal(run('canaanWallet(game.hero)'),2500);
  run('P.gold=10000');assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"meal:soupe",2)'),true);assert.equal(run('CANAAN_BAG.count(game.hero,"meal","soupe",0)'),2);
- // Sacs : chacun ajoute 30 places, quatre emplacements au plus.
- for(let i=0;i<4;i++)assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1)'),true);
- assert.equal(run('BAG_LIMIT'),140);assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1)'),false,'emplacements de sac pleins');
+ // Sacs : chacun ajoute 30 places, six emplacements au plus.
+ for(let i=0;i<6;i++)assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1)'),true);
+ assert.equal(run('BAG_LIMIT'),200);assert.equal(run('CANAAN_SHOP.buyGood(game.hero,"bag:voyageur",1)'),false,'emplacements de sac pleins');
  run('game.hero.bags=[];updateCapacity();P.gold=20000');
  // Pelle : un objet de l'inventaire qui prend une case ; une seule.
  run('game.hero.prof.shovel=0');const used0=run('canaanBagUsed(game.hero)');

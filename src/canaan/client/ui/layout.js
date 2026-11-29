@@ -5,8 +5,8 @@
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
 import { CANAAN_PREFERENCES } from '../preferences.js';
 
-/** @type {{ toast: (text: string) => void }} */
-const hooks = { toast: () => {} };
+/** @type {{ toast: (text: string) => void, canEdit: () => boolean, leaveMenus: () => void }} */
+const hooks = { toast: () => {}, canEdit: () => true, leaveMenus: () => {} };
 // Mise en place (une seule fois), appelée par game-core.js : rien ne se passe à l'import du module.
 let running = false;
 /** @param {typeof hooks} links */
@@ -15,9 +15,10 @@ function start(links) {
   running = true;
   Object.assign(hooks, links);
   const panels = ['hud', 'minimap', 'skills', 'chat', 'menuButtons', 'help'];
-  // Boutons posés dans template.html : toujours présents.
+  // Boutons posés dans template.html (Paramètres → Interface, et « Terminer » flottant) : toujours présents.
   const edit = /** @type {HTMLButtonElement} */ (document.getElementById('layoutEdit')),
-    reset = /** @type {HTMLButtonElement} */ (document.getElementById('layoutReset'));
+    reset = /** @type {HTMLButtonElement} */ (document.getElementById('layoutReset')),
+    done = /** @type {HTMLButtonElement} */ (document.getElementById('layoutDone'));
   let editing = false;
   /** @type {{ el: HTMLElement, dx: number, dy: number } | null} */
   let drag = null;
@@ -99,18 +100,35 @@ function start(links) {
     el.addEventListener('pointerup', done);
     el.addEventListener('pointercancel', done);
   }
-  edit.addEventListener('click', () => {
-    editing = !editing;
+  /** @param {boolean} on */
+  const setEditing = on => {
+    editing = on;
     document.body.classList.toggle('layout-edit', editing);
-    edit.classList.toggle('active', editing);
-    edit.textContent = editing ? '✓ Terminer placement' : '⠿ Déplacer l’interface';
+  };
+  // Depuis les Paramètres : on ferme les menus pour voir les panneaux, et « Terminer » flotte en haut de l'écran.
+  edit.addEventListener('click', () => {
+    if (!hooks.canEdit()) return hooks.toast('Lance une aventure pour déplacer les panneaux.');
+    hooks.leaveMenus();
+    setEditing(true);
   });
+  done.addEventListener('click', () => setEditing(false));
+  // Échap termine aussi le placement (avant la pause).
+  addEventListener(
+    'keydown',
+    e => {
+      if (!editing || e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setEditing(false);
+    },
+    true
+  );
   reset.addEventListener('click', () => {
     clearPositions();
     const obj = load();
     delete obj[innerWidth + 'x' + innerHeight];
     CANAAN_PREFERENCES.write('layout', obj);
-    if (editing) edit.click();
+    if (editing) setEditing(false);
     hooks.toast('Interface réinitialisée');
   });
   addEventListener('resize', () => {

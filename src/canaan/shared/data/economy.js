@@ -29,7 +29,7 @@ export const COPPER_PER_GOLD = COPPER_PER_SILVER * SILVER_PER_GOLD;
 // Inventaire : BAG_BASE places au départ ; chaque sac acheté au marchand en ajoute (BAGS), dans BAG_SLOTS emplacements
 // de sac au plus.
 export const BAG_BASE = 20;
-export const BAG_SLOTS = 4;
+export const BAG_SLOTS = 6;
 /** @type {Readonly<Record<string, Readonly<{ name: string, slots: number, price: number }>>>} */
 export const BAGS = deepFreeze({
   voyageur: { name: 'Sac de voyageur', slots: 30, price: 800 }

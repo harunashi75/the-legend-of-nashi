@@ -353,7 +353,7 @@
     const r = CANAAN_PROF.RECIPES[p.id];
     return {
       name: r.name,
-      icon: '⟦prof_cooking⟧',
+      icon: r.icon || '⟦prof_cooking⟧',
       color: qual.color,
       sub: 'Repas · ' + qual.name,
       desc: CANAAN_PROF.effect(p.id, p.q, game.hero).text + '. Clic : manger.',

@@ -201,7 +201,6 @@
   let previousZone = '';
   function updateZoneDisplay() {
     const name = currentZoneName();
-    document.getElementById('zone').textContent = name;
     if (name !== previousZone) {
       if (previousZone && started) toast('📍 ' + name);
       previousZone = name;

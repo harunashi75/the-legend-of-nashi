@@ -4,12 +4,15 @@
 // niveau du héros. Coups donnés et reçus, info-bulles, comparaison et fiche du personnage (touche C).
 (() => {
   'use strict';
-  // Prépare un objet : niveau valide, et ses deux secondaires tirées une seule fois (enregistrées sur l'objet).
+  // Prépare un objet : niveau valide, et ses deux secondaires tirées une seule fois (enregistrées sur l'objet), de même
+  // valeur (un objet plus ancien est égalisé).
   function prepare(it) {
     if (!it || !it.slot) return it;
     it.level = itemLevel(it);
     if (SLOT_PROFILE[it.slot]) {
-      if (!validSecondaries(it.sec)) it.sec = rollSecondaries(it.level, it.rarity, Math.random);
+      it.sec = validSecondaries(it.sec)
+        ? evenSecondaries(it.sec)
+        : rollSecondaries(it.level, it.rarity, Math.random);
     } else delete it.sec;
     return it;
   }

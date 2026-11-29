@@ -28,8 +28,7 @@ export default {
     color: '#67d8ee',
     level: 13,
     mobLevel: 15,
-    rarity: 'Rare',
-    dropLevel: 16
+    rarity: 'Rare'
   },
   // Plan : shape (cave : galeries ; hall : salles taillées ; pit : salles au bord des fosses ; void : îlots au-dessus
   // du vide), accent (largeur des allées), hazard (style du danger, mares par salle, lumière émise), wallProps et

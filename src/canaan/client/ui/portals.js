@@ -20,11 +20,6 @@ const hooks = {
   toast: () => {},
   escape: text => String(text)
 };
-// Niveau de l'objet gagné : du niveau requis au niveau de butin (« 7 à 10 »).
-/** @param {{ level: number, dropLevel: number }} d */
-function dropRange(d) {
-  return d.level < d.dropLevel ? d.level + ' à ' + d.dropLevel : String(d.dropLevel);
-}
 // Chances d'objet de prestige (Légendaire, Mythique) d'un mode de difficulté.
 /** @param {string} kind */
 function prestigeText(kind) {
@@ -87,7 +82,7 @@ function difficultyCard(index, key, mode, lv) {
     '">' +
     rarity.name +
     ' — niveau ' +
-    dropRange(mode) +
+    mode.level +
     '</b><br><small>' +
     lootOdds(true) +
     prestigeText(mode.prestige) +
@@ -182,7 +177,7 @@ function openPortal(n) {
       '">' +
       rarity.name +
       ' — niveau ' +
-      dropRange(d) +
+      d.level +
       '</b> · ' +
       lootOdds(!!d.raid) +
       '</p><button data-action="enterInstance" data-instance="' +

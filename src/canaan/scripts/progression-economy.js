@@ -10,8 +10,8 @@ function heroLevel(hero = game.hero) {
 function dropTierGear(index, hero = game.hero) {
   const d = instances[index];
   if (!d) return false;
-  // Niveau de l'objet : entre le niveau requis de l'instance et son niveau de butin (7 à 10 pour la Cave),
-  // pour pouvoir porter tout de suite ce qu'on y gagne. Mode héroïque du dernier raid : chance de prestige.
+  // Niveau de l'objet : celui de l'instance (donjon niv. 7 : objet niv. 7). Mode héroïque du dernier raid : chance
+  // de prestige.
   // Donjon des Tréfonds : un objet du niveau du héros. Règle : instanceLoot (shared/rules/economy.js).
   const difficulty = d.difficulties ? game.world.instance?.index === index && instanceDifficulty() : null,
     { level, rarity, origin } = instanceLoot(d, difficulty, hero.level, Math.random);

@@ -42,8 +42,7 @@ export default {
     raid: true,
     level: 44,
     mobLevel: 46,
-    rarity: 'Épique',
-    dropLevel: 47
+    rarity: 'Épique'
   },
   // Plan : shape (cave : galeries ; hall : salles taillées ; pit : salles au bord des fosses ; void : îlots au-dessus
   // du vide), accent (largeur des allées), hazard (style du danger, mares par salle, lumière émise), wallProps et

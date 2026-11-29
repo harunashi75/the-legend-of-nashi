@@ -32,7 +32,6 @@ export default {
     mobLevel: 1,
     rarity: 'Peu commun',
     prestige: 'underground',
-    dropLevel: 1,
     under: true,
     scaled: true
   },

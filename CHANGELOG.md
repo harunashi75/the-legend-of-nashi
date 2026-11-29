@@ -4,12 +4,22 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 
 ## [Non publié]
 
+### Interface, butin et confort
+- **Affichage tête haute** : la bourse et la zone quittent le panneau de vie ; le badge du **rang de guilde** se place à côté du nom (son titre en infobulle).
+- Les boutons **Pause**, **Paramètres** et **Déplacer l’interface** disparaissent du haut de l’écran : le placement des panneaux et sa réinitialisation passent dans **Paramètres → Interface** (Échap). Pendant le placement, un bouton « Terminer le placement » flotte en haut (Échap le termine aussi).
+- **6 emplacements de sac** au lieu de 4 (jusqu’à 200 places).
+- **Donjons et raids** : l’équipement du coffre est au **niveau de l’instance** (donjon niveau 7 : objet niveau 7), plus de fourchette « 7 à 10 ».
+- **Statistiques secondaires de même valeur** sur chaque pièce (crit 14, puissance 14) ; une pièce plus ancienne prend la moyenne des deux.
+- **Montée de niveau** : colonne de lumière dorée, cercle de runes et spirale d’étoiles autour du héros, vus par tout le groupe.
+- **Une icône par repas** (41 recettes) dans l’inventaire, le panneau de cuisine et la barre des effets.
+- **Icônes des pièces** d’or, d’argent et de cuivre à la place des points de couleur.
+
 ### Économie, butin et raffinement
 - **Raffinement de l’arme de classe** : fiche C, clic droit sur l’arme → **Raffiner**. Un petit panneau donne la chance de réussite (100 % vers Peu commun, puis 80, 60, 40 et 25 %) et le coût en **points de raffinement** et en or ; un échec consomme le coût. Le panneau T n’a plus de section d’amélioration, et les essences des boss disparaissent.
 - **Démanteler devient « Convertir en points de raffinement »** (clic droit) : l’équipement et les **gemmes** (rubis, perle, adamante, opale, jadéite) donnent des points, affichés à gauche de la bourse au pied de l’inventaire. Les poudres d’enchantement disparaissent.
 - **Butin** : monstres, élites, boss mondiaux, ennemis et boss des donjons et des raids ne lâchent **plus d’équipement**, mais des **trésors à vendre** (douze nouveaux, deux par tranche de niveau), des gemmes et des pièces. L’équipement de l’instance est dans le **coffre de fin** (une pièce garantie, puis une chance par autre boss vaincu).
 - **Monnaie** : or, **argent et cuivre** (100 cuivre = 1 argent, 100 argent = 1 or) ; les prix restent en or, les pièces des monstres et les potions se comptent en petite monnaie.
-- **Le sac devient l’inventaire** : 20 places, plus des **sacs** achetés au marchand (Sac de voyageur, +30 places, 4 emplacements de sac). Plus d’agrandissement.
+- **Le sac devient l’inventaire** : 20 places, plus des **sacs** achetés au marchand (Sac de voyageur, +30 places, 6 emplacements de sac). Plus d’agrandissement.
 - **Marchand** : plus d’équipement ; potions de vie et de mana (trois tailles), repas de départ, sacs et la pelle, qui devient un objet de l’inventaire.
 - **Emplacement rapide** au bout de la barre de compétences (touche 5) pour un repas ou une potion ; le garde-manger du panneau Métiers est retiré.
 - Anciennes sauvegardes converties une fois : agrandissements → sacs (au moins autant de places), essences et poudres → points de raffinement, arme d’un héros de niveau 10+ gardée au moins Peu commun.

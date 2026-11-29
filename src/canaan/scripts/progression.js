@@ -35,8 +35,10 @@
     const text =
       '⭐ Niveau ' + hero.level + ' !' + (hero.level >= MAX_LEVEL ? ' Niveau maximum atteint.' : '');
     canaanLootNotice(hero, text);
+    // Colonne de lumière dorée et spirale d'étoiles autour du héros (vue par tout le groupe).
+    CANAAN_SKILLS.fx('levelUpGround', hero.player.x, hero.player.y + 6, 0, 44, 0, '#ffd76a', 2.6);
+    CANAAN_SKILLS.fx('levelUp', hero.player.x, hero.player.y, 0, 44, 0, '#ffd76a', 2.6);
     if (hero === game.hero) {
-      burst(hero.player.x, hero.player.y - 20, '#ffe08a', 40);
       CANAAN_SOUND.cue('levelup');
       chat('Système', text);
     }

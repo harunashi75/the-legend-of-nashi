@@ -179,7 +179,9 @@
     ]) {
       const r = f && CANAAN_PROF.RECIPES[f.recipe];
       if (r)
-        out.push(E('food-' + key, ic, r.name, CANAAN_PROF.effect(f.recipe, f.q, hero).text, 'buff', f.left));
+        out.push(
+          E('food-' + key, r.icon || ic, r.name, CANAAN_PROF.effect(f.recipe, f.q, hero).text, 'buff', f.left)
+        );
     }
   }
   function blessingEffects(hero, out) {
@@ -345,9 +347,9 @@
     if (!mm) return;
     const r = mm.getBoundingClientRect();
     if (!r.width) return;
-    // Sous les boutons du haut (pause, placement, paramètres) s'ils passent au-dessus.
+    // Sous le bouton « Terminer le placement » s'il passe au-dessus.
     let top = r.top;
-    for (const id of ['layoutTools', 'pauseButton']) {
+    for (const id of ['layoutTools']) {
       const b = document.getElementById(id),
         br = b && b.getBoundingClientRect();
       if (br && br.width && br.right > r.left - 440 && br.left < r.right + 440 && br.top < r.top + 60)

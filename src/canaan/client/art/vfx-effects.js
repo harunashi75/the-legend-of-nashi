@@ -801,6 +801,75 @@ function create(scene) {
       }
       case 'bleedDrip':
         break;
+      // ------------------------------------------------ Montée de niveau
+      case 'levelUpGround': {
+        // Au sol, sous le héros : cercle de runes doré, onde qui s'élargit, et colonne de lumière qui monte des pieds
+        // (le héros se tient dedans), parcourue de traits qui s'élèvent.
+        const fadeIn = Math.min(1, age * e.max * 5),
+          fade = fadeIn * Math.min(1, t * 2.4),
+          rise = ease(Math.min(1, age * e.max * 2.6)),
+          h = 300 * rise;
+        c.globalCompositeOperation = 'lighter';
+        soft(c, x, y, r * 1.5, rgba(col, 0.32 * fade), rgba(col, 0));
+        if (age < 0.35) {
+          const k = age / 0.35,
+            wave = r * (0.4 + 1.8 * ease(k));
+          c.strokeStyle = rgba('#fff6d0', 0.85 * (1 - k));
+          c.lineWidth = 4 * (1 - k) + 1;
+          c.beginPath();
+          c.ellipse(x, y, wave, wave * 0.55, 0, 0, TAU);
+          c.stroke();
+        }
+        runeCircle(c, x, y, r, col, now * 1.4, 0.9 * fade);
+        runeCircle(c, x, y, r * 0.62, '#fff2c0', -now * 2, 0.6 * fade);
+        if (h > 1) {
+          // Colonne : claire en bas, qui s'efface vers le haut ; un cœur blanc plus étroit.
+          const w = 34 * (0.75 + 0.25 * Math.sin(now * 9)),
+            gv = c.createLinearGradient(0, y, 0, y - h);
+          gv.addColorStop(0, rgba(col, 0.55 * fade));
+          gv.addColorStop(0.55, rgba(col, 0.28 * fade));
+          gv.addColorStop(1, rgba(col, 0));
+          c.fillStyle = gv;
+          c.beginPath();
+          c.ellipse(x, y, w, w * 0.5, 0, 0, Math.PI);
+          c.lineTo(x - w * 0.8, y - h);
+          c.lineTo(x + w * 0.8, y - h);
+          c.closePath();
+          c.fill();
+          const core = c.createLinearGradient(0, y, 0, y - h * 0.8);
+          core.addColorStop(0, rgba('#ffffff', 0.5 * fade));
+          core.addColorStop(1, rgba('#ffffff', 0));
+          c.fillStyle = core;
+          c.fillRect(x - w * 0.28, y - h * 0.8, w * 0.56, h * 0.8);
+          // Traits de lumière qui montent dans la colonne.
+          const rand = rng(e.seed || 1);
+          c.lineWidth = 2;
+          for (let k = 0; k < 9; k++) {
+            const ox = (rand() - 0.5) * w * 1.5,
+              speed = 0.7 + rand() * 0.6,
+              p = (age * e.max * speed + rand()) % 1,
+              sy = y - p * h,
+              len = 26 + rand() * 30;
+            c.strokeStyle = rgba(k % 3 ? col : '#ffffff', 0.7 * fade * Math.sin(Math.PI * p));
+            c.beginPath();
+            c.moveTo(x + ox, sy);
+            c.lineTo(x + ox, sy - len);
+            c.stroke();
+          }
+        }
+        break;
+      }
+      case 'levelUp': {
+        // Au-dessus du héros : éclair blanc-doré au départ, puis halo qui pulse autour de lui.
+        const fade = Math.min(1, t * 2.4);
+        c.globalCompositeOperation = 'lighter';
+        if (age < 0.18) {
+          const k = age / 0.18;
+          soft(c, x, y - 24, 90 * (0.5 + k), rgba('#ffffff', 0.75 * (1 - k)), rgba(col, 0));
+        }
+        soft(c, x, y - 24, 46 + 6 * Math.sin(now * 8), rgba(col, 0.22 * fade), rgba(col, 0));
+        break;
+      }
       // ------------------------------------------------ Annonces des boss (au sol, avant l'impact)
       case 'tele':
         telegraphGround(c, e);

@@ -50,7 +50,6 @@ export default {
         level: 58,
         mobLevel: 60,
         rarity: 'Épique',
-        dropLevel: 60,
         hp: 1,
         damage: 1
       },
@@ -62,7 +61,6 @@ export default {
         rarity: 'Épique',
         // Butin de prestige : 21 % de Légendaire, 11 % de Mythique (voir PRESTIGE_DROPS).
         prestige: 'raidHeroic',
-        dropLevel: 60,
         hp: 1.65,
         damage: 1.4
       }

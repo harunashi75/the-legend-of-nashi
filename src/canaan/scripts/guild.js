@@ -249,20 +249,13 @@
   };
 
   // ---------------------------------------------------------------- Affichage tête haute
-  // Rang et titre sous le nom du héros (et le contrat prêt à rendre).
+  // Badge du rang de guilde à côté du nom du héros (le titre du rang en infobulle).
   const hudEl = document.getElementById('pguild');
   let hudShown = '';
   setInterval(() => {
     if (!started || !hudEl) return;
     const rank = rankOf(game.hero),
-      html =
-        '<b class="guild-badge" style="--rank:' +
-        rank.color +
-        '">' +
-        rank.id +
-        '</b><span>' +
-        esc(rank.title) +
-        '</span>';
+      html = '<b class="guild-badge" style="--rank:' + rank.color + '">' + rank.id + '</b>';
     if (html !== hudShown) {
       hudShown = html;
       hudEl.innerHTML = html;

@@ -1424,7 +1424,9 @@
           'frozen',
           'markCast',
           'rainMark',
-          'crater'
+          'crater',
+          'levelUp',
+          'levelUpGround'
         ].includes(shape)
       )
         return;

@@ -823,6 +823,12 @@ export default {
   'Niveau {n} !': 'Level {n}!',
   'Interface réinitialisée': 'Interface reset',
   'Terminer placement': 'Finish placement',
+  'Terminer le placement': 'Finish placement',
+  'Garder cette disposition': 'Keep this layout',
+  'Disposition des panneaux': 'Panel layout',
+  'Glisser les panneaux à la souris': 'Drag the panels with the mouse',
+  '(en jeu)': '(in game)',
+  'Lance une aventure pour déplacer les panneaux.': 'Start an adventure to move the panels.',
   'Collections (V)': 'Collections (V)',
   'Tu n’as que {n} or.': 'You only have {n} gold.',
   'Libère {n} place(s) dans ton sac : tes armes y seront rangées.':

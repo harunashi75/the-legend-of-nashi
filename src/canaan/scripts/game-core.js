@@ -411,7 +411,14 @@ const canaanSceneLinks = Object.freeze({
   groundKit: () => window.CANAAN_GROUND_KIT
 });
 // Outils de disposition de l'interface (client/ui/layout.js), avec leur message de réinitialisation.
-CANAAN_LAYOUT.start({ toast: text => toast(text) });
+CANAAN_LAYOUT.start({
+  toast: text => toast(text),
+  canEdit: () => started,
+  leaveMenus: () => {
+    closeSettings();
+    if (paused) togglePause(false);
+  }
+});
 // Panneau des portails des donjons et raids (client/ui/portals.js).
 CANAAN_PORTALS.connect({
   instances: () => instances,
@@ -675,7 +682,6 @@ function startGame() {
   CANAAN_TITLE_SCENE?.stop();
   paused = false;
   document.getElementById('pauseScreen').classList.remove('visible');
-  document.getElementById('pauseButton').textContent = '⏸ Pause';
   started = true;
   window.CANAAN_CLOCK.reset();
   mouseWorldX = P.x + 50;
@@ -695,7 +701,6 @@ function togglePause(force) {
   document.getElementById('dialog').style.display = 'none';
   paused = typeof force === 'boolean' ? force : !paused;
   document.getElementById('pauseScreen').classList.toggle('visible', paused);
-  document.getElementById('pauseButton').textContent = paused ? '▶ Reprendre' : '⏸ Pause';
   Object.keys(keys).forEach(k => (keys[k] = false));
   if (paused) saveGame();
 }
@@ -1284,13 +1289,6 @@ function updateView() {
           : game.hero.name || 'Héros';
   // Niveau et barre d'XP.
   CANAAN_PROGRESSION.hud();
-  // Bourse (or, argent, cuivre) : redessinée seulement quand elle change.
-  const wallet = canaanWallet(game.hero),
-    goldEl = document.getElementById('gold');
-  if (goldEl.dataset.wallet !== String(wallet)) {
-    goldEl.dataset.wallet = String(wallet);
-    goldEl.innerHTML = canaanCoinsHtml(wallet, true);
-  }
 }
 function draw() {
   resetCanaanLights();

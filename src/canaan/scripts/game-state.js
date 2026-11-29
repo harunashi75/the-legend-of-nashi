@@ -178,7 +178,7 @@ function canaanCoinsText(copper) {
   if (c.copper || !parts.length) parts.push(tt('{n} cuivre', { n: c.copper }));
   return parts.join(' ');
 }
-// Une somme en pièces colorées (or, argent, cuivre), pour l'interface. Prix (par défaut) : seules les parties non
+// Une somme en pièces (or, argent, cuivre : chaque nombre suivi de l'icône de sa pièce), pour l'interface. Prix (par défaut) : seules les parties non
 // nulles ; bourse (full) : l'argent et le cuivre toujours, l'or dès qu'il y en a.
 function canaanCoinsHtml(copper, full = false) {
   const c = splitCoins(copper),
@@ -189,6 +189,7 @@ function canaanCoinsHtml(copper, full = false) {
       tt(name) +
       '">' +
       n.toLocaleString('fr-FR') +
+      CANAAN_ICONS.svg('coin_' + kind) +
       '</span>';
   let html = '';
   if (c.gold) html += coin(c.gold, 'gold', 'Or');

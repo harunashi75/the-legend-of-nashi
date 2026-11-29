@@ -70,7 +70,8 @@ export function secondaryRange(level, rarity) {
   const base = statBase(level, rarity);
   return [Math.max(1, Math.round(base * 0.15)), Math.max(1, Math.round(base * 0.4))];
 }
-// Tire deux statistiques secondaires différentes et leurs valeurs indépendantes. rng renvoie un nombre dans [0, 1[.
+// Tire deux statistiques secondaires différentes, de même valeur (crit 14, puissance 14). rng renvoie un nombre dans
+// [0, 1[ ; tirages dans l'ordre : première statistique, valeur, seconde statistique.
 /**
  * @param {number} level
  * @param {string | undefined} rarity
@@ -80,12 +81,21 @@ export function secondaryRange(level, rarity) {
 export function rollSecondaries(level, rarity, rng) {
   const pool = [...SECONDARY_KEYS],
     [lo, hi] = secondaryRange(level, rarity),
-    /** @type {StatMap} */ out = {};
-  for (let k = 0; k < 2; k++) {
-    const key = pool.splice(Math.floor(rng() * pool.length) % pool.length, 1)[0];
-    out[key] = lo + Math.floor(rng() * (hi - lo + 1));
-  }
-  return out;
+    pick = () => pool.splice(Math.floor(rng() * pool.length) % pool.length, 1)[0],
+    first = pick(),
+    value = lo + Math.floor(rng() * (hi - lo + 1));
+  return { [first]: value, [pick()]: value };
+}
+// Secondaires d'un objet d'avant l'égalisation (crit 14, puissance 23) : les deux prennent leur moyenne arrondie.
+// Renvoie le même objet s'il est déjà égal.
+/**
+ * @param {StatMap} sec secondaires valides (validSecondaries)
+ * @returns {StatMap}
+ */
+export function evenSecondaries(sec) {
+  const keys = Object.keys(sec),
+    value = Math.round((sec[keys[0]] + sec[keys[1]]) / 2);
+  return sec[keys[0]] === sec[keys[1]] ? sec : { [keys[0]]: value, [keys[1]]: value };
 }
 // Secondaires enregistrées valides : deux clés connues, différentes, valeurs entières positives.
 /**

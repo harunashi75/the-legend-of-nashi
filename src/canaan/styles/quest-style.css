@@ -328,15 +328,11 @@
   height: 2.65em;
   font-size: calc(18px * var(--font-scale));
 }
-/* Rang et titre sous le nom du héros, dans l'affichage tête haute. */
+/* Badge du rang de guilde à côté du nom du héros, dans l'affichage tête haute. */
 #hud .hud-guild {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin: 2px 0 0;
-  font-family: var(--rpg-serif);
-  font-size: calc(11px * var(--font-scale));
-  color: var(--rpg-gold-light);
+  letter-spacing: 0;
 }
 #hud .hud-guild:empty {
   display: none;

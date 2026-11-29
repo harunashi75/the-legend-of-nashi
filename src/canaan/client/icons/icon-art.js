@@ -6,6 +6,7 @@
 // Style commun : formes pleines en deux ou trois tons, contour sombre, reflets clairs.
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
 import { svgPen } from './svg-pen.js';
+import { CANAAN_MEAL_ART } from './meal-art.js';
 
 // Plume commune (contour d'encre, ombres, reflets) réglée pour la grille 32 × 32 des objets.
 const {
@@ -110,6 +111,17 @@ const coin = (x, y, rr = 6) =>
       (y - rr + 2.2),
     1.2
   );
+// Pièce de monnaie vue de face : tranche (dark) sous la face, anneau gravé (rim), motif en relief (mark), reflet.
+/** @param {string} face @param {string} light @param {string} rim @param {string} dark @param {string} mark */
+const coinArt = (face, light, rim, dark, mark) =>
+  c(16, 17.5, 12.5, dark) +
+  c(16, 15.5, 12.5, face) +
+  '<circle cx="16" cy="15.5" r="9.4" fill="none" stroke="' +
+  rim +
+  '" stroke-width="1.4"/>' +
+  mark +
+  hi('M7 12 C8 8.5 11 6 14.5 5.4', 1.6) +
+  l('M23 22 C21.5 23.6 19.5 24.6 17.5 25', light, 1.2);
 /** @param {string} col @param {string} inner */
 const flame = (col, inner, t = '') =>
   g(
@@ -679,6 +691,22 @@ const A = {
       .join('') + c(16, 16, 2.4, '#e8f8ff'),
   el_lightning:
     p('M19 2 L7 18 L14.5 18 L11.5 30 L25 13 L17.5 13 Z', '#f4e05a') + s('M19 2 L7 18 L11 18 Z', '#fff6b0'),
+  // ---------------------------------------------------------------- Monnaie : or, argent, cuivre
+  coin_gold: coinArt(
+    '#f2c95e',
+    '#ffe7a0',
+    '#9a6a22',
+    '#b07a28',
+    p('M10.5 19.5 L10.5 12 L13.5 15 L16 10 L18.5 15 L21.5 12 L21.5 19.5 Z', '#ffe7a0')
+  ),
+  coin_silver: coinArt('#cfd8e2', '#f4f8fc', '#6e7c8c', '#8a96a6', p(star(5, 5.6, 2.4, 16, 15.8), '#f4f8fc')),
+  coin_copper: coinArt(
+    '#d8834a',
+    '#f4b888',
+    '#7a3a18',
+    '#9a5428',
+    g('rotate(45 16 15.5)', r(13, 12.5, 6, 6, '#f4b888', 1))
+  ),
   // ---------------------------------------------------------------- Difficultés
   mode_normal: g(
     'translate(16 16) scale(1.12) translate(-16 -16)',
@@ -1700,4 +1728,5 @@ Object.assign(A, {
     c(26, 9, 1.4, '#fff2c0') +
     hi('M7 21 L8.5 13')
 });
-export const CANAAN_ICON_ART = Object.freeze(A);
+// Repas cuisinés (client/icons/meal-art.js) : une icône par recette.
+export const CANAAN_ICON_ART = Object.freeze({ ...A, ...CANAAN_MEAL_ART });

@@ -261,8 +261,8 @@ test('Nettoyage : systèmes morts absents et progression par équipement conserv
  assert.equal(scripts.some(m=>m[1].includes('canaan-save-migrations')),false);
  assert.equal(run("[...villages,...instances].some(d=>Object.hasOwn(d,'lvl'))"),false);
  // Progression : niveau requis, niveau des ennemis et récompense garantie (qualité, niveau) de chaque instance.
- assert.equal(run("instances.filter(d=>!d.under).flatMap(d=>d.difficulties?Object.values(d.difficulties).map(m=>m.level+' '+m.mobLevel+' '+m.rarity+' '+m.dropLevel):[d.level+' '+d.mobLevel+' '+d.rarity+' '+d.dropLevel]).join()"),
-  '7 9 Rare 10,13 15 Rare 16,18 20 Rare 21,25 27 Rare 28,32 34 Rare 35,37 39 Rare 40,44 46 Épique 47,49 51 Épique 52,54 56 Épique 57,58 60 Épique 60,60 60 Épique 60');
+ assert.equal(run("instances.filter(d=>!d.under).flatMap(d=>d.difficulties?Object.values(d.difficulties).map(m=>m.level+' '+m.mobLevel+' '+m.rarity):[d.level+' '+d.mobLevel+' '+d.rarity]).join()"),
+  '7 9 Rare,13 15 Rare,18 20 Rare,25 27 Rare,32 34 Rare,37 39 Rare,44 46 Épique,49 51 Épique,54 56 Épique,58 60 Épique,60 60 Épique');
  assert.equal(run("JSON.stringify(instances).includes('ilvl')||JSON.stringify(instances).includes('Ilvl')"),false,'plus d’iLvl');
  assert.ok(run("instances.every(d=>!Object.hasOwn(d,'loot'))"));
  // Un objet de niveau 20 normalisé conserve son niveau, son nom et ses secondaires.

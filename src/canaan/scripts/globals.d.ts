@@ -145,6 +145,7 @@ declare global {
   var encodeLook: typeof import('../shared/data/looks.js').encodeLook;
   var enemyCritChance: typeof import('../shared/rules/combat.js').enemyCritChance;
   var ensureWeaponType: typeof import('../shared/rules/items.js').ensureWeaponType;
+  var evenSecondaries: typeof import('../shared/rules/stats.js').evenSecondaries;
   var FRESCO: typeof import('../shared/data/quests.js').FRESCO;
   var freshHero: typeof import('../shared/save/schema.js').freshHero;
   var freshSave: typeof import('../shared/save/schema.js').freshSave;
@@ -733,10 +734,10 @@ declare global {
     | 'dtext'
     | 'fpsCounter'
     | 'game'
-    | 'gold'
     | 'hpb'
     | 'hpt'
     | 'hud'
+    | 'layoutDone'
     | 'layoutEdit'
     | 'layoutReset'
     | 'layoutTools'
@@ -749,7 +750,6 @@ declare global {
     | 'musicVolume'
     | 'natureVolume'
     | 'overlay'
-    | 'pauseButton'
     | 'pauseCard'
     | 'pauseScreen'
     | 'pguild'
@@ -767,6 +767,7 @@ declare global {
     | 'setKeybinds'
     | 'setLanguage'
     | 'setLanguageRow'
+    | 'setLayoutRow'
     | 'setParticles'
     | 'setResolution'
     | 'setResolutionRow'
@@ -804,8 +805,7 @@ declare global {
     | 'windVolume'
     | 'window'
     | 'xpb'
-    | 'xpt'
-    | 'zone';
+    | 'xpt';
   interface Document {
     getElementById(elementId: CanaanTemplateId): HTMLElement;
   }

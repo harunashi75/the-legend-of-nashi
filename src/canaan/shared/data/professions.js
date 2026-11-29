@@ -276,52 +276,139 @@ export const PROF_MEAT = deepFreeze({
 // Recettes : effet du repas. kind : heal / mana (tout de suite), hot / regen (sur la durée), buff (bonus).
 // count : ingrédients par repas (1 par défaut ; 2 pour les festins, les repas aux effets les plus forts).
 export const PROF_RECIPES = deepFreeze({
-  soupe: { name: 'Soupe de gardon', fish: 'gardon', kind: 'heal' },
-  grillade: { name: 'Truite grillée', fish: 'truite', kind: 'mana' },
-  mijote: { name: 'Carpe mijotée', fish: 'carpe', kind: 'hot', seconds: 5 },
-  epices: { name: 'Silure aux épices', fish: 'silure', kind: 'buff', stat: 'speed', seconds: 120 },
-  fume: { name: 'Saumon fumé', fish: 'saumon', kind: 'buff', stat: 'damage', seconds: 60 },
-  ragout: { name: 'Ragoût de thon', fish: 'thon', kind: 'buff', stat: 'armor', seconds: 60 },
+  soupe: { name: 'Soupe de gardon', icon: '⟦meal_soupe⟧', fish: 'gardon', kind: 'heal' },
+  grillade: { name: 'Truite grillée', icon: '⟦meal_grillade⟧', fish: 'truite', kind: 'mana' },
+  mijote: { name: 'Carpe mijotée', icon: '⟦meal_mijote⟧', fish: 'carpe', kind: 'hot', seconds: 5 },
+  epices: {
+    name: 'Silure aux épices',
+    icon: '⟦meal_epices⟧',
+    fish: 'silure',
+    kind: 'buff',
+    stat: 'speed',
+    seconds: 120
+  },
+  fume: {
+    name: 'Saumon fumé',
+    icon: '⟦meal_fume⟧',
+    fish: 'saumon',
+    kind: 'buff',
+    stat: 'damage',
+    seconds: 60
+  },
+  ragout: {
+    name: 'Ragoût de thon',
+    icon: '⟦meal_ragout⟧',
+    fish: 'thon',
+    kind: 'buff',
+    stat: 'armor',
+    seconds: 60
+  },
   brochette: {
     name: 'Brochette d’espadon',
+    icon: '⟦meal_brochette⟧',
     fish: 'espadon',
     kind: 'buff',
     stat: 'feast',
     seconds: 120,
     count: 2
   },
-  astral: { name: 'Festin astral', fish: 'lune', kind: 'regen', seconds: 10, count: 2 },
-  civet: { name: 'Civet de lièvre', fish: 'lievre', kind: 'both' },
-  roti: { name: 'Rôti de venaison', fish: 'venaison', kind: 'buff', stat: 'warrior', seconds: 120 },
-  gigot: { name: 'Gigot aux herbes', fish: 'gigot', kind: 'hot', seconds: 8 },
+  astral: {
+    name: 'Festin astral',
+    icon: '⟦meal_astral⟧',
+    fish: 'lune',
+    kind: 'regen',
+    seconds: 10,
+    count: 2
+  },
+  civet: { name: 'Civet de lièvre', icon: '⟦meal_civet⟧', fish: 'lievre', kind: 'both' },
+  roti: {
+    name: 'Rôti de venaison',
+    icon: '⟦meal_roti⟧',
+    fish: 'venaison',
+    kind: 'buff',
+    stat: 'warrior',
+    seconds: 120
+  },
+  gigot: { name: 'Gigot aux herbes', icon: '⟦meal_gigot⟧', fish: 'gigot', kind: 'hot', seconds: 8 },
   cuisses: {
     name: 'Cuisses de grenouille sautées',
+    icon: '⟦meal_cuisses⟧',
     fish: 'cuisses',
     kind: 'buff',
     stat: 'speed',
     seconds: 180
   },
-  banquet: { name: 'Banquet céleste', fish: 'astrale', kind: 'regen', seconds: 15, count: 2 },
-  meuniere: { name: 'Perche meunière', fish: 'perche', kind: 'heal' },
-  quenelles: { name: 'Quenelles de brochet', fish: 'brochet', kind: 'buff', stat: 'damage', seconds: 90 },
-  fumee: { name: 'Anguille fumée', fish: 'anguille', kind: 'hot', seconds: 6 },
-  merou: { name: 'Mérou grillé', fish: 'merou', kind: 'buff', stat: 'armor', seconds: 90 },
-  raie: { name: 'Raie aux câpres', fish: 'raie', kind: 'both' },
-  faisan: { name: 'Faisan rôti', fish: 'faisan', kind: 'buff', stat: 'speed', seconds: 120 },
-  magret: { name: 'Magret de canard', fish: 'canard', kind: 'both' },
-  chevre: { name: 'Ragoût de chèvre', fish: 'chevre', kind: 'hot', seconds: 8 },
-  lezard: { name: 'Brochette de lézard', fish: 'lezard', kind: 'buff', stat: 'damage', seconds: 60 },
-  crabe: { name: 'Crabe farci', fish: 'crabe', kind: 'buff', stat: 'armor', seconds: 120 },
+  banquet: {
+    name: 'Banquet céleste',
+    icon: '⟦meal_banquet⟧',
+    fish: 'astrale',
+    kind: 'regen',
+    seconds: 15,
+    count: 2
+  },
+  meuniere: { name: 'Perche meunière', icon: '⟦meal_meuniere⟧', fish: 'perche', kind: 'heal' },
+  quenelles: {
+    name: 'Quenelles de brochet',
+    icon: '⟦meal_quenelles⟧',
+    fish: 'brochet',
+    kind: 'buff',
+    stat: 'damage',
+    seconds: 90
+  },
+  fumee: { name: 'Anguille fumée', icon: '⟦meal_fumee⟧', fish: 'anguille', kind: 'hot', seconds: 6 },
+  merou: {
+    name: 'Mérou grillé',
+    icon: '⟦meal_merou⟧',
+    fish: 'merou',
+    kind: 'buff',
+    stat: 'armor',
+    seconds: 90
+  },
+  raie: { name: 'Raie aux câpres', icon: '⟦meal_raie⟧', fish: 'raie', kind: 'both' },
+  faisan: {
+    name: 'Faisan rôti',
+    icon: '⟦meal_faisan⟧',
+    fish: 'faisan',
+    kind: 'buff',
+    stat: 'speed',
+    seconds: 120
+  },
+  magret: { name: 'Magret de canard', icon: '⟦meal_magret⟧', fish: 'canard', kind: 'both' },
+  chevre: { name: 'Ragoût de chèvre', icon: '⟦meal_chevre⟧', fish: 'chevre', kind: 'hot', seconds: 8 },
+  lezard: {
+    name: 'Brochette de lézard',
+    icon: '⟦meal_lezard⟧',
+    fish: 'lezard',
+    kind: 'buff',
+    stat: 'damage',
+    seconds: 60
+  },
+  crabe: {
+    name: 'Crabe farci',
+    icon: '⟦meal_crabe⟧',
+    fish: 'crabe',
+    kind: 'buff',
+    stat: 'armor',
+    seconds: 120
+  },
   // Infusions des herbes de la cueillette.
-  infmenthe: { name: 'Infusion de menthe', fish: 'menthe', kind: 'mana' },
-  tisane: { name: 'Tisane de sauge', fish: 'sauge', kind: 'heal' },
-  bouillon: { name: 'Bouillon des brumes', fish: 'mousse', kind: 'hot', seconds: 6 },
-  soupeortie: { name: 'Soupe d’ortie', fish: 'ortie', kind: 'buff', stat: 'armor', seconds: 120 },
-  aloes: { name: 'Jus d’aloès', fish: 'aloes', kind: 'regen', seconds: 8 },
-  nectar: { name: 'Nectar de lys étoilé', fish: 'lys', kind: 'regen', seconds: 12 },
+  infmenthe: { name: 'Infusion de menthe', icon: '⟦meal_infmenthe⟧', fish: 'menthe', kind: 'mana' },
+  tisane: { name: 'Tisane de sauge', icon: '⟦meal_tisane⟧', fish: 'sauge', kind: 'heal' },
+  bouillon: { name: 'Bouillon des brumes', icon: '⟦meal_bouillon⟧', fish: 'mousse', kind: 'hot', seconds: 6 },
+  soupeortie: {
+    name: 'Soupe d’ortie',
+    icon: '⟦meal_soupeortie⟧',
+    fish: 'ortie',
+    kind: 'buff',
+    stat: 'armor',
+    seconds: 120
+  },
+  aloes: { name: 'Jus d’aloès', icon: '⟦meal_aloes⟧', fish: 'aloes', kind: 'regen', seconds: 8 },
+  nectar: { name: 'Nectar de lys étoilé', icon: '⟦meal_nectar⟧', fish: 'lys', kind: 'regen', seconds: 12 },
   // Recette de la grand-mère d'Éloi : apprise en terminant sa quête.
   dore: {
     name: 'Poisson doré en croûte de sel',
+    icon: '⟦meal_dore⟧',
     fish: 'dore',
     kind: 'buff',
     stat: 'feast',
@@ -329,25 +416,46 @@ export const PROF_RECIPES = deepFreeze({
     quest: 5
   },
   // Recette d'Amira : apprise en rendant son eau à l'oasis.
-  tajine: { name: 'Tajine de l’oasis', fish: 'silure', kind: 'both', quest: 25 },
+  tajine: { name: 'Tajine de l’oasis', icon: '⟦meal_tajine⟧', fish: 'silure', kind: 'both', quest: 25 },
   // Recettes des Tréfonds (taverne de Dorn, Forteresse de Durgrim, ou n'importe quelle cuisinière).
-  papillote: { name: 'Papillote de poisson aveugle', fish: 'aveugle', kind: 'heal' },
+  papillote: {
+    name: 'Papillote de poisson aveugle',
+    icon: '⟦meal_papillote⟧',
+    fish: 'aveugle',
+    kind: 'heal'
+  },
   lanterne: {
     name: 'Poisson-lanterne flambé',
+    icon: '⟦meal_lanterne⟧',
     fish: 'lanterne',
     kind: 'buff',
     stat: 'damage',
     seconds: 90
   },
-  murene: { name: 'Murène en ragoût', fish: 'murene', kind: 'both' },
-  fangeux: { name: 'Silure fangeux fumé', fish: 'fangeux', kind: 'hot', seconds: 7 },
-  taupe: { name: 'Ragoût de taupe des nains', fish: 'taupe', kind: 'buff', stat: 'armor', seconds: 120 },
-  salamandre: { name: 'Salamandre grillée', fish: 'salamandre', kind: 'buff', stat: 'speed', seconds: 120 },
-  racine: { name: 'Décoction de racine de pierre', fish: 'racine', kind: 'both' },
-  lichen: { name: 'Thé de lichen', fish: 'lichen', kind: 'mana' },
-  pavot: { name: 'Infusion de pavot funèbre', fish: 'pavot', kind: 'hot', seconds: 8 },
+  murene: { name: 'Murène en ragoût', icon: '⟦meal_murene⟧', fish: 'murene', kind: 'both' },
+  fangeux: { name: 'Silure fangeux fumé', icon: '⟦meal_fangeux⟧', fish: 'fangeux', kind: 'hot', seconds: 7 },
+  taupe: {
+    name: 'Ragoût de taupe des nains',
+    icon: '⟦meal_taupe⟧',
+    fish: 'taupe',
+    kind: 'buff',
+    stat: 'armor',
+    seconds: 120
+  },
+  salamandre: {
+    name: 'Salamandre grillée',
+    icon: '⟦meal_salamandre⟧',
+    fish: 'salamandre',
+    kind: 'buff',
+    stat: 'speed',
+    seconds: 120
+  },
+  racine: { name: 'Décoction de racine de pierre', icon: '⟦meal_racine⟧', fish: 'racine', kind: 'both' },
+  lichen: { name: 'Thé de lichen', icon: '⟦meal_lichen⟧', fish: 'lichen', kind: 'mana' },
+  pavot: { name: 'Infusion de pavot funèbre', icon: '⟦meal_pavot⟧', fish: 'pavot', kind: 'hot', seconds: 8 },
   champignon: {
     name: 'Velouté de champignons luisants',
+    icon: '⟦meal_champignon⟧',
     fish: 'champignon',
     kind: 'buff',
     stat: 'feast',

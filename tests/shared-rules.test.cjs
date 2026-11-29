@@ -117,7 +117,7 @@ test('Catalogues partagés gelés : donjons copiés pour chaque partie, monstres
  const a=world.createInstances(),b=world.createInstances();
  a[0].x=42;a[9].difficulties.normal.hp=9;assert.equal(b[0].x,0);assert.equal(world.INSTANCE_DEFS[9].difficulties.normal.hp,1);
  assert.equal(Object.isFrozen(a[0]),false);assert.equal(a.length,14);assert.equal(world.WORLD_BOSS_DEFS.length,8);assert.equal(world.MOB_TYPES.length,47);
- assert.equal(world.BOSS_RESPAWN_MS,720000);assert.equal(economy.BAGS.voyageur.slots,30);assert.equal(economy.BAG_SLOTS,4);assert.equal(classes.CLASSES.length,9);assert.deepEqual(classes.TALENT_SLOT_LEVELS,[1,10,20,30,40]);
+ assert.equal(world.BOSS_RESPAWN_MS,720000);assert.equal(economy.BAGS.voyageur.slots,30);assert.equal(economy.BAG_SLOTS,6);assert.equal(classes.CLASSES.length,9);assert.deepEqual(classes.TALENT_SLOT_LEVELS,[1,10,20,30,40]);
  assert.equal(stats.PRIMARY_KEYS.length,3);assert.equal(stats.SECONDARY_KEYS.length,6);assert.equal(stats.MAX_LEVEL,60);
  assert.deepEqual(stats.ZONE_LEVELS.map(z=>z.join('-')),['1-10','10-20','20-30','30-40','40-50','50-60','60-60']);assert.equal(rules.xpToNext(60),0);
  // Talents : un nom court par talent de chaque classe, ordre conseillé des compagnons complet, info-bulles valides.
@@ -159,7 +159,8 @@ test('Règles partagées dans Node : objets, statistiques, niveaux, XP, économi
  const sword={slot:'weapon',level:45,rarity:'Légendaire'};
  assert.deepEqual(stats.itemPrimary(sword),{attack:196,defense:122,vitality:147});
  assert.deepEqual(stats.secondaryRange(45,'Légendaire'),[29,79]);
- const sec=stats.rollSecondaries(45,'Légendaire',seq([0,0,0.99,0.99]));assert.deepEqual(sec,{power:29,resist:79});
+ const sec=stats.rollSecondaries(45,'Légendaire',seq([0,0,0.99,0.99]));assert.deepEqual(sec,{power:29,resist:29});
+ assert.deepEqual(stats.evenSecondaries({crit:14,power:23}),{crit:19,power:19});
  assert.equal(stats.validSecondaries(sec),true);assert.equal(stats.validSecondaries({power:3,power2:4}),false);assert.equal(stats.validSecondaries({crit:5}),false);
  // Statistiques du héros : points convertis selon son niveau ; Défense contre le niveau de l'attaquant, jamais 100 %.
  const st=stats.heroStats(45,[{...sword,sec}],300);

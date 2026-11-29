@@ -828,6 +828,8 @@
             need = profRecipeCost(id);
           return (
             '<article class="prof-recipe"><h4>' +
+            r.icon +
+            ' ' +
             esc(r.name) +
             '</h4><p>' +
             (need > 1 ? need + ' × ' : '') +

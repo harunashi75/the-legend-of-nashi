@@ -82,9 +82,11 @@ svg.ico.solo {
     0 1px 0 #000,
     0 0 8px rgba(212, 170, 90, 0.35);
 }
-#hud .hud-info {
-  font-size: calc(11px * var(--font-scale));
-  color: var(--rpg-muted);
+#hud .hud-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
 .hud-combat {
   display: inline-flex;
@@ -111,9 +113,6 @@ svg.ico.solo {
   background: #30160f;
   color: #ffb49b;
 }
-#hud #gold {
-  color: var(--rpg-gold-bright);
-}
 /* Bourse : or, argent et cuivre, chaque somme suivie de sa pièce. */
 .coins {
   display: inline-flex;
@@ -121,33 +120,21 @@ svg.ico.solo {
   gap: 0.45em;
   white-space: nowrap;
 }
-.coin::after {
-  content: '';
-  display: inline-block;
-  width: 0.72em;
-  height: 0.72em;
-  margin-left: 0.22em;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #2a1a08;
-  vertical-align: -0.04em;
+/* Chaque somme est suivie de l'icône de sa pièce (coin_gold, coin_silver, coin_copper : client/icons/icon-art.js). */
+.coin .ico {
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.18em;
+  vertical-align: -0.18em;
 }
 .coin-gold {
   color: #ffd76a;
 }
-.coin-gold::after {
-  background: radial-gradient(circle at 35% 35%, #fff2b0, #e8b84a 55%, #8a5a1a);
-}
 .coin-silver {
   color: #dfe6ee;
 }
-.coin-silver::after {
-  background: radial-gradient(circle at 35% 35%, #ffffff, #b8c2cc 55%, #5e6870);
-}
 .coin-copper {
   color: #f0a878;
-}
-.coin-copper::after {
-  background: radial-gradient(circle at 35% 35%, #ffd2b0, #c8743e 55%, #6a3416);
 }
 /* Points de raffinement (pied de l'inventaire, à gauche de la bourse). */
 .bag-refine {
@@ -160,12 +147,6 @@ svg.ico.solo {
 .bag-refine .ico {
   width: 1.2em;
   height: 1.2em;
-}
-#zone {
-  color: #b3f2c8;
-}
-#hud #zone {
-  color: var(--rpg-gold-light);
 }
 /* Barres de vie, de ressource et d'expérience : verre bombé dans un logement sombre. */
 .bar {
@@ -954,16 +935,6 @@ svg.ico.solo {
 }
 
 /* ===== Pause ===== */
-#pauseButton {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 16;
-  padding: 9px 16px;
-  cursor: var(--cursor-pointer);
-  font-weight: 700;
-}
 #pauseScreen {
   position: fixed;
   inset: 0;
@@ -1026,39 +997,30 @@ svg.ico.solo {
   color: var(--rpg-cream);
 }
 
-/* ===== Disposition de l'interface (déplacer les panneaux) et réglage du son ===== */
+/* ===== Disposition de l'interface : « Terminer le placement » flotte en haut pendant qu'on glisse les panneaux
+   (le placement se lance depuis Paramètres → Interface). ===== */
 #layoutTools {
   position: fixed;
   top: 14px;
-  right: 245px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 35;
-  display: flex;
-  gap: 6px;
+  display: none;
   pointer-events: auto;
 }
-#layoutTools button {
-  padding: 8px 11px;
-  cursor: var(--cursor-pointer);
-  font-size: calc(12px * var(--font-scale));
-  font-weight: 700;
+body.layout-edit #layoutTools {
+  display: flex;
 }
-#layoutTools button,
-#pauseButton {
-  background: linear-gradient(180deg, #3a2a1c, #1e150d);
-  border: 1px solid var(--rpg-gold-dark);
+#layoutTools button {
+  padding: 9px 16px;
+  cursor: var(--cursor-pointer);
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 700;
+  background: linear-gradient(180deg, #8a6430, #4a3216);
+  border: 1px solid var(--rpg-gold);
   border-radius: 4px;
   color: var(--rpg-gold-light);
   font-family: var(--rpg-serif);
-}
-#layoutTools button.active {
-  background: linear-gradient(180deg, #8a6430, #4a3216);
-}
-#layoutTools input {
-  width: 72px;
-  accent-color: var(--rpg-gold);
-}
-#layoutTools .small {
-  font-size: calc(11px * var(--font-scale));
 }
 body.layout-edit #ui .panel[data-movable='1'] {
   outline: 2px dashed #ffd47d;
@@ -1084,18 +1046,6 @@ body.layout-edit #ui .panel[data-movable='1']:before {
 }
 body.layout-edit #ui .panel[data-movable='1'] * {
   pointer-events: none;
-}
-@media (max-width: 1050px) {
-  #layoutTools {
-    top: 56px;
-    right: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    max-width: 95vw;
-  }
-  #layoutTools button {
-    padding: 6px;
-  }
 }
 
 /* ===== Sauvegarde illisible : bandeau de récupération ===== */
