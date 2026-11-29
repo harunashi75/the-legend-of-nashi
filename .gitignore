@@ -29,3 +29,6 @@ captures/
 
 # Icônes des succès Steam, produites par node tools/steam_achievements.cjs --icons
 steam/icons/
+
+# Bilan du banc de performance, produit par npm run bench
+build/bench.json

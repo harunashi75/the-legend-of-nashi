@@ -35,7 +35,11 @@ npm run format:check   # mise en forme Prettier (npm run format pour corriger)
 npm test               # régressions, en parallèle, sur le HTML assemblé (une vingtaine de secondes)
 npm run check          # tout : ESLint, types, HTML à jour par rapport aux sources, régressions
 npm run clean          # supprime dist/, release/, out/ et les HTML des versions précédentes
+npm run captures       # dix écrans clés en PNG dans captures/ (Electron sans affichage)
+npm run bench          # banc de performance : coût d'une image sur trois scènes chargées, sauvegarde, démarrage
 ```
+
+Le banc (`tools/bench.cjs`, même socle sans affichage que les captures : `tools/headless_game.cjs`) mesure, sur le camp, le monde au cœur des habitats de monstres et le premier donjon, le temps de simulation et de dessin d'une image (moyenne, 95e centile, pire) et les images/s réelles de la boucle du jeu ; puis l'écriture et la lecture de la sauvegarde (celle de la partie et une sauvegarde gonflée : sac plein, banque de 500 objets) et la reprise complète de la partie après rechargement. Le bilan va dans `build/bench.json`. Les chiffres dépendent de la machine et du rendu sans GPU : ils servent à comparer deux versions sur le même poste, avec `npm run bench -- --compare ancien.json` (écart en % pour chaque mesure). Options : `--out`, `--frames` (300 images mesurées par scène), `--seconds` (3 s de boucle réelle).
 
 Les tests sont rangés par système dans `tests/*.test.cjs` (combat, classes, sauvegardes, butin, réseau, maison, quêtes…) et `node --test` lance les fichiers en parallèle. Un seul fichier : `node --test tests/combat.test.cjs` ; un seul test : `node --test --test-name-pattern="Roulade" "tests/*.test.cjs"`. Le contexte commun (HTML assemblé, extraits de scripts, doubles de test) est dans `tests/helpers/context.cjs`, le démarrage complet du jeu dans `tests/helpers/canaan-runtime.cjs`. La variable `CANAAN_HTML` fait tester un autre HTML que celui de la version courante.
 

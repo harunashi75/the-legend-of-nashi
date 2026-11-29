@@ -8,10 +8,9 @@
 //   node tools/capture_screens.cjs [dossier de sortie]      (par défaut : captures/)
 'use strict';
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
+const { ROOT, launch, prepare, openGame } = require('./headless_game.cjs');
 
-const ROOT = path.resolve(__dirname, '..');
 const WIDTH = 1280,
   HEIGHT = 720;
 
@@ -47,25 +46,6 @@ const SCREENS = [
   }
 ];
 
-// Lancé avec Node : relance ce fichier dans Electron, sans affichage. Certains terminaux (VS Code) définissent
-// ELECTRON_RUN_AS_NODE, qui ferait démarrer Electron comme un simple Node : retiré ici.
-function launch() {
-  const { spawn } = require('node:child_process');
-  const env = { ...process.env };
-  delete env.ELECTRON_RUN_AS_NODE;
-  const out = path.resolve(process.argv[2] || path.join(ROOT, 'captures'));
-  const child = spawn(require('electron'), ['--ozone-platform=headless', __filename, out], {
-    env,
-    stdio: ['ignore', 'inherit', 'pipe']
-  });
-  // Chromium sans GPU ni affichage bavarde (ANGLE, Vulkan) : seules les lignes du jeu sont gardées.
-  child.stderr.on('data', d => {
-    for (const line of String(d).split('\n'))
-      if (line && !/ANGLE|radv|Vulkan|^\[\d+:\d+\//.test(line)) process.stderr.write(line + '\n');
-  });
-  child.on('exit', code => process.exit(code ?? 1));
-}
-
 // Bilan d'une image (BGRA) : couleurs distinctes (5 bits par canal) et part de la plus fréquente, un pixel sur 16.
 function stats(image) {
   const { width, height } = image.getSize(),
@@ -83,80 +63,24 @@ function stats(image) {
 }
 
 function capture() {
-  const { app, BrowserWindow } = require('electron');
+  const { app } = require('electron');
   const out = path.resolve(process.argv[process.argv.length - 1]);
-  // Dossier de données jetable : les vraies sauvegardes et préférences ne sont jamais touchées.
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nashi-captures-'));
-  app.setPath('userData', dataDir);
-  const version = require('../package.json').version;
-  const gameFile = path.join(ROOT, 'CANAAN_ONLINE_V' + version.replace(/\./g, '_') + '.html');
-  // Hasard à graine fixe, posé avant les scripts du jeu : le même monde d'une capture à l'autre.
-  const preload = path.join(dataDir, 'seed.js');
-  fs.writeFileSync(
-    preload,
-    '{let s=20261129;Math.random=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}'
-  );
-  const LOADER_GONE = 'document.getElementById("bootLoader")?.hidden===true';
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const setup = prepare('nashi-captures-');
   const errors = [];
 
   async function main() {
-    if (!fs.existsSync(gameFile))
-      throw new Error('jeu assemblé introuvable : ' + gameFile + ' (npm run build)');
     fs.mkdirSync(out, { recursive: true });
     for (const name of fs.readdirSync(out)) if (/^\d\d-.*\.png$/.test(name)) fs.rmSync(path.join(out, name));
-    const win = new BrowserWindow({
-      show: false,
+    const { win, run, until, settle, newGame } = await openGame(setup, {
       width: WIDTH,
       height: HEIGHT,
-      useContentSize: true,
-      // Rendu hors écran : les images (et requestAnimationFrame, qui cadence le jeu) tournent sans fenêtre visible.
-      webPreferences: {
-        preload,
-        contextIsolation: false,
-        sandbox: false,
-        offscreen: true,
-        backgroundThrottling: false
-      }
+      errors
     });
-    // Sans affichage, la fenêtre naît en 1 × 1 : sa taille est imposée une fois créée.
-    win.setContentSize(WIDTH, HEIGHT);
-    win.webContents.setFrameRate(30);
-    win.webContents.on('console-message', (...args) => {
-      const e = args[0],
-        level = e?.level ?? args[1],
-        message = e?.message ?? args[2];
-      if (level === 'error' || level === 3) errors.push(String(message));
-    });
-    win.webContents.on('render-process-gone', (_e, d) => errors.push('rendu arrêté : ' + d.reason));
-    const run = code => win.webContents.executeJavaScript(code, true);
-    const until = async (code, what, ms = 20000) => {
-      const end = Date.now() + ms;
-      while (Date.now() < end) {
-        if (await run(code).catch(() => false)) return;
-        await sleep(100);
-      }
-      throw new Error('attente trop longue : ' + what);
-    };
-    // Quelques images dessinées avant la capture (ouverture des fenêtres, polices, premier dessin du monde).
-    const settle = () =>
-      run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,600))))');
-
-    await win.loadFile(gameFile);
-    await until('window.CANAAN_READY===true', 'chargement du jeu');
-    await until(LOADER_GONE, 'fin de l’écran de chargement');
-    await run('document.fonts.ready.then(()=>true)');
     const report = [];
     for (const screen of SCREENS) {
       if (screen.go === 'NEW_GAME') {
         // Créer l'aventure recharge la page, qui ouvre ensuite le slot choisi.
-        await run('document.getElementById("slotName").value="Captures";CANAAN_SLOT_MENU.create(1)');
-        await sleep(300);
-        await until('window.CANAAN_READY===true&&started===true', 'aventure ouverte');
-        await until(LOADER_GONE, 'fin de l’écran de chargement de l’aventure');
-        // Bandeaux passagers (succès débloqués, conseils de Lumi) écartés : ils cacheraient le centre des écrans.
-        await win.webContents.insertCSS('#achPopup{display:none!important}');
-        await run('canaanDisplay.tips=false');
+        await newGame('Captures');
       } else if (screen.go.startsWith('BUTTON:')) {
         // Le vrai bouton de la barre du jeu, cliqué comme par le joueur ; la fenêtre précédente est fermée d'abord.
         const selector = '#menuButtons [data-action="' + screen.go.slice(7) + '"]';
@@ -210,11 +134,11 @@ function capture() {
         process.exitCode = 1;
       })
       .finally(() => {
-        fs.rmSync(dataDir, { recursive: true, force: true });
+        setup.cleanup();
         app.exit(process.exitCode || 0);
       })
   );
 }
 
 if (process.versions.electron) capture();
-else launch();
+else launch(__filename, [path.resolve(process.argv[2] || path.join(ROOT, 'captures'))]);
