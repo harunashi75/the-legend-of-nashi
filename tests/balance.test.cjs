@@ -205,7 +205,7 @@ test('Équilibrage des classes au niveau 30 : dégâts soutenus dans une même f
 test('Équilibrage des classes au niveau 60 : dégâts soutenus dans une même fourchette', () => checkSpread(60));
 
 // Progression (shared/data/stats.js : XP_UNIT, LEVEL_UNITS, XP_GAP, XP_REWARDS, XP_FRONTIER). Modèle de temps de
-// jeu : en jouant normalement, les quêtes de région de son niveau (principales, secondaires, exploration), qui
+// jeu : en jouant normalement, les quêtes de région de son niveau (principales, exploration), qui
 // prennent du temps (REGION_MINUTES chacune), puis, pour le reste du niveau, 12 contrats de guilde par heure (trois
 // par tableau de quinze minutes) et 80 monstres de son niveau croisés en chemin ; en farmant, 4 monstres par minute.
 const REGION_MINUTES = { main: 7, side: 6, explore: 6 };
@@ -276,14 +276,15 @@ test('Progression : quêtes de l’histoire, contrats et donjons — jamais plus
     tale = QUESTS.find(q => q.id === 11);
   // Une quête ne fait jamais gagner plus d'un niveau d'un coup.
   for (const q of QUESTS) for (const L of [1, 5, 20, 59]) assert.ok(Q.questXp(q, L) <= S.xpToNext(L), q.id + ' au niveau ' + L);
-  // Quêtes de région : l'essentiel des premières zones, puis une part qui décroît (contrats, donjons et raids
-  // prennent le relais) sans jamais passer sous le quart de l'XP de la zone.
+  // Quêtes de région (histoire et exploration ; les anciennes secondaires sont des contrats) : l'essentiel des
+  // premières zones, puis une part qui décroît (contrats, donjons et raids prennent le relais) sans jamais passer
+  // sous 15 % de l'XP de la zone.
   for (let ch = 0; ch < 6; ch++) {
     const qs = QUESTS.filter(q => !q.contract && !q.scaled && q.chapter === ch),
       xp = qs.reduce((a, q) => a + Q.questXp(q, q.level), 0);
     let need = 0;
     for (let L = ch * 10 + 1; L <= Math.min(59, ch * 10 + 10); L++) need += S.xpToNext(L);
-    assert.ok(xp / need > 0.25 && xp / need < 1.8, 'chapitre ' + (ch + 1) + ' : quêtes de région ' + (xp / need).toFixed(2));
+    assert.ok(xp / need > 0.15 && xp / need < 1.8, 'chapitre ' + (ch + 1) + ' : quêtes de région ' + (xp / need).toFixed(2));
   }
   // Histoire : à son niveau conseillé, moins si on l'a dépassée, rien à 10 niveaux de plus.
   assert.ok(Q.questXp(tale, 25) < Q.questXp(tale, 22) && Q.questXp(tale, 32) === 0);

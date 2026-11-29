@@ -1,8 +1,8 @@
 // @ts-check
 // Histoire « Les Échos de l'Aurore » : six chapitres (un par zone) de dix quêtes principales chacun, avec dans chaque
-// région huit quêtes secondaires, deux d'exploration et trois demandes d'habitants (contrats de la guilde), puis
-// l'Interlude des Tréfonds (quests-interlude.js, 16 quêtes à tout niveau). Personnages et lieux ajoutés :
-// quests/personnages.js.
+// région deux quêtes d'exploration, trois demandes d'habitants et huit contrats rendus à la guilde (anciennes quêtes
+// secondaires), puis l'Interlude des Tréfonds (quests-interlude.js, 16 quêtes à tout niveau). Personnages et lieux
+// ajoutés : quests/personnages.js.
 // Chaque quête : PNJ, lieu (site), objectifs (chacun avec sa mécanique), dialogues évolutifs et récompense.
 // Module partagé pur (shared/data) : aucune dépendance au navigateur, au réseau ni aux autres couches.
 import { deepFreeze } from '../freeze.js';

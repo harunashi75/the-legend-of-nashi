@@ -186,20 +186,24 @@ const mix = (a, b, c) => {
   return (h ^ (h >>> 15)) >>> 0;
 };
 // Tableau d'un héros : trois contrats de son rang qui lui conviennent, tirés avec sa graine et le quart d'heure ; s'il
-// en manque, ceux des rangs en dessous (du plus proche au plus lointain).
+// en manque, ceux des rangs en dessous (du plus proche au plus lointain). Un contrat qui suit un moment de l'histoire
+// (requires) n'est affiché qu'une fois ce moment passé (done : quêtes finies du héros).
 /**
  * @param {number} seed
  * @param {number} slot
  * @param {number} rank indice du rang
  * @param {number} heroLevel
+ * @param {Record<number, number>} [done]
  * @returns {number[]}
  */
-export function drawBoard(seed, slot, rank, heroLevel) {
+export function drawBoard(seed, slot, rank, heroLevel, done = {}) {
   const out = [];
+  const ready = (/** @type {Quest} */ q) =>
+    (q.requires === undefined ? [] : [q.requires].flat()).every(id => done[id]);
   for (let r = rank; r >= 0 && out.length < GUILD_BOARD_SIZE; r--) {
-    const pool = ALL.filter(q => q.contract === GUILD_RANKS[r].id && contractFits(q, heroLevel)).sort(
-      (a, b) => mix(seed, slot, a.id) - mix(seed, slot, b.id)
-    );
+    const pool = ALL.filter(
+      q => q.contract === GUILD_RANKS[r].id && contractFits(q, heroLevel) && ready(q)
+    ).sort((a, b) => mix(seed, slot, a.id) - mix(seed, slot, b.id));
     for (const q of pool) if (out.length < GUILD_BOARD_SIZE) out.push(q.id);
   }
   return out;
@@ -217,7 +221,7 @@ export function refreshBoard(state, heroLevel, now) {
     rank = guildRankIndex(g.fame);
   if (g.slot === slot && g.rank === rank && g.board.length) return false;
   if (!g.seed) g.seed = 1 + Math.floor(Math.random() * 2147483646);
-  g.board = drawBoard(g.seed, slot, rank, clampLevel(heroLevel));
+  g.board = drawBoard(g.seed, slot, rank, clampLevel(heroLevel), state.done);
   g.taken = g.slot === slot ? g.taken.filter(id => g.board.includes(id)) : [];
   g.slot = slot;
   g.rank = rank;

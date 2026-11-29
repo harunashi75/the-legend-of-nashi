@@ -661,13 +661,13 @@ export default [
     }
   },
 
-  // ---------------------------------------------------------------- Quêtes secondaires
+  // ---------------------------------------------------------------- Contrats de la guilde (demandes affichées au tableau, rendues à la maîtresse de guilde)
   {
     id: 541,
     chapter: 2,
     main: false,
     title: 'Les nasses du vieux Thadeus',
-    npc: 'thadeus',
+    npc: 'guilde',
     site: 'h2',
     level: 21,
     summary:
@@ -683,23 +683,14 @@ export default [
       },
       { k: 'work', job: 'fish', n: 5, text: 'Pêcher cinq poissons pour remplir le garde-manger' }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Cinquante ans que je pose mes nasses, et jamais un basilic n’y avait touché. Cette année, ils les arrachent et les traînent dans leurs trous.',
-        'Reprends-les, et pêche-moi de quoi tenir l’hiver. Mes mains tremblent trop, maintenant.'
-      ],
-      active: 'Les basilics gardent tout ce qu’ils volent. Ensuite, du poisson, n’importe lequel.',
-      ready: 'Mes nasses, et un garde-manger plein. Ma femme va croire que j’ai rajeuni. Ne lui dis rien.',
-      after: 'Les anguilles mordent bien, cette année. Les basilics, eux, me regardent de loin.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 542,
     chapter: 2,
     main: false,
     title: 'La fièvre des roseaux',
-    npc: 'osane',
+    npc: 'guilde',
     site: 'h2',
     level: 22,
     summary:
@@ -715,24 +706,14 @@ export default [
       },
       { k: 'work', job: 'herb', n: 3, text: 'Cueillir trois herbes pour adoucir le remède' }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'La fièvre des roseaux. Elle prend les petits en premier. Le venin de mante la fait tomber en une nuit, si on sait le doser.',
-        'Rapporte-moi du venin, et des herbes pour l’adoucir. Les mantes frappent vite : reste en mouvement.'
-      ],
-      active: 'Les mantes se cachent dans les roseaux. Le venin, au bout de leurs pattes avant.',
-      ready: 'Assez pour tout le refuge, et même pour l’hiver prochain. Les petits te doivent leur sommeil.',
-      after:
-        'Plus un enfant ne tousse aux Pilotis. Ils jouent aux mantes, maintenant. C’est moins drôle pour les vraies.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 543,
     chapter: 2,
     main: false,
     title: 'Le crapaud doré',
-    npc: 'lissandre',
+    npc: 'guilde',
     site: 's2a',
     level: 23,
     summary:
@@ -760,24 +741,14 @@ export default [
         text: 'Mettre ses œufs à l’abri des basilics'
       }
     ],
-    reward: { text: 'Une page du carnet de Lissandre, avec ton nom dans la marge' },
-    talk: {
-      offer: [
-        'Un crapaud doré ! On les croyait disparus depuis un siècle. Il est là, dans les roseaux, et il saute plus vite que moi.',
-        'Attrape-le délicatement, je veux juste le dessiner. Et mets ses œufs à l’abri : les basilics adorent ça.'
-      ],
-      active: 'Doucement ! Il s’essouffle vite. Ensuite, les œufs, dans les roseaux.',
-      ready:
-        'Regarde ses yeux… comme de l’ambre. Je l’ai dessiné sous tous les angles. Tu entreras dans l’histoire des naturalistes. En note de bas de page.',
-      after: 'Les petits crapauds dorés sont nés. Douze ! L’espèce n’est plus disparue. Elle est juste rare.'
-    }
+    reward: { text: 'Une page du carnet de Lissandre, avec ton nom dans la marge' }
   },
   {
     id: 544,
     chapter: 2,
     main: false,
     title: 'La Faucheuse des roseaux',
-    npc: 'vask',
+    npc: 'guilde',
     site: 'h2',
     level: 24,
     summary:
@@ -802,25 +773,14 @@ export default [
         text: 'Vaincre la Faucheuse des roseaux'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Une mante grande comme une barque. Elle a déjà blessé trois de mes gardes. Elle chasse au sud-est, protégée par des araignées.',
-        'Débarrasse-moi des araignées, puis de la Faucheuse. Je te paierai en argent. Du vrai, pas du gris.'
-      ],
-      active: 'Les araignées d’abord. La Faucheuse sortira quand elle aura faim.',
-      ready:
-        'La Faucheuse ! Mes gardes vont pouvoir dormir. Tiens, ta paie. Et ma gratitude, qui vaut plus, crois-moi.',
-      after:
-        'Les pontons sont sûrs. Mes gardes racontent ton combat à tous les voyageurs. Ils exagèrent, mais à peine.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 545,
     chapter: 2,
     main: false,
     title: 'Le pont de brume',
-    npc: 'iselde',
+    npc: 'guilde',
     site: 's2b',
     level: 25,
     summary:
@@ -837,24 +797,14 @@ export default [
         text: 'Toucher les pierres dans l’ordre du jour, de l’aube aux étoiles'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Mon arrière-grand-mère traversait le marais sur un pont de brume. Cinq pierres, cinq moments du jour : l’aube, le midi, le couchant, la lune, les étoiles.',
-        'Touche-les dans cet ordre. Les feux follets n’aiment pas ce sortilège : ils viendront si tu te trompes.'
-      ],
-      active: 'L’aube, le midi, le couchant, la lune, les étoiles. Comme une journée.',
-      ready:
-        'Le pont ! Regarde-le, comme un fil de soie au-dessus de l’eau. Mon arrière-grand-mère serait fière. Moi, je le suis.',
-      after: 'Le pont de brume apparaît chaque matin, maintenant. Les pêcheurs l’empruntent en chantant.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 546,
     chapter: 2,
     main: false,
     title: 'Le bateau de Nils',
-    npc: 'nils',
+    npc: 'guilde',
     site: 'h2',
     level: 26,
     summary:
@@ -879,25 +829,14 @@ export default [
         text: 'Courir le long de la berge pour encourager le bateau de Nils'
       }
     ],
-    reward: { text: 'Un petit bateau sculpté, offert par Nils' },
-    talk: {
-      offer: [
-        'Mon bateau ! La tempête l’a cassé. La course est demain, et tout le monde va se moquer de moi.',
-        'Tu peux retrouver les morceaux ? Ils sont dans les roseaux. Et demain, tu cours sur la berge pour m’encourager, d’accord ?'
-      ],
-      active:
-        'Quatre morceaux, dans les roseaux au nord-ouest. Ensuite, la course ! Cours vite, sinon mon bateau croira que personne ne l’encourage.',
-      ready:
-        'DEUXIÈME ! Je suis deuxième ! Le premier, c’était le fils de Vask, il triche, son père lui a fait une voile. Tiens, je t’ai sculpté un petit bateau.',
-      after: 'L’année prochaine, je serai premier. J’ai déjà dessiné une voile. Deux voiles, même.'
-    }
+    reward: { text: 'Un petit bateau sculpté, offert par Nils' }
   },
   {
     id: 547,
     chapter: 2,
     main: false,
     title: 'Le passeur Ombrin',
-    npc: 'ombrin',
+    npc: 'guilde',
     site: 's2c',
     level: 27,
     summary:
@@ -918,24 +857,14 @@ export default [
         text: 'Escorter Ombrin et ses voyageurs à travers le marais'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Trente ans que je fais traverser les gens. Les feux follets ne m’avaient jamais barré la route. Maintenant, ils dansent au milieu du chemin, comme s’ils attendaient quelqu’un.',
-        'Dégage le chemin, et accompagne-moi pour ma dernière traversée de la saison. Après, je raccroche jusqu’au printemps.'
-      ],
-      active: 'Les feux follets d’abord. Ensuite, on part. Je marche lentement, mais je ne m’arrête jamais.',
-      ready:
-        'Tout le monde est de l’autre côté. Trente ans, et c’est la première fois que je fais la traversée avec un garde du corps. Je pourrais m’y habituer.',
-      after: 'Je reprends au printemps. Si tu veux traverser, c’est gratuit. Pour toi seulement.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 548,
     chapter: 2,
     main: false,
     title: 'Les reflets égarés',
-    npc: 'moira',
+    npc: 'guilde',
     site: 'h2',
     requires: 12,
     level: 28,
@@ -959,26 +888,14 @@ export default [
       },
       {
         k: 'choice',
-        npc: 'moira',
-        ask: 'D’après ces reflets, pourquoi Auralis n’est-il jamais allé chercher sa sœur, comme il l’avait promis ?',
+        ask: 'Moïra veut une réponse pour ses archives. D’après ces reflets, pourquoi Auralis n’est-il jamais allé chercher sa sœur ?',
         options: ['Il l’avait oubliée', 'Il est resté enfermé avec le Cœur', 'Les scribes l’en ont empêché'],
         answer: 1,
-        wrong: '📚 Moïra relit ses notes : « Hm… Regarde encore le dernier reflet. »',
-        text: 'Répondre à la question de Moïra'
+        wrong: '📚 La maîtresse de guilde relit le rapport : « Hm… Regarde encore le dernier reflet. »',
+        text: 'Répondre à la question de Moïra, à la guilde'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Ces éclats montrent encore des souvenirs. Pas ceux des grands miroirs : des petits moments, oubliés de tous.',
-        'Regarde-les, et aide-moi à comprendre une chose qui me hante : pourquoi Auralis n’a-t-il jamais tenu sa promesse ?'
-      ],
-      active: 'Quatre reflets, autour du sanctuaire. Regarde-les tous avant de répondre.',
-      ready:
-        'Enfermé avec le Cœur… Il n’a pas pu venir. Il voulait, mais il n’a pas pu. Et elle ne l’a jamais su. Mille ans de colère pour un malentendu. C’est la chose la plus triste que j’aie jamais écrite.',
-      after:
-        'J’ai écrit l’histoire d’Auralis et de Vesper. Je ne sais pas encore comment elle finit. Toi, peut-être.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
 
   // ---------------------------------------------------------------- Exploration
@@ -1044,7 +961,7 @@ export default [
     title: 'Le Léviathan des Brumes',
     npc: 'lissandre',
     site: 's2a',
-    requires: 543,
+    requires: 721,
     level: 29,
     summary:
       'Lissandre a entendu parler d’un serpent des marais si grand qu’on le prend pour une île : le Léviathan des Brumes. Elle veut savoir s’il existe.',

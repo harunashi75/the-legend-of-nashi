@@ -1,7 +1,7 @@
 // @ts-check
 // Personnages et lieux de la refonte de l'histoire : haltes des refuges (hubs, où se tiennent les personnages
 // récurrents de chaque chapitre), lieux d'objectifs ajoutés à chaque région, et les personnages des quêtes
-// principales, secondaires et d'exploration. Rassemblés dans shared/data/quests.js (QUEST_SITES, QUEST_NPCS).
+// principales et d'exploration (les demandes des anciennes quêtes secondaires passent par la guilde). Rassemblés dans shared/data/quests.js (QUEST_SITES, QUEST_NPCS).
 // Personnage récurrent : une fiche par lieu où il se tient au fil de l'histoire (liora, liora2…), visible de `from`
 // (quête finie) jusqu'à `until` (quête finie : il est reparti) ; `home` : sa fiche d'origine (troc) ; `choice` :
 // présent seulement après ce choix moral ([quête, réponse]).
@@ -174,59 +174,6 @@ const STORY_NPCS = {
   },
 
   // ---------------------------------------------------------------- Plaines verdoyantes
-  brione: {
-    name: 'Dame Brione',
-    site: 'q1',
-    camp: [-4, 3],
-    look: { sex: 'f', race: 'humain', hair: '#a86a3a', outfit: 'rose' },
-    tool: 'basket'
-  },
-  hob: {
-    name: 'Maître Hob',
-    site: 's0b',
-    at: [-6, 4],
-    look: { sex: 'm', race: 'humain', hair: '#8a7a6a', outfit: 'foret' }
-  },
-  pell: {
-    name: 'Pell le messager',
-    site: 'q1',
-    camp: [-1, -4],
-    look: { sex: 'm', race: 'humain', hair: '#d8b070', outfit: 'or' }
-  },
-  mirabelle: {
-    name: 'Vieille Mirabelle',
-    site: 's0c',
-    at: [-4, -3],
-    look: { sex: 'f', race: 'humain', hair: '#e0e0e8', outfit: 'foret' },
-    tool: 'staff'
-  },
-  tobin: {
-    name: 'Tobin',
-    site: 'q1',
-    camp: [-3, 6],
-    from: 206,
-    look: { sex: 'm', race: 'humain', hair: '#c88a3a', outfit: 'cuir' },
-    child: true
-  },
-  corentin: {
-    name: 'Corentin le ménestrel',
-    site: 'q2',
-    at: [4, 3],
-    look: { sex: 'm', race: 'elfe', hair: '#8a4ac8', outfit: 'rose' }
-  },
-  oda: {
-    name: 'Oda la marchande',
-    site: 's0a',
-    at: [-4, 4],
-    look: { sex: 'f', race: 'orc', hair: '#5a3a2a', outfit: 'rose' }
-  },
-  bram: {
-    name: 'Bram la sentinelle',
-    site: 'q1',
-    camp: [7, -3],
-    look: { sex: 'm', race: 'orc', hair: '#2a2a20', outfit: 'cuir' },
-    tool: 'spear'
-  },
   fenn: {
     name: 'Fenn le cartographe',
     site: 'q1',
@@ -241,59 +188,12 @@ const STORY_NPCS = {
     tool: 'spear'
   },
   // ---------------------------------------------------------------- Forêt ancienne
-  grisette: {
-    name: 'Grisette l’herboriste',
-    site: 'h1',
-    at: [-4, 2],
-    look: { sex: 'f', race: 'elfe', hair: '#9ac06a', outfit: 'foret' },
-    tool: 'basket'
-  },
-  garm: {
-    name: 'Garm le bûcheron',
-    site: 'h1',
-    at: [4, 2],
-    look: { sex: 'm', race: 'orc', hair: '#5a3a20', outfit: 'cuir' }
-  },
-  nyla: {
-    name: 'Nyla',
-    site: 'h1',
-    at: [0, 3],
-    look: { sex: 'f', race: 'elfe', hair: '#f0c860', outfit: 'foret' },
-    child: true
-  },
-  bartholome: {
-    name: 'Bartholomé l’ermite',
-    site: 's1c',
-    at: [-5, 4],
-    look: { sex: 'm', race: 'humain', hair: '#d8d8d0', outfit: 'foret' },
-    tool: 'staff'
-  },
   eira: {
     name: 'Eira la chasseresse',
     site: 's1a',
     at: [-5, 3],
     look: { sex: 'f', race: 'elfe', hair: '#c86a3a', outfit: 'foret' },
     tool: 'spear'
-  },
-  fizzle: {
-    name: 'Fizzle l’apprenti',
-    site: 's1c',
-    at: [5, 4],
-    look: { sex: 'm', race: 'humain', hair: '#e86a2a', outfit: 'nuit' },
-    tool: 'staff'
-  },
-  arachne: {
-    name: 'Arachné la tisserande',
-    site: 's1b',
-    at: [-4, 3],
-    look: { sex: 'f', race: 'humain', hair: '#2a2a3a', outfit: 'nuit' }
-  },
-  tibald: {
-    name: 'Tibald le colporteur',
-    site: 'h1',
-    at: [3, -2],
-    look: { sex: 'm', race: 'humain', hair: '#8a5a3a', outfit: 'rose' },
-    tool: 'basket'
   },
   sylvain: {
     name: 'Sylvain le conteur',
@@ -304,59 +204,11 @@ const STORY_NPCS = {
   },
 
   // ---------------------------------------------------------------- Marais brumeux
-  thadeus: {
-    name: 'Vieux Thadeus',
-    site: 'h2',
-    at: [-4, 2],
-    look: { sex: 'm', race: 'humain', hair: '#c8c8c0', outfit: 'cuir' },
-    tool: 'rod'
-  },
-  osane: {
-    name: 'Mère Osane',
-    site: 'h2',
-    at: [4, 2],
-    look: { sex: 'f', race: 'humain', hair: '#9a8a7a', outfit: 'foret' },
-    tool: 'basket'
-  },
   lissandre: {
     name: 'Lissandre la naturaliste',
     site: 's2a',
     at: [-5, 3],
     look: { sex: 'f', race: 'elfe', hair: '#6ac0a0', outfit: 'glace' }
-  },
-  vask: {
-    name: 'Sergent Vask',
-    site: 'h2',
-    at: [3, -2],
-    look: { sex: 'm', race: 'orc', hair: '#3a3020', outfit: 'cuir' },
-    tool: 'spear'
-  },
-  iselde: {
-    name: 'Iselde la tisseuse de brume',
-    site: 's2b',
-    at: [-5, 3],
-    look: { sex: 'f', race: 'elfe', hair: '#d8e8f0', outfit: 'glace' },
-    tool: 'staff'
-  },
-  nils: {
-    name: 'Nils',
-    site: 'h2',
-    at: [0, 3],
-    look: { sex: 'm', race: 'humain', hair: '#e8c870', outfit: 'cuir' },
-    child: true
-  },
-  ombrin: {
-    name: 'Ombrin le passeur',
-    site: 's2c',
-    at: [-5, 3],
-    look: { sex: 'm', race: 'humain', hair: '#4a4a40', outfit: 'nuit' },
-    tool: 'staff'
-  },
-  moira: {
-    name: 'Moïra l’archiviste',
-    site: 'h2',
-    at: [-3, -2],
-    look: { sex: 'f', race: 'humain', hair: '#7a3a5a', outfit: 'nuit' }
   },
   barnabe: {
     name: 'Barnabé le batelier',
@@ -366,58 +218,12 @@ const STORY_NPCS = {
   },
 
   // ---------------------------------------------------------------- Forêt automnale
-  rosalie: {
-    name: 'Rosalie la meunière',
-    site: 'h3',
-    at: [-4, 2],
-    look: { sex: 'f', race: 'humain', hair: '#c86a2a', outfit: 'rose' },
-    tool: 'basket'
-  },
   oswin: {
     name: 'Oswin le garde forestier',
     site: 's3c',
     at: [-5, 3],
     look: { sex: 'm', race: 'humain', hair: '#6a4a2a', outfit: 'foret' },
     tool: 'spear'
-  },
-  amarante: {
-    name: 'Sœur Amarante',
-    site: 'h3',
-    at: [3, -2],
-    look: { sex: 'f', race: 'humain', hair: '#e0d8e0', outfit: 'nuit' }
-  },
-  elric: {
-    name: 'Elric le barde',
-    site: 'h3',
-    at: [-3, -2],
-    look: { sex: 'm', race: 'elfe', hair: '#c8a040', outfit: 'or' }
-  },
-  margot: {
-    name: 'Margot',
-    site: 'h3',
-    at: [0, 3],
-    look: { sex: 'f', race: 'humain', hair: '#e88a3a', outfit: 'rose' },
-    child: true
-  },
-  brisaille: {
-    name: 'Capitaine Brisaille',
-    site: 's3c',
-    at: [5, 3],
-    look: { sex: 'm', race: 'orc', hair: '#2a2018', outfit: 'cuir' },
-    tool: 'spear'
-  },
-  talia: {
-    name: 'Talia l’herboriste',
-    site: 's3b',
-    at: [-5, 3],
-    look: { sex: 'f', race: 'elfe', hair: '#8ac04a', outfit: 'foret' },
-    tool: 'basket'
-  },
-  arno: {
-    name: 'Vieil Arno',
-    site: 'h3',
-    at: [1, -3],
-    look: { sex: 'm', race: 'humain', hair: '#b8b0a8', outfit: 'cuir' }
   },
   aubin: {
     name: 'Aubin le peintre',
@@ -427,55 +233,12 @@ const STORY_NPCS = {
   },
 
   // ---------------------------------------------------------------- Désert oublié
-  kalim: {
-    name: 'Kalim le marchand d’eau',
-    site: 'h4',
-    at: [-4, 2],
-    look: { sex: 'm', race: 'humain', skin: '#a8724a', hair: '#1a1418', outfit: 'or' }
-  },
-  nadja: {
-    name: 'Nadja l’archéologue',
-    site: 's4a',
-    at: [-5, 3],
-    look: { sex: 'f', race: 'humain', skin: '#c08a5a', hair: '#3a2420', outfit: 'cuir' }
-  },
-  idris: {
-    name: 'Idris le chamelier',
-    site: 'h4',
-    at: [4, 2],
-    look: { sex: 'm', race: 'humain', skin: '#8a5a3a', hair: '#1a1418', outfit: 'rose' }
-  },
   samira: {
     name: 'Samira, gardienne des routes',
     site: 's4c',
     at: [-5, 3],
     look: { sex: 'f', race: 'humain', skin: '#a8724a', hair: '#1a1418', outfit: 'cuir' },
     tool: 'spear'
-  },
-  hakim: {
-    name: 'Hakim le prêtre',
-    site: 'h4',
-    at: [3, -2],
-    look: { sex: 'm', race: 'humain', skin: '#c08a5a', hair: '#e0e0d8', outfit: 'or' },
-    tool: 'staff'
-  },
-  leila: {
-    name: 'Leïla, la fille du vent',
-    site: 's4b',
-    at: [-5, 3],
-    look: { sex: 'f', race: 'humain', skin: '#c08a5a', hair: '#2a1a14', outfit: 'foret' }
-  },
-  tarek: {
-    name: 'Tarek le forgeron',
-    site: 'h4',
-    at: [-3, -2],
-    look: { sex: 'm', race: 'orc', hair: '#2a1a14', outfit: 'cuir' }
-  },
-  zahra: {
-    name: 'Zahra la caravanière',
-    site: 'h4',
-    at: [1, -3],
-    look: { sex: 'f', race: 'humain', skin: '#a8724a', hair: '#1a1418', outfit: 'or' }
   },
   bahir: {
     name: 'Bahir le conteur',
@@ -493,58 +256,12 @@ const STORY_NPCS = {
     look: { sex: 'f', race: 'elfe', hair: '#e8d8ff', outfit: 'glace' },
     tool: 'staff'
   },
-  nimbe: {
-    name: 'Nimbe la fée',
-    site: 'h5',
-    at: [-4, 2],
-    look: { sex: 'f', race: 'elfe', hair: '#ff9ae8', outfit: 'rose' },
-    child: true
-  },
-  olwen: {
-    name: 'Olwen la druidesse',
-    site: 's5b',
-    at: [-5, 3],
-    look: { sex: 'f', race: 'elfe', hair: '#6a8a3a', outfit: 'foret' },
-    tool: 'staff'
-  },
-  celian: {
-    name: 'Célian l’astronome',
-    site: 'h5',
-    at: [3, -2],
-    look: { sex: 'm', race: 'elfe', hair: '#c8d8ff', outfit: 'nuit' }
-  },
   gauvain: {
     name: 'Gauvain le chevalier',
     site: 's5a',
     at: [-5, 3],
     look: { sex: 'm', race: 'humain', hair: '#c8a040', outfit: 'or' },
     tool: 'spear'
-  },
-  melisse: {
-    name: 'Mélisse l’apprentie',
-    site: 'h5',
-    at: [4, 2],
-    look: { sex: 'f', race: 'elfe', hair: '#a8e0ff', outfit: 'glace' }
-  },
-  lou: {
-    name: 'Lou',
-    site: 'h5',
-    at: [1, 4],
-    look: { sex: 'm', race: 'elfe', hair: '#f0e0a0', outfit: 'foret' },
-    child: true
-  },
-  elandra: {
-    name: 'Elandra la garde',
-    site: 's5b',
-    at: [5, 3],
-    look: { sex: 'f', race: 'elfe', hair: '#3a2a5a', outfit: 'cuir' },
-    tool: 'spear'
-  },
-  ilona: {
-    name: 'Ilona la poétesse',
-    site: 'h5',
-    at: [-2, -3],
-    look: { sex: 'f', race: 'humain', hair: '#a84a6a', outfit: 'rose' }
   },
   yvaine: {
     name: 'Yvaine l’exploratrice',

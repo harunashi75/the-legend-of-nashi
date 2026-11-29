@@ -227,16 +227,6 @@ export default {
   'La poussière d’étoile': 'Stardust',
   'Nimbe, une fée du Refuge des Cristaux, a perdu sa réserve de poussière d’étoile : les fées sauvages l’ont dispersée dans la forêt en se battant.':
     'Nimbe, a fairy of the Crystal Shelter, has lost her store of stardust: the wild fairies scattered it across the forest while fighting.',
-  'Mes cousines dansent partout. La poussière brille à l’est.':
-    'My cousins dance everywhere. The dust glitters to the east.',
-  'Ma poussière ! (Elle décolle, tout droit, enfin.) Merci ! Je vole droit ! Regarde ! Je vole… presque droit.':
-    'My dust! (She takes off, straight up, at last.) Thank you! I’m flying straight! Look! I’m flying… almost straight.',
-  'Je vole droit. La plupart du temps. Mes cousines sauvages me boudent, mais elles me boudent poliment.':
-    'I fly straight. Most of the time. My wild cousins sulk at me, but they sulk politely.',
-  'Mes cousines sauvages se sont battues dans ma réserve. Toute ma poussière d’étoile est partie au vent !':
-    'My wild cousins fought in my store. All my stardust blew away on the wind!',
-  'Calme-les, s’il te plaît, et ramasse ce que tu peux. Sans poussière, je ne vole plus droit. Je vole en zigzag. C’est humiliant.':
-    'Calm them down, please, and gather what you can. Without dust, I can’t fly straight. I fly in zigzags. It’s humiliating.',
   'Calmer les fées sauvages': 'Calm the wild fairies',
   'Fée sauvage calmée': 'Wild fairy calmed',
   'Recueillir la poussière d’étoile dispersée': 'Gather the scattered stardust',
@@ -245,32 +235,12 @@ export default {
   'La sève noire des ents': 'The Black Sap of the Ents',
   'Olwen, druidesse, soigne les ents corrompus de la Forêt enchantée. Il lui faut leur sève noire pour comprendre leur mal, et des herbes pour le remède.':
     'Olwen, a druid, tends the corrupted ents of the Enchanted Forest. She needs their black sap to understand their sickness, and herbs for the remedy.',
-  'La sève coule de leurs blessures. Les herbes, n’importe lesquelles : je ferai le reste.':
-    'The sap flows from their wounds. The herbs, any kind: I’ll do the rest.',
-  'La sève noire… c’est de la lumière gelée. Avec la chaleur des herbes, elle fondra. Mes ents vont guérir, lentement, comme tout ce qui est vieux.':
-    'Black sap… it’s frozen light. With the warmth of the herbs, it will melt. My ents will heal, slowly, like everything old.',
-  'Un ent m’a parlé ce matin. Il a dit « merci ». Il lui a fallu trois heures. C’était magnifique.':
-    'An ent spoke to me this morning. It said “thank you”. It took three hours. It was magnificent.',
-  'Les ents étaient les plus vieux habitants de cette forêt. L’Ombre a bu leur lumière, et ils sont devenus noirs à l’intérieur.':
-    'The ents were the oldest inhabitants of this forest. The Shadow drank their light, and they turned black inside.',
-  'Rapporte-moi leur sève, et des herbes. Je trouverai le remède. Il le faut : ce sont mes amis.':
-    'Bring me their sap, and herbs. I’ll find the remedy. I must: they’re my friends.',
   'Prélever de la sève noire sur les ents corrompus': 'Take black sap from the corrupted ents',
   'Sève noire': 'Black sap',
   'Cueillir cinq herbes pour le remède': 'Gather five herbs for the remedy',
   'Les constellations perdues': 'The Lost Constellations',
   'Célian, astronome, veut redessiner la carte du ciel depuis que le Cœur s’agite. Six pierres-étoiles, alignées dans la forêt, montrent le chemin de la constellation du Cerf.':
     'Célian, an astronomer, wants to redraw the map of the sky since the Heart began to stir. Six star stones, set out in the forest, trace the constellation of the Stag.',
-  'La comète, la brillante, la filante, la simple, la voie lactée, l’étincelle. Six étoiles, un cerf.':
-    'The comet, the bright one, the shooting one, the plain one, the milky way, the spark. Six stars, one stag.',
-  'Le Cerf ! Il brille de nouveau ! Et regarde… il a une étoile de plus qu’avant. Une septième. Le ciel se souvient de quelque chose.':
-    'The Stag! It shines again! And look… it has one more star than before. A seventh. The sky remembers something.',
-  'Ma carte du ciel est la plus juste depuis mille ans. Elle a sept étoiles au Cerf. Personne ne me croit. Toi, si.':
-    'My map of the sky is the most accurate in a thousand years. It has seven stars in the Stag. Nobody believes me. You do.',
-  'La constellation du Cerf a bougé. Les six pierres-étoiles de la forêt la reproduisent, mais elles sont éteintes.':
-    'The constellation of the Stag has moved. The six star stones of the forest reproduce it, but they have gone dark.',
-  'Allume-les dans l’ordre : la comète, l’étoile brillante, l’étoile filante, l’étoile simple, la voie lactée, puis l’étincelle. Comme sur ma carte.':
-    'Light them in order: the comet, the bright star, the shooting star, the plain star, the milky way, then the spark. Like on my map.',
   'Allumer les pierres-étoiles dans l’ordre de la constellation du Cerf':
     'Light the star stones in the order of the constellation of the Stag',
   '⭐ Les pierres s’éteignent. Célian : « La comète d’abord ! Puis l’étoile brillante, l’étoile filante… Regarde ma carte ! »':
@@ -278,16 +248,6 @@ export default {
   'Aile-d’Étoile': 'Starwing',
   'Gauvain, chevalier errant, a juré de vaincre Aile-d’Étoile, un drake astral qui terrorise les voyageurs. Mais les gardiens astraux le protègent, et Gauvain a perdu son écuyer.':
     'Gauvain, a knight errant, has sworn to defeat Starwing, an astral drake that terrorises travellers. But the astral guardians protect it, and Gauvain has lost his squire.',
-  'Les gardiens astraux d’abord. Ensuite, nous deux contre lui.':
-    'The astral guardians first. Then the two of us against it.',
-  'Aile-d’Étoile est vaincu ! Mon serment est tenu. Je vais chercher mon écuyer. Il est sûrement caché au refuge, sous une table.':
-    'Starwing is defeated! My oath is kept. I’ll go and find my squire. He’s surely hiding at the shelter, under a table.',
-  'Mon écuyer est revenu. Il dit qu’il était parti chercher de l’aide. Je fais semblant de le croire.':
-    'My squire came back. He says he went to fetch help. I pretend to believe him.',
-  'J’ai juré de vaincre Aile-d’Étoile. Mon écuyer est parti en courant au premier rugissement. Je ne lui en veux pas.':
-    'I swore to defeat Starwing. My squire ran off at the first roar. I don’t hold it against him.',
-  'Abats ses gardiens, puis viens défier le drake avec moi. Un serment se tient mieux à deux.':
-    'Bring down its guardians, then come and challenge the drake with me. An oath is better kept by two.',
   'Abattre les gardiens astraux qui protègent le drake':
     'Bring down the astral guardians protecting the drake',
   'Gardien astral abattu': 'Astral guardian brought down',
@@ -297,16 +257,6 @@ export default {
   'Les cristaux chantants': 'The Singing Crystals',
   'Mélisse, apprentie de Lumen, veut accorder les cristaux chantants du sud de la forêt. Quand ils chantent, les fées sauvages accourent, et pas pour applaudir.':
     'Mélisse, Lumen’s apprentice, wants to tune the singing crystals in the south of the forest. When they sing, the wild fairies come running, and not to applaud.',
-  'Cinq cristaux. Touche-les, ils trouveront leur note. Ensuite, les fées viendront.':
-    'Five crystals. Touch them, they’ll find their note. Then the fairies will come.',
-  'Ils chantent ! J’ai réussi mon examen ! Enfin, on a réussi. Lumen n’a pas besoin de le savoir.':
-    'They’re singing! I passed my exam! Well, we passed. Lumen doesn’t need to know.',
-  'Les cristaux chantent chaque nuit. Lumen m’a félicitée. J’ai rougi. J’ai tout raconté, finalement.':
-    'The crystals sing every night. Lumen congratulated me. I blushed. I told her everything, in the end.',
-  'Les cristaux du sud chantaient, avant. Maintenant ils sont désaccordés, et Lumen dit que c’est mon examen de les accorder.':
-    'The crystals of the south used to sing. Now they’re out of tune, and Lumen says tuning them is my exam.',
-  'Accorde-les avec moi, puis protège-les quand ils chanteront. Les fées sauvages détestent la musique bien jouée.':
-    'Tune them with me, then protect them when they sing. Wild fairies hate well-played music.',
   'Accorder les cristaux chantants': 'Tune the singing crystals',
   'Cristal accordé': 'Crystal tuned',
   'Accorder le cristal': 'Tune the crystal',
@@ -317,32 +267,12 @@ export default {
   'Le petit Lou a une amie, Lueur, une étincelle de cristal vivante. Elle s’est enfuie quand l’Ombre a traversé la forêt, et elle a peur de revenir.':
     'Little Lou has a friend, Gleam, a living crystal spark. She ran away when the Shadow crossed the forest, and she’s afraid to come back.',
   'Le sourire de Lou, et Lueur qui clignote quand tu passes': 'Lou’s smile, and Gleam blinking when you pass',
-  'Elle se cache à l’ouest. Quand tu l’attrapes, cours ! Elle aime courir.':
-    'She’s hiding to the west. When you catch her, run! She loves running.',
-  'Lueur ! (L’étincelle tourne autour de Lou en riant.) Elle n’a plus peur. Elle dit que tu brilles aussi. C’est vrai, tu brilles.':
-    'Gleam! (The spark circles Lou, laughing.) She isn’t afraid any more. She says you shine too. It’s true, you shine.',
-  'Lueur dort dans ma poche. Elle brille un peu à travers. Maman dit que ça fait de la lumière gratuite.':
-    'Gleam sleeps in my pocket. She shines through a little. Mum says it’s free light.',
-  'Lueur est partie quand l’ombre est passée. Elle a peur du noir, alors que c’est elle la lumière. C’est bête, hein ?':
-    'Gleam left when the shadow passed. She’s afraid of the dark, even though she’s the light. Silly, isn’t it?',
-  'Tu peux la ramener ? Cours avec elle, elle adore ça. Ça lui fait oublier qu’elle a peur.':
-    'Can you bring her back? Run with her, she loves it. It makes her forget she’s afraid.',
   'Rattraper Lueur, l’étincelle de cristal': 'Catch Gleam, the crystal spark',
   'Attraper Lueur': 'Catch Gleam',
   'Courir avec Lueur jusqu’au refuge pour la rassurer': 'Run with Gleam to the shelter to reassure her',
   'Les Voilés égarés': 'The Lost Veiled',
   'Elandra, garde du refuge, a trouvé trois Voilés perdus dans la forêt, encore attachés par les ombres qu’ils servaient. Ils veulent rentrer, mais ils ne savent plus où est chez eux.':
     'Elandra, a shelter guard, has found three Veiled lost in the forest, still bound by the shadows they served. They want to go home, but they no longer know where home is.',
-  'Ils sont à l’ouest. Les ombres les gardent encore.':
-    'They’re to the west. The shadows are still holding them.',
-  'Ils sont là. Ils ont mangé, ils ont dormi, et l’un d’eux m’a demandé s’il pouvait aider à monter la garde. Je crois qu’ils ont trouvé où est chez eux.':
-    'They’re here. They’ve eaten, they’ve slept, and one of them asked if he could help keep watch. I think they’ve found where home is.',
-  'Les anciens Voilés montent la garde avec moi. Ils sont doués. Ils savent exactement ce que l’ennemi ferait.':
-    'The former Veiled keep watch with me. They’re good at it. They know exactly what the enemy would do.',
-  'Trois Voilés, attachés par les ombres qu’ils servaient. Ils pleurent. Ils disent qu’ils ne savent plus où est chez eux.':
-    'Three Veiled, bound by the shadows they served. They’re crying. They say they no longer know where home is.',
-  'Libère-les, et ramène-les au refuge. On trouvera bien où est chez eux. Ou on leur en fera un.':
-    'Free them, and bring them back to the shelter. We’ll find where home is. Or we’ll make them one.',
   'Libérer les Voilés attachés par les ombres': 'Free the Veiled bound by the shadows',
   'Voilé libéré': 'Veiled freed',
   'Ramener les Voilés égarés jusqu’au chemin du refuge': 'Bring the lost Veiled back to the shelter path',
@@ -352,16 +282,6 @@ export default {
     'Ilona, a poet, wants to write the Ballad of Dawn in full, with its seven verses. The forgotten verses remain engraved in the crystals of the Chamber.',
   'Équipement Légendaire de ton niveau, et la Ballade complète':
     'Legendary gear of your level, and the complete Ballad',
-  'Les cristaux de la Chambre de l’Aurore. Ensuite, Corentin, aux Ruines de la Couronne.':
-    'The crystals of the Chamber of Dawn. Then Corentin, at the Ruins of the Crown.',
-  'Corentin la chante déjà ? Avec sa voix ? (Ilona soupire.) Bon. Au moins, elle est chantée. C’était tout ce qu’elle demandait.':
-    'Corentin is already singing it? With his voice? (Ilona sighs.) Well. At least it’s sung. That’s all it asked.',
-  'La Ballade a sept couplets, et un huitième. Toute l’île la chante. Même faux, surtout faux.':
-    'The Ballad has seven verses, and an eighth. The whole island sings it. Even out of tune, especially out of tune.',
-  'La Ballade de l’Aurore n’a jamais eu que six couplets. Il en manque un, et il en manque un autre, qui n’existait pas encore : le tien.':
-    'The Ballad of Dawn has only ever had six verses. One is missing, and another is missing that didn’t exist yet: yours.',
-  'Les cristaux de la Chambre ont tout gardé. Recopie les couplets, puis porte-les à Corentin, le ménestrel des Ruines de la Couronne. Il saura les chanter.':
-    'The crystals of the Chamber kept everything. Copy the verses, then take them to Corentin, the minstrel of the Ruins of the Crown. He’ll know how to sing them.',
   'Retrouver les couplets gravés dans les cristaux de la Chambre':
     'Find the verses engraved in the crystals of the Chamber',
   'Couplet retrouvé': 'Verse found',
@@ -373,12 +293,6 @@ export default {
     '“A door closes, a brother stays behind; a thousand years he sings alone, for a sister who still hopes.”',
   '« Puis vint une étincelle, et des voix par milliers ; personne ne resta, et la porte resta ouverte à jamais. »':
     '“Then came a spark, and voices by the thousand; no one stayed, and the door stayed open forever.”',
-  'Porter la Ballade à Corentin, aux Ruines de la Couronne':
-    'Take the Ballad to Corentin, at the Ruins of the Crown',
-  'La Ballade complète ? Avec les couplets perdus ? Montre !… Oh. Oh, c’est magnifique. Et le dernier parle de toi.':
-    'The complete Ballad? With the lost verses? Show me!… Oh. Oh, it’s magnificent. And the last one is about you.',
-  'Je la chanterai partout. Dans chaque taverne, chaque refuge, chaque ruine. Ton nom ne rimera plus avec « fromage ». Promis.':
-    'I’ll sing it everywhere. In every tavern, every shelter, every ruin. Your name won’t rhyme with “cottage” any more. Promise.',
   'Les merveilles de la Forêt enchantée': 'The Wonders of the Enchanted Forest',
   'Yvaine, exploratrice, a juré de voir toutes les merveilles de l’île. Il lui reste celles de la Forêt enchantée, et elle s’est cassé la cheville.':
     'Yvaine, an explorer, swore to see every wonder on the island. Only those of the Enchanted Forest remain, and she has broken her ankle.',

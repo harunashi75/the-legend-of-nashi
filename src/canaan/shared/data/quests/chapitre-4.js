@@ -568,13 +568,13 @@ export default [
     witnesses: true
   },
 
-  // ---------------------------------------------------------------- Quêtes secondaires
+  // ---------------------------------------------------------------- Contrats de la guilde (demandes affichées au tableau, rendues à la maîtresse de guilde)
   {
     id: 561,
     chapter: 3,
     main: false,
     title: 'Les corbeaux du verger',
-    npc: 'rosalie',
+    npc: 'guilde',
     site: 'h3',
     level: 31,
     summary:
@@ -598,24 +598,14 @@ export default [
         text: 'Ramasser les dernières pêches dorées'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Mes pêches dorées ! Les corbeaux spectraux les picorent toutes, et ils ne mangent même pas : ils les regardent pourrir.',
-        'Chasse-les, et ramasse ce qui peut encore être sauvé. Je ferai de la compote. Beaucoup de compote.'
-      ],
-      active: 'Les corbeaux tournent au-dessus des arbres. Les pêches sont à l’est, dans l’herbe.',
-      ready: 'Quatre pêches dorées ! Assez pour une tarte. Une petite tarte. Tu en auras une part.',
-      after:
-        'Les pêchers refleurissent. Les corbeaux spectraux restent dans les vieux arbres morts, où est leur place.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 562,
     chapter: 3,
     main: false,
     title: 'Le troll du pont',
-    npc: 'oswin',
+    npc: 'guilde',
     site: 's3c',
     level: 32,
     summary:
@@ -639,25 +629,14 @@ export default [
         text: 'Reprendre les péages volés aux trolls'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Un troll sur mon pont. Il demande un péage : une bourse, ou un bras. Trois marchands ont payé en bourses. Le quatrième, je ne sais pas.',
-        'Va lui dire non. Puis reprends ce que ses cousins ont volé : les trolls partagent tout, surtout ce qui n’est pas à eux.'
-      ],
-      active: 'Grommel sous le pont, à l’ouest. Ses cousins dans la forêt.',
-      ready:
-        'Le pont est libre ! Je rends les bourses aux marchands. Enfin, la plupart. Le troll en avait mangé une.',
-      after:
-        'Les marchands passent le pont en sifflant. Certains laissent une pièce sur la rambarde, par habitude.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 563,
     chapter: 3,
     main: false,
     title: 'Les tombes sans fleurs',
-    npc: 'amarante',
+    npc: 'guilde',
     site: 'h3',
     level: 33,
     summary:
@@ -676,24 +655,14 @@ export default [
         text: 'Fleurir les tombes oubliées du cimetière'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Les gens du village dorment là-bas, depuis mille ans. Personne ne vient plus les voir, à part les pilleurs, qui creusent.',
-        'Cueille des fleurs, et pose-en sur leurs tombes. Les corbeaux n’aimeront pas : ils pensent que les morts leur appartiennent.'
-      ],
-      active: 'Des fleurs, n’importe lesquelles. Les morts ne sont pas difficiles.',
-      ready: 'Merci. Je les ai entendus soupirer, je crois. Ou c’était le vent. Les deux, peut-être.',
-      after:
-        'Je fleuris les tombes chaque semaine, maintenant. Les corbeaux me regardent faire sans rien dire.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 564,
     chapter: 3,
     main: false,
     title: 'La harpe des feuilles',
-    npc: 'elric',
+    npc: 'guilde',
     site: 'h3',
     level: 34,
     summary:
@@ -711,25 +680,14 @@ export default [
         text: 'Toucher les pierres du kiosque dans l’ordre des saisons, en partant de l’automne'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'La harpe du village ! Elle a mille ans, et ses cordes sont muettes. Le kiosque où elle jouait a quatre pierres, une par saison.',
-        'Ici, l’année commence à l’automne : touche les pierres dans cet ordre, puis l’hiver, et ainsi de suite. La harpe se réveillera.'
-      ],
-      active: 'L’automne, l’hiver, le printemps, l’été. L’année de la Forêt automnale.',
-      ready:
-        'Écoute… Elle joue toute seule ! La chanson du village. Je vais l’apprendre note par note. Il me faudra mille ans aussi.',
-      after:
-        'La harpe joue chaque soir au refuge. Les réfugiés dansent. Même Kaël tape du pied, quand il croit que personne ne regarde.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 565,
     chapter: 3,
     main: false,
     title: 'La citrouille de Margot',
-    npc: 'margot',
+    npc: 'guilde',
     site: 'h3',
     level: 35,
     summary:
@@ -753,24 +711,14 @@ export default [
         text: 'Rouler la citrouille jusqu’à la fête avant la remise des prix'
       }
     ],
-    reward: { text: 'Une part de tarte à la citrouille, et le ruban du premier prix (partagé)' },
-    talk: {
-      offer: [
-        'Ma citrouille est la plus grosse ! Elle est plus grosse que moi ! Mais je n’arrive pas à la bouger.',
-        'Ramasse les graines pour l’an prochain, et aide-moi à la rouler jusqu’à la fête. Vite, la remise des prix est bientôt !'
-      ],
-      active: 'Les graines d’abord. Ensuite, on roule ! Fort ! Et vite !',
-      ready:
-        'PREMIER PRIX ! On a gagné ! Le ruban est à moi, mais tu peux le toucher. Et tu auras de la tarte.',
-      after: 'J’ai planté les graines. L’année prochaine, elle sera plus grosse que la cabane.'
-    }
+    reward: { text: 'Une part de tarte à la citrouille, et le ruban du premier prix (partagé)' }
   },
   {
     id: 566,
     chapter: 3,
     main: false,
     title: 'Les pilleurs du col',
-    npc: 'brisaille',
+    npc: 'guilde',
     site: 's3c',
     level: 36,
     summary:
@@ -803,25 +751,14 @@ export default [
         text: 'Recopier les plans des pilleurs'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Les pilleurs du col savent toujours où passent les marchands. Quelqu’un les renseigne, et ils cachent tout dans leur camp.',
-        'Entre sans te faire voir et recopie leurs plans. Ne vole rien : je veux qu’ils croient que personne n’est venu.'
-      ],
-      active: 'Leur camp est au col, à l’ouest. Les gardes changent souvent de direction.',
-      ready:
-        'Sous la roue du moulin ! Et la liste des marchands… je sais qui les renseigne, maintenant. Merci. Le reste, c’est mon travail.',
-      after:
-        'Les pilleurs du col sont sous les verrous. Leur informateur aussi : c’était le cousin du meunier. La famille, ça complique tout.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 567,
     chapter: 3,
     main: false,
     title: 'Le poison des fioles noires',
-    npc: 'talia',
+    npc: 'guilde',
     site: 's3b',
     level: 37,
     summary:
@@ -837,33 +774,22 @@ export default [
       },
       {
         k: 'choice',
-        npc: 'talia',
-        ask: 'Le poison sent l’amande, fait bleuir les lèvres, et ne brûle pas la peau. D’après mes livres, c’est lequel ?',
+        ask: 'Le poison sent l’amande, fait bleuir les lèvres, et ne brûle pas la peau. D’après les livres de Talia, c’est lequel ?',
         options: ['Le venin de basilic', 'L’essence d’amandier noir', 'La sève grise des Voilés'],
         answer: 1,
         wrong:
-          '🌿 Talia secoue la tête : « La sève grise brûle, le venin de basilic n’a pas d’odeur. Réfléchis encore. »',
-        text: 'Aider Talia à identifier le poison'
+          '🌿 La maîtresse de guilde secoue la tête : « La sève grise brûle, le venin de basilic n’a pas d’odeur. Réfléchis encore. »',
+        text: 'Identifier le poison pour Talia, à la guilde'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Les bandits empoisonnent leurs lames. Mes bûcherons ont les lèvres bleues et la fièvre. Je dois savoir quel poison c’est pour trouver l’antidote.',
-        'Rapporte-moi leurs fioles. Ensuite, aide-moi à réfléchir : je n’ai pas dormi depuis trois jours.'
-      ],
-      active: 'Les bandits gardent leurs fioles à la ceinture. Ne te coupe pas.',
-      ready:
-        'L’amandier noir ! L’antidote est simple : du lait et de la patience. Mes bûcherons vivront. Toi, tu es un bon herboriste raté.',
-      after: 'Les bûcherons sont guéris. Ils boivent du lait en ronchonnant. C’est bon signe.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 568,
     chapter: 3,
     main: false,
     title: 'Le fils d’Arno',
-    npc: 'arno',
+    npc: 'guilde',
     site: 'h3',
     requires: 266,
     level: 38,
@@ -893,17 +819,7 @@ export default [
         text: 'Ramener Pérrick jusqu’au sentier du refuge'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Mon fils Pérrick est parti avec les Voilés il y a un an. Je lui ai dit des choses dures. Maintenant des pilleurs le gardent pour le vendre à cette Vesper.',
-        'Ramène-le. Je ne sais pas ce que je lui dirai. Peut-être rien. Peut-être que c’est assez, de ne rien dire.'
-      ],
-      active: 'Les pilleurs le gardent au sud. Ramène-le-moi.',
-      ready:
-        '(Arno et Pérrick se regardent longtemps. Puis le vieil homme ouvre les bras.) Merci. Je n’ai rien dit, finalement. Il n’a rien dit non plus. C’était parfait.',
-      after: 'Pérrick coupe du bois avec son père. Ils parlent peu. Ils sourient beaucoup.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
 
   // ---------------------------------------------------------------- Exploration
@@ -970,7 +886,7 @@ export default [
     title: 'Les géants de l’automne',
     npc: 'oswin',
     site: 's3c',
-    requires: 562,
+    requires: 731,
     level: 39,
     summary:
       'Oswin a entendu le sol trembler dans la montagne. Deux géants de pierre et d’étoiles marchent dans la Forêt automnale, et il veut savoir où ils vont.',

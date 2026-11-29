@@ -685,13 +685,13 @@ export default [
     }
   },
 
-  // ---------------------------------------------------------------- Quêtes secondaires
+  // ---------------------------------------------------------------- Contrats de la guilde (demandes affichées au tableau, rendues à la maîtresse de guilde)
   {
     id: 581,
     chapter: 4,
     main: false,
     title: 'Les sources ensablées',
-    npc: 'kalim',
+    npc: 'guilde',
     site: 'h4',
     level: 41,
     summary:
@@ -717,23 +717,14 @@ export default [
         text: 'Dégager les sources ensablées à l’est de l’oasis'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'L’eau, c’est la vie, et la vie, ça se vend. Enfin, ça se vendait. Mes sources s’ensablent, et les drakes ont volé mes outres.',
-        'Reprends-les, et dégage mes sources à l’est. Je te ferai un prix sur l’eau. Gratuit, même. Pendant une semaine.'
-      ],
-      active: 'Les drakes gardent mes outres. Les sources sont à l’est, sous le sable.',
-      ready: 'L’eau coule ! Je suis riche ! Enfin, je suis de nouveau pauvre normalement. Merci.',
-      after: 'Mes sources chantent sous le sable. Tu as de l’eau gratuite à vie. Ne le dis à personne.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 582,
     chapter: 4,
     main: false,
     title: 'Les tablettes des anciens',
-    npc: 'nadja',
+    npc: 'guilde',
     site: 's4a',
     level: 42,
     summary:
@@ -755,8 +746,7 @@ export default [
       },
       {
         k: 'choice',
-        npc: 'nadja',
-        ask: 'Laquelle de ces tablettes est un faux ? Regarde la matière, la gravure, l’usure.',
+        ask: 'Nadja attend ton avis. Laquelle de ces tablettes est un faux ? Regarde la matière, la gravure, l’usure.',
         options: [
           'Celle des sept étoiles',
           'Celle de la machine',
@@ -765,28 +755,18 @@ export default [
         ],
         answer: 2,
         wrong:
-          '🏺 Nadja plisse les yeux : « Celle-là est trop usée pour être neuve. Cherche la plus récente. »',
-        text: 'Désigner la fausse tablette'
+          '🏺 La maîtresse de guilde plisse les yeux : « Celle-là est trop usée pour être neuve. Cherche la plus récente. »',
+        text: 'Désigner la fausse tablette, à la guilde'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Quatre tablettes ! Mais un pilleur m’a vendu l’une d’elles en jurant qu’elle était ancienne. Il mentait, j’en suis sûre.',
-        'Examine-les et dis-moi laquelle est fausse. La matière, la gravure, l’usure : le sable ne ment jamais.'
-      ],
-      active: 'Regarde la matière, la gravure, l’usure. Le sable use tout. Sauf ce qui vient d’arriver.',
-      ready:
-        'L’argile neuve, la gravure profonde ! Le « trésor du roi », franchement. Les pilleurs n’ont aucune imagination. Merci.',
-      after: 'Mes trois vraies tablettes sont au musée de l’oasis. La fausse sert de cale-porte.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 583,
     chapter: 4,
     main: false,
     title: 'Le fennec d’Idris',
-    npc: 'idris',
+    npc: 'guilde',
     site: 'h4',
     level: 43,
     summary:
@@ -804,25 +784,14 @@ export default [
       },
       { k: 'race', n: 6, site: 's4c', spread: [4, 8], text: 'Ramener Sable à la caravane avant le départ' }
     ],
-    reward: { text: 'Une tasse de thé à la menthe, et la reconnaissance d’Idris' },
-    talk: {
-      offer: [
-        'Sable, mon fennec, a vu un scarabée. Il est parti. Il part toujours. Et ma caravane part ce soir.',
-        'Attrape-le, et cours le ramener avant le départ. Il est rapide, mais il n’a aucune endurance. Comme moi.'
-      ],
-      active: 'Il court dans les dunes, au sud. Il s’arrête quand il est fatigué de faire le malin.',
-      ready:
-        'Sable ! Petit voyou. (Le fennec bâille.) Merci. Tiens, du thé. On boit toujours le thé avant de partir.',
-      after:
-        'Sable voyage dans ma sacoche, maintenant. Il dort. Il ronfle. Les scarabées passent en toute sécurité.'
-    }
+    reward: { text: 'Une tasse de thé à la menthe, et la reconnaissance d’Idris' }
   },
   {
     id: 584,
     chapter: 4,
     main: false,
     title: 'La reine des sables',
-    npc: 'samira',
+    npc: 'guilde',
     site: 's4c',
     level: 44,
     summary:
@@ -846,23 +815,14 @@ export default [
         text: 'Vaincre la Reine des Sables'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Une reine scorpion pond dans les dunes. Si ses œufs éclosent, on aura des milliers de scorpions sur les routes.',
-        'Écrase ses gardes, puis creuse jusqu’à elle. Elle est grosse, elle est lente, et elle est très, très en colère.'
-      ],
-      active: 'Ses gardes d’abord. Elle sortira quand elle sentira que son nid est menacé.',
-      ready: 'La Reine des Sables… Les caravanes passeront. Je te dois une fière chandelle, et un bon repas.',
-      after: 'Les routes sont sûres. Les scorpions restent petits et pas trop nombreux. Comme je les aime.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 585,
     chapter: 4,
     main: false,
     title: 'Les morts sans repos',
-    npc: 'hakim',
+    npc: 'guilde',
     site: 'h4',
     level: 45,
     summary:
@@ -888,46 +848,27 @@ export default [
         text: 'Rallumer les signes funéraires dans l’ordre du dernier voyage'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Les morts de la Cité errent jusqu’à nos puits. Ils ne sont pas méchants : ils ont oublié comment dormir.',
-        'Renvoie-les au sable, puis rallume les signes funéraires à l’est : la lune, les étoiles, le soleil, puis l’urne. C’est l’ordre du dernier voyage.'
-      ],
-      active: 'La lune, les étoiles, le soleil, l’urne. La nuit, puis l’aube, puis le repos.',
-      ready: 'Ils dorment. Je les entends ronfler sous le sable. C’est très reposant, en fait.',
-      after: 'Les morts dorment, les vivants aussi. L’oasis est calme. Trop calme. J’adore.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 586,
     chapter: 4,
     main: false,
     title: 'La course des dunes',
-    npc: 'leila',
+    npc: 'guilde',
     site: 's4b',
     level: 46,
     summary:
       'Leïla, « la fille du vent », court les dunes plus vite que les chameaux. Elle défie les voyageurs sur son parcours, et personne ne l’a jamais battue.',
     steps: [{ k: 'race', n: 7, spread: [5, 10], text: 'Battre le temps de Leïla sur le parcours des dunes' }],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Tu as l’air rapide. Pas autant que moi, mais rapide. Mon parcours passe par sept drapeaux, dans les dunes.',
-        'Fais-le avant que le sablier ne se vide, et je te donne mon trophée. Personne ne l’a jamais eu. Personne.'
-      ],
-      active: 'Sept drapeaux. Le sable glisse, le vent pousse. Cours avec lui, pas contre.',
-      ready:
-        'Tu… tu as réussi ? Personne n’avait réussi ! (Elle te tend son trophée, un peu à contrecœur.) Revanche dans un an. Je m’entraîne dès demain.',
-      after: 'Leïla court deux fois plus, maintenant. Elle dit qu’elle te battra. Elle a peut-être raison.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 587,
     chapter: 4,
     main: false,
     title: 'Corne-de-Fer',
-    npc: 'tarek',
+    npc: 'guilde',
     site: 'h4',
     level: 47,
     summary:
@@ -953,24 +894,14 @@ export default [
         text: 'Vaincre Corne-de-Fer'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Corne-de-Fer a tué mon apprenti l’hiver dernier. Il avait dix-sept ans et rêvait de forger une lame en corne de minotaure.',
-        'Rapporte-moi trois cornes, et la sienne. Je forgerai la lame dont il rêvait. Pour lui.'
-      ],
-      active: 'Les minotaures errent dans les ruines. Corne-de-Fer se tient près des Ruines des Sables.',
-      ready:
-        'La sienne… Je la forgerai cette nuit. Mon apprenti aurait voulu que tu l’aies. Prends ça en attendant.',
-      after: 'La lame est accrochée au-dessus de ma forge. Je ne la vendrai jamais. Elle porte son nom.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 588,
     chapter: 4,
     main: false,
     title: 'Les captifs des ruines',
-    npc: 'zahra',
+    npc: 'guilde',
     site: 'h4',
     requires: 281,
     level: 48,
@@ -999,16 +930,7 @@ export default [
         text: 'Ramener le vieux Rahim jusqu’à la piste'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Trois de mes chameliers sont dans les Ruines des Sables. Les Voilés les ont laissés là, gardés par des morts.',
-        'Libère-les. Le vieux Rahim ne marchera pas seul : il a quatre-vingts ans et il refuse d’admettre qu’il en a plus de soixante.'
-      ],
-      active: 'Les ruines au sud. Les cordes, puis Rahim.',
-      ready: 'Ils sont là ! Rahim dit qu’il aurait pu s’en sortir seul. Il dit toujours ça. Merci.',
-      after: 'Ma caravane repart demain, au complet. Rahim mène les chameaux. Il dit qu’il a soixante ans.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
 
   // ---------------------------------------------------------------- Exploration
@@ -1076,7 +998,7 @@ export default [
     title: 'Le Cœur de Braise',
     npc: 'samira',
     site: 's4c',
-    requires: 584,
+    requires: 741,
     level: 49,
     summary:
       'Samira a vu deux lumières dans le désert la nuit : une rouge comme une forge, une blanche comme un ange tombé. Elle veut savoir ce qui brûle dans les dunes.',

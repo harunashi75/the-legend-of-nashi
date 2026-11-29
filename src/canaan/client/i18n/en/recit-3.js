@@ -197,32 +197,12 @@ export default {
   'Les nasses du vieux Thadeus': 'Old Thadeus’s Eel Traps',
   'Thadeus pêche l’anguille au Refuge des Pilotis depuis cinquante ans. Les basilics ont arraché ses nasses, et sa famille compte sur sa pêche pour l’hiver.':
     'Thadeus has fished for eels at the Stilt Shelter for fifty years. The basilisks tore out his traps, and his family counts on his catch for the winter.',
-  'Les basilics gardent tout ce qu’ils volent. Ensuite, du poisson, n’importe lequel.':
-    'The basilisks keep everything they steal. Then, fish, any kind.',
-  'Mes nasses, et un garde-manger plein. Ma femme va croire que j’ai rajeuni. Ne lui dis rien.':
-    'My traps, and a full larder. My wife will think I’ve grown younger. Don’t tell her.',
-  'Les anguilles mordent bien, cette année. Les basilics, eux, me regardent de loin.':
-    'The eels are biting well this year. The basilisks watch me from afar.',
-  'Cinquante ans que je pose mes nasses, et jamais un basilic n’y avait touché. Cette année, ils les arrachent et les traînent dans leurs trous.':
-    'Fifty years I’ve set my traps, and never once did a basilisk touch them. This year, they tear them out and drag them into their holes.',
-  'Reprends-les, et pêche-moi de quoi tenir l’hiver. Mes mains tremblent trop, maintenant.':
-    'Take them back, and fish me enough to last the winter. My hands shake too much now.',
   'Reprendre les nasses aux basilics': 'Take the eel traps back from the basilisks',
   'Nasse arrachée': 'Torn-out eel trap',
   'Pêcher cinq poissons pour remplir le garde-manger': 'Catch five fish to fill the larder',
   'La fièvre des roseaux': 'Reed Fever',
   'Mère Osane soigne la fièvre des roseaux, qui frappe les enfants des Pilotis. Son remède demande du venin de mante, mélangé à des herbes fraîches.':
     'Mother Osane treats reed fever, which strikes the Stilts’ children. Her remedy needs mantis venom, mixed with fresh herbs.',
-  'Les mantes se cachent dans les roseaux. Le venin, au bout de leurs pattes avant.':
-    'The mantises hide in the reeds. The venom is at the tip of their forelegs.',
-  'Assez pour tout le refuge, et même pour l’hiver prochain. Les petits te doivent leur sommeil.':
-    'Enough for the whole shelter, and even next winter. The little ones owe you their sleep.',
-  'Plus un enfant ne tousse aux Pilotis. Ils jouent aux mantes, maintenant. C’est moins drôle pour les vraies.':
-    'Not one child coughs at the Stilts any more. They play at mantises now. It’s less fun for the real ones.',
-  'La fièvre des roseaux. Elle prend les petits en premier. Le venin de mante la fait tomber en une nuit, si on sait le doser.':
-    'Reed fever. It takes the little ones first. Mantis venom breaks it in one night, if you know how to dose it.',
-  'Rapporte-moi du venin, et des herbes pour l’adoucir. Les mantes frappent vite : reste en mouvement.':
-    'Bring me venom, and herbs to soften it. Mantises strike fast: keep moving.',
   'Prélever du venin sur les mantes des roseaux': 'Take venom from the reed mantises',
   'Venin de mante': 'Mantis venom',
   'Cueillir trois herbes pour adoucir le remède': 'Gather three herbs to soften the remedy',
@@ -231,16 +211,6 @@ export default {
     'Lissandre, an eccentric naturalist, saw a golden toad, a species believed extinct. She wants to observe it up close, and protect its eggs.',
   'Une page du carnet de Lissandre, avec ton nom dans la marge':
     'A page from Lissandre’s notebook, with your name in the margin',
-  'Doucement ! Il s’essouffle vite. Ensuite, les œufs, dans les roseaux.':
-    'Gently! It gets out of breath fast. Then the eggs, in the reeds.',
-  'Regarde ses yeux… comme de l’ambre. Je l’ai dessiné sous tous les angles. Tu entreras dans l’histoire des naturalistes. En note de bas de page.':
-    'Look at its eyes… like amber. I drew it from every angle. You’ll go down in naturalist history. As a footnote.',
-  'Les petits crapauds dorés sont nés. Douze ! L’espèce n’est plus disparue. Elle est juste rare.':
-    'The little golden toads have hatched. Twelve! The species isn’t extinct any more. It’s just rare.',
-  'Un crapaud doré ! On les croyait disparus depuis un siècle. Il est là, dans les roseaux, et il saute plus vite que moi.':
-    'A golden toad! We thought they’d been gone for a century. It’s there, in the reeds, and it hops faster than me.',
-  'Attrape-le délicatement, je veux juste le dessiner. Et mets ses œufs à l’abri : les basilics adorent ça.':
-    'Catch it delicately, I just want to draw it. And put its eggs somewhere safe: the basilisks love them.',
   'Attraper le crapaud doré, très délicatement': 'Catch the golden toad, very delicately',
   'Attraper le crapaud': 'Catch the toad',
   'le crapaud doré': 'the golden toad',
@@ -250,16 +220,6 @@ export default {
   'La Faucheuse des roseaux': 'The Reed Reaper',
   'Le sergent Vask garde les pontons des Pilotis. Une mante géante, la Faucheuse, chasse les gardes au sud-est, entourée d’araignées venimeuses.':
     'Sergeant Vask guards the jetties of the Stilts. A giant mantis, the Reaper, hunts his guards to the southeast, surrounded by venomous spiders.',
-  'Les araignées d’abord. La Faucheuse sortira quand elle aura faim.':
-    'The spiders first. The Reaper will come out when she’s hungry.',
-  'La Faucheuse ! Mes gardes vont pouvoir dormir. Tiens, ta paie. Et ma gratitude, qui vaut plus, crois-moi.':
-    'The Reaper! My guards will be able to sleep. Here’s your pay. And my gratitude, which is worth more, believe me.',
-  'Les pontons sont sûrs. Mes gardes racontent ton combat à tous les voyageurs. Ils exagèrent, mais à peine.':
-    'The jetties are safe. My guards tell every traveller about your fight. They exaggerate, but barely.',
-  'Une mante grande comme une barque. Elle a déjà blessé trois de mes gardes. Elle chasse au sud-est, protégée par des araignées.':
-    'A mantis as big as a boat. She’s already wounded three of my guards. She hunts to the southeast, protected by spiders.',
-  'Débarrasse-moi des araignées, puis de la Faucheuse. Je te paierai en argent. Du vrai, pas du gris.':
-    'Rid me of the spiders, then of the Reaper. I’ll pay you in silver. Real silver, not grey.',
   'Écraser les araignées venimeuses du sud-est': 'Crush the venomous spiders of the southeast',
   'Araignée écrasée': 'Spider crushed',
   'Vaincre la Faucheuse des roseaux': 'Defeat the Reed Reaper',
@@ -267,16 +227,6 @@ export default {
   'Le pont de brume': 'The Mist Bridge',
   'Iselde, tisseuse de brume, connaît un vieux sortilège : cinq pierres levées, touchées dans l’ordre du jour, font apparaître un pont au-dessus de l’eau.':
     'Iselde, a mist weaver, knows an old spell: five standing stones, touched in the order of the day, make a bridge appear above the water.',
-  'L’aube, le midi, le couchant, la lune, les étoiles. Comme une journée.':
-    'Dawn, noon, sunset, the moon, the stars. Like a day.',
-  'Le pont ! Regarde-le, comme un fil de soie au-dessus de l’eau. Mon arrière-grand-mère serait fière. Moi, je le suis.':
-    'The bridge! Look at it, like a silk thread above the water. My great-grandmother would be proud. I am.',
-  'Le pont de brume apparaît chaque matin, maintenant. Les pêcheurs l’empruntent en chantant.':
-    'The mist bridge appears every morning now. The fishermen cross it singing.',
-  'Mon arrière-grand-mère traversait le marais sur un pont de brume. Cinq pierres, cinq moments du jour : l’aube, le midi, le couchant, la lune, les étoiles.':
-    'My great-grandmother crossed the marsh on a mist bridge. Five stones, five moments of the day: dawn, noon, sunset, the moon, the stars.',
-  'Touche-les dans cet ordre. Les feux follets n’aiment pas ce sortilège : ils viendront si tu te trompes.':
-    'Touch them in that order. The will-o’-wisps don’t like this spell: they’ll come if you get it wrong.',
   'Toucher les pierres dans l’ordre du jour, de l’aube aux étoiles':
     'Touch the stones in the order of the day, from dawn to the stars',
   '🌀 La brume retombe. Iselde : « Du lever au coucher, puis la nuit, puis les étoiles ! »':
@@ -285,16 +235,6 @@ export default {
   'Nils, dix ans, a construit un bateau pour la grande course des Pilotis. Une tempête l’a mis en pièces la veille de la course, et les morceaux se sont éparpillés dans les roseaux.':
     'Nils, ten years old, built a boat for the great race of the Stilts. A storm smashed it to pieces the day before the race, and the pieces scattered in the reeds.',
   'Un petit bateau sculpté, offert par Nils': 'A little carved boat, a gift from Nils',
-  'Quatre morceaux, dans les roseaux au nord-ouest. Ensuite, la course ! Cours vite, sinon mon bateau croira que personne ne l’encourage.':
-    'Four pieces, in the reeds to the northwest. Then, the race! Run fast, or my boat will think nobody’s cheering for it.',
-  'DEUXIÈME ! Je suis deuxième ! Le premier, c’était le fils de Vask, il triche, son père lui a fait une voile. Tiens, je t’ai sculpté un petit bateau.':
-    'SECOND! I’m second! First was Vask’s son, he cheats, his father made him a sail. Here, I carved you a little boat.',
-  'L’année prochaine, je serai premier. J’ai déjà dessiné une voile. Deux voiles, même.':
-    'Next year, I’ll be first. I’ve already drawn a sail. Two sails, even.',
-  'Mon bateau ! La tempête l’a cassé. La course est demain, et tout le monde va se moquer de moi.':
-    'My boat! The storm broke it. The race is tomorrow, and everyone’s going to laugh at me.',
-  'Tu peux retrouver les morceaux ? Ils sont dans les roseaux. Et demain, tu cours sur la berge pour m’encourager, d’accord ?':
-    'Can you find the pieces? They’re in the reeds. And tomorrow, you run along the bank to cheer me on, all right?',
   'Repêcher les morceaux du bateau de Nils': 'Fish out the pieces of Nils’s boat',
   'Morceau du bateau': 'Piece of the boat',
   'Repêcher le morceau': 'Fish out the piece',
@@ -303,32 +243,12 @@ export default {
   'Le passeur Ombrin': 'Ombrin the Ferryman',
   'Ombrin fait traverser le marais aux voyageurs depuis trente ans. Les feux follets ont envahi son chemin, et il a besoin d’une escorte pour sa dernière traversée de la saison.':
     'Ombrin has guided travellers across the marsh for thirty years. Will-o’-wisps have overrun his path, and he needs an escort for his last crossing of the season.',
-  'Les feux follets d’abord. Ensuite, on part. Je marche lentement, mais je ne m’arrête jamais.':
-    'The will-o’-wisps first. Then we go. I walk slowly, but I never stop.',
-  'Tout le monde est de l’autre côté. Trente ans, et c’est la première fois que je fais la traversée avec un garde du corps. Je pourrais m’y habituer.':
-    'Everyone’s on the other side. Thirty years, and it’s the first time I’ve made the crossing with a bodyguard. I could get used to it.',
-  'Je reprends au printemps. Si tu veux traverser, c’est gratuit. Pour toi seulement.':
-    'I start again in spring. If you want to cross, it’s free. For you only.',
-  'Trente ans que je fais traverser les gens. Les feux follets ne m’avaient jamais barré la route. Maintenant, ils dansent au milieu du chemin, comme s’ils attendaient quelqu’un.':
-    'Thirty years I’ve taken people across. The will-o’-wisps never blocked my way before. Now they dance in the middle of the path, as if they were waiting for someone.',
-  'Dégage le chemin, et accompagne-moi pour ma dernière traversée de la saison. Après, je raccroche jusqu’au printemps.':
-    'Clear the path, and come with me for my last crossing of the season. After that, I hang up my staff until spring.',
   'Dégager le chemin du passeur': 'Clear the ferryman’s path',
   'Escorter Ombrin et ses voyageurs à travers le marais': 'Escort Ombrin and his travellers across the marsh',
   'Partir avec Ombrin': 'Set off with Ombrin',
   'Les reflets égarés': 'The Stray Reflections',
   'Moïra, archiviste venue étudier le Sanctuaire des Reflets, a trouvé des éclats de miroir qui montrent encore des souvenirs du Chœur. Elle veut les comprendre.':
     'Moira, an archivist who came to study the Sanctuary of Reflections, found mirror shards that still show memories of the Choir. She wants to understand them.',
-  'Quatre reflets, autour du sanctuaire. Regarde-les tous avant de répondre.':
-    'Four reflections, around the sanctuary. Look at all of them before answering.',
-  'Enfermé avec le Cœur… Il n’a pas pu venir. Il voulait, mais il n’a pas pu. Et elle ne l’a jamais su. Mille ans de colère pour un malentendu. C’est la chose la plus triste que j’aie jamais écrite.':
-    'Locked in with the Heart… He couldn’t come. He wanted to, but he couldn’t. And she never knew. A thousand years of anger over a misunderstanding. It’s the saddest thing I’ve ever written.',
-  'J’ai écrit l’histoire d’Auralis et de Vesper. Je ne sais pas encore comment elle finit. Toi, peut-être.':
-    'I’ve written the story of Auralis and Vesper. I don’t know yet how it ends. Maybe you do.',
-  'Ces éclats montrent encore des souvenirs. Pas ceux des grands miroirs : des petits moments, oubliés de tous.':
-    'These shards still show memories. Not those of the great mirrors: little moments, forgotten by everyone.',
-  'Regarde-les, et aide-moi à comprendre une chose qui me hante : pourquoi Auralis n’a-t-il jamais tenu sa promesse ?':
-    'Look at them, and help me understand something that haunts me: why did Auralis never keep his promise?',
   'Examiner les reflets égarés autour du sanctuaire': 'Examine the stray reflections around the sanctuary',
   'Reflet égaré': 'Stray reflection',
   'Un reflet : six chantres et une septième, plus jeune, assise à l’écart. On lui apprend une berceuse pour l’Ombre.':
@@ -340,10 +260,6 @@ export default {
   'Un reflet : le Cœur s’endort, et Auralis entre dans la chambre avec lui. La porte se referme. Il ne ressort pas.':
     'A reflection: the Heart falls asleep, and Auralis enters the chamber with it. The door closes. He doesn’t come out.',
   'Répondre à la question de Moïra': 'Answer Moira’s question',
-  'D’après ces reflets, pourquoi Auralis n’est-il jamais allé chercher sa sœur, comme il l’avait promis ?':
-    'According to these reflections, why did Auralis never go to fetch his sister, as he had promised?',
-  '📚 Moïra relit ses notes : « Hm… Regarde encore le dernier reflet. »':
-    '📚 Moira rereads her notes: “Hm… Look at the last reflection again.”',
   'Il l’avait oubliée': 'He had forgotten her',
   'Il est resté enfermé avec le Cœur': 'He stayed locked in with the Heart',
   'Les scribes l’en ont empêché': 'The scribes stopped him',
@@ -392,5 +308,11 @@ export default {
     'The basilisks abandoned their eggs. Something bigger than them drove them out. Scales as big as shields float on the water.',
   'L’antre du Léviathan': 'The Leviathan’s lair',
   'Une île bouge. Elle ouvre un œil. Ce n’était pas une île.':
-    'An island moves. It opens an eye. It wasn’t an island.'
+    'An island moves. It opens an eye. It wasn’t an island.',
+  // Contrats de la guilde (anciennes quêtes secondaires) : les réponses d’enquête se donnent à la guilde.
+  'Moïra veut une réponse pour ses archives. D’après ces reflets, pourquoi Auralis n’est-il jamais allé chercher sa sœur ?':
+    'Moïra wants an answer for her archives. According to these reflections, why did Auralis never go to fetch his sister?',
+  '📚 La maîtresse de guilde relit le rapport : « Hm… Regarde encore le dernier reflet. »':
+    '📚 The guildmistress rereads the report: “Hm… Look at the last reflection again.”',
+  'Répondre à la question de Moïra, à la guilde': 'Answer Moïra’s question at the guild'
 };

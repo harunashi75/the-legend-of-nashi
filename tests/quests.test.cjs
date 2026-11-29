@@ -71,13 +71,14 @@ const PLAYER = `started=true;paused=false;P.dead=false;game.world.instance=null;
   for(let i=0;i<q.steps.length;i++){playStep(id);if(step(id)!==i+1)return 'étape '+i+' ('+q.steps[i].k+') : '+step(id)+' · '+__t.slice(-2).join(' | ')}
   return give(id)&&step(id)==='done'?'ok':'non rendue'};`;
 
-test('Quêtes : les 138 quêtes de la surface (histoire, secondaires, exploration, demandes) se jouent de bout en bout, jusqu’aux Brumes', () => {
+test('Quêtes : les 138 quêtes de la surface (histoire, exploration, demandes d’habitants et anciennes secondaires devenues contrats) se jouent de bout en bout, jusqu’aux Brumes', () => {
   const { run, errors } = require('./helpers/canaan-runtime.cjs')(source);
   assert.equal(errors.length, 0, errors.join('\n'));
   run(PLAYER + ';game.hero.level=60;HR.inventory.length=0;HR.bagLimit=100;');
   assert.equal(run('take(2)'), false, 'la 2 après la 1');
-  // Chaque chapitre dans l'ordre de ses fichiers : histoire, demandes d'habitants, secondaires, exploration.
-  const ids = JSON.parse(run('JSON.stringify(QUESTS.filter(q=>!q.scaled||q.contract).filter(q=>q.chapter<=5&&!QUEST_SITES[q.site]?.under&&q.npc!=="guilde").map(q=>q.id))'));
+  // Chaque chapitre dans l'ordre de ses fichiers : histoire, demandes d'habitants, contrats de région (anciennes
+  // secondaires, rendus à la guilde), exploration. Seuls les avis de la guilde, sans lieu, restent à part.
+  const ids = JSON.parse(run('JSON.stringify(QUESTS.filter(q=>!q.scaled||q.contract).filter(q=>q.chapter<=5&&q.site&&!QUEST_SITES[q.site]?.under).map(q=>q.id))'));
   assert.equal(ids.length, 138);
   for (const id of ids) {
     run('HR.inventory.length=0');
@@ -86,9 +87,9 @@ test('Quêtes : les 138 quêtes de la surface (histoire, secondaires, exploratio
     if (id === 30) assert.ok(run('HR.inventory.some(i=>["ring","neck"].includes(i.slot)&&i.rarity==="Légendaire")'), 'bijou du lac');
   }
   assert.equal(run('Object.keys(st().done).length'), 138);
-  // Dix quêtes principales, huit secondaires et deux d'exploration par région.
+  // Par région : dix quêtes principales, deux d'exploration et onze contrats (trois demandes, huit anciennes secondaires).
   for (let ch = 0; ch < 6; ch++)
-    assert.equal(run('["main","side","explore"].map(t=>QUESTS.filter(q=>q.chapter===' + ch + '&&!q.scaled&&questType(q)===t).length).join()'), '10,8,2', 'chapitre ' + (ch + 1));
+    assert.equal(run('["main","side","explore","contract"].map(t=>QUESTS.filter(q=>q.chapter===' + ch + '&&q.site&&questType(q)===t).length).join()'), '10,0,2,11', 'chapitre ' + (ch + 1));
   // Récompenses, gardiens, sanctuaires, monde changé.
   assert.ok(run('!st().flags.lumi&&st().flags.blessing&&st().flags.title&&st().flags.aurora'));
   assert.equal(run('[1,2,3,4,5,6].filter(n=>st().flags["star"+n]).length'), 6);
@@ -132,7 +133,8 @@ test('Quêtes : les 138 quêtes de la surface (histoire, secondaires, exploratio
   assert.match(run('__p[0]'), /Interlude — Les Voix d’en bas/);
   assert.match(run('__p[3]'), /Souvenir/);
   assert.match(run('__p[0]'), /Quêtes principales : 10 \/ 10/);
-  assert.match(run('__p[1]'), /Forêt enchantée <small>· niveaux 50 à 60 · 8 \/ 8/);
+  assert.match(run('__p[1]'), /Guilde des Aventuriers/, 'l’ancien onglet des secondaires mène à la guilde');
+  assert.match(run('__p[4]'), /Forêt enchantée <small>· niveaux 50 à 60 · 2 \/ 2/);
   assert.match(run('__p[4]'), /Plaines verdoyantes <small>· niveaux 1 à 10 · 2 \/ 2/);
   assert.match(run('__p[5]'), /Guilde des Aventuriers/);
   // Énigmes : le genre n'est plus qu'une étape sur dix.
@@ -486,9 +488,15 @@ test('Guilde : rangs F à S, tableau de trois contrats renouvelé tous les quart
   const { run, errors } = require('./helpers/canaan-runtime.cjs')(source);
   assert.equal(errors.length, 0, errors.join('\n'));
   run(PLAYER + ';HR.inventory.length=0;HR.bagLimit=100;');
-  // 51 contrats : les 28 demandes des habitants et 23 avis de la guilde, sept rangs avec leurs titres.
-  assert.equal(run('QUESTS.filter(q=>q.contract).length'), 51);
-  assert.equal(run('QUESTS.filter(q=>q.contract&&q.npc==="guilde").length'), 23);
+  // 99 contrats : les 28 demandes des habitants, les 48 anciennes quêtes secondaires (rendues à la guilde, sans leurs
+  // personnages) et 23 avis de la guilde, sept rangs avec leurs titres.
+  assert.equal(run('QUESTS.filter(q=>q.contract).length'), 99);
+  assert.equal(run('QUESTS.filter(q=>q.contract&&q.npc==="guilde"&&!q.site).length'), 23);
+  assert.equal(run('QUESTS.filter(q=>q.contract&&q.npc==="guilde"&&q.site).length'), 48);
+  assert.equal(run('["brione","pell","corentin","ilona"].filter(id=>QUEST_NPCS[id]).length'), 0, 'leurs personnages sont partis');
+  // Un contrat qui suit un moment de l'histoire n'est affiché qu'une fois ce moment passé.
+  assert.equal(run('Array.from({length:40},(_,k)=>drawBoard(7,k,0,6)).some(b=>b.includes(505))'), false);
+  assert.equal(run('Array.from({length:40},(_,k)=>drawBoard(7,k,0,6,{206:1})).some(b=>b.includes(505))'), true);
   assert.equal(run('GUILD_RANKS.map(r=>r.id+":"+r.title).join()'), 'F:Recrue,E:Aventurier,D:Explorateur,C:Vétéran,B:Champion,A:Héros,S:Légende');
   assert.ok(run('GUILD_RANKS.every(r=>QUESTS.filter(q=>q.contract===r.id).length>=6)'));
   assert.ok(run('QUESTS.filter(q=>q.contract).every(q=>q.scaled&&!q.main)'), 'tous au niveau du héros');
@@ -550,7 +558,7 @@ test('Guilde : rangs F à S, tableau de trois contrats renouvelé tous les quart
   assert.equal(run('HR.prof.fish["dore:3"]'), 2, 'poissons dorés une seule fois');
   // Rang : la renommée fait monter de F à S ; chaque avis se joue de bout en bout au niveau 60.
   run('game.hero.level=60');
-  for (const id of JSON.parse(run('JSON.stringify(QUESTS.filter(q=>q.npc==="guilde").map(q=>q.id))'))) {
+  for (const id of JSON.parse(run('JSON.stringify(QUESTS.filter(q=>q.npc==="guilde"&&!q.site).map(q=>q.id))'))) {
     run('HR.inventory.length=0');
     assert.equal(run('play(' + id + ')'), 'ok', 'avis ' + id);
   }
@@ -579,16 +587,17 @@ test('Refonte des quêtes : niveau requis, prérequis, personnages récurrents, 
   assert.equal(errors.length, 0, errors.join('\n'));
   run(PLAYER + ';game.hero.level=1;HR.inventory.length=0;HR.bagLimit=100;');
   // Niveau fixe et niveau requis (niveau − 3) : une quête trop haute attend le héros, elle ne se prend pas.
-  assert.equal(run('questMinLevel(QUESTS.find(q=>q.id===508))'), 6);
-  run('st().done[1]=1;st().done[201]=1;st().done[202]=1;st().done[203]=1;st().done[204]=1;st().done[205]=1;st().done[206]=1');
-  assert.equal(run('take(508)'), false, 'niveau 1 : Sa Majesté Gluante (niveau 9) attend');
+  assert.equal(run('questMinLevel(QUESTS.find(q=>q.id===702))'), 6);
+  assert.equal(run('questMinLevel(QUESTS.find(q=>q.id===508))'), 1, 'un contrat est au niveau du héros');
+  run('st().done[701]=1');
+  assert.equal(run('take(702)'), false, 'niveau 1 : la piste du Croc Ancien (niveau 9) attend');
   run('game.hero.level=6');
-  assert.equal(run('play(508)'), 'ok', 'au niveau 6, elle se prend');
-  // Prérequis : le chien de Tobin vient après « Les disparus du camp ».
-  run('delete st().done[206]');
-  assert.equal(run('take(505)'), false);
-  run('st().done[206]=1');
-  assert.equal(run('play(505)'), 'ok');
+  assert.equal(run('play(702)'), 'ok', 'au niveau 6, elle se prend');
+  // Prérequis : le Gardien du Crépuscule vient après « Les secrets de la Forêt ancienne ».
+  run('game.hero.level=20');
+  assert.equal(run('take(712)'), false);
+  run('st().done[711]=1');
+  assert.equal(run('play(712)'), 'ok');
   // Personnages récurrents : Kaël quitte le camp à la fin du chapitre I et attend au Refuge du Vieux Chêne.
   run('st().done={};st().active={};game.hero.level=60');
   assert.equal(run('Q.present(HR,Q.npcs().kael)&&!Q.present(HR,Q.npcs().kael2)'), true);
@@ -642,11 +651,11 @@ test('Refonte des quêtes : niveau requis, prérequis, personnages récurrents, 
   run('st().active={};st().choices[266]=0;st().done[304]=1;delete st().done[27]');
   assert.equal(run('Q.present(HR,Q.npcs().maelis6)'), true);
   // Journal : niveau requis, donneur et prérequis sur la carte de quête.
-  run('globalThis.__p=[];modernPanel=h=>__p.push(h);game.hero.level=5;st().done={};st().active={};Q.render("side")');
-  assert.match(run('__p[0]'), /🔒 « Les champignons qui brillent » — au niveau 8/);
-  assert.match(run('__p[0]'), /🔒 « Le chien de Tobin » — après « Les disparus du camp »/);
-  run('st().active[505]={step:0,got:[],n:0};__p.length=0;Q.render("side")');
-  assert.match(run('__p[0]'), /requis : niveau 3/);
-  assert.match(run('__p[0]'), /Après : ◦ « Les disparus du camp »/);
+  run('globalThis.__p=[];modernPanel=h=>__p.push(h);game.hero.level=5;st().done={};st().active={};Q.render("explore")');
+  assert.match(run('__p[0]'), /➤ « Les quatre coins des Plaines » — niveau 4/);
+  assert.match(run('__p[0]'), /🔒 « Sur la piste du Croc Ancien » — après « Les quatre coins des Plaines »/);
+  run('st().active[702]={step:0,got:[],n:0};__p.length=0;Q.render("explore")');
+  assert.match(run('__p[0]'), /requis : niveau 6/);
+  assert.match(run('__p[0]'), /Après : ◦ « Les quatre coins des Plaines »/);
   assert.equal(errors.length, 0, errors.join('\n'));
 });

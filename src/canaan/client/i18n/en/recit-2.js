@@ -195,16 +195,6 @@ export default {
   'Les champignons qui brillent': 'The Glowing Mushrooms',
   'Grisette, herboriste du Refuge du Vieux Chêne, soigne les bûcherons blessés. Ses onguents demandent des herbes fraîches et des champignons lumineux qui ne poussent qu’au sud de la forêt.':
     'Grisette, herbalist of the Old Oak Shelter, tends to injured woodcutters. Her ointments need fresh herbs and glowing mushrooms that only grow in the south of the forest.',
-  'Les champignons poussent au sud, près des racines. Cueille-les avec douceur, ils sont timides.':
-    'The mushrooms grow to the south, near the roots. Pick them gently, they’re shy.',
-  'Parfait. Mes onguents vont briller dans le noir, les bûcherons vont adorer. Merci.':
-    'Perfect. My ointments will glow in the dark, the woodcutters will love it. Thank you.',
-  'Plus un bûcheron ne boite au refuge. Enfin, sauf Garm, mais lui, c’est par fierté.':
-    'Not one woodcutter limps at the shelter now. Well, except Garm, but that’s pride.',
-  'Les bûcherons se coupent, les ours griffent, et moi je soigne. Mais mes réserves sont vides.':
-    'Woodcutters cut themselves, bears claw, and I heal. But my supplies are empty.',
-  'Des herbes, n’importe lesquelles, et quatre champignons lumineux du sud de la forêt. Ils brillent rose la nuit, tu ne peux pas les rater.':
-    'Herbs, any kind, and four glowing mushrooms from the south of the forest. They glow pink at night, you can’t miss them.',
   'Cueillir les champignons lumineux au sud de la forêt':
     'Pick the glowing mushrooms in the south of the forest',
   'Champignon lumineux': 'Glowing mushroom',
@@ -212,16 +202,6 @@ export default {
   'Les ours de la coupe': 'The Bears of the Clearing',
   'Garm, chef des bûcherons, ne peut plus travailler : des ours furieux gardent la coupe du sud, menés par une vieille ourse que rien n’arrête.':
     'Garm, chief of the woodcutters, can’t work any more: furious bears guard the southern clearing, led by an old she-bear that nothing stops.',
-  'La coupe est au sud. Les ours d’abord. Vieille Griffe viendra quand elle sera vexée.':
-    'The clearing is to the south. The bears first. Old Claw will come when she’s annoyed.',
-  'Vieille Griffe… je la croise depuis vingt ans. Elle aurait mérité une fin plus tranquille. Merci quand même. On reprend le travail.':
-    'Old Claw… I’ve crossed her path for twenty years. She deserved a quieter end. Thank you all the same. Back to work.',
-  'Les haches chantent à nouveau. Les ours restent loin. Je leur laisse du miel au bord de la coupe, par respect.':
-    'The axes sing again. The bears stay away. I leave them honey at the edge of the clearing, out of respect.',
-  'Les ours sont devenus fous depuis que les arbres saignent. Ils gardent ma coupe comme si c’était leur tanière.':
-    'The bears went mad when the trees started bleeding. They guard my clearing as if it were their den.',
-  'Défends ma réserve de bois, et règle son compte à Vieille Griffe. C’est elle qui les mène. Elle m’a déjà pris une hache. Et un bout de manche.':
-    'Defend my woodpile, and settle the score with Old Claw. She leads them. She’s already taken an axe from me. And a piece of the handle.',
   'Défendre la réserve de bois contre les ours': 'Defend the woodpile against the bears',
   'Garder la coupe': 'Guard the clearing',
   'la réserve de bois': 'the woodpile',
@@ -233,16 +213,6 @@ export default {
     'Little Nyla tamed a firefly, Glimmer. It flew off toward the webs to the northeast, and Nyla wants to find it before the spiders do.',
   'Une luciole qui te suit un instant, et le sourire de Nyla':
     'A firefly that follows you for a moment, and Nyla’s smile',
-  'Elle vole vers les toiles, au nord-est. Elle s’arrête quand elle est fatiguée de briller.':
-    'She flies toward the webs, to the northeast. She stops when she’s tired of glowing.',
-  'Lumette ! (La luciole se pose sur son nez.) Elle te dit merci. Enfin, elle clignote. C’est pareil.':
-    'Glimmer! (The firefly lands on her nose.) She says thank you. Well, she blinks. Same thing.',
-  'Lumette dort dans un bocal ouvert. Elle sort la nuit, et elle revient toujours.':
-    'Glimmer sleeps in an open jar. She goes out at night, and she always comes back.',
-  'Lumette est partie ! Elle est toute petite et elle brille tout le temps, alors les araignées vont la voir…':
-    'Glimmer’s gone! She’s tiny and she glows all the time, so the spiders will see her…',
-  'Tu peux la ramener ? Elle aime qu’on la poursuive, c’est un jeu pour elle. Mais pas pour les araignées.':
-    'Can you bring her back? She likes being chased, it’s a game for her. But not for the spiders.',
   'Rattraper Lumette avant les araignées': 'Catch Glimmer before the spiders do',
   'Attraper Lumette': 'Catch Glimmer',
   'Chasser les araignées qui guettaient Lumette': 'Chase off the spiders that were stalking Glimmer',
@@ -251,16 +221,6 @@ export default {
   'Bartholomé, ermite de la Forêt ancienne, a caché son trésor il y a si longtemps qu’il a oublié où. Il a laissé des indices partout autour de sa cabane… pour lui-même.':
     'Bartholomew, a hermit of the Ancient Forest, hid his treasure so long ago that he’s forgotten where. He left clues all around his hut… for himself.',
   'Le trésor de l’ermite (équipement Rare de ton niveau)': 'The hermit’s treasure (Rare gear of your level)',
-  'Trois indices. Je les ai écrits, mais je ne m’en souviens pas. C’est tout le problème.':
-    'Three clues. I wrote them, but I don’t remember them. That’s the whole problem.',
-  'La vieille souche ! Bien sûr ! Elle était déjà vieille quand j’étais jeune. Tiens, prends ta part. Prends tout, en fait. À mon âge, on a besoin de peu.':
-    'The old stump! Of course! It was already old when I was young. Here, take your share. Take all of it, actually. At my age, you need little.',
-  'J’ai recaché ce qui reste. Avec de meilleurs indices. Je crois.':
-    'I hid what’s left again. With better clues. I think.',
-  'J’ai caché mon trésor quand j’étais jeune. Très bien caché. Trop bien. Je ne sais plus où.':
-    'I hid my treasure when I was young. Very well hidden. Too well. I don’t know where any more.',
-  'Mais j’avais laissé des indices pour moi-même, autour de la cabane. Lis-les, et dis-moi où creuser. Mes yeux ne lisent plus, mes genoux ne creusent plus.':
-    'But I left clues for myself, around the hut. Read them, and tell me where to dig. My eyes don’t read any more, my knees don’t dig any more.',
   'Examiner les indices laissés autour de la cabane': 'Examine the clues left around the hut',
   'Indice de l’ermite': 'Hermit’s clue',
   'Gravé sur une souche : « Pas sous l’eau, j’ai horreur d’être mouillé. »':
@@ -269,27 +229,12 @@ export default {
     'A slate hanging from a branch: “Where the sun sets, but not too far.”',
   'Un caillou peint : « Sous quelque chose de vieux. Plus vieux que moi. »':
     'A painted pebble: “Under something old. Older than me.”',
-  'Dire à Bartholomé où chercher': 'Tell Bartholomew where to look',
-  'Alors ? Où est-ce que j’ai caché mon trésor, d’après mes propres indices ? Je compte sur toi, moi je n’en ai aucune idée.':
-    'Well? Where did I hide my treasure, according to my own clues? I’m counting on you, I have no idea.',
-  '💬 Bartholomé fouille, ne trouve rien, et soupire : « Hm. Relis mes indices, je crois. »':
-    '💬 Bartholomew digs, finds nothing, and sighs: “Hm. Read my clues again, I think.”',
   'Sous le ponton du ruisseau': 'Under the jetty by the stream',
   'Sous la vieille souche, à l’ouest': 'Under the old stump, to the west',
   'Au sommet du grand chêne, à l’est': 'At the top of the great oak, to the east',
   'Les ailes de la nuit': 'Wings of the Night',
   'Eira, chasseresse elfe, protège les nids des oiseaux chanteurs. Les chauves-souris de la forêt, de plus en plus nombreuses, dévorent les œufs et chassent les petits.':
     'Eira, an elven huntress, protects the songbirds’ nests. The forest’s bats, more and more numerous, devour the eggs and hunt the chicks.',
-  'Elles chassent au crépuscule, partout dans la forêt. Les nids sont ici, sous les branches basses.':
-    'They hunt at dusk, all over the forest. The nests are here, under the low branches.',
-  'Écoute… les petits chantent de nouveau. Tu as la main légère pour quelqu’un qui porte une arme.':
-    'Listen… the chicks are singing again. You have a light touch for someone who carries a weapon.',
-  'Les oiseaux chanteurs reviennent. Sylva dit que la forêt chante plus juste, cette semaine.':
-    'The songbirds are coming back. Sylva says the forest sings more truly this week.',
-  'Il y a trois fois plus de chauves-souris qu’au printemps. Elles sortent de la vieille mine, attirées par la sève grise.':
-    'There are three times more bats than in spring. They come out of the old mine, drawn by the grey sap.',
-  'Abats-en assez pour qu’elles comprennent, et aide-moi à remettre les nids tombés. Doucement : les oiseaux te regardent.':
-    'Bring down enough of them that they understand, and help me put back the fallen nests. Gently: the birds are watching you.',
   'Abattre les chauves-souris qui pillent les nids': 'Bring down the bats raiding the nests',
   'Chauve-souris abattue': 'Bat brought down',
   'Remettre les nids tombés dans les branches basses': 'Put the fallen nests back in the low branches',
@@ -298,16 +243,6 @@ export default {
   'Les runes de l’apprenti': 'The Apprentice’s Runes',
   'Fizzle, apprenti mage, étudie les ruines du Sanctuaire de l’Éclipse. Il a activé des runes dans le mauvais ordre, et quelque chose répond depuis le sol.':
     'Fizzle, an apprentice mage, studies the ruins of the Sanctuary of the Eclipse. He activated runes in the wrong order, and something is answering from beneath the ground.',
-  'La nuit, la lune, l’aube, le soleil ! Si tu te trompes, elles s’éteignent toutes et il faut recommencer. Je le sais, j’ai essayé neuf fois.':
-    'The night, the moon, the dawn, the sun! If you get it wrong, they all go out and you have to start again. I know, I’ve tried nine times.',
-  'Le bourdonnement s’arrête… Ouf. Ne dis rien à mon maître. Prends ça. Et ne dis rien.':
-    'The humming stops… Phew. Don’t tell my master. Take this. And don’t tell.',
-  'J’étudie les runes avec un livre, maintenant. Ouvert. À la bonne page.':
-    'I study the runes with a book now. Open. At the right page.',
-  'J’ai… peut-être… activé les runes dans le désordre. Maintenant le sol bourdonne, et les chauves-souris me tournent autour.':
-    'I… may have… activated the runes in the wrong order. Now the ground hums, and the bats are circling me.',
-  'Il faut les rallumer dans l’ordre de l’Éclipse, de la nuit noire au plein soleil : la nuit, la lune, l’aube, le soleil. Et chasser les gobelins qui sont venus voir le spectacle.':
-    'They have to be relit in the order of the Eclipse, from black night to full sun: the night, the moon, the dawn, the sun. And chase off the goblins who came to watch the show.',
   'Activer les runes de l’Éclipse, de la nuit noire au plein soleil':
     'Activate the runes of the Eclipse, from black night to full sun',
   '🔮 Les runes crépitent et s’éteignent. Fizzle : « De la nuit noire au plein soleil ! La nuit, la lune, l’aube, le soleil ! »':
@@ -316,16 +251,6 @@ export default {
   'La soie de la reine': 'The Queen’s Silk',
   'Arachné, tisserande du sud de la forêt, file la soie des araignées pour des capes d’une finesse rare. Il lui faut de la soie ordinaire, et un fil d’or de la tanière de leur reine.':
     'Arachne, a weaver from the south of the forest, spins spider silk into capes of rare fineness. She needs ordinary silk, and one golden thread from their queen’s lair.',
-  'La soie d’abord, sur les araignées ordinaires. Le fil d’or ensuite, sans bruit.':
-    'The silk first, from ordinary spiders. The golden thread next, without a sound.',
-  'Un fil d’or ! Il chante quand on le tend. Je t’en tisserai quelque chose, un jour. En attendant, prends ça.':
-    'A golden thread! It sings when you pull it taut. I’ll weave you something with it, one day. Meanwhile, take this.',
-  'Ma cape d’or avance d’un pouce par semaine. Elle sera finie dans dix ans. Ce sera la plus belle de l’île.':
-    'My golden cape grows an inch a week. It’ll be finished in ten years. It’ll be the most beautiful on the island.',
-  'La soie des araignées de la forêt est la plus fine de l’île. Il m’en faut beaucoup. Et un fil d’or, un seul, de la toile de leur reine.':
-    'The silk of the forest spiders is the finest on the island. I need a lot of it. And one golden thread, just one, from their queen’s web.',
-  'La reine dort au nord-est. Ses gardes, elles, ne dorment jamais vraiment. Glisse-toi entre elles.':
-    'The queen sleeps to the northeast. Her guards never really sleep. Slip between them.',
   'Récolter de la soie sur les araignées': 'Gather silk from the spiders',
   'Bobine de soie': 'Spool of silk',
   'Se glisser jusqu’au fil d’or sans réveiller les araignées':
@@ -335,16 +260,6 @@ export default {
   'Le colporteur des sous-bois': 'The Peddler of the Undergrowth',
   'Les gobelins de Grisch ont fui en emportant deux colporteurs. Tibald, leur ami, a payé sa rançon : il veut qu’on les libère et qu’on ramène le plus âgé jusqu’à la route.':
     'Grisch’s goblins fled, taking two peddlers with them. Tibald, their friend, paid his own ransom: he wants them freed and the eldest brought back to the road.',
-  'Près de l’Éclipse, à l’est. Pia courra seule. Gédéon, non.':
-    'Near the Eclipse, to the east. Pia will run on her own. Gédéon won’t.',
-  'Ils sont là ! Gédéon jure qu’il aurait pu s’échapper seul. Il ment. Merci, vraiment.':
-    'They’re here! Gédéon swears he could have escaped on his own. He’s lying. Thank you, truly.',
-  'Gédéon vend des cannes, maintenant. Il dit qu’il en a testé une contre un gobelin.':
-    'Gédéon sells walking sticks now. He says he tested one on a goblin.',
-  'Les gobelins de Grisch ont filé avec Gédéon et Pia, deux colporteurs. Ils les gardent près des ruines de l’Éclipse, en attendant une rançon qui ne viendra pas.':
-    'Grisch’s goblins ran off with Gédéon and Pia, two peddlers. They’re keeping them near the Eclipse ruins, waiting for a ransom that won’t come.',
-  'Libère-les. Gédéon a soixante-dix ans et un genou en bois : accompagne-le jusqu’à la route, s’il te plaît.':
-    'Free them. Gédéon is seventy and has a wooden knee: walk him to the road, please.',
   'Libérer les colporteurs prisonniers des gobelins': 'Free the peddlers held by the goblins',
   'Colporteur libéré': 'Peddler freed',
   'Escorter le vieux Gédéon jusqu’à la route': 'Escort old Gédéon to the road',
@@ -395,5 +310,11 @@ export default {
     'The webs are torn from the inside, as if something very large had flown right through them.',
   'Le perchoir de Nocturne': 'Nocturne’s perch',
   'Un silence absolu. Même le vent se tait. Au-dessus de toi, deux yeux d’ambre s’ouvrent dans les branches.':
-    'Absolute silence. Even the wind holds still. Above you, two amber eyes open in the branches.'
+    'Absolute silence. Even the wind holds still. Above you, two amber eyes open in the branches.',
+  // Contrats de la guilde (anciennes quêtes secondaires) : les réponses d’enquête se donnent à la guilde.
+  'Bartholomé n’en a aucune idée, il compte sur toi. D’après ses propres indices, où a-t-il caché son trésor ?':
+    'Bartholomé has no idea, he’s counting on you. According to his own clues, where did he hide his treasure?',
+  '💬 La maîtresse de guilde fait la moue : « Bartholomé n’y trouvera rien. Relis ses indices. »':
+    '💬 The guildmistress pouts: “Bartholomé won’t find anything there. Read his clues again.”',
+  'Dire à la guilde où Bartholomé doit chercher': 'Tell the guild where Bartholomé should dig'
 };

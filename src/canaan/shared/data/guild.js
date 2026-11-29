@@ -1,7 +1,8 @@
 // @ts-check
 // Guilde des Aventuriers de l'Aurore : rangs (F à S), titres, renommée et contrats.
 // Les contrats sont des quêtes rejouables (QUESTS, champ `contract` : le rang), toutes au niveau du héros (`scaled`) :
-//  - les demandes des habitants de l'île (anciennes quêtes secondaires, CONTRACT_RANKS), rendues à leur client ;
+//  - les demandes des habitants de l'île (anciennes quêtes secondaires, CONTRACT_RANKS), rendues à leur client, ou à
+//    la maîtresse de guilde pour celles dont le client n'est plus sur l'île (501 à 608) ;
 //  - les avis de la guilde (GUILD_CONTRACTS, PNJ « guilde »), rendus à la maîtresse de guilde.
 // Le tableau propose trois contrats du rang du héros, renouvelés toutes les quinze minutes ; un seul à la fois.
 // Module partagé pur (shared/data) : aucune dépendance au navigateur, au réseau ni aux autres couches.
@@ -124,7 +125,57 @@ export const CONTRACT_RANKS = deepFreeze({
   39: 'A',
   42: 'A',
   43: 'S',
-  44: 'S'
+  44: 'S',
+  // Anciennes quêtes secondaires de région (shared/data/quests/chapitre-*.js), affichées au tableau et rendues à la
+  // maîtresse de guilde : le rang suit la région.
+  501: 'F',
+  502: 'F',
+  503: 'F',
+  504: 'F',
+  505: 'F',
+  506: 'F',
+  507: 'F',
+  508: 'F',
+  521: 'E',
+  522: 'E',
+  523: 'E',
+  524: 'E',
+  525: 'E',
+  526: 'E',
+  527: 'E',
+  528: 'E',
+  541: 'D',
+  542: 'D',
+  543: 'D',
+  544: 'D',
+  545: 'D',
+  546: 'D',
+  547: 'D',
+  548: 'D',
+  561: 'C',
+  562: 'C',
+  563: 'C',
+  564: 'C',
+  565: 'C',
+  566: 'C',
+  567: 'C',
+  568: 'C',
+  581: 'B',
+  582: 'B',
+  583: 'B',
+  584: 'B',
+  585: 'B',
+  586: 'B',
+  587: 'B',
+  588: 'B',
+  601: 'A',
+  602: 'A',
+  603: 'A',
+  604: 'A',
+  605: 'A',
+  606: 'A',
+  607: 'A',
+  608: 'A'
 });
 // Avis de la guilde : objectifs qui se font n'importe où sur l'île, toujours à la mesure du héros.
 //  - kill / loot, mobs: '*' : créatures de l'île d'au plus 5 niveaux de moins que le héros ; elite : seulement des

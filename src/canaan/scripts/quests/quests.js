@@ -1192,10 +1192,13 @@
     if (!q || !st.active[q.id]) return null;
     const a = st.active[q.id],
       step = q.steps[a.step];
-    // Avis de la guilde : il se rend à la guilde ; ses objectifs se font n'importe où.
-    if (q.npc === 'guilde' && !step) {
+    // Contrat de la guilde : il se rend à la guilde, et une réponse d'enquête (choice) s'y donne aussi.
+    if (
+      q.npc === 'guilde' &&
+      (!step || ((step.k === 'talk' || step.k === 'choice') && (step.npc || q.npc) === 'guilde'))
+    ) {
       const door = CANAAN_GUILD.door();
-      return door && { ...door, text: 'Retourne voir ' + whoTo(q), q };
+      return door && { ...door, text: step ? step.text : 'Retourne voir ' + whoTo(q), q };
     }
     const site = SITES[step?.site || q.site];
     // Créatures à vaincre n'importe où : à la surface, l'habitat le plus proche de l'espèce demandée (ou, pour un

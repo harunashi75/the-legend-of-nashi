@@ -13,7 +13,6 @@ export default {
   'requis : niveau {n}': 'requires level {n}',
   'au niveau {n}': 'at level {n}',
   'Quêtes principales : {n} / {total}': 'Main quests: {n} / {total}',
-  'Secondaires': 'Side quests',
   'Chapitre': 'Chapter',
   'Sauvetage': 'Rescue',
   'Infiltration': 'Infiltration',
@@ -29,8 +28,6 @@ export default {
     'All the runes go out. That wasn’t the right order.',
   'Découvert': 'Discovered',
   'Je suis avec toi !': 'I’m with you!',
-  'Les habitants de chaque région ont leurs propres soucis. Une quête secondaire ne se fait qu’une fois ; elle a son niveau, et parfois une quête à finir avant.':
-    'The people of each region have their own troubles. A side quest can only be done once; it has its own level, and sometimes a quest to finish first.',
   'Cartographes, conteurs et curieux paient pour qu’on aille voir les recoins de l’île. Chaque lieu découvert raconte un bout de son histoire.':
     'Cartographers, storytellers and the curious pay for someone to go and see the island’s nooks and crannies. Every place discovered tells a piece of its story.',
   // ------------------------------------------------------------ Quêtes : énigmes, actions, journal et suivi

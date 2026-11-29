@@ -22,53 +22,20 @@ export default {
   'Capitaine Kaël': 'Captain Kaël',
   'Dame Brione': 'Lady Brione',
   'Maître Hob': 'Master Hob',
-  'Pell le messager': 'Pell the messenger',
-  'Vieille Mirabelle': 'Old Mirabelle',
-  'Corentin le ménestrel': 'Corentin the minstrel',
-  'Oda la marchande': 'Oda the merchant',
-  'Bram la sentinelle': 'Bram the sentry',
   'Fenn le cartographe': 'Fenn the cartographer',
   'Vieille Saule': 'Old Willow',
-  'Grisette l’herboriste': 'Grisette the herbalist',
-  'Garm le bûcheron': 'Garm the woodcutter',
-  'Bartholomé l’ermite': 'Bartholomew the hermit',
   'Eira la chasseresse': 'Eira the huntress',
-  'Fizzle l’apprenti': 'Fizzle the apprentice',
-  'Arachné la tisserande': 'Arachne the weaver',
-  'Tibald le colporteur': 'Tibald the peddler',
   'Sylvain le conteur': 'Sylvain the storyteller',
-  'Vieux Thadeus': 'Old Thadeus',
   'Mère Osane': 'Mother Osane',
   'Lissandre la naturaliste': 'Lissandre the naturalist',
-  'Sergent Vask': 'Sergeant Vask',
-  'Iselde la tisseuse de brume': 'Iselde the mist weaver',
-  'Ombrin le passeur': 'Ombrin the ferryman',
-  'Moïra l’archiviste': 'Moira the archivist',
   'Barnabé le batelier': 'Barnabé the boatman',
-  'Rosalie la meunière': 'Rosalie the miller',
   'Oswin le garde forestier': 'Oswin the forest warden',
   'Sœur Amarante': 'Sister Amarante',
-  'Elric le barde': 'Elric the bard',
-  'Capitaine Brisaille': 'Captain Brisaille',
-  'Talia l’herboriste': 'Talia the herbalist',
-  'Vieil Arno': 'Old Arno',
   'Aubin le peintre': 'Aubin the painter',
-  'Kalim le marchand d’eau': 'Kalim the water merchant',
-  'Nadja l’archéologue': 'Nadja the archaeologist',
-  'Idris le chamelier': 'Idris the camel driver',
   'Samira, gardienne des routes': 'Samira, warden of the roads',
-  'Hakim le prêtre': 'Hakim the priest',
-  'Leïla, la fille du vent': 'Leïla, daughter of the wind',
-  'Tarek le forgeron': 'Tarek the smith',
   'Bahir le conteur': 'Bahir the storyteller',
   'Lumen, gardienne des Cristaux': 'Lumen, keeper of the Crystals',
-  'Nimbe la fée': 'Nimbe the fairy',
-  'Olwen la druidesse': 'Olwen the druid',
-  'Célian l’astronome': 'Célian the astronomer',
   'Gauvain le chevalier': 'Gauvain the knight',
-  'Mélisse l’apprentie': 'Mélisse the apprentice',
-  'Elandra la garde': 'Elandra the guard',
-  'Ilona la poétesse': 'Ilona the poet',
   'Yvaine l’exploratrice': 'Yvaine the explorer',
   'Cette nuit, une lumière est tombée juste à l’est du Camp de l’Aurore. Liora, la jeune éclaireuse du camp, l’a vue tomber, et elle n’ose pas aller voir seule.':
     'Last night, a light fell just east of the Dawn Camp. Liora, the camp’s young scout, saw it fall, and she doesn’t dare go and look alone.',
@@ -280,16 +247,6 @@ export default {
   'Dame Brione, la boulangère du camp, a vu sa réserve éventrée par les sangliers. Sans farine, pas de pain ce soir, et le camp entier gronde déjà.':
     'Lady Brione, the camp baker, found her storeroom ripped open by boars. No flour, no bread tonight, and the whole camp is already grumbling.',
   'Une miche encore chaude, et la reconnaissance du camp': 'A loaf still warm, and the camp’s gratitude',
-  'La farine dans le ventre des sangliers… enfin, sur leur dos. Les œufs près de la vieille ferme, au sud-est.':
-    'The flour’s in the boars’ bellies… well, on their backs. The eggs are near the old farm, to the southeast.',
-  'Ça, c’est de la farine ! Tiens, la miche est encore chaude. Ne la partage pas avec Kaël, il en a déjà mangé trois.':
-    'Now that’s flour! Here, the loaf is still warm. Don’t share it with Kaël, he’s already had three.',
-  'Le four chante, le camp mange. Passe quand tu veux, il y a toujours un croûton pour toi.':
-    'The oven sings, the camp eats. Come by whenever you like, there’s always a crust for you.',
-  'Mes sacs de farine ! Éventrés, traînés dans l’herbe par ces sales groins ! Et mes poules se sont enfuies vers la vieille ferme, de peur.':
-    'My flour sacks! Ripped open, dragged through the grass by those filthy snouts! And my hens ran off to the old farm in fright.',
-  'Rapporte-moi la farine et quelques œufs, et je te garde la première miche. La plus dorée. Promis.':
-    'Bring me back the flour and a few eggs, and I’ll save you the first loaf. The most golden one. Promise.',
   'Reprendre les sacs de farine aux sangliers': 'Take the flour sacks back from the boars',
   'Sac de farine': 'Sack of flour',
   'Retrouver les œufs des poules égarées près de la vieille ferme':
@@ -299,16 +256,6 @@ export default {
   'La bergerie de Maître Hob': 'Master Hob’s Sheepfold',
   'Maître Hob élève des moutons à l’est du camp. Chaque nuit, les loups attaquent sa bergerie, et son plus jeune agneau s’est enfui dans les hautes herbes.':
     'Master Hob raises sheep east of the camp. Every night, wolves attack his sheepfold, and his youngest lamb has run off into the tall grass.',
-  'La bergerie d’abord, Noisette ensuite. Elle s’arrête quand elle est essoufflée, comme moi.':
-    'The sheepfold first, Hazel second. She stops when she’s out of breath, like me.',
-  'Noisette ! Petite peste. Merci, voyageur. Mes moutons dormiront, et moi aussi, pour une fois.':
-    'Hazel! Little pest. Thank you, traveller. My sheep will sleep, and so will I, for once.',
-  'Les loups gardent leurs distances, maintenant. Ils ont compris qu’il y avait quelqu’un de plus têtu qu’eux.':
-    'The wolves keep their distance now. They’ve understood there’s someone more stubborn than them.',
-  'Encore les loups ! Ils viennent à la nuit tombée, ils tournent autour de la bergerie, et mes bêtes ne dorment plus.':
-    'Wolves again! They come at nightfall, they circle the sheepfold, and my animals don’t sleep any more.',
-  'Tiens-les à distance une nuit, une seule, et rattrape Noisette : la petite s’est sauvée dans les herbes. Elle est rapide, la coquine.':
-    'Keep them away for one night, just one, and catch Hazel: the little one ran off into the grass. She’s quick, the rascal.',
   'Défendre la bergerie contre les loups': 'Defend the sheepfold against the wolves',
   'Garder la bergerie': 'Guard the sheepfold',
   'la bergerie': 'the sheepfold',
@@ -320,16 +267,6 @@ export default {
     'Pell, the camp messenger, found a love letter with no name and no address. He refuses to open it, but he wants to return it to its author. Three clues lie west of the camp, where it was lost.',
   'Une lettre rendue, et peut-être un mariage au printemps':
     'A letter returned, and perhaps a wedding in spring',
-  'Regarde bien chaque indice. Encre, laine, fleurs… quelqu’un écrit, quelqu’un porte une écharpe, quelqu’un reçoit des fleurs.':
-    'Look carefully at each clue. Ink, wool, flowers… someone writes, someone wears a scarf, someone receives flowers.',
-  'Le gardien des registres ! L’écharpe rouge, il l’a achetée à Fennick, et le bouquet… était pour Dame Brione. Ha ! Je vais lui rendre sa lettre. Ou la porter directement. Je ne sais pas encore.':
-    'The keeper of the registers! He bought the red scarf from Fennick, and the bouquet… was for Lady Brione. Ha! I’ll give him back his letter. Or deliver it directly. I haven’t decided.',
-  'Dame Brione a rougi jusqu’aux oreilles. Le gardien des registres aussi. Mon métier est merveilleux.':
-    'Lady Brione blushed to the tips of her ears. So did the keeper of the registers. I love my job.',
-  'Une lettre d’amour ! Sans nom, sans adresse. Je ne l’ouvrirai pas, j’ai une éthique. Mais elle mérite d’arriver.':
-    'A love letter! No name, no address. I won’t open it, I have ethics. But it deserves to arrive.',
-  'On l’a perdue à l’ouest du camp : il y a des choses par terre là-bas. Trouve qui l’a écrite, et dis-le-moi. Discrètement.':
-    'It was lost west of the camp: there are things on the ground over there. Find out who wrote it, and tell me. Discreetly.',
   'Examiner les indices là où la lettre a été perdue': 'Examine the clues where the letter was lost',
   'Une plume d’oie taillée fin, tachée d’encre bleue. Au camp, seul un habitant écrit à l’encre bleue : celui qui tient les registres.':
     'A finely cut goose quill, stained with blue ink. In the camp, only one person writes in blue ink: the one who keeps the registers.',
@@ -337,27 +274,12 @@ export default {
     'Strands of red-dyed wool, caught on a bush. The colour of Fennick the weaver’s dye… but also of the scarves he sells at the camp.',
   'Un bouquet de fleurs des champs, fané, noué d’un ruban. Le ruban porte une tache de farine.':
     'A bouquet of wildflowers, wilted, tied with a ribbon. The ribbon has a smudge of flour on it.',
-  'Dire à Pell qui a écrit la lettre': 'Tell Pell who wrote the letter',
-  'Alors, qui a écrit cette lettre ? Encre bleue, écharpe rouge, ruban fariné… réfléchis bien.':
-    'So, who wrote this letter? Blue ink, red scarf, floury ribbon… think carefully.',
-  '💬 Pell secoue la tête : « Hm, ça ne colle pas avec tous les indices. Regarde encore. »':
-    '💬 Pell shakes his head: “Hm, that doesn’t fit all the clues. Look again.”',
   'Fennick, le tisserand': 'Fennick, the weaver',
   'Le gardien des registres': 'The keeper of the registers',
   'Dame Brione, la boulangère': 'Lady Brione, the baker',
   'Le remède de la vieille Mirabelle': 'Old Mirabelle’s Remedy',
   'La vieille Mirabelle prépare un remède pour la fièvre des moissons. Il lui faut des herbes fraîches, puis quelqu’un d’assez rapide pour le porter aux malades avant qu’il ne refroidisse.':
     'Old Mirabelle is preparing a remedy for harvest fever. She needs fresh herbs, then someone fast enough to carry it to the sick before it cools.',
-  'Des herbes d’abord. Ensuite, tu cours. Je te donne le départ.':
-    'Herbs first. Then you run. I’ll give you the signal.',
-  'Tous servis, et le remède encore fumant ! Tu as des jambes de lièvre. Ou de sanglier, je ne sais pas.':
-    'Everyone served, and the remedy still steaming! You’ve got the legs of a hare. Or a boar, I can’t tell.',
-  'Plus de fièvre au camp cette année. Je vais peut-être enfin me reposer. Non, je plaisante.':
-    'No more fever in the camp this year. Maybe I’ll finally get some rest. No, I’m joking.',
-  'La fièvre des moissons revient chaque année, et chaque année je fais le même remède. Mais mes genoux, eux, ne reviennent pas.':
-    'Harvest fever comes back every year, and every year I make the same remedy. My knees, though, don’t come back.',
-  'Cueille-moi des herbes, puis cours porter le remède aux malades. Il ne marche que chaud. Cours, vraiment.':
-    'Pick me some herbs, then run the remedy to the sick. It only works hot. Really run.',
   'Cueillir cinq herbes sur l’île': 'Gather five herbs on the island',
   'Porter le remède chaud aux malades, de maison en maison':
     'Carry the hot remedy to the sick, house to house',
@@ -365,16 +287,6 @@ export default {
   'Depuis qu’il est rentré, Tobin ne dort plus sans son chien Biscuit. Mais Biscuit a filé vers les plaines en poursuivant une odeur, et des loups l’ont pris en chasse.':
     'Since he came home, Tobin can’t sleep without his dog Biscuit. But Biscuit ran off toward the plains chasing a scent, and wolves are hunting him.',
   'Un dessin de Tobin, et sa reconnaissance éternelle': 'A drawing by Tobin, and his eternal gratitude',
-  'Il court partout quand il a peur. Il s’arrête quand il est fatigué. Appelle-le doucement !':
-    'He runs everywhere when he’s scared. He stops when he’s tired. Call him gently!',
-  'BISCUIT ! (Le chien lui lèche toute la figure.) Merci ! Je t’ai fait un dessin. C’est toi. Avec une épée. Et Biscuit.':
-    'BISCUIT! (The dog licks his whole face.) Thank you! I made you a drawing. That’s you. With a sword. And Biscuit.',
-  'Biscuit dort sur mes pieds, maintenant. Je n’ai plus peur la nuit. Enfin, un peu moins.':
-    'Biscuit sleeps on my feet now. I’m not scared at night any more. Well, a bit less.',
-  'Biscuit est parti ! Il a senti quelque chose et il a couru vers les vieux champs. Et après, j’ai entendu les loups…':
-    'Biscuit’s gone! He smelled something and ran toward the old fields. And then I heard the wolves…',
-  'Tu peux le ramener ? Il a peur des loups, mais il fait semblant que non. Comme moi.':
-    'Can you bring him back? He’s scared of wolves, but he pretends he isn’t. Like me.',
   'Rattraper Biscuit dans les vieux champs': 'Catch Biscuit in the old fields',
   'Attraper Biscuit': 'Catch Biscuit',
   'Chasser les loups qui poursuivaient Biscuit': 'Chase off the wolves that were after Biscuit',
@@ -384,16 +296,6 @@ export default {
     'Corentin, a travelling minstrel, has settled in the Ruins of the Crown to compose. The old stones sing when touched, but in the wrong order: someone has moved them.',
   'Équipement Rare de ton niveau, et une chanson à ton nom':
     'Rare gear of your level, and a song with your name in it',
-  'La plume, puis les notes de la plus grave à la plus aiguë, puis la cloche. Écoute bien.':
-    'The feather, then the notes from lowest to highest, then the bell. Listen carefully.',
-  'La voilà ! La chanson des ruines ! Je vais en faire un couplet, et ton nom sera dedans. Il rimera avec « courage ». Ou « fromage ». On verra.':
-    'There it is! The song of the ruins! I’ll make a verse of it, and your name will be in it. It’ll rhyme with “courage”. Or “cottage”. We’ll see.',
-  'J’ai fini mon couplet. Ton nom rime avec « fromage ». Le public adore.':
-    'I finished my verse. Your name rhymes with “cottage”. The audience loves it.',
-  'Ces pierres sont des instruments ! Les anciens chantaient ici, et chaque pierre garde une note. Mais quelqu’un les a déplacées, et la mélodie est perdue.':
-    'These stones are instruments! The ancients sang here, and each stone keeps a note. But someone moved them, and the melody is lost.',
-  'La vieille chanson commence par la plume, celle qui chante le plus doux, puis monte du plus grave au plus aigu, et finit sur la cloche. Touche-les dans cet ordre.':
-    'The old song begins with the feather, the one that sings softest, then climbs from lowest to highest, and ends on the bell. Touch them in that order.',
   'Faire chanter les pierres dans l’ordre de la vieille chanson':
     'Make the stones sing in the order of the old song',
   '🎵 Un accord grinçant. Corentin grimace : « La plume d’abord, puis du plus grave au plus aigu, et la cloche à la fin ! »':
@@ -401,16 +303,6 @@ export default {
   'La charrette d’Oda': 'Oda’s Cart',
   'Oda, marchande ambulante, doit livrer le camp, mais un vieux loup gris rôde sur sa route et a déjà mis son âne en fuite. Il faut s’en débarrasser, puis l’accompagner jusqu’au chemin.':
     'Oda, a travelling merchant, has to supply the camp, but an old grey wolf prowls her road and has already scared off her donkey. It must be dealt with, then she needs an escort to the road.',
-  'Croc-Gris rôde près de la vieille ferme. Ensuite, on part ensemble. À pied, vu que mon âne est un lâche.':
-    'Greyfang prowls near the old farm. Then we leave together. On foot, since my donkey is a coward.',
-  'On y est ! Et mon âne m’attendait au camp, le traître. Tiens, prends ça. Ne dis à personne que je fais des cadeaux.':
-    'We made it! And my donkey was waiting for me at the camp, the traitor. Here, take this. Don’t tell anyone I give presents.',
-  'Ma charrette roule, mon âne est revenu. Je repasse au printemps, avec des nouveautés.':
-    'My cart rolls, my donkey came back. I’ll be back in spring, with new wares.',
-  'Un loup gris, grand comme un poney, avec une oreille coupée. Il suit ma charrette depuis trois jours. Mon âne est parti sans moi.':
-    'A grey wolf, big as a pony, with a torn ear. He’s been following my cart for three days. My donkey left without me.',
-  'Débarrasse-moi de lui, et accompagne-moi jusqu’au chemin. Je te ferai un prix sur tout. Enfin, un petit prix.':
-    'Get rid of him, and walk with me to the road. I’ll give you a discount on everything. Well, a small discount.',
   'Vaincre Croc-Gris, le loup des routes': 'Defeat Greyfang, the wolf of the roads',
   'Suivre les traces du loup': 'Follow the wolf’s tracks',
   'Croc-Gris, le loup des routes': 'Greyfang, the wolf of the roads',
@@ -419,16 +311,6 @@ export default {
   'Sa Majesté Gluante': 'His Slimy Majesty',
   'Bram, sentinelle du camp, jure qu’un slime grand comme une tente commande tous les autres. Depuis la chute de l’étoile, ils sont deux fois plus nombreux autour du camp.':
     'Bram, a camp sentry, swears that a slime as big as a tent commands all the others. Since the star fell, there are twice as many around the camp.',
-  'Les petits d’abord, le roi ensuite. Il se cache à l’ouest, dans les herbes. Il brille un peu.':
-    'The little ones first, the king next. He hides to the west, in the grass. He glows a bit.',
-  'Une couronne ! Il avait une couronne ! Ils vont tous me croire, maintenant. Garde la couronne, elle colle.':
-    'A crown! He had a crown! They’ll all believe me now. Keep the crown, it’s sticky.',
-  'Les prés sont tranquilles. Je monte la garde, et parfois je regarde l’ouest. Au cas où il aurait un fils.':
-    'The meadows are quiet. I keep watch, and sometimes I look west. In case he had a son.',
-  'Personne ne me croit. Il y a un slime grand comme une tente, avec une couronne, et les autres lui obéissent. Je l’ai vu !':
-    'Nobody believes me. There’s a slime as big as a tent, with a crown, and the others obey it. I saw it!',
-  'Éclate ses sujets, puis va le provoquer à l’ouest du camp. S’il n’existe pas, tu auras fait une belle promenade.':
-    'Pop his subjects, then go and provoke him west of the camp. If he doesn’t exist, you’ll have had a nice walk.',
   'Éclater les slimes qui envahissent les prés': 'Pop the slimes invading the meadows',
   'Slime éclaté': 'Slime popped',
   'Détrôner Sa Majesté Gluante': 'Dethrone His Slimy Majesty',
@@ -481,5 +363,11 @@ export default {
     'Mud churned up over dozens of paces. Even the boars fled something: the tracks all lead west.',
   'Le repaire de Fenrir': 'Fenrir’s lair',
   'Des empreintes plus larges que ta main ouverte. L’air sent le fauve et l’orage. Fenrir est là, quelque part, et il te regarde.':
-    'Paw prints wider than your open hand. The air smells of beast and storm. Fenrir is here, somewhere, and he’s watching you.'
+    'Paw prints wider than your open hand. The air smells of beast and storm. Fenrir is here, somewhere, and he’s watching you.',
+  // Contrats de la guilde (anciennes quêtes secondaires) : les réponses d’enquête se donnent à la guilde.
+  'Pell attend ta réponse à la guilde. Alors, qui a écrit cette lettre ? Encre bleue, écharpe rouge, ruban fariné…':
+    'Pell is waiting for your answer at the guild. So, who wrote this letter? Blue ink, red scarf, floury ribbon…',
+  '💬 La maîtresse de guilde secoue la tête : « Ça ne colle pas avec tous les indices. Regarde encore. »':
+    '💬 The guildmistress shakes her head: “That doesn’t fit all the clues. Look again.”',
+  'Dire à la guilde qui a écrit la lettre': 'Tell the guild who wrote the letter'
 };

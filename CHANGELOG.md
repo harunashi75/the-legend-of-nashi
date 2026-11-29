@@ -26,6 +26,11 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Six chapitres de dix quêtes principales**, un par région, reliés par un fil conducteur jusqu’à une fin où toute l’île chante pour que le Cœur s’éveille sans garder personne. **Épilogue** vers les Brumes du sud-ouest et Valérion, le premier Porte-Étincelle (avec l’extension, la brume s’ouvre sur la Vallée des Héros).
 - Les douze anciennes quêtes principales (sanctuaires, gardiens, énigmes) sont gardées et réécrites au cœur de la nouvelle histoire ; une aventure en cours garde sa progression.
 
+### Quêtes secondaires → contrats de la guilde
+- Les **48 quêtes secondaires de région** deviennent des **contrats de la guilde** : affichées au tableau du Camp de l’Aurore (rang F dans les Plaines jusqu’au rang A dans la Forêt enchantée, selon leur région), rejouables, au niveau du héros, et rendues à la maîtresse de guilde. Leurs objectifs et leurs lieux ne changent pas ; les réponses d’enquête se donnent à la guilde.
+- Leurs **43 donneurs** ajoutés avec la refonte quittent l’île (Dame Brione, Pell, Corentin, Ilona…) ; ceux qui donnent aussi une quête d’exploration restent. Quêtes principales et leurs personnages inchangés.
+- Un contrat qui suit un moment de l’histoire n’apparaît au tableau qu’une fois ce moment passé. L’onglet « Secondaires » du journal disparaît (il mène à la Guilde).
+
 ### Refonte des quêtes (phase 5)
 - **Par région** : 10 quêtes principales en chaîne, **8 secondaires** et **2 d’exploration**, en plus des 3 demandes d’habitants (contrats de la guilde) — 120 quêtes de région, toutes traduites en anglais.
 - **Niveau fixe et niveau requis** (niveau − 3) pour chaque quête de région ; **prérequis** entre quêtes ; quêtes rendues à un autre personnage que leur donneur.

@@ -138,7 +138,8 @@
     }
     function talkTo(id) {
       if (NPCS[id].def.collector) return talkCollector(NPCS[id]);
-      if (NPCS[id].def.guild) return CANAAN_GUILD.open();
+      // La maîtresse de guilde ouvre le tableau, sauf si un contrat attend une réponse chez elle (enquête : choice).
+      if (NPCS[id].def.guild && !errand(game.hero, NPCS[id])) return CANAAN_GUILD.open();
       const npc = NPCS[id],
         hero = game.hero,
         q = questFor(hero, npc),
@@ -429,6 +430,8 @@
       return html;
     }
     function renderJournal(tab = 'main') {
+      // Les quêtes secondaires sont devenues des contrats de la guilde : l'ancien onglet mène à la guilde.
+      if (tab === 'side') tab = 'guild';
       ui.tab = tab;
       const st = stateOf(game.hero),
         list = q => {
@@ -523,10 +526,6 @@
             else if (!missingQuest(st, q)) html += discover(q);
           }
         });
-      } else if (tab === 'side') {
-        html +=
-          '<p class="quest-intro">Les habitants de chaque région ont leurs propres soucis. Une quête secondaire ne se fait qu’une fois ; elle a son niveau, et parfois une quête à finir avant.</p>' +
-          regionList(st, list, q => questType(q) === 'side');
       } else if (tab === 'explore') {
         html +=
           '<p class="quest-intro">Cartographes, conteurs et curieux paient pour qu’on aille voir les recoins de l’île. Chaque lieu découvert raconte un bout de son histoire.</p>' +
@@ -662,7 +661,6 @@
       }
       const tabs = [
         ['main', '📖 Histoire principale'],
-        ['side', '🍃 Secondaires'],
         ['explore', '🧭 Exploration'],
         ['guild', '🛡️ Guilde'],
         ['treasure', '🎁 Trésors'],

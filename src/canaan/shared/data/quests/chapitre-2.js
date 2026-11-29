@@ -599,13 +599,13 @@ export default [
     }
   },
 
-  // ---------------------------------------------------------------- Quêtes secondaires
+  // ---------------------------------------------------------------- Contrats de la guilde (demandes affichées au tableau, rendues à la maîtresse de guilde)
   {
     id: 521,
     chapter: 1,
     main: false,
     title: 'Les champignons qui brillent',
-    npc: 'grisette',
+    npc: 'guilde',
     site: 'h1',
     level: 11,
     summary:
@@ -624,24 +624,14 @@ export default [
         text: 'Cueillir les champignons lumineux au sud de la forêt'
       }
     ],
-    reward: { item: 'Peu commun', text: 'Équipement Peu commun de ton niveau' },
-    talk: {
-      offer: [
-        'Les bûcherons se coupent, les ours griffent, et moi je soigne. Mais mes réserves sont vides.',
-        'Des herbes, n’importe lesquelles, et quatre champignons lumineux du sud de la forêt. Ils brillent rose la nuit, tu ne peux pas les rater.'
-      ],
-      active:
-        'Les champignons poussent au sud, près des racines. Cueille-les avec douceur, ils sont timides.',
-      ready: 'Parfait. Mes onguents vont briller dans le noir, les bûcherons vont adorer. Merci.',
-      after: 'Plus un bûcheron ne boite au refuge. Enfin, sauf Garm, mais lui, c’est par fierté.'
-    }
+    reward: { item: 'Peu commun', text: 'Équipement Peu commun de ton niveau' }
   },
   {
     id: 522,
     chapter: 1,
     main: false,
     title: 'Les ours de la coupe',
-    npc: 'garm',
+    npc: 'guilde',
     site: 'h1',
     level: 13,
     summary:
@@ -669,25 +659,14 @@ export default [
         text: 'Affronter Vieille Griffe, l’ourse de la coupe'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Les ours sont devenus fous depuis que les arbres saignent. Ils gardent ma coupe comme si c’était leur tanière.',
-        'Défends ma réserve de bois, et règle son compte à Vieille Griffe. C’est elle qui les mène. Elle m’a déjà pris une hache. Et un bout de manche.'
-      ],
-      active: 'La coupe est au sud. Les ours d’abord. Vieille Griffe viendra quand elle sera vexée.',
-      ready:
-        'Vieille Griffe… je la croise depuis vingt ans. Elle aurait mérité une fin plus tranquille. Merci quand même. On reprend le travail.',
-      after:
-        'Les haches chantent à nouveau. Les ours restent loin. Je leur laisse du miel au bord de la coupe, par respect.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 523,
     chapter: 1,
     main: false,
     title: 'Lumette',
-    npc: 'nyla',
+    npc: 'guilde',
     site: 'h1',
     level: 14,
     summary:
@@ -711,24 +690,14 @@ export default [
         text: 'Chasser les araignées qui guettaient Lumette'
       }
     ],
-    reward: { text: 'Une luciole qui te suit un instant, et le sourire de Nyla' },
-    talk: {
-      offer: [
-        'Lumette est partie ! Elle est toute petite et elle brille tout le temps, alors les araignées vont la voir…',
-        'Tu peux la ramener ? Elle aime qu’on la poursuive, c’est un jeu pour elle. Mais pas pour les araignées.'
-      ],
-      active: 'Elle vole vers les toiles, au nord-est. Elle s’arrête quand elle est fatiguée de briller.',
-      ready:
-        'Lumette ! (La luciole se pose sur son nez.) Elle te dit merci. Enfin, elle clignote. C’est pareil.',
-      after: 'Lumette dort dans un bocal ouvert. Elle sort la nuit, et elle revient toujours.'
-    }
+    reward: { text: 'Une luciole qui te suit un instant, et le sourire de Nyla' }
   },
   {
     id: 524,
     chapter: 1,
     main: false,
     title: 'Le trésor de l’ermite',
-    npc: 'bartholome',
+    npc: 'guilde',
     site: 's1c',
     level: 15,
     summary:
@@ -749,36 +718,26 @@ export default [
       },
       {
         k: 'choice',
-        npc: 'bartholome',
-        ask: 'Alors ? Où est-ce que j’ai caché mon trésor, d’après mes propres indices ? Je compte sur toi, moi je n’en ai aucune idée.',
+        ask: 'Bartholomé n’en a aucune idée, il compte sur toi. D’après ses propres indices, où a-t-il caché son trésor ?',
         options: [
           'Sous le ponton du ruisseau',
           'Sous la vieille souche, à l’ouest',
           'Au sommet du grand chêne, à l’est'
         ],
         answer: 1,
-        wrong: '💬 Bartholomé fouille, ne trouve rien, et soupire : « Hm. Relis mes indices, je crois. »',
-        text: 'Dire à Bartholomé où chercher'
+        wrong:
+          '💬 La maîtresse de guilde fait la moue : « Bartholomé n’y trouvera rien. Relis ses indices. »',
+        text: 'Dire à la guilde où Bartholomé doit chercher'
       }
     ],
-    reward: { item: 'Rare', text: 'Le trésor de l’ermite (équipement Rare de ton niveau)' },
-    talk: {
-      offer: [
-        'J’ai caché mon trésor quand j’étais jeune. Très bien caché. Trop bien. Je ne sais plus où.',
-        'Mais j’avais laissé des indices pour moi-même, autour de la cabane. Lis-les, et dis-moi où creuser. Mes yeux ne lisent plus, mes genoux ne creusent plus.'
-      ],
-      active: 'Trois indices. Je les ai écrits, mais je ne m’en souviens pas. C’est tout le problème.',
-      ready:
-        'La vieille souche ! Bien sûr ! Elle était déjà vieille quand j’étais jeune. Tiens, prends ta part. Prends tout, en fait. À mon âge, on a besoin de peu.',
-      after: 'J’ai recaché ce qui reste. Avec de meilleurs indices. Je crois.'
-    }
+    reward: { item: 'Rare', text: 'Le trésor de l’ermite (équipement Rare de ton niveau)' }
   },
   {
     id: 525,
     chapter: 1,
     main: false,
     title: 'Les ailes de la nuit',
-    npc: 'eira',
+    npc: 'guilde',
     site: 's1a',
     level: 16,
     summary:
@@ -802,25 +761,14 @@ export default [
         text: 'Remettre les nids tombés dans les branches basses'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Il y a trois fois plus de chauves-souris qu’au printemps. Elles sortent de la vieille mine, attirées par la sève grise.',
-        'Abats-en assez pour qu’elles comprennent, et aide-moi à remettre les nids tombés. Doucement : les oiseaux te regardent.'
-      ],
-      active:
-        'Elles chassent au crépuscule, partout dans la forêt. Les nids sont ici, sous les branches basses.',
-      ready:
-        'Écoute… les petits chantent de nouveau. Tu as la main légère pour quelqu’un qui porte une arme.',
-      after: 'Les oiseaux chanteurs reviennent. Sylva dit que la forêt chante plus juste, cette semaine.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 526,
     chapter: 1,
     main: false,
     title: 'Les runes de l’apprenti',
-    npc: 'fizzle',
+    npc: 'guilde',
     site: 's1c',
     level: 17,
     summary:
@@ -845,24 +793,14 @@ export default [
         text: 'Chasser les gobelins attirés par la magie'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'J’ai… peut-être… activé les runes dans le désordre. Maintenant le sol bourdonne, et les chauves-souris me tournent autour.',
-        'Il faut les rallumer dans l’ordre de l’Éclipse, de la nuit noire au plein soleil : la nuit, la lune, l’aube, le soleil. Et chasser les gobelins qui sont venus voir le spectacle.'
-      ],
-      active:
-        'La nuit, la lune, l’aube, le soleil ! Si tu te trompes, elles s’éteignent toutes et il faut recommencer. Je le sais, j’ai essayé neuf fois.',
-      ready: 'Le bourdonnement s’arrête… Ouf. Ne dis rien à mon maître. Prends ça. Et ne dis rien.',
-      after: 'J’étudie les runes avec un livre, maintenant. Ouvert. À la bonne page.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 527,
     chapter: 1,
     main: false,
     title: 'La soie de la reine',
-    npc: 'arachne',
+    npc: 'guilde',
     site: 's1b',
     level: 18,
     summary:
@@ -888,25 +826,14 @@ export default [
         text: 'Se glisser jusqu’au fil d’or sans réveiller les araignées'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'La soie des araignées de la forêt est la plus fine de l’île. Il m’en faut beaucoup. Et un fil d’or, un seul, de la toile de leur reine.',
-        'La reine dort au nord-est. Ses gardes, elles, ne dorment jamais vraiment. Glisse-toi entre elles.'
-      ],
-      active: 'La soie d’abord, sur les araignées ordinaires. Le fil d’or ensuite, sans bruit.',
-      ready:
-        'Un fil d’or ! Il chante quand on le tend. Je t’en tisserai quelque chose, un jour. En attendant, prends ça.',
-      after:
-        'Ma cape d’or avance d’un pouce par semaine. Elle sera finie dans dix ans. Ce sera la plus belle de l’île.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 528,
     chapter: 1,
     main: false,
     title: 'Le colporteur des sous-bois',
-    npc: 'tibald',
+    npc: 'guilde',
     site: 'h1',
     requires: 226,
     level: 19,
@@ -935,16 +862,7 @@ export default [
         text: 'Escorter le vieux Gédéon jusqu’à la route'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Les gobelins de Grisch ont filé avec Gédéon et Pia, deux colporteurs. Ils les gardent près des ruines de l’Éclipse, en attendant une rançon qui ne viendra pas.',
-        'Libère-les. Gédéon a soixante-dix ans et un genou en bois : accompagne-le jusqu’à la route, s’il te plaît.'
-      ],
-      active: 'Près de l’Éclipse, à l’est. Pia courra seule. Gédéon, non.',
-      ready: 'Ils sont là ! Gédéon jure qu’il aurait pu s’échapper seul. Il ment. Merci, vraiment.',
-      after: 'Gédéon vend des cannes, maintenant. Il dit qu’il en a testé une contre un gobelin.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
 
   // ---------------------------------------------------------------- Exploration
@@ -1011,7 +929,7 @@ export default [
     title: 'Le Gardien du Crépuscule',
     npc: 'eira',
     site: 's1a',
-    requires: 525,
+    requires: 711,
     level: 19,
     summary:
       'Eira a vu une ombre immense passer au-dessus des arbres, au crépuscule : Nocturne, le gardien de la forêt, qu’on n’avait plus vu depuis des années. Elle veut savoir où il chasse.',

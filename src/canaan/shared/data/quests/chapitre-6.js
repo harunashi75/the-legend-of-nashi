@@ -632,13 +632,13 @@ export default [
     }
   },
 
-  // ---------------------------------------------------------------- Quêtes secondaires
+  // ---------------------------------------------------------------- Contrats de la guilde (demandes affichées au tableau, rendues à la maîtresse de guilde)
   {
     id: 601,
     chapter: 5,
     main: false,
     title: 'La poussière d’étoile',
-    npc: 'nimbe',
+    npc: 'guilde',
     site: 'h5',
     level: 51,
     summary:
@@ -662,25 +662,14 @@ export default [
         text: 'Recueillir la poussière d’étoile dispersée'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Mes cousines sauvages se sont battues dans ma réserve. Toute ma poussière d’étoile est partie au vent !',
-        'Calme-les, s’il te plaît, et ramasse ce que tu peux. Sans poussière, je ne vole plus droit. Je vole en zigzag. C’est humiliant.'
-      ],
-      active: 'Mes cousines dansent partout. La poussière brille à l’est.',
-      ready:
-        'Ma poussière ! (Elle décolle, tout droit, enfin.) Merci ! Je vole droit ! Regarde ! Je vole… presque droit.',
-      after:
-        'Je vole droit. La plupart du temps. Mes cousines sauvages me boudent, mais elles me boudent poliment.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 602,
     chapter: 5,
     main: false,
     title: 'La sève noire des ents',
-    npc: 'olwen',
+    npc: 'guilde',
     site: 's5b',
     level: 52,
     summary:
@@ -696,24 +685,14 @@ export default [
       },
       { k: 'work', job: 'herb', n: 5, text: 'Cueillir cinq herbes pour le remède' }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Les ents étaient les plus vieux habitants de cette forêt. L’Ombre a bu leur lumière, et ils sont devenus noirs à l’intérieur.',
-        'Rapporte-moi leur sève, et des herbes. Je trouverai le remède. Il le faut : ce sont mes amis.'
-      ],
-      active: 'La sève coule de leurs blessures. Les herbes, n’importe lesquelles : je ferai le reste.',
-      ready:
-        'La sève noire… c’est de la lumière gelée. Avec la chaleur des herbes, elle fondra. Mes ents vont guérir, lentement, comme tout ce qui est vieux.',
-      after: 'Un ent m’a parlé ce matin. Il a dit « merci ». Il lui a fallu trois heures. C’était magnifique.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 603,
     chapter: 5,
     main: false,
     title: 'Les constellations perdues',
-    npc: 'celian',
+    npc: 'guilde',
     site: 'h5',
     level: 53,
     summary:
@@ -731,26 +710,14 @@ export default [
         text: 'Allumer les pierres-étoiles dans l’ordre de la constellation du Cerf'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'La constellation du Cerf a bougé. Les six pierres-étoiles de la forêt la reproduisent, mais elles sont éteintes.',
-        'Allume-les dans l’ordre : la comète, l’étoile brillante, l’étoile filante, l’étoile simple, la voie lactée, puis l’étincelle. Comme sur ma carte.'
-      ],
-      active:
-        'La comète, la brillante, la filante, la simple, la voie lactée, l’étincelle. Six étoiles, un cerf.',
-      ready:
-        'Le Cerf ! Il brille de nouveau ! Et regarde… il a une étoile de plus qu’avant. Une septième. Le ciel se souvient de quelque chose.',
-      after:
-        'Ma carte du ciel est la plus juste depuis mille ans. Elle a sept étoiles au Cerf. Personne ne me croit. Toi, si.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 604,
     chapter: 5,
     main: false,
     title: 'Aile-d’Étoile',
-    npc: 'gauvain',
+    npc: 'guilde',
     site: 's5a',
     level: 54,
     summary:
@@ -776,25 +743,14 @@ export default [
         text: 'Vaincre Aile-d’Étoile avec Gauvain'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'J’ai juré de vaincre Aile-d’Étoile. Mon écuyer est parti en courant au premier rugissement. Je ne lui en veux pas.',
-        'Abats ses gardiens, puis viens défier le drake avec moi. Un serment se tient mieux à deux.'
-      ],
-      active: 'Les gardiens astraux d’abord. Ensuite, nous deux contre lui.',
-      ready:
-        'Aile-d’Étoile est vaincu ! Mon serment est tenu. Je vais chercher mon écuyer. Il est sûrement caché au refuge, sous une table.',
-      after:
-        'Mon écuyer est revenu. Il dit qu’il était parti chercher de l’aide. Je fais semblant de le croire.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 605,
     chapter: 5,
     main: false,
     title: 'Les cristaux chantants',
-    npc: 'melisse',
+    npc: 'guilde',
     site: 'h5',
     level: 55,
     summary:
@@ -823,24 +779,14 @@ export default [
         text: 'Protéger les cristaux pendant qu’ils chantent'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Les cristaux du sud chantaient, avant. Maintenant ils sont désaccordés, et Lumen dit que c’est mon examen de les accorder.',
-        'Accorde-les avec moi, puis protège-les quand ils chanteront. Les fées sauvages détestent la musique bien jouée.'
-      ],
-      active: 'Cinq cristaux. Touche-les, ils trouveront leur note. Ensuite, les fées viendront.',
-      ready: 'Ils chantent ! J’ai réussi mon examen ! Enfin, on a réussi. Lumen n’a pas besoin de le savoir.',
-      after:
-        'Les cristaux chantent chaque nuit. Lumen m’a félicitée. J’ai rougi. J’ai tout raconté, finalement.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 606,
     chapter: 5,
     main: false,
     title: 'Lueur',
-    npc: 'lou',
+    npc: 'guilde',
     site: 'h5',
     level: 56,
     summary:
@@ -864,25 +810,14 @@ export default [
         text: 'Courir avec Lueur jusqu’au refuge pour la rassurer'
       }
     ],
-    reward: { text: 'Le sourire de Lou, et Lueur qui clignote quand tu passes' },
-    talk: {
-      offer: [
-        'Lueur est partie quand l’ombre est passée. Elle a peur du noir, alors que c’est elle la lumière. C’est bête, hein ?',
-        'Tu peux la ramener ? Cours avec elle, elle adore ça. Ça lui fait oublier qu’elle a peur.'
-      ],
-      active: 'Elle se cache à l’ouest. Quand tu l’attrapes, cours ! Elle aime courir.',
-      ready:
-        'Lueur ! (L’étincelle tourne autour de Lou en riant.) Elle n’a plus peur. Elle dit que tu brilles aussi. C’est vrai, tu brilles.',
-      after:
-        'Lueur dort dans ma poche. Elle brille un peu à travers. Maman dit que ça fait de la lumière gratuite.'
-    }
+    reward: { text: 'Le sourire de Lou, et Lueur qui clignote quand tu passes' }
   },
   {
     id: 607,
     chapter: 5,
     main: false,
     title: 'Les Voilés égarés',
-    npc: 'elandra',
+    npc: 'guilde',
     site: 's5b',
     requires: 304,
     level: 57,
@@ -910,25 +845,14 @@ export default [
         text: 'Ramener les Voilés égarés jusqu’au chemin du refuge'
       }
     ],
-    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' },
-    talk: {
-      offer: [
-        'Trois Voilés, attachés par les ombres qu’ils servaient. Ils pleurent. Ils disent qu’ils ne savent plus où est chez eux.',
-        'Libère-les, et ramène-les au refuge. On trouvera bien où est chez eux. Ou on leur en fera un.'
-      ],
-      active: 'Ils sont à l’ouest. Les ombres les gardent encore.',
-      ready:
-        'Ils sont là. Ils ont mangé, ils ont dormi, et l’un d’eux m’a demandé s’il pouvait aider à monter la garde. Je crois qu’ils ont trouvé où est chez eux.',
-      after:
-        'Les anciens Voilés montent la garde avec moi. Ils sont doués. Ils savent exactement ce que l’ennemi ferait.'
-    }
+    reward: { item: 'Épique', text: 'Équipement Épique de ton niveau' }
   },
   {
     id: 608,
     chapter: 5,
     main: false,
     title: 'La Ballade complète',
-    npc: 'ilona',
+    npc: 'guilde',
     site: 'h5',
     requires: 27,
     level: 58,
@@ -949,28 +873,9 @@ export default [
           '« Puis vint une étincelle, et des voix par milliers ; personne ne resta, et la porte resta ouverte à jamais. »'
         ],
         text: 'Retrouver les couplets gravés dans les cristaux de la Chambre'
-      },
-      {
-        k: 'talk',
-        npc: 'corentin',
-        lines: [
-          'La Ballade complète ? Avec les couplets perdus ? Montre !… Oh. Oh, c’est magnifique. Et le dernier parle de toi.',
-          'Je la chanterai partout. Dans chaque taverne, chaque refuge, chaque ruine. Ton nom ne rimera plus avec « fromage ». Promis.'
-        ],
-        text: 'Porter la Ballade à Corentin, aux Ruines de la Couronne'
       }
     ],
-    reward: { item: 'Légendaire', text: 'Équipement Légendaire de ton niveau, et la Ballade complète' },
-    talk: {
-      offer: [
-        'La Ballade de l’Aurore n’a jamais eu que six couplets. Il en manque un, et il en manque un autre, qui n’existait pas encore : le tien.',
-        'Les cristaux de la Chambre ont tout gardé. Recopie les couplets, puis porte-les à Corentin, le ménestrel des Ruines de la Couronne. Il saura les chanter.'
-      ],
-      active: 'Les cristaux de la Chambre de l’Aurore. Ensuite, Corentin, aux Ruines de la Couronne.',
-      ready:
-        'Corentin la chante déjà ? Avec sa voix ? (Ilona soupire.) Bon. Au moins, elle est chantée. C’était tout ce qu’elle demandait.',
-      after: 'La Ballade a sept couplets, et un huitième. Toute l’île la chante. Même faux, surtout faux.'
-    }
+    reward: { item: 'Légendaire', text: 'Équipement Légendaire de ton niveau, et la Ballade complète' }
   },
 
   // ---------------------------------------------------------------- Exploration
@@ -1037,7 +942,7 @@ export default [
     title: 'Le Dévoreur du Continuum',
     npc: 'gauvain',
     site: 's5a',
-    requires: 604,
+    requires: 751,
     level: 59,
     summary:
       'Gauvain a entendu parler d’une créature qui mange le temps, au cœur de la Forêt enchantée. Son serment suivant, dit-il. Mais d’abord, il faut savoir où elle se cache.',

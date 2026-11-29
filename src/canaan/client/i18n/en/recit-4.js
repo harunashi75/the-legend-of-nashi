@@ -192,16 +192,6 @@ export default {
   'Les corbeaux du verger': 'The Ravens of the Orchard',
   'Rosalie, meunière du Refuge des Feuilles Rousses, voit ses pêchers dévastés par des corbeaux spectraux. Les dernières pêches dorées pourrissent au sol.':
     'Rosalie, miller of the Russet Leaf Shelter, sees her peach trees ravaged by spectral ravens. The last golden peaches are rotting on the ground.',
-  'Les corbeaux tournent au-dessus des arbres. Les pêches sont à l’est, dans l’herbe.':
-    'The ravens circle above the trees. The peaches are to the east, in the grass.',
-  'Quatre pêches dorées ! Assez pour une tarte. Une petite tarte. Tu en auras une part.':
-    'Four golden peaches! Enough for a tart. A small tart. You’ll get a slice.',
-  'Les pêchers refleurissent. Les corbeaux spectraux restent dans les vieux arbres morts, où est leur place.':
-    'The peach trees are blossoming again. The spectral ravens stay in the old dead trees, where they belong.',
-  'Mes pêches dorées ! Les corbeaux spectraux les picorent toutes, et ils ne mangent même pas : ils les regardent pourrir.':
-    'My golden peaches! The spectral ravens peck at all of them, and they don’t even eat: they watch them rot.',
-  'Chasse-les, et ramasse ce qui peut encore être sauvé. Je ferai de la compote. Beaucoup de compote.':
-    'Chase them off, and pick up what can still be saved. I’ll make compote. Lots of compote.',
   'Chasser les corbeaux spectraux du verger': 'Chase the spectral ravens from the orchard',
   'Corbeau chassé': 'Raven chased off',
   'Ramasser les dernières pêches dorées': 'Pick up the last golden peaches',
@@ -210,16 +200,6 @@ export default {
   'Le troll du pont': 'The Troll of the Bridge',
   'Oswin, garde forestier, ne peut plus passer le vieux pont de l’ouest : un troll s’y est installé et réclame un péage. Il a déjà dépouillé trois marchands.':
     'Oswin, a forest warden, can no longer cross the old western bridge: a troll has settled there and demands a toll. He has already robbed three merchants.',
-  'Grommel sous le pont, à l’ouest. Ses cousins dans la forêt.':
-    'Grommel under the bridge, to the west. His cousins in the forest.',
-  'Le pont est libre ! Je rends les bourses aux marchands. Enfin, la plupart. Le troll en avait mangé une.':
-    'The bridge is free! I’m returning the purses to the merchants. Well, most of them. The troll had eaten one.',
-  'Les marchands passent le pont en sifflant. Certains laissent une pièce sur la rambarde, par habitude.':
-    'The merchants cross the bridge whistling. Some leave a coin on the railing, out of habit.',
-  'Un troll sur mon pont. Il demande un péage : une bourse, ou un bras. Trois marchands ont payé en bourses. Le quatrième, je ne sais pas.':
-    'A troll on my bridge. He demands a toll: a purse, or an arm. Three merchants paid in purses. The fourth, I don’t know.',
-  'Va lui dire non. Puis reprends ce que ses cousins ont volé : les trolls partagent tout, surtout ce qui n’est pas à eux.':
-    'Go and tell him no. Then take back what his cousins stole: trolls share everything, especially what isn’t theirs.',
   'Refuser de payer le péage de Grommel': 'Refuse to pay Grommel’s toll',
   'Refuser de payer': 'Refuse to pay',
   'Grommel, le troll du pont': 'Grommel, the troll of the bridge',
@@ -228,16 +208,6 @@ export default {
   'Les tombes sans fleurs': 'The Graves Without Flowers',
   'Sœur Amarante veille sur le vieux cimetière du village aux feuilles dorées. Depuis que les pilleurs y sont passés, plus personne n’ose fleurir les tombes.':
     'Sister Amarante watches over the old cemetery of the village of golden leaves. Since the looters passed through, nobody dares lay flowers on the graves.',
-  'Des fleurs, n’importe lesquelles. Les morts ne sont pas difficiles.':
-    'Flowers, any kind. The dead aren’t fussy.',
-  'Merci. Je les ai entendus soupirer, je crois. Ou c’était le vent. Les deux, peut-être.':
-    'Thank you. I heard them sigh, I think. Or it was the wind. Both, maybe.',
-  'Je fleuris les tombes chaque semaine, maintenant. Les corbeaux me regardent faire sans rien dire.':
-    'I put flowers on the graves every week now. The ravens watch me without a word.',
-  'Les gens du village dorment là-bas, depuis mille ans. Personne ne vient plus les voir, à part les pilleurs, qui creusent.':
-    'The village folk have slept there for a thousand years. Nobody comes to see them any more, except looters, who dig.',
-  'Cueille des fleurs, et pose-en sur leurs tombes. Les corbeaux n’aimeront pas : ils pensent que les morts leur appartiennent.':
-    'Pick some flowers, and lay them on their graves. The ravens won’t like it: they think the dead belong to them.',
   'Cueillir quatre herbes en fleur': 'Gather four flowering herbs',
   'Fleurir les tombes oubliées du cimetière': 'Lay flowers on the forgotten graves of the cemetery',
   'Tombe fleurie': 'Grave with flowers',
@@ -245,16 +215,6 @@ export default {
   'La harpe des feuilles': 'The Harp of Leaves',
   'Elric, barde du refuge, a retrouvé la harpe du village oublié. Ses cordes ne sonnent que si l’on touche les pierres du kiosque dans l’ordre des saisons, en commençant par l’automne.':
     'Elric, the shelter’s bard, has found the forgotten village’s harp. Its strings only sound if the stones of the bandstand are touched in the order of the seasons, starting with autumn.',
-  'L’automne, l’hiver, le printemps, l’été. L’année de la Forêt automnale.':
-    'Autumn, winter, spring, summer. The year of the Autumn Forest.',
-  'Écoute… Elle joue toute seule ! La chanson du village. Je vais l’apprendre note par note. Il me faudra mille ans aussi.':
-    'Listen… It plays by itself! The village song. I’ll learn it note by note. It’ll take me a thousand years too.',
-  'La harpe joue chaque soir au refuge. Les réfugiés dansent. Même Kaël tape du pied, quand il croit que personne ne regarde.':
-    'The harp plays every evening at the shelter. The refugees dance. Even Kaël taps his foot, when he thinks nobody’s looking.',
-  'La harpe du village ! Elle a mille ans, et ses cordes sont muettes. Le kiosque où elle jouait a quatre pierres, une par saison.':
-    'The village harp! It’s a thousand years old, and its strings are mute. The bandstand where it played has four stones, one per season.',
-  'Ici, l’année commence à l’automne : touche les pierres dans cet ordre, puis l’hiver, et ainsi de suite. La harpe se réveillera.':
-    'Here, the year begins in autumn: touch the stones in that order, then winter, and so on. The harp will wake up.',
   'Toucher les pierres du kiosque dans l’ordre des saisons, en partant de l’automne':
     'Touch the bandstand stones in the order of the seasons, starting with autumn',
   '🎵 Une corde casse en sifflant. Elric : « L’automne d’abord ! Puis l’hiver, et le reste suit ! »':
@@ -264,16 +224,6 @@ export default {
     'Little Margot grew the biggest pumpkin in the forest for the harvest festival. She needs seeds for next year, and the pumpkin must be rolled to the shelter.',
   'Une part de tarte à la citrouille, et le ruban du premier prix (partagé)':
     'A slice of pumpkin pie, and the first-prize ribbon (shared)',
-  'Les graines d’abord. Ensuite, on roule ! Fort ! Et vite !':
-    'The seeds first. Then we roll! Hard! And fast!',
-  'PREMIER PRIX ! On a gagné ! Le ruban est à moi, mais tu peux le toucher. Et tu auras de la tarte.':
-    'FIRST PRIZE! We won! The ribbon is mine, but you can touch it. And you’ll get pie.',
-  'J’ai planté les graines. L’année prochaine, elle sera plus grosse que la cabane.':
-    'I planted the seeds. Next year, it’ll be bigger than the cabin.',
-  'Ma citrouille est la plus grosse ! Elle est plus grosse que moi ! Mais je n’arrive pas à la bouger.':
-    'My pumpkin is the biggest! It’s bigger than me! But I can’t move it.',
-  'Ramasse les graines pour l’an prochain, et aide-moi à la rouler jusqu’à la fête. Vite, la remise des prix est bientôt !':
-    'Pick up the seeds for next year, and help me roll it to the festival. Quick, the prizes are soon!',
   'Ramasser les graines tombées de la citrouille': 'Pick up the seeds that fell from the pumpkin',
   'Graine de citrouille': 'Pumpkin seed',
   'Ramasser la graine': 'Pick up the seed',
@@ -282,16 +232,6 @@ export default {
   'Les pilleurs du col': 'The Raiders of the Pass',
   'Le capitaine Brisaille poursuit une bande de pilleurs qui cache son butin dans un camp du col. Il veut savoir où sont les caches avant d’attaquer.':
     'Captain Brisaille is pursuing a band of raiders who hide their loot in a camp up the pass. He wants to know where the caches are before attacking.',
-  'Leur camp est au col, à l’ouest. Les gardes changent souvent de direction.':
-    'Their camp is up the pass, to the west. The guards often change direction.',
-  'Sous la roue du moulin ! Et la liste des marchands… je sais qui les renseigne, maintenant. Merci. Le reste, c’est mon travail.':
-    'Under the mill wheel! And the list of merchants… I know who’s informing them now. Thank you. The rest is my job.',
-  'Les pilleurs du col sont sous les verrous. Leur informateur aussi : c’était le cousin du meunier. La famille, ça complique tout.':
-    'The raiders of the pass are behind bars. Their informer too: it was the miller’s cousin. Family complicates everything.',
-  'Les pilleurs du col savent toujours où passent les marchands. Quelqu’un les renseigne, et ils cachent tout dans leur camp.':
-    'The raiders of the pass always know where the merchants travel. Someone’s informing them, and they hide everything in their camp.',
-  'Entre sans te faire voir et recopie leurs plans. Ne vole rien : je veux qu’ils croient que personne n’est venu.':
-    'Get in without being seen and copy their plans. Steal nothing: I want them to think nobody came.',
   'Infiltrer le camp des pilleurs': 'Infiltrate the raiders’ camp',
   '👁️ Un pilleur t’a vu ! Ils sonnent l’alarme. Retourne au départ.':
     '👁️ A raider saw you! They’re sounding the alarm. Go back to the start.',
@@ -305,39 +245,14 @@ export default {
   'Le poison des fioles noires': 'The Poison of the Black Vials',
   'Talia, herboriste, soigne des bûcherons empoisonnés. Les bandits enduisent leurs lames d’un poison noir, et elle doit savoir lequel pour trouver l’antidote.':
     'Talia, a herbalist, is treating poisoned woodcutters. The bandits coat their blades with a black poison, and she must know which one to find the antidote.',
-  'Les bandits gardent leurs fioles à la ceinture. Ne te coupe pas.':
-    'The bandits keep their vials on their belts. Don’t cut yourself.',
-  'L’amandier noir ! L’antidote est simple : du lait et de la patience. Mes bûcherons vivront. Toi, tu es un bon herboriste raté.':
-    'Black almond! The antidote is simple: milk and patience. My woodcutters will live. You’d make a good failed herbalist.',
-  'Les bûcherons sont guéris. Ils boivent du lait en ronchonnant. C’est bon signe.':
-    'The woodcutters are cured. They drink milk, grumbling. That’s a good sign.',
-  'Les bandits empoisonnent leurs lames. Mes bûcherons ont les lèvres bleues et la fièvre. Je dois savoir quel poison c’est pour trouver l’antidote.':
-    'The bandits poison their blades. My woodcutters have blue lips and a fever. I need to know which poison it is to find the antidote.',
-  'Rapporte-moi leurs fioles. Ensuite, aide-moi à réfléchir : je n’ai pas dormi depuis trois jours.':
-    'Bring me their vials. Then help me think: I haven’t slept in three days.',
   'Prendre des fioles noires aux bandits': 'Take black vials from the bandits',
   'Fiole noire': 'Black vial',
-  'Aider Talia à identifier le poison': 'Help Talia identify the poison',
-  'Le poison sent l’amande, fait bleuir les lèvres, et ne brûle pas la peau. D’après mes livres, c’est lequel ?':
-    'The poison smells of almond, turns the lips blue, and doesn’t burn the skin. According to my books, which is it?',
-  '🌿 Talia secoue la tête : « La sève grise brûle, le venin de basilic n’a pas d’odeur. Réfléchis encore. »':
-    '🌿 Talia shakes her head: “Grey sap burns, basilisk venom has no smell. Think again.”',
   'Le venin de basilic': 'Basilisk venom',
   'L’essence d’amandier noir': 'Black almond essence',
   'La sève grise des Voilés': 'The Veiled’s grey sap',
   'Le fils d’Arno': 'Arno’s Son',
   'Le vieil Arno a appris que son fils, parti avec les Voilés, est retenu par des pilleurs qui veulent le vendre à Vesper. Il veut le revoir, même s’il ne sait pas quoi lui dire.':
     'Old Arno has learned that his son, who left with the Veiled, is being held by looters who want to sell him to Vesper. He wants to see him again, even if he doesn’t know what to say.',
-  'Les pilleurs le gardent au sud. Ramène-le-moi.':
-    'The looters are holding him to the south. Bring him back to me.',
-  '(Arno et Pérrick se regardent longtemps. Puis le vieil homme ouvre les bras.) Merci. Je n’ai rien dit, finalement. Il n’a rien dit non plus. C’était parfait.':
-    '(Arno and Pérrick look at each other for a long time. Then the old man opens his arms.) Thank you. I said nothing, in the end. He said nothing either. It was perfect.',
-  'Pérrick coupe du bois avec son père. Ils parlent peu. Ils sourient beaucoup.':
-    'Pérrick chops wood with his father. They talk little. They smile a lot.',
-  'Mon fils Pérrick est parti avec les Voilés il y a un an. Je lui ai dit des choses dures. Maintenant des pilleurs le gardent pour le vendre à cette Vesper.':
-    'My son Pérrick left with the Veiled a year ago. I said harsh things to him. Now looters are holding him to sell him to that Vesper.',
-  'Ramène-le. Je ne sais pas ce que je lui dirai. Peut-être rien. Peut-être que c’est assez, de ne rien dire.':
-    'Bring him back. I don’t know what I’ll say to him. Maybe nothing. Maybe that’s enough, saying nothing.',
   'Libérer le fils d’Arno': 'Free Arno’s son',
   'Fils d’Arno libéré': 'Arno’s son freed',
   'Ramener Pérrick jusqu’au sentier du refuge': 'Bring Pérrick back to the shelter path',
@@ -388,5 +303,11 @@ export default {
     'A giant of stone studded with crystals, motionless. The stars carved on its chest move slowly, like a real sky.',
   'Le col du Colosse': 'The Colossus’s pass',
   'Une montagne qui respire. Le Colosse des Cimes dort debout, et la neige ne fond jamais sur ses épaules.':
-    'A mountain that breathes. The Colossus of the Peaks sleeps standing, and the snow never melts on its shoulders.'
+    'A mountain that breathes. The Colossus of the Peaks sleeps standing, and the snow never melts on its shoulders.',
+  // Contrats de la guilde (anciennes quêtes secondaires) : les réponses d’enquête se donnent à la guilde.
+  'Le poison sent l’amande, fait bleuir les lèvres, et ne brûle pas la peau. D’après les livres de Talia, c’est lequel ?':
+    'The poison smells of almond, turns the lips blue, and doesn’t burn the skin. According to Talia’s books, which one is it?',
+  '🌿 La maîtresse de guilde secoue la tête : « La sève grise brûle, le venin de basilic n’a pas d’odeur. Réfléchis encore. »':
+    '🌿 The guildmistress shakes her head: “Grey sap burns, basilisk venom has no smell. Think again.”',
+  'Identifier le poison pour Talia, à la guilde': 'Identify the poison for Talia at the guild'
 };

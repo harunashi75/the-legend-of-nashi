@@ -626,13 +626,13 @@ export default [
     }
   },
 
-  // ---------------------------------------------------------------- Quêtes secondaires
+  // ---------------------------------------------------------------- Contrats de la guilde (demandes affichées au tableau, rendues à la maîtresse de guilde)
   {
     id: 501,
     chapter: 0,
     main: false,
     title: 'Le pain de Dame Brione',
-    npc: 'brione',
+    npc: 'guilde',
     site: 'q1',
     level: 2,
     summary:
@@ -657,25 +657,14 @@ export default [
         text: 'Retrouver les œufs des poules égarées près de la vieille ferme'
       }
     ],
-    reward: { text: 'Une miche encore chaude, et la reconnaissance du camp' },
-    talk: {
-      offer: [
-        'Mes sacs de farine ! Éventrés, traînés dans l’herbe par ces sales groins ! Et mes poules se sont enfuies vers la vieille ferme, de peur.',
-        'Rapporte-moi la farine et quelques œufs, et je te garde la première miche. La plus dorée. Promis.'
-      ],
-      active:
-        'La farine dans le ventre des sangliers… enfin, sur leur dos. Les œufs près de la vieille ferme, au sud-est.',
-      ready:
-        'Ça, c’est de la farine ! Tiens, la miche est encore chaude. Ne la partage pas avec Kaël, il en a déjà mangé trois.',
-      after: 'Le four chante, le camp mange. Passe quand tu veux, il y a toujours un croûton pour toi.'
-    }
+    reward: { text: 'Une miche encore chaude, et la reconnaissance du camp' }
   },
   {
     id: 502,
     chapter: 0,
     main: false,
     title: 'La bergerie de Maître Hob',
-    npc: 'hob',
+    npc: 'guilde',
     site: 's0b',
     level: 3,
     summary:
@@ -702,24 +691,14 @@ export default [
         text: 'Rattraper Noisette, l’agneau en fuite'
       }
     ],
-    reward: { item: 'Peu commun', text: 'Équipement Peu commun de ton niveau' },
-    talk: {
-      offer: [
-        'Encore les loups ! Ils viennent à la nuit tombée, ils tournent autour de la bergerie, et mes bêtes ne dorment plus.',
-        'Tiens-les à distance une nuit, une seule, et rattrape Noisette : la petite s’est sauvée dans les herbes. Elle est rapide, la coquine.'
-      ],
-      active: 'La bergerie d’abord, Noisette ensuite. Elle s’arrête quand elle est essoufflée, comme moi.',
-      ready: 'Noisette ! Petite peste. Merci, voyageur. Mes moutons dormiront, et moi aussi, pour une fois.',
-      after:
-        'Les loups gardent leurs distances, maintenant. Ils ont compris qu’il y avait quelqu’un de plus têtu qu’eux.'
-    }
+    reward: { item: 'Peu commun', text: 'Équipement Peu commun de ton niveau' }
   },
   {
     id: 503,
     chapter: 0,
     main: false,
     title: 'La lettre sans nom',
-    npc: 'pell',
+    npc: 'guilde',
     site: 'q1',
     level: 4,
     summary:
@@ -741,34 +720,22 @@ export default [
       },
       {
         k: 'choice',
-        npc: 'pell',
-        ask: 'Alors, qui a écrit cette lettre ? Encre bleue, écharpe rouge, ruban fariné… réfléchis bien.',
+        ask: 'Pell attend ta réponse à la guilde. Alors, qui a écrit cette lettre ? Encre bleue, écharpe rouge, ruban fariné…',
         options: ['Fennick, le tisserand', 'Le gardien des registres', 'Dame Brione, la boulangère'],
         answer: 1,
-        wrong: '💬 Pell secoue la tête : « Hm, ça ne colle pas avec tous les indices. Regarde encore. »',
-        text: 'Dire à Pell qui a écrit la lettre'
+        wrong:
+          '💬 La maîtresse de guilde secoue la tête : « Ça ne colle pas avec tous les indices. Regarde encore. »',
+        text: 'Dire à la guilde qui a écrit la lettre'
       }
     ],
-    reward: { text: 'Une lettre rendue, et peut-être un mariage au printemps' },
-    talk: {
-      offer: [
-        'Une lettre d’amour ! Sans nom, sans adresse. Je ne l’ouvrirai pas, j’ai une éthique. Mais elle mérite d’arriver.',
-        'On l’a perdue à l’ouest du camp : il y a des choses par terre là-bas. Trouve qui l’a écrite, et dis-le-moi. Discrètement.'
-      ],
-      active:
-        'Regarde bien chaque indice. Encre, laine, fleurs… quelqu’un écrit, quelqu’un porte une écharpe, quelqu’un reçoit des fleurs.',
-      ready:
-        'Le gardien des registres ! L’écharpe rouge, il l’a achetée à Fennick, et le bouquet… était pour Dame Brione. Ha ! Je vais lui rendre sa lettre. Ou la porter directement. Je ne sais pas encore.',
-      after:
-        'Dame Brione a rougi jusqu’aux oreilles. Le gardien des registres aussi. Mon métier est merveilleux.'
-    }
+    reward: { text: 'Une lettre rendue, et peut-être un mariage au printemps' }
   },
   {
     id: 504,
     chapter: 0,
     main: false,
     title: 'Le remède de la vieille Mirabelle',
-    npc: 'mirabelle',
+    npc: 'guilde',
     site: 's0c',
     level: 5,
     summary:
@@ -782,24 +749,14 @@ export default [
         text: 'Porter le remède chaud aux malades, de maison en maison'
       }
     ],
-    reward: { item: 'Peu commun', text: 'Équipement Peu commun de ton niveau' },
-    talk: {
-      offer: [
-        'La fièvre des moissons revient chaque année, et chaque année je fais le même remède. Mais mes genoux, eux, ne reviennent pas.',
-        'Cueille-moi des herbes, puis cours porter le remède aux malades. Il ne marche que chaud. Cours, vraiment.'
-      ],
-      active: 'Des herbes d’abord. Ensuite, tu cours. Je te donne le départ.',
-      ready:
-        'Tous servis, et le remède encore fumant ! Tu as des jambes de lièvre. Ou de sanglier, je ne sais pas.',
-      after: 'Plus de fièvre au camp cette année. Je vais peut-être enfin me reposer. Non, je plaisante.'
-    }
+    reward: { item: 'Peu commun', text: 'Équipement Peu commun de ton niveau' }
   },
   {
     id: 505,
     chapter: 0,
     main: false,
     title: 'Le chien de Tobin',
-    npc: 'tobin',
+    npc: 'guilde',
     site: 'q1',
     requires: 206,
     level: 6,
@@ -827,24 +784,14 @@ export default [
         text: 'Chasser les loups qui poursuivaient Biscuit'
       }
     ],
-    reward: { text: 'Un dessin de Tobin, et sa reconnaissance éternelle' },
-    talk: {
-      offer: [
-        'Biscuit est parti ! Il a senti quelque chose et il a couru vers les vieux champs. Et après, j’ai entendu les loups…',
-        'Tu peux le ramener ? Il a peur des loups, mais il fait semblant que non. Comme moi.'
-      ],
-      active: 'Il court partout quand il a peur. Il s’arrête quand il est fatigué. Appelle-le doucement !',
-      ready:
-        'BISCUIT ! (Le chien lui lèche toute la figure.) Merci ! Je t’ai fait un dessin. C’est toi. Avec une épée. Et Biscuit.',
-      after: 'Biscuit dort sur mes pieds, maintenant. Je n’ai plus peur la nuit. Enfin, un peu moins.'
-    }
+    reward: { text: 'Un dessin de Tobin, et sa reconnaissance éternelle' }
   },
   {
     id: 506,
     chapter: 0,
     main: false,
     title: 'Les pierres qui chantent faux',
-    npc: 'corentin',
+    npc: 'guilde',
     site: 'q2',
     level: 7,
     summary:
@@ -861,24 +808,14 @@ export default [
         text: 'Faire chanter les pierres dans l’ordre de la vieille chanson'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau, et une chanson à ton nom' },
-    talk: {
-      offer: [
-        'Ces pierres sont des instruments ! Les anciens chantaient ici, et chaque pierre garde une note. Mais quelqu’un les a déplacées, et la mélodie est perdue.',
-        'La vieille chanson commence par la plume, celle qui chante le plus doux, puis monte du plus grave au plus aigu, et finit sur la cloche. Touche-les dans cet ordre.'
-      ],
-      active: 'La plume, puis les notes de la plus grave à la plus aiguë, puis la cloche. Écoute bien.',
-      ready:
-        'La voilà ! La chanson des ruines ! Je vais en faire un couplet, et ton nom sera dedans. Il rimera avec « courage ». Ou « fromage ». On verra.',
-      after: 'J’ai fini mon couplet. Ton nom rime avec « fromage ». Le public adore.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau, et une chanson à ton nom' }
   },
   {
     id: 507,
     chapter: 0,
     main: false,
     title: 'La charrette d’Oda',
-    npc: 'oda',
+    npc: 'guilde',
     site: 's0a',
     level: 8,
     summary:
@@ -905,25 +842,14 @@ export default [
         text: 'Accompagner Oda jusqu’au chemin du camp'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Un loup gris, grand comme un poney, avec une oreille coupée. Il suit ma charrette depuis trois jours. Mon âne est parti sans moi.',
-        'Débarrasse-moi de lui, et accompagne-moi jusqu’au chemin. Je te ferai un prix sur tout. Enfin, un petit prix.'
-      ],
-      active:
-        'Croc-Gris rôde près de la vieille ferme. Ensuite, on part ensemble. À pied, vu que mon âne est un lâche.',
-      ready:
-        'On y est ! Et mon âne m’attendait au camp, le traître. Tiens, prends ça. Ne dis à personne que je fais des cadeaux.',
-      after: 'Ma charrette roule, mon âne est revenu. Je repasse au printemps, avec des nouveautés.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
   {
     id: 508,
     chapter: 0,
     main: false,
     title: 'Sa Majesté Gluante',
-    npc: 'bram',
+    npc: 'guilde',
     site: 'q1',
     level: 9,
     summary:
@@ -948,18 +874,7 @@ export default [
         text: 'Détrôner Sa Majesté Gluante'
       }
     ],
-    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' },
-    talk: {
-      offer: [
-        'Personne ne me croit. Il y a un slime grand comme une tente, avec une couronne, et les autres lui obéissent. Je l’ai vu !',
-        'Éclate ses sujets, puis va le provoquer à l’ouest du camp. S’il n’existe pas, tu auras fait une belle promenade.'
-      ],
-      active: 'Les petits d’abord, le roi ensuite. Il se cache à l’ouest, dans les herbes. Il brille un peu.',
-      ready:
-        'Une couronne ! Il avait une couronne ! Ils vont tous me croire, maintenant. Garde la couronne, elle colle.',
-      after:
-        'Les prés sont tranquilles. Je monte la garde, et parfois je regarde l’ouest. Au cas où il aurait un fils.'
-    }
+    reward: { item: 'Rare', text: 'Équipement Rare de ton niveau' }
   },
 
   // ---------------------------------------------------------------- Exploration
