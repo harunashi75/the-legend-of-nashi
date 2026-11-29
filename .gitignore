@@ -24,5 +24,8 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Captures des écrans clés, produites par npm run captures
+captures/
+
 # Icônes des succès Steam, produites par node tools/steam_achievements.cjs --icons
 steam/icons/

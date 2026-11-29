@@ -11,6 +11,7 @@
     "build:dev": "node tools/build.cjs --extensions",
     "check": "node tools/check.cjs",
     "test": "node --test --test-timeout=120000 \"tests/*.test.cjs\"",
+    "captures": "node tools/capture_screens.cjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p src/canaan/shared/jsconfig.json && tsc -p src/canaan/client/jsconfig.json && tsc -p src/canaan/client/art/jsconfig.json && tsc -p src/canaan/scripts/jsconfig.json",
     "format": "prettier --write \"src/canaan/**/*.{js,css}\" \"app/**/*.js\" \"online/**/*.cjs\" \"tools/**/*.cjs\" eslint.config.mjs",
