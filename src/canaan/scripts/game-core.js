@@ -388,7 +388,6 @@ chatInput.addEventListener('keydown', e => {
   e.stopPropagation();
 });
 // toast
-let toastT;
 function toast(m) {
   game.view.notify(m);
 }
@@ -574,12 +573,23 @@ CANAAN_MERCHANT_ART.connect({
   campName: () => CANAAN_CAMP.name,
   villageIndex: name => villages.findIndex(v => v.name === name)
 });
+// Indication centrale en haut de l'écran : les butins et messages s'empilent (4 lignes au plus) au lieu de s'écraser.
+const toastLines = [];
 function showToast(m) {
-  let t = document.getElementById('toast');
-  t.textContent = m;
-  t.style.opacity = 1;
-  clearTimeout(toastT);
-  toastT = setTimeout(() => (t.style.opacity = 0), 2200);
+  const t = document.getElementById('toast');
+  const line = { text: String(translateText(String(m))) };
+  const render = () => {
+    t.textContent = toastLines.map(l => l.text).join('\n');
+    t.style.opacity = toastLines.length ? 1 : 0;
+  };
+  toastLines.push(line);
+  while (toastLines.length > 4) toastLines.shift();
+  render();
+  setTimeout(() => {
+    const i = toastLines.indexOf(line);
+    if (i >= 0) toastLines.splice(i, 1);
+    render();
+  }, 2600);
 }
 // L'interface branche ses fonctions d'affichage sur le relais.
 game.view.notify = showToast;

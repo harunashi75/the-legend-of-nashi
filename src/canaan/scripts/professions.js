@@ -217,12 +217,6 @@
     prof.fish[key] = (prof.fish[key] || 0) + 1;
     discover(prof, kind, q);
     hero.fishing = null;
-    float(
-      hero.player.x,
-      hero.player.y - 50,
-      FISH[kind].icon + ' ' + FISH[kind].name + ' (' + qualityName(q) + ')',
-      qualityColor(q)
-    );
     tell(hero, '🎣 ' + FISH[kind].name + ' ' + qualityName(q) + ' pêché !');
     gainXp(hero, 'fishing', 10 + 6 * q);
     canaanAchieve(hero, 'fish', kind, q);
@@ -268,12 +262,6 @@
     // travail du cuir, pour qu'on puisse toujours la tanner.
     const hq = profHideQuality(prof.leatherworking.level, Math.random);
     if (CANAAN_BAG.room(hero, 'hide', 'peau', hq)) CANAAN_BAG.add(hero, 'hide', 'peau', hq, 1);
-    float(
-      p.x,
-      p.y - 50,
-      MEAT[g.meat].icon + ' ' + MEAT[g.meat].name + ' (' + qualityName(q) + ')',
-      qualityColor(q)
-    );
     tell(
       hero,
       '🏹 ' +

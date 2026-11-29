@@ -98,8 +98,8 @@ function canaanSkillTooltip(i) {
       '</span>' +
       esc(c.special.name) +
       '</div>' +
-      '<div class="tooltip-sub">Sort de classe · touche F · ' +
-      esc(c.name) +
+      '<div class="tooltip-sub">' +
+      esc(tt('Sort de classe · touche {touche} · {nom}', { touche: CANAAN_KEYS.labelOf('special'), nom: tt(c.name) })) +
       '</div>' +
       '<div class="skill-tip-desc">' +
       esc(c.special.desc) +

@@ -14,6 +14,8 @@ export default {
     'No school of fish in range: go up to the ripples in deep water.',
   'Sac plein : {nom} relâché.': 'Bag full: {nom} released.',
   '{nom} ({qualite})': '{nom} ({qualite})',
+  '{nom} ×{n} ({qualite})': '{nom} ×{n} ({qualite})',
+  '+{n} or': '+{n} gold',
   '{nom} {qualite} pêché !': '{nom} {qualite} caught!',
   'Sac plein : impossible de ramasser la viande.': 'Bag full: cannot pick up the meat.',
   '{nom} : {viande} {qualite}': '{nom}: {viande} {qualite}',

@@ -102,7 +102,7 @@
     cdOf(hero)[index] = time + RESPAWN;
     const d = HERBS[n.id],
       quality = GEAR_RARITIES[q] || GEAR_RARITIES[0];
-    float(n.x, n.y - 40, d.icon + ' ' + d.name + ' ×' + count + ' (' + quality.name + ')', quality.color);
+    tell(hero, '🌿 ' + d.name + ' ×' + count + ' (' + quality.name + ')');
     burst(n.x, n.y - 10, d.color, 10);
     CANAAN_PROF.gainXp(hero, 'herbalism', 8 + 5 * q);
     canaanAchieve(hero, 'gather', n.kind, n.id, count);

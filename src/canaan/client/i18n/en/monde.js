@@ -778,6 +778,8 @@ export default {
   'Choisir {nom}': 'Choose {nom}',
   'Passif · {nom}': 'Passive · {nom}',
   'Passif : {nom}': 'Passive: {nom}',
+  'Sort de classe · touche {touche} · {nom}': 'Class spell · {touche} key · {nom}',
+  '[E] Sortir': '[E] Exit',
   'Sort de classe (F) · {nom}': 'Class spell (F) · {nom}',
   'Mana {n}': 'Mana {n}',
   'recharge {n} s': 'cooldown {n} s',

@@ -455,6 +455,8 @@ svg.ico.solo {
   text-shadow: 0 2px 4px #000;
 }
 #toast {
+  white-space: pre-line;
+  text-align: center;
   position: fixed;
   top: 80px;
   left: 50%;

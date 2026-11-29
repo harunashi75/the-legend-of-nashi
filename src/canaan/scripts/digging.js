@@ -131,7 +131,6 @@
       const r = RELICS[relic],
         found = Object.keys(prof.finds).length + 1;
       prof.finds[relic] = (prof.finds[relic] || 0) + 1;
-      float(at.x, at.y - 46, r.icon + ' ' + r.name, '#ffe08a');
       burst(at.x, at.y - 10, '#ffe08a', 18);
       tell(
         hero,
@@ -154,14 +153,14 @@
         tell(hero, '🎒 Sac plein : tu laisses ' + t.name + ' au fond du trou.');
       } else {
         CANAAN_BAG.add(hero, 'treasure', id, 0, 1);
-        float(at.x, at.y - 40, t.icon + ' ' + t.name, '#e8c070');
+        tell(hero, '💎 ' + t.name);
         burst(at.x, at.y - 8, '#e8c070', 10);
         if (mine) sound('puzzle');
       }
     } else if (roll < TREASURE_CHANCE + GOLD_CHANCE) {
       const gold = Math.max(1, Math.round(2 + Math.random() * 6 + clampLevel(hero.level) * 0.35));
       hero.player.gold += gold;
-      float(at.x, at.y - 40, '🪙 +' + gold + ' or', '#ffd54a');
+      tell(hero, '🪙 +' + gold + ' or');
       if (mine) sound('chest');
     } else
       float(at.x, at.y - 36, Math.random() < 0.3 ? '🪱 Rien qu’un ver de terre…' : 'Rien ici…', '#c8b8a0');
