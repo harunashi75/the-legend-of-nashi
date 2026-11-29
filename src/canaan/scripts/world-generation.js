@@ -201,10 +201,7 @@
   let previousZone = '';
   function updateZoneDisplay() {
     const name = currentZoneName();
-    if (name !== previousZone) {
-      if (previousZone && started) toast('📍 ' + name);
-      previousZone = name;
-    }
+    if (name !== previousZone) previousZone = name;
     regionBanner.textContent = previousZone;
   }
   // Région « parente » d'une zone, pour les systèmes qui ne connaissent que les six biomes de l'île (poissons,
