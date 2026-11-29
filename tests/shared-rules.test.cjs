@@ -153,23 +153,28 @@ test('Règles partagées dans Node : objets, statistiques, niveaux, XP, économi
  for(const gone of ['upgradeLevel','upgradeCost','upgradable','tierIlvl','averageIlvlOf','effectiveIlvl'])assert.equal(gone in items,false,gone);
  // Équipement : principales fixées par niveau et qualité ; secondaires tirées (deux différentes, dans la plage).
  const sword={slot:'weapon',level:45,rarity:'Légendaire'};
- assert.deepEqual(stats.itemPrimary(sword),{attack:196,defense:122,vitality:147});
- assert.deepEqual(stats.secondaryRange(45,'Légendaire'),[29,79]);
- const sec=stats.rollSecondaries(45,'Légendaire',seq([0,0,0.99,0.99]));assert.deepEqual(sec,{power:29,resist:29});
+ // Épée légendaire niveau 45 : base (6 + 2,2 × 45) × 1,48 ; l'arme porte l'Attaque. Secondaires : 20 à 35 % de la base,
+ // ×1,4 sur un bijou.
+ assert.deepEqual(stats.itemPrimary(sword),{attack:249,defense:62,vitality:93});
+ assert.deepEqual(stats.secondaryRange(45,'Légendaire'),[31,54]);assert.deepEqual(stats.secondaryRange(45,'Légendaire','ring'),[44,76]);
+ const sec=stats.rollSecondaries(45,'Légendaire',seq([0,0,0.99,0.99]));assert.deepEqual(sec,{power:31,resist:31});
+ assert.deepEqual(stats.rollSecondaries(45,'Légendaire',seq([0,0,0.99,0.99]),'neck'),{power:44,resist:44});
+ // Secondaires d'avant l'équilibrage ramenées dans la plage de l'objet ; déjà dedans : le même objet.
+ assert.deepEqual(stats.fitSecondaries({crit:79,power:79},45,'Légendaire','helm'),{crit:54,power:54});assert.equal(stats.fitSecondaries(sec,45,'Légendaire','weapon'),sec);
  assert.deepEqual(stats.evenSecondaries({crit:14,power:23}),{crit:19,power:19});
  assert.equal(stats.validSecondaries(sec),true);assert.equal(stats.validSecondaries({power:3,power2:4}),false);assert.equal(stats.validSecondaries({crit:5}),false);
  // Statistiques du héros : points convertis selon son niveau ; Défense contre le niveau de l'attaquant, jamais 100 %.
  const st=stats.heroStats(45,[{...sword,sec}],300);
- assert.equal(st.attack,Math.round(14+2.5*45+196*0.14));assert.equal(st.maxHp,Math.round(120+18*45+147*1.4));assert.equal(st.maxMp,300);
- assert.ok(Math.abs(st.damageBonus-29/stats.pointsPerPercent(45))<1e-9);assert.ok(st.resist>0&&st.resist<100);assert.equal(st.mastery,0);
+ assert.equal(st.attack,Math.round(14+2.5*45+249*0.14));assert.equal(st.maxHp,Math.round(120+18*45+93*1.4));assert.equal(st.maxMp,300);
+ assert.ok(Math.abs(st.damageBonus-31/stats.pointsPerPercent(45))<1e-9);assert.ok(st.resist>0&&st.resist<100);assert.equal(st.mastery,0);
  assert.ok(stats.defenseReduction(1e9,60)<1&&stats.defenseReduction(500,10)>stats.defenseReduction(500,60));
  // Monstres et XP : plus fort avec le niveau ; l'XP ralentit par tranche, un monstre trop faible rapporte peu.
  assert.ok(stats.mobHealth(60)>stats.mobHealth(1)&&stats.mobDamage(60)>stats.mobDamage(1));
  assert.ok(stats.bossHealth(30,'raid')>stats.bossHealth(30,'dungeon'));
- // Rangs : élite ×3 PV, boss de donjon ×10 ; un champion titré et un gardien de sceau sont des élites.
- assert.deepEqual(['normal','elite','dungeon'].map(r=>Math.round(stats.mobHealth(30,r)/stats.mobHealth(30))),[1,3,10]);
+ // Rangs : élite ×3 PV, gardien de sceau ×2,5, boss de donjon ×10 ; un champion titré est une élite.
+ assert.deepEqual(['normal','elite','guardian','dungeon'].map(r=>stats.mobHealth(30,r)/stats.mobHealth(30)).map(v=>Math.round(v*10)/10),[1,3,2.5,10]);
  assert.equal(stats.mobHealth(30,true),stats.mobHealth(30,'elite'));assert.equal(stats.bossHealth(30),stats.mobHealth(30,'dungeon'));
- assert.deepEqual([{},{elite:true},{elite:true,title:'Champion'},{elite:true,guardian:'g1'},{boss:true},{worldBoss:true}].map(m=>stats.mobRank(m)),['normal','elite','elite','elite','dungeon','world']);
+ assert.deepEqual([{},{elite:true},{elite:true,title:'Champion'},{elite:true,guardian:'g1'},{boss:true},{worldBoss:true}].map(m=>stats.mobRank(m)),['normal','elite','elite','guardian','dungeon','world']);
  assert.equal(stats.mobRank({boss:true},true),'raid');
  // Écart de niveau : immunisé à 10 niveaux au-dessus du héros ; un monstre de niveau 60 tue un héros nu de niveau 1 d'un coup.
  assert.deepEqual([stats.levelGapFactor(30,39)>0,stats.levelGapFactor(30,40),stats.levelGapFactor(1,60)],[true,0,0]);

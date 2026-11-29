@@ -12,6 +12,13 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **XP** des monstres ×1,5 pour des combats plus longs ; élite ×3,5, boss de monde 16 monstres.
 - **Embuscades** des donjons : les issues se ferment 1,5 s après l’entrée du premier héros, le temps que le groupe le suive.
 
+### Équilibrage des équipements (phase 2)
+- **Qualités lissées** : chaque marche vaut ≈ +10 % (Peu commun ×1,1, Rare ×1,2, Épique ×1,32, Légendaire ×1,48, Mythique ×1,64, au lieu de ×1,12 … ×2,1). Le niveau d’un objet compte plus que sa qualité ; une panoplie Mythique fait tenir ≈ 1,65 fois plus longtemps qu’une Commune (×2,3 avant).
+- **Chaque emplacement a son rôle** : l’arme porte l’Attaque, les armures la Défense et la Vitalité ; collier et bagues ont moins de principales mais des secondaires ×1,4.
+- **Secondaires** : tirage resserré (20 à 35 % de la base au lieu de 15 à 40 %) ; les objets déjà tirés sont ramenés dans leur nouvelle plage.
+- **Gardiens de sceau** des donjons : un rang à eux (×2,5 PV, coups d’un monstre ordinaire). Venus à trois en raid, ils écrasaient en 4 s le héros qu’ils encerclaient.
+- **Plafonds des cumuls** : critique 60 %, Puissance et Maîtrise +40 %, Soin +60 %, réduction des dégâts reçus 75 % au plus (une panoplie Mythique tout en Résistance avec les talents de garde atteignait 84 %).
+
 ## [0.13.0] — 2026-11-29
 
 ### Histoire

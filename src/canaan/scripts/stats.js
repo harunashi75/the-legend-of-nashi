@@ -11,8 +11,8 @@
     it.level = itemLevel(it);
     if (SLOT_PROFILE[it.slot]) {
       it.sec = validSecondaries(it.sec)
-        ? evenSecondaries(it.sec)
-        : rollSecondaries(it.level, it.rarity, Math.random);
+        ? fitSecondaries(evenSecondaries(it.sec), it.level, it.rarity, it.slot)
+        : rollSecondaries(it.level, it.rarity, Math.random, it.slot);
     } else delete it.sec;
     return it;
   }
@@ -37,8 +37,8 @@
     );
     window.CANAAN_CLASS_STATS(result, hero);
     CANAAN_ARTEFACTS.stats(result, hero);
-    // Critique plafonné après talents et artéfacts (un critique garanti passe outre : heroStrike).
-    result.crit = Math.min(HERO_BASE.critCap, result.crit);
+    // Plafonds des cumuls après talents et artéfacts (STAT_CAPS ; un critique garanti passe outre : heroStrike).
+    capHeroStats(result);
     // Cœurs d'Aurore (gardiens vaincus, coquillages chantants) : PV max (shared/rules/quests.js).
     if (hero.quetes?.flags)
       result.maxHp = Math.round(result.maxHp * (1 + heartBonus(/** @type {any} */ (hero.quetes))));
@@ -163,12 +163,7 @@
   // Réduction des dégâts reçus d'un héros, en fraction (0 à 1), contre un ennemi du niveau donné : Défense,
   // Résistance et talents. Sert aux dégâts sur la durée de l'Arène, qui ne passent pas par les coups.
   window.canaanDamageTaken = function (hero = game.hero, attackerLevel = heroLevel(hero)) {
-    const st = characterStats(hero);
-    return (
-      (1 - defenseReduction(st.defense, attackerLevel)) *
-      (1 - Math.min(90, st.resist) / 100) *
-      (1 - Math.min(90, st.guard) / 100)
-    );
+    return damageTakenFactor(characterStats(hero), attackerLevel);
   };
   // Étape du pipeline : chaque monstre se tourne vers le héros qu'il poursuit. Un héros caché par le Voile
   // d'ombre n'attire plus le regard (seuls les boss le voient encore, et le visent).

@@ -779,16 +779,19 @@ export default {
   'Vitalité': 'Vitality',
   'Augmente les PV maximum.': 'Increases maximum HP.',
   'Puissance': 'Power',
-  'Augmente tous les dégâts infligés.': 'Increases all damage dealt.',
+  'Augmente tous les dégâts infligés, jusqu’à un plafond.': 'Increases all damage dealt, up to a cap.',
   'Critique': 'Critical',
-  'Augmente les chances de coup critique.': 'Increases critical hit chance.',
+  'Augmente les chances de coup critique, jusqu’à un plafond.': 'Increases critical hit chance, up to a cap.',
   'Célérité': 'Haste',
   'Augmente la vitesse d’attaque et réduit les temps de recharge.':
     'Increases attack speed and reduces cooldowns.',
   'Maîtrise': 'Mastery',
-  'Augmente les dégâts des compétences offensives.': 'Increases the damage of offensive skills.',
+  'Augmente les dégâts des compétences offensives, jusqu’à un plafond.':
+    'Increases the damage of offensive skills, up to a cap.',
   'Soin': 'Healing',
-  'Augmente les soins effectués.': 'Increases healing done.',
+  'Augmente les soins effectués, jusqu’à un plafond.': 'Increases healing done, up to a cap.',
+  'Réduit les dégâts reçus ; avec la Défense, jusqu’à un plafond.':
+    'Reduces damage taken; with Defense, up to a cap.',
   'Résistance': 'Resistance',
 
   // ------------------------------------------------------------ Qualités des objets

@@ -21,8 +21,16 @@ export const PRIMARY_STATS = deepFreeze({
 export const PRIMARY_KEYS = Object.freeze(Object.keys(PRIMARY_STATS));
 // Six statistiques secondaires : deux différentes par équipement, tirées au hasard.
 export const SECONDARY_STATS = deepFreeze({
-  power: { icon: '⟦st_power⟧', name: 'Puissance', desc: 'Augmente tous les dégâts infligés.' },
-  crit: { icon: '⟦st_crit⟧', name: 'Critique', desc: 'Augmente les chances de coup critique.' },
+  power: {
+    icon: '⟦st_power⟧',
+    name: 'Puissance',
+    desc: 'Augmente tous les dégâts infligés, jusqu’à un plafond.'
+  },
+  crit: {
+    icon: '⟦st_crit⟧',
+    name: 'Critique',
+    desc: 'Augmente les chances de coup critique, jusqu’à un plafond.'
+  },
   haste: {
     icon: '⟦st_haste⟧',
     name: 'Célérité',
@@ -31,36 +39,59 @@ export const SECONDARY_STATS = deepFreeze({
   mastery: {
     icon: '⟦st_mastery⟧',
     name: 'Maîtrise',
-    desc: 'Augmente les dégâts des compétences offensives.'
+    desc: 'Augmente les dégâts des compétences offensives, jusqu’à un plafond.'
   },
-  healing: { icon: '⟦st_healing⟧', name: 'Soin', desc: 'Augmente les soins effectués.' },
-  resist: { icon: '⟦st_resist⟧', name: 'Résistance', desc: 'Réduit les dégâts reçus.' }
+  healing: { icon: '⟦st_healing⟧', name: 'Soin', desc: 'Augmente les soins effectués, jusqu’à un plafond.' },
+  resist: {
+    icon: '⟦st_resist⟧',
+    name: 'Résistance',
+    desc: 'Réduit les dégâts reçus ; avec la Défense, jusqu’à un plafond.'
+  }
 });
 /** @type {readonly string[]} */
 export const SECONDARY_KEYS = Object.freeze(Object.keys(SECONDARY_STATS));
 // Force d'une qualité à niveau égal : une meilleure qualité donne plus de points principaux et secondaires.
+// Chaque marche vaut ≈ +10 % (+12 % pour les qualités de prestige), soit l'équivalent de 5 à 8 niveaux d'objet :
+// le niveau d'un objet compte davantage que sa qualité, et un Mythique ne vaut pas deux Communs.
 /** @type {Readonly<Record<string, number>>} */
 export const QUALITY_FACTOR = Object.freeze({
   Commun: 1,
-  'Peu commun': 1.12,
-  Rare: 1.27,
-  Épique: 1.45,
-  Légendaire: 1.87,
-  Mythique: 2.1
+  'Peu commun': 1.1,
+  Rare: 1.2,
+  Épique: 1.32,
+  Légendaire: 1.48,
+  Mythique: 1.64
 });
 // Relique (arme liée à une classe) : sa force grandit avec son niveau, de Rare au niveau 1 à Légendaire au niveau 60.
-export const RELIC_QUALITY = Object.freeze({ name: 'Relique', from: 1.27, to: 1.87 });
-// Part de chaque statistique principale selon l'emplacement [Attaque, Défense, Vitalité].
+export const RELIC_QUALITY = Object.freeze({ name: 'Relique', from: 1.2, to: 1.48 });
+// Part de chaque statistique principale selon l'emplacement [Attaque, Défense, Vitalité]. L'arme porte l'Attaque,
+// l'armure, le casque, les épaulières et les bottes la Défense et la Vitalité, les gants un peu d'Attaque ; les bijoux
+// (collier, bagues) ont moins de principales mais des secondaires plus fortes (SECONDARY_SLOT). Chaque statistique
+// totalise ≈ 6,5 sur une panoplie complète (deux bagues).
 /** @type {Readonly<Record<string, readonly number[]>>} */
 export const SLOT_PROFILE = deepFreeze({
-  weapon: [1, 0.62, 0.75],
-  armor: [0.55, 1, 0.9],
-  helm: [0.5, 0.85, 0.85],
-  shoulders: [0.6, 0.85, 0.7],
-  gloves: [0.85, 0.6, 0.6],
-  boots: [0.55, 0.7, 0.85],
-  neck: [0.75, 0.5, 0.8],
-  ring: [0.8, 0.55, 0.65]
+  weapon: [1.6, 0.4, 0.6],
+  armor: [0.45, 1.25, 1.1],
+  helm: [0.45, 0.95, 0.95],
+  shoulders: [0.55, 0.95, 0.8],
+  gloves: [0.95, 0.6, 0.6],
+  boots: [0.5, 0.8, 0.95],
+  neck: [0.7, 0.4, 0.6],
+  ring: [0.75, 0.4, 0.55]
+});
+// Statistiques secondaires d'un objet : de min à max de sa base (niveau × qualité), multipliées pour les bijoux.
+export const SECONDARY_ROLL = Object.freeze({ min: 0.2, max: 0.35 });
+/** @type {Readonly<Record<string, number>>} */
+export const SECONDARY_SLOT = Object.freeze({ neck: 1.4, ring: 1.4 });
+// Plafonds des cumuls, après équipement, talents et artéfacts (en %) : critique, Puissance (damageBonus), Maîtrise,
+// Soin, et réduction totale des dégâts reçus (Défense, Résistance et talents de garde réunis). Un critique garanti
+// passe outre le plafond du critique.
+export const STAT_CAPS = Object.freeze({
+  crit: 60,
+  damageBonus: 40,
+  mastery: 40,
+  healingBonus: 60,
+  reduction: 75
 });
 // Niveaux des monstres de chaque zone, dans l'ordre des biomes (Plaines verdoyantes → Forêt enchantée), puis la
 // terre de l'Extension 1 au sud-ouest (zone de niveau 60).
@@ -78,8 +109,8 @@ export const ZONE_LEVELS = deepFreeze([
 // Statistiques de base du héros et leur progression par niveau (shared/rules/stats.js, heroStats).
 // PV max = hp + hpPerLevel × niveau + vitality × points de Vitalité ; Attaque = attack + attackPerLevel × niveau +
 // gearAttack × points d'Attaque. Le niveau compte davantage que l'équipement : un héros nu niveau 60 garde ≈ 40 %
-// des PV d'un héros équipé. Critique : chance de base, bonus de base, et plafond après talents et artéfacts (un
-// critique garanti l'ignore). dodge : chance d'esquive totale, puis de déviation (dégâts ÷ 2).
+// des PV d'un héros équipé. Critique : chance et bonus de base (plafond : STAT_CAPS). dodge : chance d'esquive
+// totale, puis de déviation (dégâts ÷ 2).
 export const HERO_BASE = deepFreeze({
   hp: 120,
   hpPerLevel: 18,
@@ -89,7 +120,6 @@ export const HERO_BASE = deepFreeze({
   gearAttack: 0.14,
   crit: 5,
   critPower: 50,
-  critCap: 60,
   dodge: 4
 });
 // Puissance de classe : multiplie la Puissance (et la Puissance magique) de chaque classe, pour que leurs dégâts
@@ -119,12 +149,15 @@ export const MOB_BASE = deepFreeze({
 });
 // Rangs des ennemis, par rapport à un monstre ordinaire du même niveau : PV, dégâts, armure (part des dégâts du
 // héros retirée) et XP (reward, en monstres ordinaires ; 0 pour les boss, payés à part : bossXp).
-// Boss : donjon, raid, boss de monde (soloable). En instance, PV et dégâts sont encore multipliés (INSTANCE).
+// Gardiens de sceau des donjons (élites liées, deux ou trois à abattre ensemble) : PV d'élite un peu réduits et
+// dégâts d'un monstre, le défi est de les abattre à la suite. Boss : donjon, raid, boss de monde (soloable). En
+// instance, PV et dégâts sont encore multipliés (INSTANCE).
 /** @typedef {{ hp: number, damage: number, armor: number, reward: number }} MobRank */
 /** @type {Readonly<Record<string, Readonly<MobRank>>>} */
 export const MOB_RANKS = deepFreeze({
   normal: { hp: 1, damage: 1, armor: 0.05, reward: 1 },
   elite: { hp: 3, damage: 1.5, armor: 0.07, reward: 3.5 },
+  guardian: { hp: 2.5, damage: 1, armor: 0.07, reward: 3.5 },
   dungeon: { hp: 10, damage: 1.15, armor: 0.1, reward: 0 },
   raid: { hp: 14, damage: 1.35, armor: 0.1, reward: 0 },
   world: { hp: 9, damage: 1.25, armor: 0.15, reward: 0 }

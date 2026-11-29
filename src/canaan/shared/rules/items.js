@@ -183,7 +183,7 @@ export function makeBoundWeapon(
   stats = ['mastery', 'haste']
 ) {
   const lv = clampLevel(level),
-    [lo, hi] = secondaryRange(lv, rarity),
+    [lo, hi] = secondaryRange(lv, rarity, 'weapon'),
     value = Math.round(lo + (hi - lo) * 0.66),
     keys = stats.length === 2 && stats[0] !== stats[1] ? stats : ['mastery', 'haste'];
   return {

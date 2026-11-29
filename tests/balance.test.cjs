@@ -25,7 +25,7 @@ async function bench() {
       100
     );
   const calm = () => 0.99;
-  const look = rank => ({ elite: rank === 'elite', boss: rank === 'dungeon' || rank === 'raid', worldBoss: rank === 'world' });
+  const look = rank => ({ elite: rank === 'elite' || rank === 'guardian', guardian: rank === 'guardian' ? 0 : undefined, boss: rank === 'dungeon' || rank === 'raid', worldBoss: rank === 'world' });
   // Secondes pour abattre un ennemi de ce rang et coups qu'il lui faut pour abattre le héros, au même niveau.
   const duel = (L, rank) => {
     const h = hero(L),
@@ -47,6 +47,10 @@ test('Équilibrage : à chaque niveau, un monstre tombe en ≈ 4 s et abat un h�
     const ranks = ['normal', 'elite', 'dungeon'].map(rank => duel(L, rank));
     for (let k = 1; k < ranks.length; k++) assert.ok(ranks[k].seconds > ranks[k - 1].seconds * 1.5, 'niveau ' + L + ' : durée du rang ' + k);
     assert.ok(ranks[1].hits < normal.hits, 'niveau ' + L + ' : l’élite frappe plus fort');
+    // Gardiens de sceau (deux ou trois ensemble) : presque une élite à abattre, les coups d'un monstre.
+    const guardian = duel(L, 'guardian');
+    assert.ok(guardian.seconds > normal.seconds * 2 && guardian.seconds < ranks[1].seconds, 'niveau ' + L + ' : gardien');
+    assert.ok(Math.abs(guardian.hits - normal.hits) < 0.6, 'niveau ' + L + ' : un gardien frappe comme un monstre');
     // Un boss de donjon dure 35 à 50 s seul, et laisse 9 à 12 coups (un toutes les 1,6 s) avant d'abattre le héros.
     assert.ok(ranks[2].seconds > 35 && ranks[2].seconds < 50, 'niveau ' + L + ' : boss en ' + ranks[2].seconds.toFixed(0) + ' s');
     assert.ok(ranks[2].hits > 9 && ranks[2].hits < 12, 'niveau ' + L + ' : boss, ' + ranks[2].hits.toFixed(1) + ' coups');
@@ -81,6 +85,90 @@ test('Équilibrage : écart de niveau, immunité à +10 niveaux, et un monstre d
   assert.ok(hitsToDie(30, 39) < hitsToDie(30, 35) && hitsToDie(30, 35) < hitsToDie(30, 30) && hitsToDie(30, 30) < hitsToDie(30, 25));
   // Le gain contre plus faible que soi est plafonné : +30 % au plus.
   assert.equal(dealt(1).damage, dealt(20).damage);
+});
+
+// ---------------------------------------------------------------- Équipements (phase 2)
+test('Équipements : chaque qualité vaut une marche régulière, le niveau compte plus que la qualité', async () => {
+  const { S, C, D } = await bench();
+  const Q = Object.keys(D.QUALITY_FACTOR);
+  assert.deepEqual(Q, ['Commun', 'Peu commun', 'Rare', 'Épique', 'Légendaire', 'Mythique']);
+  // Marches de 7 à 14 % ; un Mythique vaut au plus 1,7 Commun.
+  for (let k = 1; k < Q.length; k++) {
+    const step = D.QUALITY_FACTOR[Q[k]] / D.QUALITY_FACTOR[Q[k - 1]];
+    assert.ok(step >= 1.07 && step <= 1.14, Q[k] + ' : ×' + step.toFixed(3));
+  }
+  assert.ok(D.QUALITY_FACTOR.Mythique <= 1.7);
+  // Une qualité de plus ne rattrape pas huit niveaux d'objet, à partir du niveau 20.
+  for (const L of [20, 30, 45]) for (let k = 1; k < Q.length; k++) assert.ok(S.statBase(L, Q[k]) < S.statBase(L + 8, Q[k - 1]), L + ' ' + Q[k]);
+  // Relique : de Rare au niveau 1 à Légendaire au niveau 60.
+  assert.equal(S.qualityFactor('Relique', 1), D.QUALITY_FACTOR.Rare);assert.equal(S.qualityFactor('Relique', 60), D.QUALITY_FACTOR.Légendaire);
+  // Panoplie complète de chaque qualité au niveau 60 : la survie face à un monstre de son niveau grandit
+  // régulièrement, et un Mythique tient moins de 1,75 fois plus longtemps qu'un Commun.
+  const slots = ['weapon', 'armor', 'helm', 'shoulders', 'gloves', 'boots', 'neck', 'ring', 'ring'];
+  const hits = q => {
+    const pieces = slots.map(slot => {
+        const [lo, hi] = S.secondaryRange(60, q, slot), v = Math.round((lo + hi) / 2);
+        return { slot, level: 60, rarity: q, sec: { crit: v, power: v } };
+      }),
+      h = S.capHeroStats(S.heroStats(60, pieces, 100));
+    return h.maxHp / C.mitigateIncoming(S.mobDamage(60), h, 60, () => 0.99, 0).damage;
+  };
+  const curve = Q.map(hits);
+  for (let k = 1; k < curve.length; k++) assert.ok(curve[k] > curve[k - 1] && curve[k] < curve[k - 1] * 1.16, Q[k] + ' : ' + curve.map(v => v.toFixed(1)));
+  assert.ok(curve[5] / curve[0] < 1.75, curve.map(v => v.toFixed(1)).join(' → '));
+});
+
+test('Équipements : arme offensive, armures défensives, bijoux portés sur les secondaires', async () => {
+  const { S, D } = await bench();
+  const P = D.SLOT_PROFILE, slots = Object.keys(P), worn = [...slots, 'ring'];
+  const best = i => slots.reduce((a, b) => (P[b][i] > P[a][i] ? b : a));
+  assert.equal(best(0), 'weapon', 'l’arme porte l’Attaque');assert.equal(best(1), 'armor', 'l’armure porte la Défense');
+  for (const jewel of ['neck', 'ring']) {
+    const sum = P[jewel].reduce((a, b) => a + b, 0);
+    for (const piece of ['armor', 'helm', 'shoulders', 'boots', 'weapon']) assert.ok(sum < P[piece].reduce((a, b) => a + b, 0), jewel + ' / ' + piece);
+    assert.ok(S.secondaryRange(40, 'Rare', jewel)[1] > S.secondaryRange(40, 'Rare', 'armor')[1] * 1.3, jewel + ' : secondaires plus fortes');
+  }
+  // Chaque statistique principale totalise entre 6 et 7 sur une panoplie complète (deux bagues).
+  for (let i = 0; i < 3; i++) {
+    const total = worn.reduce((n, slot) => n + P[slot][i], 0);
+    assert.ok(total >= 6 && total <= 7, D.PRIMARY_KEYS[i] + ' : ' + total.toFixed(2));
+  }
+  // Secondaires : une plage resserrée (le meilleur tirage vaut moins de deux fois le pire).
+  const [lo, hi] = S.secondaryRange(60, 'Épique');
+  assert.ok(hi / lo < 2, lo + '–' + hi);
+});
+
+test('Équipements : plafonds des cumuls (critique, Puissance, Maîtrise, Soin, réduction des dégâts)', async () => {
+  const { S, C, D } = await bench();
+  const capped = S.capHeroStats({ crit: 90, damageBonus: 80, mastery: 70, healingBonus: 200 });
+  assert.deepEqual(capped, { crit: D.STAT_CAPS.crit, damageBonus: D.STAT_CAPS.damageBonus, mastery: D.STAT_CAPS.mastery, healingBonus: D.STAT_CAPS.healingBonus });
+  assert.deepEqual(S.capHeroStats({ crit: 10, damageBonus: 5, mastery: 0, healingBonus: 3 }), { crit: 10, damageBonus: 5, mastery: 0, healingBonus: 3 });
+  // Réduction des dégâts : jamais plus de 75 %, même avec une Défense infinie, 90 % de Résistance et de garde.
+  assert.equal(S.damageTakenFactor({ defense: 1e9, resist: 90, guard: 90 }, 60), 1 - D.STAT_CAPS.reduction / 100);
+  assert.equal(C.mitigateIncoming(1000, { defense: 1e9, resist: 90, guard: 90, dodge: 0 }, 60, () => 0.99, 0).damage, 250);
+  // Panoplie Mythique tout en Résistance, plus 30 % de garde : au plus 75 % des dégâts retirés.
+  const slots = ['weapon', 'armor', 'helm', 'shoulders', 'gloves', 'boots', 'neck', 'ring', 'ring'];
+  const pieces = slots.map(slot => {
+      const v = S.secondaryRange(60, 'Mythique', slot)[1];
+      return { slot, level: 60, rarity: 'Mythique', sec: { resist: v, healing: v } };
+    }),
+    h = S.heroStats(60, pieces, 100);
+  h.guard = 30;
+  assert.ok(S.damageTakenFactor(h, 60) >= 0.25 - 1e-9);
+  // Tout en Puissance et Maîtrise : sous les plafonds, qui ne bornent que les cumuls de talents et d'artéfacts.
+  const dps = S.heroStats(60, slots.map(slot => { const v = S.secondaryRange(60, 'Mythique', slot)[1]; return { slot, level: 60, rarity: 'Mythique', sec: { power: v, mastery: v } }; }), 100);
+  assert.ok(dps.damageBonus < D.STAT_CAPS.damageBonus && dps.mastery < D.STAT_CAPS.mastery, dps.damageBonus.toFixed(1));
+});
+
+test('Équipements : niveau requis et butin d’instance portable dès l’entrée', async () => {
+  const items = await shared('rules/items.js'), W = await shared('data/world.js'), E = await shared('rules/economy.js');
+  for (const level of [1, 7, 30, 59, 60, 63]) assert.equal(items.requiredLevel({ slot: 'helm', level }), Math.min(60, level));
+  // Chaque instance donne un objet du niveau qu'il faut pour y entrer (ou celui du héros dans les Tréfonds).
+  for (const d of W.INSTANCE_DEFS)
+    for (const diff of d.difficulties ? Object.values(d.difficulties) : [null]) {
+      const need = diff ? diff.level : d.level, loot = E.instanceLoot(d, diff, need, () => 0.5);
+      assert.ok(items.requiredLevel({ slot: 'helm', level: loot.level }) <= need, d.name + ' : objet niv. ' + loot.level + ' pour une entrée niv. ' + need);
+    }
 });
 
 // Banc des classes dans le jeu : chaque classe équipée de son niveau frappe un mannequin de son niveau pendant 25 s,

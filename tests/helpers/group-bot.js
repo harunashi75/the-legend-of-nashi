@@ -178,6 +178,14 @@ globalThis.canaanGroupBot = (() => {
       for (const hero of standing) stop(hero);
       return state;
     }
+    // Comme un joueur : une potion de vie sous 45 % des PV, la meilleure qu'il peut boire, dès que le délai le permet.
+    for (const hero of standing)
+      if (hero.player.hp < hero.player.mhp * 0.45 && (hero.potionCd || 0) <= time) {
+        const id = ['vie_majeure', 'vie', 'vie_mineure'].find(
+          k => CANAAN_BAG.count(hero, 'potion', k, 0) > 0 && clampLevel(hero.level) >= POTIONS[k].level
+        );
+        if (id) CANAAN_CONSUMABLES.drinkFor(hero, id);
+      }
     for (const hero of game.heroes) {
       const p = hero.player;
       if (p.dead) continue;

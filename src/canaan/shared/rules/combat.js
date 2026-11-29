@@ -1,17 +1,23 @@
 // @ts-check
 // Règles de combat pures : dégâts infligés et reçus par un héros (Défense, Résistance, déviation, critiques).
 import { CLASS_POWER } from '../data/stats.js';
-import { defenseReduction, incomingGapFactor, levelGapFactor, mobArmor, mobRank } from './stats.js';
+import { damageTakenFactor, incomingGapFactor, levelGapFactor, mobArmor, mobRank } from './stats.js';
 // Module partagé pur (shared/rules) : aucune dépendance au navigateur, au réseau ni aux autres couches.
 
-// Chance de coup critique d'un ennemi : boss de monde 13 %, boss 10 %, élite 6 %, monstre 4 %.
+// Chance de coup critique d'un ennemi : boss de monde 13 %, boss 10 %, élite et gardien 6 %, monstre 4 %.
 /**
- * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean } | null | undefined} enemy
+ * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean, guardian?: unknown } | null | undefined} enemy
  * @returns {number}
  */
 export function enemyCritChance(enemy) {
   const rank = mobRank(enemy);
-  return rank === 'world' ? 0.13 : rank === 'dungeon' ? 0.1 : rank === 'elite' ? 0.06 : 0.04;
+  return rank === 'world'
+    ? 0.13
+    : rank === 'dungeon'
+      ? 0.1
+      : rank === 'elite' || rank === 'guardian'
+        ? 0.06
+        : 0.04;
 }
 // Dégâts finaux d'un coup reçu par un héros. stats : statistiques du héros (heroStats : level, defense, resist,
 // guard, dodge) ; attackerLevel : niveau de l'ennemi (la Défense compte moins contre un ennemi de haut niveau, et
@@ -31,9 +37,7 @@ export function mitigateIncoming(raw, stats, attackerLevel, rng, critChance, cri
   let damage =
       raw *
       (stats.level ? incomingGapFactor(attackerLevel, stats.level) : 1) *
-      (1 - defenseReduction(stats.defense, attackerLevel)) *
-      (1 - Math.min(90, Math.max(0, stats.resist || 0)) / 100) *
-      (1 - Math.min(90, Math.max(0, stats.guard || 0)) / 100),
+      damageTakenFactor(stats, attackerLevel),
     deflected = false,
     crit = false;
   if (rng() < (stats.dodge || 0) / 100) {
@@ -55,7 +59,7 @@ export function mitigateIncoming(raw, stats, attackerLevel, rng, critChance, cri
 /**
  * @param {unknown} value dégâts de base
  * @param {{ level: number, crit: number, critPower: number, damageBonus?: number }} stats
- * @param {{ level?: number, elite?: boolean, boss?: boolean, worldBoss?: boolean }} target
+ * @param {{ level?: number, elite?: boolean, boss?: boolean, worldBoss?: boolean, guardian?: unknown }} target
  * @param {() => number} rng
  * @param {number} [armorFactor]
  * @param {number} [critFactor]

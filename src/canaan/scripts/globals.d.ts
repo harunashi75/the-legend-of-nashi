@@ -120,6 +120,7 @@ declare global {
   var canaanZoneMobLevel: typeof import('../client/game/monster-scaling.js').canaanZoneMobLevel;
   var canStart: typeof import('../shared/rules/quests.js').canStart;
   var canTakeContract: typeof import('../shared/rules/quests.js').canTakeContract;
+  var capHeroStats: typeof import('../shared/rules/stats.js').capHeroStats;
   var CHAPTERS: typeof import('../shared/data/quests.js').CHAPTERS;
   var clampItemLevel: typeof import('../shared/rules/stats.js').clampItemLevel;
   var clampLevel: typeof import('../shared/rules/stats.js').clampLevel;
@@ -148,6 +149,7 @@ declare global {
   var COPPER_PER_SILVER: typeof import('../shared/data/economy.js').COPPER_PER_SILVER;
   var CRAFT_WEAPONS: typeof import('../shared/data/equipment.js').CRAFT_WEAPONS;
   var createInstances: typeof import('../shared/data/world.js').createInstances;
+  var damageTakenFactor: typeof import('../shared/rules/stats.js').damageTakenFactor;
   var decodeLook: typeof import('../shared/data/looks.js').decodeLook;
   var DEFAULT_RELAY: typeof import('../shared/net/messages.js').DEFAULT_RELAY;
   var defaultLook: typeof import('../shared/data/looks.js').defaultLook;
@@ -170,6 +172,7 @@ declare global {
   var ensureWeaponType: typeof import('../shared/rules/items.js').ensureWeaponType;
   var equipItem: typeof import('../client/game/equipment.js').equipItem;
   var evenSecondaries: typeof import('../shared/rules/stats.js').evenSecondaries;
+  var fitSecondaries: typeof import('../shared/rules/stats.js').fitSecondaries;
   var FRESCO: typeof import('../shared/data/quests.js').FRESCO;
   var freshHero: typeof import('../shared/save/schema.js').freshHero;
   var freshSave: typeof import('../shared/save/schema.js').freshSave;
@@ -441,6 +444,8 @@ declare global {
   var scaleBossHp: typeof import('../client/game/monster-scaling.js').scaleBossHp;
   var SECOND_SLOT_OF: typeof import('../shared/data/equipment.js').SECOND_SLOT_OF;
   var SECONDARY_KEYS: typeof import('../shared/data/stats.js').SECONDARY_KEYS;
+  var SECONDARY_ROLL: typeof import('../shared/data/stats.js').SECONDARY_ROLL;
+  var SECONDARY_SLOT: typeof import('../shared/data/stats.js').SECONDARY_SLOT;
   var SECONDARY_STATS: typeof import('../shared/data/stats.js').SECONDARY_STATS;
   var secondaryRange: typeof import('../shared/rules/stats.js').secondaryRange;
   var seededRandom: typeof import('../shared/rules/puzzles.js').seededRandom;
@@ -472,6 +477,7 @@ declare global {
   var splitCoins: typeof import('../shared/rules/economy.js').splitCoins;
   var STACK_TOKEN: typeof import('../shared/net/messages.js').STACK_TOKEN;
   var starCount: typeof import('../shared/rules/quests.js').starCount;
+  var STAT_CAPS: typeof import('../shared/data/stats.js').STAT_CAPS;
   var statBase: typeof import('../shared/rules/stats.js').statBase;
   var STORY_INTRO: typeof import('../shared/data/quests.js').STORY_INTRO;
   var STORY_TITLE: typeof import('../shared/data/quests.js').STORY_TITLE;

@@ -167,7 +167,8 @@ const skillHit=(el=null)=>({skill:true,offensive:true,element:el,multiplier:1});
 const basicHit={basic:true,magic:false};
 function PIXEL_PLACES_COUNT(run){return run('PIXEL_PLACES.length')}
 // Groupe de quatre héros du niveau donné, chacun équipé d'objets de ce niveau et de cette qualité, avec sa classe
-// (hôte Guerrier, alliés Paladin, Chasseur et Berserker) et l'arme de sa classe à la même qualité.
+// (hôte Guerrier, alliés Paladin, Chasseur et Berserker), l'arme de sa classe à la même qualité et dix potions de vie
+// de son niveau (le pilote les boit sous 45 % des PV).
 function groupInDungeon(level,rarity){
  const boot=require('./canaan-runtime.cjs')(source),{run}=boot;
  run(fs.readFileSync(path.join(__dirname,'group-bot.js'),'utf8'));
@@ -177,6 +178,7 @@ function groupInDungeon(level,rarity){
  run('started=true;paused=false;P.dead=false;game.view={notify:()=>{},chat:()=>{}}');
  run('game.hero.level='+level+';game.hero.equipment={...game.hero.equipment,...'+gear('h')+'};'+arm('game.hero','guerrier')+'recomputeStats();refreshWeaponBar();P.hp=P.mhp');
  for(const [n,cls] of [['Lina','paladin'],['Oren','chasseur'],['Maë','berserker']])run('{const h=canaanCreateHero({name:"'+n+'",x:P.x,y:P.y,equipment:'+gear(n)+'});h.level='+level+';'+arm('h',cls)+'recomputeHeroStats(h);h.player.hp=h.player.mhp;game.heroes.push(h)}');
+ run('{const k='+(level>=40?'"vie_majeure"':level>=20?'"vie"':'"vie_mineure"')+';for(const h of game.heroes)CANAAN_BAG.add(h,"potion",k,0,10)}');
  return boot;
 }
 function playInstance(run,index,maxSeconds,prep=''){

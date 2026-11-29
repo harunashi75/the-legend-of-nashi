@@ -15,7 +15,10 @@ import {
   QUALITY_FACTOR,
   RELIC_QUALITY,
   SECONDARY_KEYS,
+  SECONDARY_ROLL,
+  SECONDARY_SLOT,
   SLOT_PROFILE,
+  STAT_CAPS,
   XP_BRACKETS,
   XP_PACE,
   ZONE_LEVELS
@@ -65,16 +68,20 @@ export function itemPrimary(item) {
   const base = statBase(/** @type {Item} */ (item).level ?? 1, /** @type {Item} */ (item).rarity);
   return Object.fromEntries(PRIMARY_KEYS.map((key, i) => [key, Math.max(1, Math.round(base * profile[i]))]));
 }
-// Valeurs possibles d'une statistique secondaire : de 15 % à 40 % de la base (sans plafond : elles grandissent
-// avec le niveau et la qualité).
+// Valeurs possibles d'une statistique secondaire : de 20 % à 35 % de la base (SECONDARY_ROLL), ×1,4 sur un bijou
+// (SECONDARY_SLOT). Elles grandissent avec le niveau et la qualité ; les plafonds sont sur le héros (STAT_CAPS).
 /**
  * @param {number} level
  * @param {string | undefined} rarity
+ * @param {string} [slot] emplacement de l'objet
  * @returns {[number, number]}
  */
-export function secondaryRange(level, rarity) {
-  const base = statBase(level, rarity);
-  return [Math.max(1, Math.round(base * 0.15)), Math.max(1, Math.round(base * 0.4))];
+export function secondaryRange(level, rarity, slot) {
+  const base = statBase(level, rarity) * (SECONDARY_SLOT[slot ?? ''] || 1);
+  return [
+    Math.max(1, Math.round(base * SECONDARY_ROLL.min)),
+    Math.max(1, Math.round(base * SECONDARY_ROLL.max))
+  ];
 }
 // Tire deux statistiques secondaires différentes, de même valeur (crit 14, puissance 14). rng renvoie un nombre dans
 // [0, 1[ ; tirages dans l'ordre : première statistique, valeur, seconde statistique.
@@ -82,11 +89,12 @@ export function secondaryRange(level, rarity) {
  * @param {number} level
  * @param {string | undefined} rarity
  * @param {Rng} rng
+ * @param {string} [slot] emplacement de l'objet
  * @returns {StatMap}
  */
-export function rollSecondaries(level, rarity, rng) {
+export function rollSecondaries(level, rarity, rng, slot) {
   const pool = [...SECONDARY_KEYS],
-    [lo, hi] = secondaryRange(level, rarity),
+    [lo, hi] = secondaryRange(level, rarity, slot),
     pick = () => pool.splice(Math.floor(rng() * pool.length) % pool.length, 1)[0],
     first = pick(),
     value = lo + Math.floor(rng() * (hi - lo + 1));
@@ -102,6 +110,48 @@ export function evenSecondaries(sec) {
   const keys = Object.keys(sec),
     value = Math.round((sec[keys[0]] + sec[keys[1]]) / 2);
   return sec[keys[0]] === sec[keys[1]] ? sec : { [keys[0]]: value, [keys[1]]: value };
+}
+// Secondaires ramenées dans la plage de l'objet (objets tirés avant l'équilibrage des équipements) ; renvoie le même
+// objet s'il y est déjà.
+/**
+ * @param {StatMap} sec secondaires valides (validSecondaries)
+ * @param {number} level
+ * @param {string | undefined} rarity
+ * @param {string} [slot]
+ * @returns {StatMap}
+ */
+export function fitSecondaries(sec, level, rarity, slot) {
+  const [lo, hi] = secondaryRange(level, rarity, slot),
+    fit = Object.fromEntries(Object.entries(sec).map(([k, v]) => [k, Math.max(lo, Math.min(hi, v))]));
+  return Object.keys(sec).every(k => sec[k] === fit[k]) ? sec : fit;
+}
+// Statistiques d'un héros plafonnées (STAT_CAPS) : à appliquer une fois talents et artéfacts ajoutés.
+/**
+ * @template {{ crit: number, damageBonus: number, mastery: number, healingBonus: number }} T
+ * @param {T} st modifié sur place
+ * @returns {T}
+ */
+export function capHeroStats(st) {
+  st.crit = Math.min(STAT_CAPS.crit, st.crit);
+  st.damageBonus = Math.min(STAT_CAPS.damageBonus, st.damageBonus);
+  st.mastery = Math.min(STAT_CAPS.mastery, st.mastery);
+  st.healingBonus = Math.min(STAT_CAPS.healingBonus, st.healingBonus);
+  return st;
+}
+// Part des dégâts reçus qui passe la Défense (contre un attaquant de ce niveau), la Résistance et la garde des
+// talents, jamais sous 1 − STAT_CAPS.reduction (au plus 75 % de réduction en tout).
+/**
+ * @param {{ defense: number, resist?: number, guard?: number }} st
+ * @param {number} attackerLevel
+ * @returns {number}
+ */
+export function damageTakenFactor(st, attackerLevel) {
+  return Math.max(
+    1 - STAT_CAPS.reduction / 100,
+    (1 - defenseReduction(st.defense, attackerLevel)) *
+      (1 - Math.min(90, Math.max(0, st.resist || 0)) / 100) *
+      (1 - Math.min(90, Math.max(0, st.guard || 0)) / 100)
+  );
 }
 // Secondaires enregistrées valides : deux clés connues, différentes, valeurs entières positives.
 /**
@@ -199,10 +249,10 @@ export function zoneLevel(index, heroLevel) {
   const [lo, hi] = ZONE_LEVELS[Math.max(0, Math.min(ZONE_LEVELS.length - 1, index | 0))];
   return Math.max(lo, Math.min(hi, Math.floor(Number(heroLevel)) || 1));
 }
-// Rang d'un ennemi (MOB_RANKS) : boss de monde, boss de raid ou de donjon (raid : il se trouve dans un raid), élite
-// (dont les gardiens de sceau des donjons et les champions titrés des quêtes) ou monstre ordinaire.
+// Rang d'un ennemi (MOB_RANKS) : boss de monde, boss de raid ou de donjon (raid : il se trouve dans un raid), gardien
+// de sceau d'un donjon, élite (dont les champions titrés des quêtes) ou monstre ordinaire.
 /**
- * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean } | null | undefined} m
+ * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean, guardian?: unknown } | null | undefined} m
  * @param {boolean} [raid]
  * @returns {string}
  */
@@ -210,6 +260,7 @@ export function mobRank(m, raid = false) {
   if (!m) return 'normal';
   if (m.worldBoss) return 'world';
   if (m.boss) return raid ? 'raid' : 'dungeon';
+  if (m.guardian !== undefined && m.guardian !== null) return 'guardian';
   return m.elite ? 'elite' : 'normal';
 }
 // Rang donné par un booléen (ancien paramètre « élite ») ou par son nom ; inconnu : monstre ordinaire.
