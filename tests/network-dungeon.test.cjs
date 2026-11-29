@@ -37,8 +37,8 @@ test('Jalon de la phase 6 : quatre joueurs en ligne finissent un donjon ensemble
   // Chaque invité reçoit un équipement d'aventurier (chez l'hôte : c'est lui qui garde les héros).
   ids.forEach((id,k)=>host.run('{const h=game.guests["'+id+'"];h.level=12;h.equipment={...h.equipment,...'+gear('g'+k)+'};recomputeHeroStats(h);h.player.hp=h.player.mhp}'));
   // Un vrai groupe : chacun sa classe, ses talents (deux emplacements au niveau 12) et l'arme de sa classe, Épique
-  // comme le reste de son équipement.
-  host.run('const C=[["paladin",[2,9]],["druide",[1,3]],["elementaliste",[0,5]],["assassin",[1,4]]];game.heroes.forEach((h,i)=>{h.classe={id:C[i][0],talents:C[i][1]};h.weaponTiers={[C[i][0]]:3};CANAAN_SUMMONS.syncPact(h);recomputeHeroStats(h);h.player.hp=h.player.mhp});recomputeStats();refreshWeaponBar();P.hp=P.mhp');
+  // comme le reste de son équipement, et dix potions de vie mineures (le pilote les boit sous 45 % des PV).
+  host.run('const C=[["paladin",[2,9]],["druide",[1,3]],["elementaliste",[0,5]],["assassin",[1,4]]];game.heroes.forEach((h,i)=>{h.classe={id:C[i][0],talents:C[i][1]};h.weaponTiers={[C[i][0]]:3};CANAAN_SUMMONS.syncPact(h);recomputeHeroStats(h);h.player.hp=h.player.mhp;CANAAN_BAG.add(h,"potion","vie_mineure",0,10)});recomputeStats();refreshWeaponBar();P.hp=P.mhp');
   // Débit de l'hôte : octets envoyés au relais.
   host.run('{const s=CANAAN_NET.debug.socket,o=s.send.bind(s);globalThis.__bytes=0;s.send=d=>{__bytes+=d.length;o(d)}}');
   // Le relais est un vrai WebSocket : avant que l'hôte avance, chaque intention envoyée par un invité doit lui être
@@ -72,11 +72,11 @@ test('Jalon de la phase 6 : quatre joueurs en ligne finissent un donjon ensemble
   assert.equal(host.run('game.world.instance'),null,'tout le groupe est ressorti');
   assert.ok(sawDungeon>0,'les invités voyaient le donjon et ses monstres');
   for(let i=0;i<20;i++)await tick();
-  // Chacun son butin : les reliques de chaque invité (61 % par boss) sont dans son sac, chez l'hôte comme chez lui,
+  // Chacun son butin : la pièce du coffre de fin de chaque invité est dans son sac, chez l'hôte comme chez lui,
   // avec sa bourse d'or et sa clé des secrets (boss caché).
   ids.forEach((id,k)=>{
    const G='game.guests["'+id+'"]';
-   const relics=host.run(G+'.inventory.filter(i=>i.origin==="donjon").length');assert.ok(relics<=3,'reliques de '+['Lina','Oren','Maë'][k]);
+   const relics=host.run(G+'.inventory.filter(i=>i.origin==="donjon").length');assert.equal(relics,1,'une pièce du coffre pour '+['Lina','Oren','Maë'][k]);
    assert.ok(guests[k].run('P.gold')>=60,'bourse d’or de '+['Lina','Oren','Maë'][k]);
    assert.equal(guests[k].run('game.hero.inventory.filter(i=>i.origin==="donjon").length'),relics,'visible chez '+['Lina','Oren','Maë'][k]);
    assert.equal(host.run(G+'.player.keys'),1,'clé de '+['Lina','Oren','Maë'][k]);assert.equal(guests[k].run('P.keys'),1,'clé visible chez '+['Lina','Oren','Maë'][k]);

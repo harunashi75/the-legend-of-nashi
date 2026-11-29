@@ -35,6 +35,3 @@ export const DUNGEON_SOLID_PROPS = deepFreeze([
   'pillarlight',
   'dragonskull'
 ]);
-// Coffre de fin d'instance : chance d'une pièce d'équipement en plus par boss vaincu au-delà du premier, pour chaque
-// héros (la première est garantie).
-export const DUNGEON_BOSS_DROP_CHANCE = 0.61;

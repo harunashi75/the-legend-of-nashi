@@ -304,9 +304,9 @@ test('Règles partagées de l’économie : butin garanti d’une instance, pres
  // Monnaie : 100 cuivre = 1 argent, 100 argent = 1 or ; la bourse garde l'or entier et la petite monnaie.
  assert.deepEqual(E.splitCoins(1234567),{gold:123,silver:45,copper:67});assert.deepEqual(E.splitCoins(-5),{gold:0,silver:0,copper:0});
  assert.equal(E.walletCopper(2,150),20150);assert.deepEqual(E.walletFrom(20150),{gold:2,copper:150});
- // Pièces des monstres (cuivre) : plus pour une élite, un boss, un boss mondial.
+ // Pièces des monstres (cuivre) : plus pour une élite, bien plus pour un boss (mondial, de donjon ou de raid).
  assert.equal(E.mobCoins(1),35);assert.equal(E.mobCoins(60),9740);assert.ok(E.mobCoins(30,'elite')>E.mobCoins(30));
- assert.ok(E.mobCoins(30,'worldBoss')>E.mobCoins(30,'boss'));
+ assert.ok(E.mobCoins(30,'worldBoss')>E.mobCoins(30,'elite'));assert.equal(E.mobCoins(30,'boss'),E.mobCoins(30),'plus de sorte « boss » à part');
  // Butin : tranches de dix niveaux, gemmes plus rares plus haut, points de raffinement d'une pièce et des gemmes.
  assert.equal(E.lootBand(1),0);assert.equal(E.lootBand(10),0);assert.equal(E.lootBand(11),1);assert.equal(E.lootBand(60),5);assert.equal(E.lootBand(99),5);
  assert.equal(E.rollGem(5,seq([0])),'rubis');assert.equal(E.rollGem(60,seq([0.999])),'jadeite');assert.equal(E.rollGem(5,seq([0.999])),'adamante');

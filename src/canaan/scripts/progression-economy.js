@@ -35,16 +35,11 @@ function dropTierGear(index, hero = game.hero) {
 function prestigeRoll(kind) {
   return rollPrestige(kind, Math.random);
 }
-function awardBossLoot(source, index, hero = game.hero) {
-  if (source === 'dungeon') dropTierGear(index, hero);
-}
-// Équipement du coffre de fin d'instance pour un héros : une pièce garantie, puis une chance par autre boss vaincu
-// (DUNGEON_BOSS_DROP_CHANCE), comme quand chaque boss en lâchait une.
-function grantChestGear(index, hero, bosses) {
-  let pieces = 1;
-  for (let i = 1; i < Math.max(1, bosses); i++) if (Math.random() < DUNGEON_BOSS_DROP_CHANCE) pieces++;
-  for (let i = 0; i < pieces; i++) dropTierGear(index, hero);
-  return pieces;
+// Équipement du coffre de fin d'instance pour un héros : une seule pièce, du niveau de l'instance. Les boss ne
+// lâchent pas d'équipement.
+function grantChestGear(index, hero) {
+  dropTierGear(index, hero);
+  return 1;
 }
 // Butin d'un ennemi pour un héros (kind : normal, elite, boss, worldBoss ; MOB_LOOT) : des trésors à vendre dans
 // l'inventaire et des gemmes de raffinement dans les matériaux. Inventaire plein : le trésor reste au sol ; matériaux

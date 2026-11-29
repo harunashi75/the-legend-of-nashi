@@ -120,7 +120,7 @@ function recordKill(m, hero = game.hero) {
   }
   // Monstre normal ou élite (dans le monde, les Tréfonds, les donjons et les raids) : trésors à vendre et gemmes de
   // raffinement, au niveau du monstre (grantMobLoot) ; plus d'équipement. Boss d'instance : dungeons.js, pour chaque
-  // héros du groupe ; boss mondiaux : onWorldBossKilled.
+  // héros du groupe, comme un boss mondial ; boss mondiaux : onWorldBossKilled.
   if (!m.boss && !m.worldBoss) grantMobLoot(hero, m.elite ? 'elite' : 'normal', canaanMobLevel(m));
   // Apparences (garde-robe) : une petite chance sur chaque monstre, plus sur les élites et les boss mondiaux. Les
   // boss d'instance tirent la leur dans dungeons.js, pour chaque héros du groupe.
@@ -622,8 +622,8 @@ function spawnRewardChest() {
   game.world.chests = [{ id: 'instance_' + game.world.instance.index, x: spot.x, y: spot.y, instance: true }];
 }
 // Coffre de fin d'instance : une bourse d'or (400–600 en donjon, 1 000–1 500 en raid, ×1,5 en héroïque), la grosse
-// récompense d'XP et l'équipement de l'instance pour chaque héros du groupe (grantChestGear : une pièce garantie, puis
-// une chance par autre boss vaincu). Les boss, eux, lâchent des trésors, des gemmes et des pièces.
+// récompense d'XP et une pièce d'équipement du niveau de l'instance pour chaque héros du groupe (grantChestGear). Les
+// ennemis de l'instance lâchent comme ceux du monde : trésors, gemmes et pièces (un boss comme un boss mondial).
 // Coffre secret de l'île ou des Tréfonds : il faut une clé des secrets (boss cachés des donjons) ; seul celui qui
 // l'ouvre est récompensé : un équipement Épique au niveau de la zone, et 200 à 400 or.
 // Coffre encore fermé à moins de 2 cases d'une position (coffre secret du monde ou coffre de fin d'instance).
@@ -655,7 +655,7 @@ function openNearbyChest(hero = game.hero) {
       );
       member.player.gold += gold;
       canaanLootNotice(member, '💰 +' + gold + ' or dans le coffre');
-      grantChestGear(index, member, game.world.instance.bossesDown || 1);
+      grantChestGear(index, member);
     }
   } else {
     if (!CANAAN_BAG.count(hero, 'key', 'secret')) {

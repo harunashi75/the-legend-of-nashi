@@ -359,8 +359,7 @@ export default {
   'Ouverture du relais sur ton réseau Tailscale…': 'Opening the relay on your Tailscale network…',
   'Relais impossible.': 'Relay unavailable.',
   'Invitation copiée : colle-la à tes amis': 'Invitation copied: paste it to your friends',
-  '{n} % de chance par boss et par héros (0 à {m} objets)':
-    '{n}% chance per boss and per hero (0 to {m} items)',
+  '1 pièce par héros dans le coffre de fin': '1 piece per hero in the final chest',
   'boss cachés : clé des secrets': 'hidden bosses: key of secrets',
   'PV et dégâts standards de l’instance.': 'Standard instance HP and damage.',
   'Ennemis : +{n} % PV et +{m} % dégâts calculés.': 'Enemies: +{n}% HP and +{m}% damage calculated.',

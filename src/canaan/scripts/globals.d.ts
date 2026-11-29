@@ -160,7 +160,6 @@ declare global {
   var DUNGEON_ARENA_LAYOUT: typeof import('../shared/data/dungeons.js').DUNGEON_ARENA_LAYOUT;
   var DUNGEON_ARENA_PALETTE: typeof import('../shared/data/dungeons.js').DUNGEON_ARENA_PALETTE;
   var DUNGEON_ARENA_SHEET: typeof import('../shared/data/dungeons.js').DUNGEON_ARENA_SHEET;
-  var DUNGEON_BOSS_DROP_CHANCE: typeof import('../shared/data/dungeons.js').DUNGEON_BOSS_DROP_CHANCE;
   var DUNGEON_ENTRY: typeof import('../shared/data/dungeons.js').DUNGEON_ENTRY;
   var DUNGEON_LAYOUTS: typeof import('../shared/data/dungeons.js').DUNGEON_LAYOUTS;
   var DUNGEON_PALETTES: typeof import('../shared/data/dungeons.js').DUNGEON_PALETTES;
@@ -533,7 +532,6 @@ declare global {
   var CANAAN_BASIC_ATTACK: any;
   var CANAAN_BOOTSTRAP: any;
   var CANAAN_BOOT_ERROR: any;
-  var CANAAN_BOSS_DROP_CHANCE: any;
   var CANAAN_BOSS_MECHANICS: any;
   var CANAAN_BUFF_BAR: any;
   var CANAAN_CAMP_LIFE: any;

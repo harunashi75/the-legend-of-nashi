@@ -2,7 +2,6 @@
 // Portails des donjons et raids : niveau requis, niveau des ennemis, butin (chances par boss) et choix de la difficulté.
 // game-core.js l'ouvre (CANAAN_PORTALS.open) et lui branche ce qu'il lit de la partie (connect).
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
-import { DUNGEON_BOSS_DROP_CHANCE } from '../../shared/data/dungeons.js';
 import { PRESTIGE_DROPS } from '../../shared/data/equipment.js';
 import { rarityInfo } from '../../shared/rules/items.js';
 import { tt } from '../i18n/i18n.js';
@@ -37,16 +36,10 @@ function prestigeText(kind) {
     )
     .join('');
 }
-// Chances d'équipement d'une instance : chaque boss (hors boss cachés) a 61 % de chance de donner un objet à chaque
-// héros, d'où 0 à 3 objets par donjon et 0 à 6 par raid ; les boss cachés donnent une clé des secrets.
-/** @param {boolean} raid */
-function lootOdds(raid) {
-  return (
-    Math.round(DUNGEON_BOSS_DROP_CHANCE * 100) +
-    ' % de chance par boss et par héros (0 à ' +
-    (raid ? 6 : 3) +
-    ' objets) · boss cachés : clé des secrets'
-  );
+// Équipement d'une instance : une pièce par héros dans le coffre de fin ; les boss n'en lâchent pas, les boss cachés
+// donnent une clé des secrets.
+function lootOdds() {
+  return '1 pièce par héros dans le coffre de fin · boss cachés : clé des secrets';
 }
 // Une carte de difficulté : conditions, butin et puissance des ennemis.
 /**
@@ -84,7 +77,7 @@ function difficultyCard(index, key, mode, lv) {
     ' — niveau ' +
     mode.level +
     '</b><br><small>' +
-    lootOdds(true) +
+    lootOdds() +
     prestigeText(mode.prestige) +
     '</small></p><p class="muted">' +
     power +
@@ -150,7 +143,7 @@ function openPortal(n) {
         '">Rare</b> (' +
         Math.round((PRESTIGE_DROPS[d.prestige]?.[0]?.[1] || 0) * 100) +
         ' %) · ' +
-        lootOdds(false) +
+        lootOdds() +
         '</p><button data-action="enterInstance" data-instance="' +
         n.instance +
         '">⚔️ Entrer</button>'
@@ -179,7 +172,7 @@ function openPortal(n) {
       ' — niveau ' +
       d.level +
       '</b> · ' +
-      lootOdds(!!d.raid) +
+      lootOdds() +
       '</p><button data-action="enterInstance" data-instance="' +
       n.instance +
       '" ' +

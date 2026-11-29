@@ -705,7 +705,7 @@
   };
   const host = () => game.mode !== 'guest' && !game.world.instance?.guestView;
   // Mort d'un boss d'instance. Boss caché : une clé des secrets pour chaque héros. Boss : trésors et gemmes pour
-  // chacun (l'équipement est dans le coffre de fin), puis la herse de sa salle se lève. Renvoie true au dernier boss
+  // chacun, comme un boss mondial (l'équipement est dans le coffre de fin, une pièce), puis la herse de sa salle se lève. Renvoie true au dernier boss
   // (instance terminée).
   function onInstanceBossDown(m) {
     const inst = game.world.instance;
@@ -718,7 +718,7 @@
       // La clé va dans le sac (piles de 20), même plein : elle n'est jamais perdue.
       for (const h of members()) {
         CANAAN_BAG.add(h, 'key', 'secret', 0, 1);
-        grantMobLoot(h, 'boss', canaanMobLevel(m));
+        grantMobLoot(h, 'worldBoss', canaanMobLevel(m));
         CANAAN_WARDROBE.drop('secretBoss', h);
         CANAAN_MOUNTS.drop('secretBoss', h);
         canaanLootNotice(
@@ -734,7 +734,7 @@
       return false;
     }
     for (const h of members()) {
-      grantMobLoot(h, 'boss', canaanMobLevel(m));
+      grantMobLoot(h, 'worldBoss', canaanMobLevel(m));
       // Apparence : chance propre à chaque héros (plus haute et plus belle en raid).
       CANAAN_WARDROBE.drop(instances[i].raid ? 'raid' : 'dungeon', h);
       CANAAN_MOUNTS.drop(instances[i].raid ? 'raid' : 'dungeon', h);
@@ -1568,8 +1568,6 @@
     dungeonMinimapColor: ART.dungeonMinimapColor,
     arenaLayout,
     CANAAN_DUNGEON_AUDIT: auditDungeon,
-    // Chance d'équipement de chaque boss, pour chaque héros (fiche des portails).
-    CANAAN_BOSS_DROP_CHANCE: DUNGEON_BOSS_DROP_CHANCE,
     // Exploration : interaction (E), ce qui est à portée, état copié chez les invités, brouillard de la carte.
     CANAAN_DUNGEON_EXPLORE: Object.freeze({
       exitSpot,

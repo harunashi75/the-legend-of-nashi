@@ -86,17 +86,14 @@
       hero.kills++;
       chat('Système', m.t + ' vaincu ! Ramasse le butin.');
       burst(m.x, m.y, '#ffd54a', 24);
-      // Pièces au sol (en cuivre) : selon le niveau et la sorte du monstre (mobCoins) ; m.g = 0 : rien (invocations,
-      // clones, renforts).
+      // Pièces au sol (en cuivre) : selon le niveau et la sorte du monstre (mobCoins ; un boss d'instance comme un boss
+      // mondial) ; m.g = 0 : rien (invocations, clones, renforts).
       if (m.g > 0)
         game.world.drops.push({
           x: m.x,
           y: m.y,
           t: 'or',
-          v: mobCoins(
-            canaanMobLevel(m),
-            m.worldBoss ? 'worldBoss' : m.boss ? 'boss' : m.elite ? 'elite' : 'normal'
-          ),
+          v: mobCoins(canaanMobLevel(m), m.worldBoss || m.boss ? 'worldBoss' : m.elite ? 'elite' : 'normal'),
           life: 600
         });
       const idx = game.world.monsters.indexOf(m);

@@ -75,7 +75,7 @@ test('Donjons et raids compacts : énigmes propres à chaque instance, salles ca
  assert.equal(run('JSON.stringify(makeDungeon(7))===JSON.stringify(makeDungeon(7))'),true);
  run('game.hero.level=60;CANAAN_PORTALS.open({instance:6})');
  assert.match(g.document.getElementById('window').innerHTML,/Boss \(6\) : Le Maître-Chien Ravageur → Sire Écorcheur/);
- assert.match(g.document.getElementById('window').innerHTML,/61 % de chance par boss et par héros \(0 à 6 objets\)/);assert.doesNotMatch(g.document.getElementById('window').innerHTML,/100 % garanti/);
+ assert.match(g.document.getElementById('window').innerHTML,/1 pièce par héros dans le coffre de fin/);assert.doesNotMatch(g.document.getElementById('window').innerHTML,/100 % garanti/);
  run('closePanels()');
  // Chaque énigme de chaque instance se résout comme un joueur la résoudrait.
  run('game.hero.level=60;recomputeStats();started=true;paused=false');
@@ -258,8 +258,8 @@ test('Jalon de la phase 2 : quatre héros explorent un donjon sans écran, énig
  assert.ok(r.phases.includes('exploration'),r.phases.join());assert.equal(r.phases.at(-1),'sortie');assert.equal(run('canaanGroupBot.state.done'),true);
  assert.equal(run('game.world.instance'),null,'le groupe est ressorti');assert.ok(r.seconds<700,'terminé en '+r.seconds+' s');
  assert.ok(r.heroes.every(h=>!h.dead),'personne n’est tombé');
- // Butin : l'équipement du coffre (1 à 3 objets), la bourse du coffre et une clé des secrets pour chacun.
- assert.ok(r.heroes.every(h=>h.relics.length<=3&&h.relics.every(x=>/^Rare (7|8|9|10)$/.test(x))&&h.purse>=60&&h.keys===1),JSON.stringify(r.heroes));
+ // Butin : une pièce d'équipement du coffre, la bourse du coffre et une clé des secrets pour chacun.
+ assert.ok(r.heroes.every(h=>h.relics.length===1&&h.relics.every(x=>/^Rare (7|8|9|10)$/.test(x))&&h.purse>=60&&h.keys===1),JSON.stringify(r.heroes));
  assert.ok(r.heroes.reduce((n,h)=>n+h.kills,0)>=r.foes,'tous les ennemis, les boss et leurs renforts sont abattus');
  assert.ok(r.heroes.slice(1).some(h=>h.kills>0),'les alliés participent');
  assert.equal(errors.length,0,errors.join('\n'));
@@ -350,7 +350,7 @@ test('Données partagées des donjons : une structure et des créatures par inst
  });
  assert.equal(D.DUNGEON_ARENA_LAYOUT.shape,'hall');
  assert.ok(D.DUNGEON_SOLID_PROPS.every(p=>typeof p==='string')&&D.DUNGEON_SOLID_PROPS.includes('pillar'));
- assert.ok(D.DUNGEON_BOSS_DROP_CHANCE>0&&D.DUNGEON_BOSS_DROP_CHANCE<1);
+ assert.equal('DUNGEON_BOSS_DROP_CHANCE' in D,false,'les boss ne lâchent plus d’équipement');
 });
 
 test('Une fiche par donjon : chaque instance a son fichier, l’ordre des sauvegardes est fixe, une fiche fautive est refusée',async()=>{

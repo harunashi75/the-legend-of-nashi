@@ -17,6 +17,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Chaque emplacement a son rôle** : l’arme porte l’Attaque, les armures la Défense et la Vitalité ; collier et bagues ont moins de principales mais des secondaires ×1,4.
 - **Secondaires** : tirage resserré (20 à 35 % de la base au lieu de 15 à 40 %) ; les objets déjà tirés sont ramenés dans leur nouvelle plage.
 - **Gardiens de sceau** des donjons : un rang à eux (×2,5 PV, coups d’un monstre ordinaire). Venus à trois en raid, ils écrasaient en 4 s le héros qu’ils encerclaient.
+- **Butin des donjons et raids** : seul le **coffre de fin** donne de l’équipement, **une pièce** du niveau de l’instance par héros (plus de chance supplémentaire par boss). Les ennemis d’instance lâchent comme dehors : monstres et élites comme ceux du monde, boss comme un boss mondial (trésors, gemmes et pièces).
 - **Plafonds des cumuls** : critique 60 %, Puissance et Maîtrise +40 %, Soin +60 %, réduction des dégâts reçus 75 % au plus (une panoplie Mythique tout en Résistance avec les talents de garde atteignait 84 %).
 
 ## [0.13.0] — 2026-11-29

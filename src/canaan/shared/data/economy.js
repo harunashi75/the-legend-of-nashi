@@ -41,22 +41,21 @@ export const BAG_LEGACY_MAX = 9;
 
 // ---------------------------------------------------------------- Butin des monstres
 // Pièces lâchées au sol par un monstre (en cuivre) : base + parNiveau × niveau + parNiveau2 × niveau², multipliées
-// pour une élite, un boss d'instance ou un boss mondial.
+// pour une élite ou un boss (boss mondial, et boss de donjon ou de raid : le même butin).
 export const MOB_COINS = Object.freeze({
   base: 20,
   perLevel: 12,
   perLevel2: 2.5,
   elite: 3.5,
-  boss: 12,
   worldBoss: 40
 });
 // Ce que lâche chaque sorte d'ennemi, en plus de ses pièces : chance d'un trésor à vendre (treasure, puis trésors en
 // plus : treasures), chance d'une gemme de raffinement (gem, puis gems en plus). Ennemis des donjons et des raids :
-// comme ceux du monde ; boss d'instance et boss mondiaux : plusieurs à coup sûr.
+// comme ceux du monde (monstre, élite ; un boss de donjon ou de raid lâche comme un boss mondial : plusieurs à coup
+// sûr). L'équipement d'une instance ne vient que de son coffre de fin.
 export const MOB_LOOT = deepFreeze({
   normal: { treasure: 0.35, treasures: 1, gem: 0.25, gems: 1 },
   elite: { treasure: 1, treasures: 2, gem: 1, gems: 2 },
-  boss: { treasure: 1, treasures: 3, gem: 1, gems: 3 },
   worldBoss: { treasure: 1, treasures: 5, gem: 1, gems: 6 }
 });
 // Tranches de niveau du butin (1–10, 11–20 … 51–60) : la tranche d'un monstre choisit ses trésors et ses gemmes.

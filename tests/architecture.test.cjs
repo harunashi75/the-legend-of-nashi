@@ -294,7 +294,7 @@ test('Systèmes regroupés : une définition par entrée, aucun ancien captureur
 });
 
 test('Surcharges consolidées : une seule définition et comportements fusionnés conservés',()=>{
- for(const name of ['drawPixelRoads','openNearbyChest','spawnWorldBosses','leaveInstance','pauseToTitle','saveGame','loadGame','drawPixelMob','heroLevel','awardBossLoot','lootRarity','openShop','grantMobLoot','openDialog','onWorldBossKilled','renderTalents','updateZoneDisplay','updateWorld']){
+ for(const name of ['drawPixelRoads','openNearbyChest','spawnWorldBosses','leaveInstance','pauseToTitle','saveGame','loadGame','drawPixelMob','heroLevel','lootRarity','openShop','grantMobLoot','openDialog','onWorldBossKilled','renderTalents','updateZoneDisplay','updateWorld']){
   const pattern=new RegExp('(?:function\\s+'+name+'\\s*\\(|\\b'+name+'\\s*=\\s*function\\s*\\()','g');
   assert.equal([...source.matchAll(pattern)].length,1,name);
   assert.doesNotMatch(source,new RegExp('(?:const|let)\\s+\\w+\\s*=\\s*'+name+'\\s*;'),name);

@@ -174,7 +174,7 @@ export function walletFrom(total) {
   const n = Math.max(0, Math.floor(Number(total) || 0));
   return { gold: Math.floor(n / COPPER_PER_GOLD), copper: n % COPPER_PER_GOLD };
 }
-// Pièces (en cuivre) lâchées par un monstre de son niveau ; kind : 'normal', 'elite', 'boss' ou 'worldBoss'.
+// Pièces (en cuivre) lâchées par un monstre de son niveau ; kind : 'normal', 'elite' ou 'worldBoss' (tout boss).
 /**
  * @param {unknown} level
  * @param {string} [kind]
@@ -182,14 +182,7 @@ export function walletFrom(total) {
  */
 export function mobCoins(level, kind = 'normal') {
   const lv = Math.max(1, Number(level) || 1),
-    mult =
-      kind === 'elite'
-        ? MOB_COINS.elite
-        : kind === 'boss'
-          ? MOB_COINS.boss
-          : kind === 'worldBoss'
-            ? MOB_COINS.worldBoss
-            : 1;
+    mult = kind === 'elite' ? MOB_COINS.elite : kind === 'worldBoss' ? MOB_COINS.worldBoss : 1;
   return Math.round((MOB_COINS.base + MOB_COINS.perLevel * lv + MOB_COINS.perLevel2 * lv * lv) * mult);
 }
 
