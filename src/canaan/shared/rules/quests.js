@@ -11,7 +11,8 @@ import {
   TRADE_CHAIN
 } from '../data/quests.js';
 import { GUILD_BOARD_SIZE, GUILD_RANKS, GUILD_REFRESH_MS } from '../data/guild.js';
-import { clampLevel, levelXpShare } from './stats.js';
+import { XP_FRONTIER, XP_REWARDS, ZONE_LEVELS, MAX_LEVEL } from '../data/stats.js';
+import { clampLevel, penaltyGap, xpToNext, xpUnit } from './stats.js';
 
 /**
  * Une étape : sa mécanique (k), son texte et les réglages propres à cette mécanique (voir shared/data/quests.js).
@@ -58,18 +59,50 @@ export const questById = id => ALL.find(q => q.id === id) || null;
 // Niveau d'une quête pour un héros : le sien pour une quête à tout niveau (Interlude), sinon le niveau conseillé.
 /** @type {(quest: Quest | null | undefined, heroLevel?: number) => number} */
 export const questLevel = (quest, heroLevel = 1) => clampLevel(quest?.scaled ? heroLevel : quest?.level);
-// XP d'une quête : une part de son niveau de référence (80 % pour une principale, 45 % pour une secondaire),
-// soit ≈ 53 % et 30 % d'un niveau réel (XP_PACE).
-// Un bon coup de pouce, jamais nécessaire pour monter jusqu'au niveau 60.
+// Quêtes de l'histoire, dans l'ordre (sans l'Interlude, à tout niveau).
+const STORY = ALL.filter(q => q.main && !q.scaled).sort((a, b) => a.id - b.id);
+// Frontière d'histoire : niveau maximum de la zone du chapitre en cours (prochaine quête de l'histoire pas encore
+// faite) ; histoire finie (ou état inconnu) : niveau maximum.
 /**
- * @param {Quest | null | undefined} quest
- * @param {number} [heroLevel] niveau du héros (quêtes à tout niveau)
+ * @param {{ done?: Record<number, number> } | null | undefined} st
  * @returns {number}
  */
-export function questXp(quest, heroLevel = 1) {
-  const level = Math.min(59, questLevel(quest, heroLevel));
-  const rank = contractRank(quest);
-  return Math.round(levelXpShare(level) * (rank ? rank.xpShare : quest?.main ? 0.8 : 0.45));
+export function storyFrontier(st) {
+  const done = st?.done;
+  if (!done) return MAX_LEVEL;
+  const next = STORY.find(q => !done[q.id]);
+  return next ? (ZONE_LEVELS[next.chapter] || ZONE_LEVELS[ZONE_LEVELS.length - 1])[1] : MAX_LEVEL;
+}
+// Frein d'histoire (XP_FRONTIER) : −15 % par niveau au-delà de la frontière, jusqu'à 25 %.
+/** @type {(heroLevel: number, frontier: number) => number} */
+export const frontierFactor = (heroLevel, frontier) => {
+  const over = clampLevel(heroLevel) - frontier;
+  return over <= 0 ? 1 : Math.max(XP_FRONTIER.floor, 1 - XP_FRONTIER.step * over);
+};
+// XP d'une quête, en unités (XP_REWARDS) — les quêtes sont la principale source d'XP :
+//  - histoire : à son niveau conseillé, moins si le héros l'a dépassé (rien à 10 niveaux de plus) ;
+//  - contrat de guilde et Interlude : au niveau du héros, freinés s'il a dépassé la zone de son chapitre (st : état
+//    des quêtes du héros) ;
+//  - jamais plus d'un niveau entier d'un coup (questCap).
+/**
+ * @param {Quest | null | undefined} quest
+ * @param {number} [heroLevel] niveau du héros
+ * @param {{ done?: Record<number, number> } | null} [st] état des quêtes du héros (frein d'histoire)
+ * @returns {number}
+ */
+export function questXp(quest, heroLevel = 1, st = null) {
+  if (!quest) return 0;
+  const hero = clampLevel(heroLevel),
+    level = questLevel(quest, hero),
+    rank = contractRank(quest);
+  let amount;
+  if (rank || quest.scaled)
+    amount =
+      xpUnit(level) *
+      (rank ? XP_REWARDS.contract * (rank.xpRate || 1) : XP_REWARDS.interlude) *
+      frontierFactor(hero, storyFrontier(st));
+  else amount = xpUnit(level) * XP_REWARDS.story * penaltyGap(level, hero);
+  return Math.round(Math.min(amount, xpToNext(hero) * XP_REWARDS.questCap || amount));
 }
 // Or d'une quête : celui de sa récompense ; à tout niveau, il suit le héros comme celui des quêtes de la surface.
 /** @type {(quest: Quest | null | undefined, heroLevel?: number) => number} */

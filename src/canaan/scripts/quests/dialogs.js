@@ -46,7 +46,7 @@
           special = first && (r.flags || r.jewel || r.recipe || r.fishXp || r.item === 'Légendaire');
         return (
           '+' +
-          questXp(q, level) +
+          questXp(q, level, stateOf(game.hero)) +
           ' XP · +' +
           questGold(q, level) +
           ' or · +' +
@@ -56,7 +56,14 @@
           (special ? ' · la première fois : ' + r.text : '')
         );
       }
-      return '+' + questXp(q, level) + ' XP · +' + questGold(q, level) + ' or · ' + q.reward.text;
+      return (
+        '+' +
+        questXp(q, level, stateOf(game.hero)) +
+        ' XP · +' +
+        questGold(q, level) +
+        ' or · ' +
+        q.reward.text
+      );
     }
     // Madame Nacre : la collection de coquillages chantants et ses paliers.
     function talkCollector(npc) {

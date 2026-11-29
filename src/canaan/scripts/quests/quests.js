@@ -604,7 +604,7 @@
         CANAAN_PROF.questReward(hero, { fishXp: r.fishXp || 0, goldenFish: r.goldenFish || 0 });
     }
     giveGear(level, 'quest', rank?.better && Math.random() < rank.better ? 'Légendaire' : rank?.item, hero);
-    canaanGrantXp(hero, questXp(q, level), hero.player);
+    canaanGrantXp(hero, questXp(q, level, st), hero.player);
     tell(
       hero,
       '🏆 Contrat rempli : ' +
@@ -646,7 +646,7 @@
     if (r.item) giveGear(clampLevel(hero.level), 'quest', r.item, hero);
     if (r.fishXp || r.goldenFish)
       CANAAN_PROF.questReward(hero, { fishXp: r.fishXp || 0, goldenFish: r.goldenFish || 0 });
-    canaanGrantXp(hero, questXp(q, level), hero.player);
+    canaanGrantXp(hero, questXp(q, level, st), hero.player);
     tell(hero, '🏆 Quête terminée : ' + q.title + ' · +' + gold + ' or · ' + r.text);
     if (hero === game.hero) {
       CANAAN_SOUND.cue('levelup');

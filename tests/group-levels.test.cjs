@@ -20,7 +20,9 @@ test('Chacun à son niveau : monstres à niveau fixe, chacun frappe et encaisse 
   run('globalThis.__hurt=h=>{let n=0;for(let i=0;i<20;i++)n+=CANAAN_STATS_INCOMING(wolf,null,h);return n}');
   assert.ok(run('__hurt(lina)')>run('__hurt(game.hero)'),'Lina encaisse plus, sans armure');
   // XP : le vainqueur et ses alliés proches gagnent chacun selon leur propre niveau.
-  run('game.hero.exp=0;lina.exp=0;wolf.hp=1;canaanDamageMonster(wolf,10)');
+  // (un loup de niveau 20 ne rapporte plus rien à l'hôte de niveau 30 : 10 niveaux de moins)
+  assert.equal(run('mobXp(20,30)'),0);
+  run('game.hero.exp=0;lina.exp=0;wolf.level=22;wolf.hp=1;canaanDamageMonster(wolf,10)');
   assert.ok(run('lina.level')>1||run('lina.exp')>0,'Lina gagne de l’XP');
   assert.ok(run('game.hero.exp')>0,'l’hôte aussi');
   assert.equal(errors.length,0,errors.join('\n'));}

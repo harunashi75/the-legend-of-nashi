@@ -13,8 +13,8 @@ export const GUILD_MASTER = 'Maîtresse Ysolde';
 // (à l'heure pile, et 15, 30, 45 minutes après).
 export const GUILD_BOARD_SIZE = 3;
 export const GUILD_REFRESH_MS = 15 * 60 * 1000;
-// Rangs : titre, genre de contrats, renommée qu'il faut avoir réunie, renommée d'un contrat de ce rang, part d'un
-// niveau d'XP, multiplicateur d'or, qualité de l'équipement offert (et chance d'un cran au-dessus), couleur.
+// Rangs : titre, genre de contrats, renommée qu'il faut avoir réunie, renommée d'un contrat de ce rang,
+// multiplicateur d'XP (XP_REWARDS.contract), multiplicateur d'or, qualité de l'équipement offert (et chance d'un cran au-dessus), couleur.
 export const GUILD_RANKS = deepFreeze([
   {
     id: 'F',
@@ -22,7 +22,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Simples',
     fame: 0,
     gain: 10,
-    xpShare: 0.3,
+    xpRate: 1,
     gold: 1,
     item: 'Peu commun',
     color: '#b8b0a4'
@@ -33,7 +33,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Standards',
     fame: 50,
     gain: 15,
-    xpShare: 0.33,
+    xpRate: 1.05,
     gold: 1.15,
     item: 'Peu commun',
     color: '#7ec46a'
@@ -44,7 +44,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Plus variés',
     fame: 170,
     gain: 20,
-    xpShare: 0.36,
+    xpRate: 1.1,
     gold: 1.3,
     item: 'Rare',
     color: '#5ab0e8'
@@ -55,7 +55,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Élites',
     fame: 370,
     gain: 30,
-    xpShare: 0.39,
+    xpRate: 1.15,
     gold: 1.45,
     item: 'Rare',
     color: '#b07ef0'
@@ -66,7 +66,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Difficiles',
     fame: 730,
     gain: 40,
-    xpShare: 0.42,
+    xpRate: 1.2,
     gold: 1.6,
     item: 'Épique',
     color: '#f0a040'
@@ -77,7 +77,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Exceptionnels',
     fame: 1290,
     gain: 50,
-    xpShare: 0.45,
+    xpRate: 1.25,
     gold: 1.75,
     item: 'Épique',
     color: '#f05a4a'
@@ -88,7 +88,7 @@ export const GUILD_RANKS = deepFreeze([
     tier: 'Prestigieux',
     fame: 2090,
     gain: 60,
-    xpShare: 0.5,
+    xpRate: 1.3,
     gold: 2,
     item: 'Épique',
     better: 0.25,

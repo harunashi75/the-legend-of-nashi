@@ -36,7 +36,7 @@ test('Progression : niveaux 1 à 60, XP des monstres, des boss et des instances,
  // XP d'un monstre : le niveau monte, les PV et le mana reviennent au maximum ; un emplacement de talent au niveau 10.
  run('globalThis.kill=(lv,extra={})=>{const m={t:"Loup",x:P.x+30,y:P.y,hp:1,mhp:1,r:14,g:0,level:lv,_levelHp:true,...extra};game.world.monsters.push(m);canaanDamageMonster(m,999)}');
  run('P.hp=1;kill(3)');assert.ok(run('game.hero.exp')>0||run('game.hero.level')>1);
- for(let i=0;i<40&&run('game.hero.level')<5;i++)run('P.hp=1;kill(5)');
+ for(let i=0;i<150&&run('game.hero.level')<5;i++)run('P.hp=1;kill(5)');
  assert.ok(run('game.hero.level')>=5,'niveau '+run('game.hero.level'));assert.equal(run('P.hp'),run('P.mhp'),'PV rendus à la montée de niveau');
  assert.equal(run('CANAAN_CLASS.audit().slots'),1,'un emplacement de talent avant le niveau 10');
  // Barre d'XP et niveau dans l'affichage tête haute.
@@ -51,13 +51,13 @@ test('Progression : niveaux 1 à 60, XP des monstres, des boss et des instances,
  run('game.hero.exp=0;game.world.instance={};kill(30);game.world.instance=null');assert.equal(run('game.hero.exp'),Math.round(mobXpAt(30,30)*0.75));
  run('game.hero.exp=0;kill(30,{worldBoss:true,worldBossId:"leviathan",t:"Léviathan"})');assert.equal(run('game.hero.exp'),run('bossXp(30,"world")'));
  run('game.hero.level=10;game.hero.exp=0;CANAAN_PROGRESSION.clearInstanceXp(0,game.hero)');
- // Le coffre d'un donjon rapporte un quart d'un niveau de l'instance (les boss en donnent autant chacun ou presque),
- // sans en faire gagner plusieurs d'un coup.
- assert.ok(run('game.hero.level>10||game.hero.exp===clearXp(9,false,10)'),'un donjon fini rapporte un quart de niveau');
- assert.ok(run('clearXp(9,false)>levelXpShare(9)*0.2'));assert.ok(run('game.hero.level')<=11,'mais pas plusieurs niveaux');
+ // Le coffre d'un donjon rapporte ≈ un tiers de niveau de l'instance (les boss un peu moins chacun), sans en faire
+ // gagner plusieurs d'un coup.
+ assert.ok(run('game.hero.level>10||game.hero.exp===clearXp(9,false,10)'),'un donjon fini rapporte un tiers de niveau');
+ assert.ok(run('clearXp(9,false)>xpToNext(9)*0.3'));assert.ok(run('game.hero.level')<=11,'mais pas plusieurs niveaux');
  // Un héros bien plus fort que le boss ou l'instance ne farme plus : même pénalité d'écart que les monstres.
  run('game.hero.level=40;game.hero.exp=0;kill(10,{worldBoss:true,worldBossId:"fenrir",t:"Fenrir"})');
- assert.equal(run('game.hero.exp'),run('Math.round(bossXp(10,"world")*0.1)'));
+ assert.equal(run('game.hero.exp'),0,'boss mondial de 30 niveaux de moins : rien');
  run('game.hero.level=40;game.hero.exp=0;CANAAN_PROGRESSION.clearInstanceXp(0,game.hero)');
  assert.equal(run('game.hero.exp'),run('clearXp(9,false,40)'));assert.ok(run('clearXp(9,false,40)<clearXp(9,false)*0.11'));
  // Niveau 60 : l'XP s'arrête.

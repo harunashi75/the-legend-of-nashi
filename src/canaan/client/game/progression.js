@@ -5,7 +5,7 @@
 // L'hôte décide : un invité reçoit son niveau et son XP dans son message privé.
 // game-core.js lui branche ce qu'il lit de la partie (CANAAN_PROGRESSION.connect).
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
-import { MAX_LEVEL } from '../../shared/data/stats.js';
+import { MAX_LEVEL, XP_REWARDS } from '../../shared/data/stats.js';
 import { addXp, bossXp, clampLevel, clearXp, mobXp, xpToNext } from '../../shared/rules/stats.js';
 import { bossTier, canaanMobLevel } from './monster-scaling.js';
 
@@ -108,8 +108,8 @@ function killXp(m, killer = hooks.game().hero) {
         ? bossXp(level, 'world', lv)
         : m.boss
           ? bossXp(level, bossTier(m).raid ? 'raid' : 'dungeon', lv)
-          : // Dans un donjon ou un raid, les monstres ordinaires rapportent 75 % (les boss et le coffre comptent).
-            Math.round(mobXp(level, lv, !!m.elite) * (game.world.instance ? 0.75 : 1));
+          : // Dans un donjon ou un raid, les monstres ordinaires rapportent moins (les boss et le coffre comptent).
+            Math.round(mobXp(level, lv, !!m.elite) * (game.world.instance ? XP_REWARDS.trash : 1));
     grantXp(hero, amount, m);
   }
 }

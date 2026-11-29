@@ -175,6 +175,7 @@ declare global {
   var FRESCO: typeof import('../shared/data/quests.js').FRESCO;
   var freshHero: typeof import('../shared/save/schema.js').freshHero;
   var freshSave: typeof import('../shared/save/schema.js').freshSave;
+  var frontierFactor: typeof import('../shared/rules/quests.js').frontierFactor;
   var GEAR_NAMES: typeof import('../shared/data/item-names.js').GEAR_NAMES;
   var GEAR_RARITIES: typeof import('../shared/data/equipment.js').GEAR_RARITIES;
   var gearDisplayName: typeof import('../shared/rules/items.js').gearDisplayName;
@@ -258,9 +259,10 @@ declare global {
   var legacyBags: typeof import('../shared/rules/economy.js').legacyBags;
   var legacyMaterialGold: typeof import('../shared/rules/economy.js').legacyMaterialGold;
   var LEVEL_GAP: typeof import('../shared/data/stats.js').LEVEL_GAP;
+  var LEVEL_UNITS: typeof import('../shared/data/stats.js').LEVEL_UNITS;
   var levelFromIlvl: typeof import('../shared/rules/stats.js').levelFromIlvl;
   var levelGapFactor: typeof import('../shared/rules/stats.js').levelGapFactor;
-  var levelXpShare: typeof import('../shared/rules/stats.js').levelXpShare;
+  var levelShareXp: typeof import('../shared/rules/stats.js').levelShareXp;
   var LIFE_BIOME_LINES: typeof import('../shared/data/life.js').LIFE_BIOME_LINES;
   var LIFE_FAUNA: typeof import('../shared/data/life.js').LIFE_FAUNA;
   var LIFE_NAMES: typeof import('../shared/data/life.js').LIFE_NAMES;
@@ -296,7 +298,6 @@ declare global {
   var MOB_LOOT: typeof import('../shared/data/economy.js').MOB_LOOT;
   var MOB_RANKS: typeof import('../shared/data/stats.js').MOB_RANKS;
   var MOB_TYPES: typeof import('../shared/data/world.js').MOB_TYPES;
-  var MOB_XP_PACE: typeof import('../shared/data/stats.js').MOB_XP_PACE;
   var mobArmor: typeof import('../shared/rules/stats.js').mobArmor;
   var mobCoins: typeof import('../shared/rules/economy.js').mobCoins;
   var mobDamage: typeof import('../shared/rules/stats.js').mobDamage;
@@ -331,6 +332,7 @@ declare global {
   var padStick: typeof import('../client/input/gamepad.js').padStick;
   var parseInvitation: typeof import('../shared/net/messages.js').parseInvitation;
   var parseMessage: typeof import('../shared/net/messages.js').parseMessage;
+  var penaltyGap: typeof import('../shared/rules/stats.js').penaltyGap;
   var PLAGUE_RULES: typeof import('../shared/data/classes.js').PLAGUE_RULES;
   var pointsPerPercent: typeof import('../shared/rules/stats.js').pointsPerPercent;
   var POTION_COOLDOWN: typeof import('../shared/data/economy.js').POTION_COOLDOWN;
@@ -480,6 +482,7 @@ declare global {
   var statBase: typeof import('../shared/rules/stats.js').statBase;
   var STORY_INTRO: typeof import('../shared/data/quests.js').STORY_INTRO;
   var STORY_TITLE: typeof import('../shared/data/quests.js').STORY_TITLE;
+  var storyFrontier: typeof import('../shared/rules/quests.js').storyFrontier;
   var summarizeSave: typeof import('../shared/save/schema.js').summarizeSave;
   var TALENT_KEYS: typeof import('../shared/data/classes.js').TALENT_KEYS;
   var TALENT_SLOT_LEVELS: typeof import('../shared/data/classes.js').TALENT_SLOT_LEVELS;
@@ -513,10 +516,13 @@ declare global {
   var WORLD_FLAGS: typeof import('../shared/data/quests.js').WORLD_FLAGS;
   var worldBossGold: typeof import('../shared/rules/economy.js').worldBossGold;
   var wornAgainst: typeof import('../client/game/equipment.js').wornAgainst;
-  var XP_BRACKETS: typeof import('../shared/data/stats.js').XP_BRACKETS;
-  var XP_PACE: typeof import('../shared/data/stats.js').XP_PACE;
+  var XP_FRONTIER: typeof import('../shared/data/stats.js').XP_FRONTIER;
+  var XP_GAP: typeof import('../shared/data/stats.js').XP_GAP;
+  var XP_REWARDS: typeof import('../shared/data/stats.js').XP_REWARDS;
+  var XP_UNIT: typeof import('../shared/data/stats.js').XP_UNIT;
   var xpGapFactor: typeof import('../shared/rules/stats.js').xpGapFactor;
   var xpToNext: typeof import('../shared/rules/stats.js').xpToNext;
+  var xpUnit: typeof import('../shared/rules/stats.js').xpUnit;
   var ZONE_LEVELS: typeof import('../shared/data/stats.js').ZONE_LEVELS;
   var zoneLevel: typeof import('../shared/rules/stats.js').zoneLevel;
   // Posés sur window par un script classique (sans type pour l’instant).

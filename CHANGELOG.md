@@ -20,6 +20,15 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Butin des donjons et raids** : seul le **coffre de fin** donne de l’équipement, **une pièce** du niveau de l’instance par héros (plus de chance supplémentaire par boss). Les ennemis d’instance lâchent comme dehors : monstres et élites comme ceux du monde, boss comme un boss mondial (trésors, gemmes et pièces).
 - **Plafonds des cumuls** : critique 60 %, Puissance et Maîtrise +40 %, Soin +60 %, réduction des dégâts reçus 75 % au plus (une panoplie Mythique tout en Résistance avec les talents de garde atteignait 84 %).
 
+### Refonte du leveling (phase 3)
+- **Nouvelle courbe, progression ralentie** : tout se compte en unités d’XP (un monstre ordinaire de son niveau) ; un niveau L en demande 26 + 10,4 × L. En jouant normalement, ≈ 3 + 1,2 × L minutes par niveau, **≈ 30 à 38 h jusqu’au niveau 60** (≈ 13 h avant) ; le temps par niveau grandit régulièrement au lieu de plafonner vers 17 min dès le niveau 30.
+- **Les quêtes deviennent la source principale** (≈ 85 % de l’XP en jouant normalement) : quête de l’histoire 150 unités, contrat de guilde 34 unités × le rang (×1 à ×1,3, au lieu d’une part fixe d’un niveau), Interlude 100 unités. Jamais plus d’un niveau d’un coup ; une quête de l’histoire dépassée rapporte moins (rien à 10 niveaux de plus).
+- **Plus besoin de farmer** : farmer seul est au moins deux fois plus lent que quêter, à tous les niveaux (avant le niveau 20, c’était l’inverse).
+- **Monstres plus faibles** : −10 % d’XP par niveau d’écart, **plus rien à partir de 10 niveaux de moins** (10 % avant, au-delà de 5 niveaux) ; boss, boss mondiaux et instances suivent la même règle.
+- **Frein d’histoire** : au-delà du niveau maximum de la zone du chapitre en cours, contrats et Interlude rapportent −15 % par niveau d’avance (jusqu’à 25 %), pour ne pas dépasser sa zone trop vite.
+- **Donjons et raids** en unités : boss 30, donjon terminé 70, raid terminé 110 ; un donjon vaut à peu près le même temps passé en quêtes. Hauts faits : leur « part d’un niveau » est désormais exacte.
+- **Banc de progression** (`tests/balance.test.cjs`) : temps jusqu’au niveau 60, part des quêtes, farm deux fois plus lent, XP nulle à −10 niveaux, frein d’histoire, valeur d’un donjon.
+
 ## [0.13.0] — 2026-11-29
 
 ### Histoire

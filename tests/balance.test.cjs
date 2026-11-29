@@ -203,3 +203,92 @@ function checkSpread(level) {
 }
 test('Équilibrage des classes au niveau 30 : dégâts soutenus dans une même fourchette', () => checkSpread(30));
 test('Équilibrage des classes au niveau 60 : dégâts soutenus dans une même fourchette', () => checkSpread(60));
+
+// Progression (shared/data/stats.js : XP_UNIT, LEVEL_UNITS, XP_GAP, XP_REWARDS, XP_FRONTIER). Modèle de temps de
+// jeu : en jouant normalement, 12 contrats de guilde par heure (trois par tableau de quinze minutes) et 80 monstres
+// de son niveau croisés en chemin, plus les deux quêtes de l'histoire du chapitre réparties sur ses dix niveaux ; en
+// farmant, 4 monstres par minute.
+async function leveling() {
+  const S = await shared('rules/stats.js'),
+    Q = await shared('rules/quests.js'),
+    { QUESTS } = await shared('data/quests.js');
+  const story = QUESTS.filter(q => q.main && !q.scaled);
+  const play = (L, rank = 'F') => {
+    const need = S.xpToNext(L),
+      mob = S.mobXp(L, L),
+      contracts = 12 * Q.questXp(QUESTS.find(q => q.contract === rank), L),
+      chapter = Math.min(5, Math.floor((L - 1) / 10)),
+      tale = story.filter(q => q.chapter === chapter).reduce((a, q) => a + Q.questXp(q, Math.max(1, q.level - 1)), 0) / 10,
+      minutes = (60 * (need - tale)) / (contracts + 80 * mob);
+    return { minutes, pace: (60 * need) / (contracts + 80 * mob), farm: need / (4 * mob), quests: (contracts * minutes) / 60 / need + tale / need };
+  };
+  return { S, Q, QUESTS, play };
+}
+
+test('Progression : ≈ 30 à 40 h jusqu’au niveau 60, plus lente à chaque niveau, les quêtes en tête et le farm deux fois plus lent', async () => {
+  const { S, play } = await leveling();
+  let total = 0,
+    last = 0;
+  for (let L = 1; L < 60; L++) {
+    const p = play(L);
+    total += p.minutes;
+    assert.ok(S.xpToNext(L + 1) > S.xpToNext(L) || L === 59, 'courbe croissante au niveau ' + L);
+    // Hors quêtes de l'histoire (une marche à chaque chapitre), chaque niveau est plus long que le précédent.
+    assert.ok(L < 3 || p.pace > last, 'chaque niveau plus long que le précédent (' + L + ')');
+    assert.ok(p.quests >= 0.8, 'quêtes ≥ 80 % de l’XP au niveau ' + L + ' : ' + p.quests.toFixed(2));
+    assert.ok(p.farm >= 2 * p.minutes, 'farmer au moins deux fois plus lent au niveau ' + L);
+    last = p.pace;
+  }
+  assert.ok(total / 60 > 32 && total / 60 < 42, 'rang F : ' + (total / 60).toFixed(1) + ' h jusqu’au niveau 60');
+  let fast = 0;
+  for (let L = 1; L < 60; L++) fast += play(L, 'S').minutes;
+  assert.ok(fast / 60 > 26, 'rang S : ' + (fast / 60).toFixed(1) + ' h, toujours long');
+  assert.equal(S.xpToNext(60), 0);
+});
+
+test('Progression : monstres plus faibles de moins en moins rentables, rien à 10 niveaux de moins ; boss et instances aussi', async () => {
+  const { S } = await leveling();
+  for (const H of [12, 30, 59]) {
+    let prev = S.mobXp(H, H);
+    for (let g = 1; g < 10; g++) {
+      const xp = S.mobXp(H - g, H);
+      assert.ok(xp > 0 && xp < prev, H + ' contre ' + (H - g) + ' : ' + xp);
+      prev = xp;
+    }
+    for (const g of [10, 11, 20]) {
+      assert.equal(S.mobXp(H - g, H), 0, H + ' contre ' + (H - g));
+      assert.equal(S.mobXp(H - g, H, 'elite'), 0);
+      assert.equal(S.bossXp(H - g, 'world', H) + S.bossXp(H - g, 'dungeon', H) + S.clearXp(H - g, true, H), 0);
+    }
+  }
+  assert.ok(S.mobXp(35, 30) > S.mobXp(30, 30) && S.mobXp(40, 30) <= S.xpUnit(40) * 1.2, 'petit bonus contre plus fort');
+});
+
+test('Progression : quêtes de l’histoire, contrats et donjons — jamais plus d’un niveau, frein au-delà de la zone', async () => {
+  const { S, Q, QUESTS } = await leveling();
+  const contract = QUESTS.find(q => q.contract === 'C'),
+    tale = QUESTS.find(q => q.id === 11);
+  // Une quête ne fait jamais gagner plus d'un niveau d'un coup.
+  for (const q of QUESTS) for (const L of [1, 5, 20, 59]) assert.ok(Q.questXp(q, L) <= S.xpToNext(L), q.id + ' au niveau ' + L);
+  // Histoire : à son niveau conseillé, moins si on l'a dépassée, rien à 10 niveaux de plus.
+  assert.ok(Q.questXp(tale, 25) < Q.questXp(tale, 22) && Q.questXp(tale, 32) === 0);
+  // Frontière : niveau maximum de la zone du chapitre en cours.
+  assert.equal(Q.storyFrontier({ done: {} }), 10);
+  assert.equal(Q.storyFrontier({ done: { 1: 1, 2: 1 } }), 20);
+  assert.equal(Q.storyFrontier({ done: Object.fromEntries(QUESTS.filter(q => q.main && !q.scaled).map(q => [q.id, 1])) }), 60);
+  assert.equal(Q.storyFrontier(null), 60);
+  // Au-delà : −15 % par niveau, jusqu'à 25 % ; jamais bloqué.
+  const at = (L, st) => Q.questXp(contract, L, st) / S.xpUnit(L);
+  const ch2 = { done: { 1: 1, 2: 1 } };
+  assert.equal(at(20, ch2), at(20, null));
+  assert.ok(Math.abs(at(22, ch2) / at(22, null) - 0.7) < 0.01);
+  assert.ok(Math.abs(at(30, ch2) / at(30, null) - 0.25) < 0.01);
+  assert.ok(Q.questXp(QUESTS.find(q => q.id === 31), 30, ch2) < Q.questXp(QUESTS.find(q => q.id === 31), 30, null), 'Interlude freiné aussi');
+  // Un donjon (3 boss, le coffre, 40 monstres) vaut à peu près le même temps de quêtes (pour 20 minutes de jeu).
+  for (const L of [15, 30, 55]) {
+    const dungeon = 3 * S.bossXp(L, 'dungeon', L) + S.clearXp(L, false, L) + 40 * S.mobXp(L, L) * 0.75,
+      perMinute = (12 * Q.questXp(QUESTS.find(q => q.contract === 'F'), L) + 80 * S.mobXp(L, L)) / 60;
+    const ratio = dungeon / (20 * perMinute);
+    assert.ok(ratio > 0.8 && ratio < 1.5, 'donjon niveau ' + L + ' : ×' + ratio.toFixed(2));
+  }
+});

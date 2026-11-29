@@ -179,10 +179,36 @@ export const LEVEL_GAP = deepFreeze({
   inRelief: 0.04,
   inMin: 0.5
 });
-// XP des monstres : les combats durant ≈ 2,5 fois plus longtemps qu'avant l'équilibrage, chaque monstre en rapporte plus.
-export const MOB_XP_PACE = 1.5;
-// Courbe d'XP : multiplicateur par tranche de 10 niveaux (1–10 très rapide … 51–60 plus exigeant).
-export const XP_BRACKETS = Object.freeze([1, 1.15, 1.35, 1.6, 1.9, 2.3]);
-// Rythme de progression : un niveau demande ×1,5 l'XP de la courbe de référence ; toutes les récompenses
-// (monstres, boss, quêtes, donjons, hauts faits) restent celles de la référence, d'où ≈ 50 % de temps en plus.
-export const XP_PACE = 1.5;
+// ---------------------------------------------------------------- Expérience
+// Unité d'XP : ce que rapporte un monstre ordinaire de son niveau L = base + perLevel × L. Toutes les récompenses
+// (monstres, boss, instances, quêtes) s'expriment en unités, la courbe aussi : un niveau L demande
+// LEVEL_UNITS.base + LEVEL_UNITS.perLevel × L unités. Le temps de jeu par niveau grandit donc avec le niveau,
+// quelle que soit la source.
+export const XP_UNIT = Object.freeze({ base: 15, perLevel: 7.5 });
+// Courbe réglée sur un temps de jeu (tests/balance.test.cjs, banc de progression) : en jouant normalement (contrats,
+// histoire, monstres croisés en chemin ≈ 520 unités par heure), ≈ 3 + 1,2 × L minutes par niveau, ≈ 38 h jusqu'au
+// niveau 60 ; en ne faisant que farmer (≈ 4 monstres par minute), au moins deux fois plus long.
+export const LEVEL_UNITS = Object.freeze({ base: 26, perLevel: 10.4 });
+// Écart de niveau sur l'XP (gap = niveau de l'ennemi, de l'instance ou de la quête − niveau du héros) : +bonus par
+// niveau au-dessus, jusqu'à bonusMax (monstres seulement) ; −step par niveau en dessous ; plus rien à partir de
+// `none` niveaux de moins.
+export const XP_GAP = Object.freeze({ bonus: 0.05, bonusMax: 1.2, step: 0.1, none: 10 });
+// Récompenses, en unités. Quêtes : la source principale (≈ 85 % de l'XP en jouant normalement).
+//  - contract : un contrat de guilde, à la mesure du héros (× le multiplicateur xp de son rang, GUILD_RANKS) ;
+//  - story : une quête de l'histoire, à son niveau conseillé ; interlude : une quête de l'Interlude (au niveau du héros) ;
+//  - questCap : une quête rapporte au plus cette part du niveau en cours (pas de bond de plusieurs niveaux) ;
+//  - boss : boss de donjon, de raid et boss mondial (soloable, de retour toutes les 12 minutes) ; clear : coffre de
+//    fin d'instance ; trash : part de l'XP d'un monstre ordinaire en instance.
+export const XP_REWARDS = deepFreeze({
+  contract: 34,
+  story: 150,
+  interlude: 100,
+  questCap: 1,
+  boss: { dungeon: 30, raid: 30, world: 16 },
+  clear: { dungeon: 70, raid: 110 },
+  trash: 0.75
+});
+// Frein d'histoire : au-delà du niveau maximum de la zone du chapitre en cours (prochaine quête de l'histoire à
+// faire), les contrats et l'Interlude rapportent −step par niveau d'avance, jusqu'à floor. Le héros ne dépasse pas
+// sa zone trop vite sans jamais être bloqué.
+export const XP_FRONTIER = Object.freeze({ step: 0.15, floor: 0.25 });

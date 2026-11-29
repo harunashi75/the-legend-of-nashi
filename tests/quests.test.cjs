@@ -144,7 +144,7 @@ test('Interlude des Tréfonds : 16 quêtes à tout niveau, quatre voix dans l’
   const gold0 = run('P.gold');
   assert.equal(run('play(31)'), 'ok');
   assert.equal(run('P.gold-' + gold0), 50 + 9 * 7, 'or au niveau du héros');
-  assert.equal(run('questXp(questById(31),7)'), Math.round(run('levelXpShare(7)') * 0.8));
+  assert.equal(run('questXp(questById(31),7)'), Math.min(run('xpToNext(7)'), run('xpUnit(7)') * 100), 'Interlude : 100 unités du héros');
   assert.ok(run('questXp(questById(31),50)>questXp(questById(31),7)'));
   assert.equal(run('take(36)'), false, 'le chœur attend les voix');
   for (const id of [35, 33, 34, 32]) assert.equal(run('play(' + id + ')'), 'ok', 'voix ' + id);
@@ -543,7 +543,7 @@ test('Guilde : rangs F à S, tableau de trois contrats renouvelé tous les quart
   // Un avis de raid n'est affiché qu'à partir du niveau des raids.
   assert.equal(run('drawBoard(1,1,5,20).includes(117)'), false);
   assert.equal(run('contractFits(QUESTS.find(q=>q.id===117),46)'), true);
-  // Récompense : la part d'un niveau monte avec le rang ; la renommée aussi.
+  // Récompense : l'XP monte avec le rang ; la renommée aussi.
   assert.ok(run('questXp(QUESTS.find(q=>q.id===123),30)>questXp(QUESTS.find(q=>q.id===101),30)'));
   assert.equal(run('contractFame(QUESTS.find(q=>q.id===123))'), 60);
   // État vérifié : renommée bornée, tableau limité à des contrats connus.

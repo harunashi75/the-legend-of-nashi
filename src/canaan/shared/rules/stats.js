@@ -6,11 +6,11 @@ import {
   HERO_BASE,
   INSTANCE,
   LEVEL_GAP,
+  LEVEL_UNITS,
   MAX_ITEM_LEVEL,
   MAX_LEVEL,
   MOB_BASE,
   MOB_RANKS,
-  MOB_XP_PACE,
   PRIMARY_KEYS,
   QUALITY_FACTOR,
   RELIC_QUALITY,
@@ -19,8 +19,9 @@ import {
   SECONDARY_SLOT,
   SLOT_PROFILE,
   STAT_CAPS,
-  XP_BRACKETS,
-  XP_PACE,
+  XP_GAP,
+  XP_REWARDS,
+  XP_UNIT,
   ZONE_LEVELS
 } from '../data/stats.js';
 /** @typedef {import('../types.js').Item} Item */
@@ -346,27 +347,46 @@ export function incomingGapFactor(mobLevel, heroLevel) {
   return gap >= 0 ? Math.min(G.inMax, 1 + G.inPenalty * gap) : Math.max(G.inMin, 1 + G.inRelief * gap);
 }
 // ---------------------------------------------------------------- Expérience
-// Courbe de référence : base des récompenses données en « part d'un niveau » (boss, quêtes, donjons, hauts faits).
+// Unité d'XP d'un niveau : un monstre ordinaire de ce niveau (XP_UNIT). Toutes les récompenses en sont des multiples.
 /**
  * @param {number} level
  * @returns {number}
  */
-export function levelXpShare(level) {
-  const lv = clampLevel(level);
-  if (lv >= MAX_LEVEL) return 0;
-  return Math.round(
-    (35 * Math.pow(lv, 1.65) + 25) * XP_BRACKETS[Math.min(XP_BRACKETS.length - 1, Math.floor((lv - 1) / 10))]
-  );
+export function xpUnit(level) {
+  return XP_UNIT.base + XP_UNIT.perLevel * clampLevel(level);
 }
-// XP pour passer du niveau level au suivant (0 au niveau maximum) : la référence × XP_PACE.
+// XP pour passer du niveau level au suivant (0 au niveau maximum) : LEVEL_UNITS unités de ce niveau.
 /**
  * @param {number} level
  * @returns {number}
  */
 export function xpToNext(level) {
-  return Math.round(levelXpShare(level) * XP_PACE);
+  const lv = clampLevel(level);
+  if (lv >= MAX_LEVEL) return 0;
+  return Math.round(xpUnit(lv) * (LEVEL_UNITS.base + LEVEL_UNITS.perLevel * lv));
 }
-// XP d'un monstre vaincu ; un monstre bien plus faible que le héros n'en donne presque plus.
+// Écart de niveau sur l'XP (XP_GAP) : bonus contre plus fort que soi, −10 % par niveau de moins, rien à 10 de moins.
+/**
+ * @param {number} foeLevel niveau du monstre, du boss, de l'instance ou de la quête
+ * @param {number} heroLevel
+ * @returns {number}
+ */
+export function xpGapFactor(foeLevel, heroLevel) {
+  const gap = clampLevel(foeLevel) - clampLevel(heroLevel);
+  if (gap >= 0) return Math.min(XP_GAP.bonusMax, 1 + XP_GAP.bonus * gap);
+  if (-gap >= XP_GAP.none) return 0;
+  return Math.max(0, 1 + XP_GAP.step * gap);
+}
+// Boss, instances et quêtes : seulement la pénalité (jamais de bonus), leur niveau étant déjà celui conseillé.
+/**
+ * @param {number} foeLevel
+ * @param {number | undefined} heroLevel
+ * @returns {number}
+ */
+export const penaltyGap = (foeLevel, heroLevel) =>
+  heroLevel == null ? 1 : Math.min(1, xpGapFactor(foeLevel, heroLevel));
+// XP d'un monstre vaincu : une unité de son niveau × son rang (élite ×3,5) × l'écart de niveau ; 0 pour un monstre
+// d'au moins 10 niveaux de moins que le héros.
 /**
  * @param {number} mobLevel
  * @param {number} heroLevel
@@ -374,43 +394,12 @@ export function xpToNext(level) {
  * @returns {number}
  */
 export function mobXp(mobLevel, heroLevel, elite = false) {
-  // Rang : une élite (×3 PV) en vaut 3,5 ; MOB_XP_PACE suit la durée des combats.
-  return Math.max(
-    1,
-    Math.round(
-      (10 + 5 * clampLevel(mobLevel)) *
-        MOB_XP_PACE *
-        (rankOf(elite).reward || 1) *
-        xpGapFactor(mobLevel, heroLevel)
-    )
-  );
+  const gap = xpGapFactor(mobLevel, heroLevel);
+  if (gap <= 0) return 0;
+  return Math.max(1, Math.round(xpUnit(mobLevel) * (rankOf(elite).reward || 1) * gap));
 }
-// Écart de niveau sur l'XP : jusqu'à +20 % contre plus fort que soi, −15 % par niveau de moins, 10 % au-delà de 5.
-/**
- * @param {number} foeLevel niveau du monstre, du boss ou de l'instance
- * @param {number} heroLevel
- * @returns {number}
- */
-export function xpGapFactor(foeLevel, heroLevel) {
-  const gap = clampLevel(foeLevel) - clampLevel(heroLevel);
-  return gap >= 3 ? 1.2 : gap >= 0 ? 1 + 0.066 * gap : gap >= -5 ? 1 + 0.15 * gap : 0.1;
-}
-// Boss et coffres : seulement la pénalité (jamais de bonus), les instances étant déjà au-dessus du niveau conseillé.
-/**
- * @param {number} foeLevel
- * @param {number | undefined} heroLevel
- */
-const bossGap = (foeLevel, heroLevel) =>
-  heroLevel == null ? 1 : Math.min(1, xpGapFactor(foeLevel, heroLevel));
-// XP d'un boss (dungeon, raid ou world) et d'une instance terminée (coffre ouvert).
-// Boss de donjon et de raid, fin d'instance : une part du niveau de l'instance, comme les quêtes, pour qu'une instance
-// vaille autant à tous les niveaux (donjon ≈ 3 × 12 % + 25 % ≈ 60 % d'un niveau, raid ≈ 6 × 8 % + 30 % ≈ 80 %).
-// Boss mondial : 16 monstres de son niveau (12 fois leurs PV), soloable et de retour toutes les 12 minutes.
-/** @type {Readonly<Record<string, number>>} */
-const BOSS_XP_SHARE = Object.freeze({ dungeon: 0.12, raid: 0.08 });
-const WORLD_BOSS_XP = 16;
-/** @param {number} level */
-const levelShare = level => levelXpShare(Math.min(MAX_LEVEL - 1, clampLevel(level)));
+// XP d'un boss (dungeon, raid ou world) et d'une instance terminée (coffre ouvert), en unités de leur niveau
+// (XP_REWARDS) : un donjon (≈ 3 boss, le coffre et ses monstres) vaut à peu près le même temps passé en quêtes.
 // heroLevel (facultatif) : un héros plus fort que le boss ou l'instance reçoit moins, comme pour les monstres.
 /**
  * @param {number} level
@@ -419,11 +408,8 @@ const levelShare = level => levelXpShare(Math.min(MAX_LEVEL - 1, clampLevel(leve
  * @returns {number}
  */
 export function bossXp(level, kind, heroLevel) {
-  const base =
-    kind === 'world'
-      ? (10 + 5 * clampLevel(level)) * MOB_XP_PACE * WORLD_BOSS_XP
-      : levelShare(level) * (BOSS_XP_SHARE[kind ?? 'dungeon'] || BOSS_XP_SHARE.dungeon);
-  return Math.max(1, Math.round(base * bossGap(level, heroLevel)));
+  const units = kind === 'world' || kind === 'raid' ? XP_REWARDS.boss[kind] : XP_REWARDS.boss.dungeon;
+  return Math.round(xpUnit(level) * units * penaltyGap(level, heroLevel));
 }
 /**
  * @param {number} level
@@ -432,7 +418,17 @@ export function bossXp(level, kind, heroLevel) {
  * @returns {number}
  */
 export function clearXp(level, raid, heroLevel) {
-  return Math.max(1, Math.round(levelShare(level) * (raid ? 0.3 : 0.25) * bossGap(level, heroLevel)));
+  const units = raid ? XP_REWARDS.clear.raid : XP_REWARDS.clear.dungeon;
+  return Math.round(xpUnit(level) * units * penaltyGap(level, heroLevel));
+}
+// Part d'un niveau en XP (hauts faits : « 50 % d'un niveau »).
+/**
+ * @param {number} level
+ * @param {number} share
+ * @returns {number}
+ */
+export function levelShareXp(level, share) {
+  return Math.round(xpToNext(level) * share);
 }
 // Ajoute de l'XP à {level, exp} ; renvoie le nombre de niveaux gagnés. Au niveau 60, l'XP s'arrête.
 /**
