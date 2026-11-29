@@ -4,6 +4,8 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 
 ## [Non publié]
 
+## [0.13.0] — 2026-11-29
+
 ### Histoire
 - **Plus de compagnon : Lumi est retirée du jeu.** La lumière tombée près du Camp devient le cristal que le héros porte, l’étincelle du Cœur ; Aëlys, l’esprit du Sanctuaire des Six Lumières, accueille le héros à la quête 26. Les conseils s’affichent toujours comme des « Astuces » (Paramètres → Interface → **Conseils**).
 
