@@ -7,7 +7,6 @@
     "scripts/gathering.js",
     "scripts/group.js",
     "scripts/persistence.js",
-    "scripts/pixel-art.js",
     "scripts/slot-menu.js",
     "scripts/ui.js",
     "scripts/underground/underground.js",

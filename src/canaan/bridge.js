@@ -71,7 +71,17 @@ import { CANAAN_MERCHANT_ART } from './client/art/merchants.js';
 import { CANAAN_SHALLOWS } from './client/world/shallows.js';
 import { CANAAN_BLEND } from './client/art/world-blend.js';
 import { CANAAN_KEYS, keybindCapture, keybindReset } from './client/ui/keybinds.js';
-import { openSettings, closeSettings, settingsToggle, settingsStep, settingsRestart, settingsTab, settingsTabStep, quitGame, CANAAN_SETTINGS } from './client/ui/settings.js';
+import {
+  openSettings,
+  closeSettings,
+  settingsToggle,
+  settingsStep,
+  settingsRestart,
+  settingsTab,
+  settingsTabStep,
+  quitGame,
+  CANAAN_SETTINGS
+} from './client/ui/settings.js';
 import { CANAAN_COASTS } from './client/art/world-coasts.js';
 import { CANAAN_SETTLEMENTS } from './client/art/world-settlements.js';
 import { CANAAN_PORTALS } from './client/ui/portals.js';
@@ -84,6 +94,8 @@ import { CANAAN_HOUSE_RENDER } from './client/art/house-render.js';
 import { CANAAN_UNDER_RENDER } from './client/art/under-render.js';
 import { CANAAN_DUNGEON_RENDER } from './client/art/dungeon-render.js';
 import { CANAAN_QUEST_RENDER } from './client/art/quest-render.js';
+import { CANAAN_HERO_ART } from './client/art/hero-art.js';
+import { CANAAN_FAUNA_ART } from './client/art/fauna-art.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -180,6 +192,8 @@ Object.assign(
   { CANAAN_UNDER_RENDER },
   { CANAAN_DUNGEON_RENDER },
   { CANAAN_QUEST_RENDER },
+  { CANAAN_HERO_ART },
+  { CANAAN_FAUNA_ART },
   preferences,
   music,
   gamepad,

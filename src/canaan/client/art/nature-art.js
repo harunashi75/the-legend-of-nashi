@@ -710,7 +710,7 @@ function paint(decor) {
     Object.assign(cv, { canaanPolished: true });
     return cv;
   }
-  const VARIANTS = {};
+  const VARIANTS = /** @type {Record<string, any[]>} */ ({});
   const tree = (name, fn) =>
     (VARIANTS[name] = [0, 1, 2].map(v => bake(64, 76, k => fn(k, v), name.length * 7 + v)));
   tree('tree', TREES.tree);
