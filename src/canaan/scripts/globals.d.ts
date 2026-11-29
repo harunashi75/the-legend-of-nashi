@@ -51,6 +51,7 @@ declare global {
   var CANAAN_CAMP_RENDER: typeof import('../client/art/camp-render.js').CANAAN_CAMP_RENDER;
   var CANAAN_CAMP_SPRITES: typeof import('../client/art/camp-sprites.js').CANAAN_CAMP_SPRITES;
   var CANAAN_COASTS: typeof import('../client/art/world-coasts.js').CANAAN_COASTS;
+  var CANAAN_COLLECTIONS: typeof import('../client/ui/collections.js').CANAAN_COLLECTIONS;
   var CANAAN_CREATURE_ART: typeof import('../client/art/creature-art.js').CANAAN_CREATURE_ART;
   var CANAAN_DUNGEON_BUILD: typeof import('../client/world/dungeon-build.js').CANAAN_DUNGEON_BUILD;
   var CANAAN_DUNGEON_DECOR: typeof import('../client/art/dungeon-decor.js').CANAAN_DUNGEON_DECOR;
@@ -71,6 +72,7 @@ declare global {
   var CANAAN_KEYS: typeof import('../client/ui/keybinds.js').CANAAN_KEYS;
   var CANAAN_LAIR_DECOR: typeof import('../client/art/lair-art.js').CANAAN_LAIR_DECOR;
   var CANAAN_LAYOUT: typeof import('../client/ui/layout.js').CANAAN_LAYOUT;
+  var CANAAN_MAP_PANEL: typeof import('../client/ui/map-panel.js').CANAAN_MAP_PANEL;
   var CANAAN_MERCHANT_ART: typeof import('../client/art/merchants.js').CANAAN_MERCHANT_ART;
   var CANAAN_MOB_SCALING: typeof import('../client/game/monster-scaling.js').CANAAN_MOB_SCALING;
   var CANAAN_MOUNT_ART: typeof import('../client/art/mount-art.js').CANAAN_MOUNT_ART;
@@ -100,6 +102,7 @@ declare global {
   var canaanBody: typeof import('../shared/rules/combat.js').canaanBody;
   var canaanBodyGap: typeof import('../shared/rules/combat.js').canaanBodyGap;
   var canaanBodyPoints: typeof import('../shared/rules/combat.js').canaanBodyPoints;
+  var canaanCollections: typeof import('../client/ui/collections.js').canaanCollections;
   var canaanConfirm: typeof import('../client/ui/overlay.js').canaanConfirm;
   var canaanDrawProjectile: typeof import('../client/art/weapon-look.js').canaanDrawProjectile;
   var canaanGrantXp: typeof import('../client/game/progression.js').canaanGrantXp;
@@ -458,6 +461,8 @@ declare global {
   var TALENT_SLOT_LEVELS: typeof import('../shared/data/classes.js').TALENT_SLOT_LEVELS;
   var TALENTS_PER_CLASS: typeof import('../shared/data/classes.js').TALENTS_PER_CLASS;
   var talentSlotsAt: typeof import('../shared/rules/classes.js').talentSlotsAt;
+  var toggleCollections: typeof import('../client/ui/collections.js').toggleCollections;
+  var toggleMap: typeof import('../client/ui/map-panel.js').toggleMap;
   var TRADE_CHAIN: typeof import('../shared/data/quests.js').TRADE_CHAIN;
   var TRADE_FINAL: typeof import('../shared/data/quests.js').TRADE_FINAL;
   var TRADE_ITEMS: typeof import('../shared/net/messages.js').TRADE_ITEMS;
@@ -602,7 +607,6 @@ declare global {
   var canaanBootLoader: any;
   var canaanCharacterSection: any;
   var canaanCharacterTab: any;
-  var canaanCollections: any;
   var canaanDamageMonster: any;
   var canaanDamageTaken: any;
   var canaanDodge: any;
@@ -710,10 +714,8 @@ declare global {
   var spawnMonsters: any;
   var toggleAchievements: any;
   var toggleArtefact: any;
-  var toggleCollections: any;
   var toggleGroup: any;
   var toggleJournal: any;
-  var toggleMap: any;
   var toggleProfessions: any;
   var toggleTrade: any;
   var toggleWardrobe: any;

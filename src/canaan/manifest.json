@@ -109,11 +109,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-item-rules",
-      "file": "scripts/item-rules.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-weapon-state",
       "file": "scripts/weapon-state.js"
     },
@@ -146,11 +141,6 @@
       "kind": "script",
       "id": "canaan-world-map",
       "file": "scripts/world-map.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-map-panel",
-      "file": "scripts/map-panel.js"
     },
     {
       "kind": "style",
@@ -331,11 +321,6 @@
       "kind": "script",
       "id": "canaan-guide",
       "file": "scripts/guide.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-collections",
-      "file": "scripts/collections.js"
     },
     {
       "kind": "script",

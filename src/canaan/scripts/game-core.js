@@ -473,6 +473,43 @@ CANAAN_PROGRESSION.connect({
   onLevel: hero => CANAAN_CLASS.onLevel(hero),
   requestSave: () => window.CANAAN_PERSISTENCE.requestSave()
 });
+// Fenêtre de la carte (client/ui/map-panel.js) : île, instance ou Tréfonds.
+CANAAN_MAP_PANEL.connect({
+  tile: TS,
+  game: () => game,
+  player: () => P,
+  zones: () => ZONES,
+  regionAt: (tx, ty) => regionAt(tx, ty),
+  instances: () => instances,
+  camp: () => CANAAN_CAMP,
+  zoneName: () => currentZoneName(),
+  inUnder: () => canaanUnder(),
+  underPanel: () => CANAAN_UNDER.mapPanel(),
+  map: () => CANAAN_MAP,
+  modalOpen: () => modalOpen(),
+  closePanels: () => closePanels(),
+  showPanel: html => showPanel(html),
+  escape: text => safeGearText(text)
+});
+// Collections (client/ui/collections.js) : montures et extensions, garde-robe, bestiaire et fouilles.
+CANAAN_COLLECTIONS.start({
+  hero: () => game.hero,
+  started: () => started,
+  paused: () => paused,
+  extensionTabs: () => CANAAN_EXT.collectionTabs(),
+  wardrobeCount: () => CANAAN_WARDROBE.count(),
+  wardrobeSection: () => CANAAN_WARDROBE.section(),
+  bestiaryCount: hero => CANAAN_ACHIEVEMENTS.bestiaryCount(hero),
+  bestiary: hero => CANAAN_ACHIEVEMENTS.bestiary(hero),
+  digging: hero => CANAAN_DIG.tab(hero),
+  diggingSignature: hero => CANAAN_DIG.signature(hero),
+  modalOpen: () => modalOpen(),
+  closePanels: () => closePanels(),
+  hideTooltip: () => hideGearTooltip(),
+  showPanel: html => showPanel(html),
+  head: title => canaanHead(title),
+  tabs: (action, current, list) => canaanTabs(action, current, list)
+});
 // Moteur des objets : objet brut, statistiques, dépôt dans le sac, annonce et sauvegarde.
 CANAAN_GEAR_ENGINE.connect({
   game: () => game,
@@ -555,6 +592,10 @@ function burst(x, y, c, n) {
     });
   }
 }
+// Étourdissement de l'hôte par un boss (secondes restantes), et répit pendant lequel aucun boss ne peut l'étourdir
+// de nouveau.
+let playerStun = 0,
+  bossStunImmunity = 0;
 // dialog
 // Mort de l'hôte (ou de tout le groupe) : retour au camp 1,5 s plus tard, l'instance est quittée
 // et tout le groupe se relève avec lui. Un seul retour à la fois, même si plusieurs morts l'annoncent.

@@ -141,7 +141,7 @@ test('Butin de prestige : niveaux requis à butin, Légendaire et Mythique seule
  assert.equal(roll('raidHeroic',.1),'Mythique');assert.equal(roll('raidHeroic',.3),'Légendaire');assert.equal(roll('raidHeroic',.5),null);
  assert.equal(roll('arenaFinal',.03),'Légendaire');assert.equal(roll('arenaFinal',.5),null);assert.equal(roll(undefined,0),null);
  // Le hasard seul ne donne jamais de Légendaire ni de Mythique.
- for(const x of [0,.5,.97,.99999])assert.ok(!['Légendaire','Mythique'].includes(run('Math.random=()=>'+x+';rarityRoll(1).name')));
+ for(const x of [0,.5,.97,.99999])assert.ok(!['Légendaire','Mythique'].includes(run('Math.random=()=>'+x+';rollRarity(rnd).name')));
  // Les anciennes qualités Héroïque et Céleste deviennent Épique et Mythique.
  assert.equal(run('rarityInfo({rarity:"Héroïque"}).name'),'Épique');assert.equal(run('rarityInfo({rarity:"Céleste"}).name'),'Mythique');
  // Cases du sac et du personnage : effet brillant et vague pour Légendaire et Mythique.
@@ -199,7 +199,7 @@ test('Qualité Unique et types d’armure absents du jeu et du butin',()=>{
  assert.equal(run('GEAR_RARITIES.map(r=>r.name).join()'),'Commun,Peu commun,Rare,Épique,Légendaire,Mythique');
  assert.equal(run("Object.hasOwn(QUALITY_FACTOR,'Unique')||Object.hasOwn(WEAPON_NAMES,'Unique')||Object.hasOwn(GEAR_NAMES,'Unique')"),false);
  // Tirage au hasard : jamais de Légendaire ni de Mythique (réservés au Raid 4 Héroïque et à l’arène).
- const roll=x=>run('Math.random=()=>'+x+';rarityRoll(1).name');
+ const roll=x=>run('Math.random=()=>'+x+';rollRarity(rnd).name');
  assert.equal(roll(0),'Commun');assert.equal(roll(0.9),'Rare');assert.equal(roll(0.9905),'Épique');assert.equal(roll(0.99999),'Épique');
  // Un objet trouvé ou normalisé ne reçoit aucun type d’armure.
  run('inventory=[];Math.random=()=>.5');

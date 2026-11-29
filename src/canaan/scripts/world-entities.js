@@ -71,8 +71,11 @@ const gearSlots = {
   gloves: '⟦slot_gloves⟧ Gants',
   boots: '⟦slot_boots⟧ Bottes',
   neck: '⟦slot_neck⟧ Collier',
-  ring: '⟦slot_ring⟧ Bague',
-  weapon: '⟦slot_weapon⟧ Arme'
+  // Deux bagues : la seconde reçoit aussi un objet d'emplacement « ring » et compte comme la première.
+  ring: '⟦slot_ring⟧ Bague 1',
+  // Une seule arme : celle de la classe (plus d'arme de réserve).
+  weapon: '⟦slot_weapon⟧ Arme de classe',
+  ring2: '⟦slot_ring⟧ Bague 2'
 };
 
 function attackBonus() {
@@ -155,7 +158,7 @@ function createRawGear(level, source = 'normal', guaranteed = null, forcedSlot =
         ? forcedSlot
         : slots[Math.floor(rnd() * slots.length)];
   const rarity = guaranteed
-    ? GEAR_RARITIES.find(r => r.name === guaranteed) || rarityRoll(level)
+    ? GEAR_RARITIES.find(r => r.name === guaranteed) || rollRarity(rnd)
     : lootRarity(source);
   const name =
     ({

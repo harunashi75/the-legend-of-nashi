@@ -12,7 +12,6 @@ const {
 test('Portée des modules : modules encapsulés, noms privés inaccessibles et noms publics exportés',()=>{
  const encapsulated={
   'canaan-world-generation':{private:['CENTER','PORTAL_SPOTS','BOSS_SPOTS','BIOME_MAP','terrain'],public:['ZONES','PIXEL_PLACES','BRIDGE_TILES','regionAt','spawnMonsters','updateWorld','updateZoneDisplay','CANAAN_WORLD_AUDIT']},
-  'canaan-map-panel':{private:['biomeLevelRange','instanceLine'],public:['toggleMap']},
   'canaan-sprite-kit':{private:['actor','WORLD_LOOKS','resolveLook','drawParticles','lightCanvas'],public:['canaanOutline','canaanActorSprite','drawCanaanActor','canaanLight','drawCanaanLighting','drawCanaanBossFrame']},
   'canaan-dungeons':{private:['THEMES','PLANS','planDungeon','drawFloorProp'],public:['makeDungeon','spawnInstanceBoss','onInstanceBossDown','drawDungeonTile','dungeonAmbience','arenaLayout','CANAAN_DUNGEON_AUDIT']},
   'canaan-world-look':{private:['PAL','PRIORITY','fringe','paintTile','AMBIENCES'],public:['drawWorldTile','worldAmbience']},
@@ -41,9 +40,9 @@ test('Version 1.9.0 : fonctions partagées définies une fois dans leur module, 
   'canaan-ui':['renderInventory','renderCharacter','charSlot','showGearTooltip','showEquippedTooltip'],
   'canaan-stats':['gearStat','gearScore','gearComparison','characterStats'],
   'canaan-equipment':['equipItem','unequip'],
-  'canaan-modules':['applyItemName','giveGear'],'canaan-item-rules':['rarityRoll'],
+  'canaan-modules':['applyItemName','giveGear','toggleMap'],
   'canaan-progression-economy':['dropTierGear'],'canaan-combat':['hit','monsterDamage'],'canaan-weapon-actions':['useSkill'],
-  'canaan-class-talents':['renderTalents'],'canaan-world-map':['drawBigMap'],'canaan-map-panel':['toggleMap']
+  'canaan-class-talents':['renderTalents'],'canaan-world-map':['drawBigMap']
  };
  assert.doesNotMatch(source,/pendingCanaanEntryPoint|canaanPending|Appel prématuré/);
  const bindings=script('canaan-bootstrap').slice(script('canaan-bootstrap').indexOf('CANAAN_REQUIRED_BINDINGS'));

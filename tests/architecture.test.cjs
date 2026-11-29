@@ -231,7 +231,7 @@ test('Nettoyage : systèmes morts absents et progression par équipement conserv
  const boot=require('./helpers/canaan-runtime.cjs');
  const {g,run,errors}=boot(source,{beforeScript(part,run){
   if(!part[1].includes('id="canaan-world-entities"'))return;
-  for(const name of ['toggleMap','rarityRoll','monsterDamage'])assert.throws(()=>run(name+'()'),/is not defined/);
+  for(const name of ['monsterDamage'])assert.throws(()=>run(name+'()'),/is not defined/);
  }});
  assert.equal(run('typeof facingAngleCore'), 'function');assert.equal(run('typeof applyEffect'),'function');
  assert.equal(errors.length,0,errors.join('\n'));assert.equal(g.CANAAN_READY,true);
@@ -240,7 +240,7 @@ test('Nettoyage : systèmes morts absents et progression par équipement conserv
  for(const name of ['drawCharacter','artifactDescription','armorEffects','secondaryRating','persistBags','removeCraftBag','showBagChoices','readBags','bagCapacity','area','lineCore','moveHero','strike','inArc']){
   assert.equal(run('typeof '+name),'undefined',name);
  }
- for(const [name,id] of [['toggleMap','canaan-map-panel'],['monsterDamage','canaan-combat']]){
+ for(const [name,id] of [['toggleMap','canaan-modules'],['monsterDamage','canaan-combat']]){
   const definitions=scripts.filter(m=>new RegExp('(?:\\bfunction\\s+'+name+'\\s*\\(|\\b'+name+'\\s*=\\s*function\\b)').test(m[2]));
   assert.equal(definitions.length,1,name);assert.ok(definitions[0][1].includes(id));
  }
@@ -283,7 +283,7 @@ test('Nettoyage : systèmes morts absents et progression par équipement conserv
 });
 
 test('Systèmes regroupés : une définition par entrée, aucun ancien captureur ni handler inline',()=>{
- for(const name of ['spawnMonsters','spawnInstanceBoss','recordKill','startGame','enterInstance','rarityRoll','itemStatsOf','characterStats']){
+ for(const name of ['spawnMonsters','spawnInstanceBoss','recordKill','startGame','enterInstance','itemStatsOf','characterStats']){
   const pattern=new RegExp('(?:function\\s+'+name+'\\s*\\(|\\b'+name+'\\s*=\\s*function\\s*\\()','g');
   assert.equal([...source.matchAll(pattern)].length,1,name);
   assert.doesNotMatch(source,new RegExp('const\\s+\\w+\\s*=\\s*'+name+'\\s*;'),name);

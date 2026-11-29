@@ -101,6 +101,8 @@ import * as pipeline from './client/game/pipeline.js';
 import * as mobScaling from './client/game/monster-scaling.js';
 import * as progression from './client/game/progression.js';
 import * as gearEngine from './client/game/gear-engine.js';
+import * as mapPanel from './client/ui/map-panel.js';
+import * as collections from './client/ui/collections.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -203,6 +205,8 @@ Object.assign(
   mobScaling,
   progression,
   gearEngine,
+  mapPanel,
+  collections,
   preferences,
   music,
   gamepad,

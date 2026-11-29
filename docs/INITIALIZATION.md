@@ -27,11 +27,10 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-combat` | `hit`, `monsterDamage`, `canaanHurtPlayer`, `canaanDodge` |
 | `canaan-artefacts` | `CANAAN_ARTEFACTS`, `CANAAN_ARTEFACTS_STATE`, `equipArtefact`, `unequipArtefact`, `toggleArtefact`, `showArtefactTooltip`, `drawArtefact` |
 | `canaan-arena` | `CANAAN_ARENA`, `CANAAN_ARENA_STATE`, `enterArena`, `openArenaPortal` |
-| `canaan-map-panel` | `toggleMap` |
+| `canaan-modules` (`client/ui/map-panel.js`) | `toggleMap` |
 | `canaan-sprite-kit` | `canaanOutline`, `canaanPolish`, `canaanActorSprite`, `drawCanaanActor`, `canaanLight`, `resetCanaanLights`, `drawCanaanLighting`, `drawCanaanBossFrame` |
 | `canaan-dungeons` | `makeDungeon`, `spawnInstanceBoss`, `onInstanceBossDown`, `dungeonChestSpot`, `drawDungeonTile`, `drawDungeonGround`, `drawDungeonDecor`, `dungeonAmbience`, `dungeonMinimapColor`, `arenaLayout` |
 | `canaan-world-look` | `drawWorldTile`, `worldAmbience` |
-| `canaan-item-rules` | `rarityRoll` |
 | `canaan-modules` (`client/game/gear-engine.js`) | `CANAAN_GEAR_ENGINE`, `giveGear` |
 | `canaan-interface-foundation` (capacité du sac) | `updateCapacity` |
 | `canaan-ui` | `renderInventory`, `renderCharacter`, `charSlot`, `showGearTooltip`, `showEquippedTooltip` |
@@ -68,7 +67,7 @@ Pour ajouter une étape, installer son objet dans le module propriétaire, l'ins
 
 Les scripts classiques partagent une seule portée globale. Un module encapsulé enveloppe son code dans `(() => { … })();` : ses déclarations restent privées, et ses noms publics sont exportés en une ligne, `Object.assign(window, { … })`, à la fin du module.
 
-Sont encapsulés : `canaan-world-generation`, `canaan-sprite-kit`, `canaan-dungeons`, `canaan-world-look`, `canaan-artefacts`, `canaan-arena`, `canaan-map-panel`, `canaan-pixel-art`, `canaan-controls` et `canaan-bootstrap`. Beaucoup d'autres modules exposent déjà leur interface via un objet `window.CANAAN_…` construit dans une fonction auto-exécutée.
+Sont encapsulés : `canaan-world-generation`, `canaan-sprite-kit`, `canaan-dungeons`, `canaan-world-look`, `canaan-artefacts`, `canaan-arena`, `canaan-pixel-art`, `canaan-controls` et `canaan-bootstrap`. Beaucoup d'autres modules exposent déjà leur interface via un objet `window.CANAAN_…` construit dans une fonction auto-exécutée.
 
 Restent globaux par conception les états partagés que plusieurs modules réaffectent, comme `monsters`, `world`, `inventory`, `instanceState` ou `materials`, ainsi que les fonctions que les tests remplacent par des doublures. Un nom exporté ne doit jamais être réaffecté hors de son module : le module continuerait d'utiliser sa propre version. Pour encapsuler un nouveau module, vérifier d'abord qu'aucun de ses noms publics n'est réaffecté ailleurs.
 
