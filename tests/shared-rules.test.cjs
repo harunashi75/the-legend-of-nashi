@@ -39,8 +39,7 @@ test('Version 1.9.0 : fonctions partagées définies une fois dans leur module, 
  const owners={
   'canaan-ui':['renderInventory','renderCharacter','charSlot','showGearTooltip','showEquippedTooltip'],
   'canaan-stats':['gearStat','gearScore','gearComparison','characterStats'],
-  'canaan-equipment':['equipItem','unequip'],
-  'canaan-modules':['applyItemName','giveGear','toggleMap'],
+  'canaan-modules':['applyItemName','giveGear','toggleMap','equipItem','unequip'],
   'canaan-progression-economy':['dropTierGear'],'canaan-combat':['hit','monsterDamage'],'canaan-weapon-actions':['useSkill'],
   'canaan-class-talents':['renderTalents'],'canaan-world-map':['drawBigMap']
  };

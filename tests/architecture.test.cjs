@@ -37,11 +37,12 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
       hit:'canaan-combat',
       renderInventory:'canaan-ui',renderCharacter:'canaan-ui',charSlot:'canaan-ui',
       showGearTooltip:'canaan-ui',showEquippedTooltip:'canaan-ui',
-      gearStat:'canaan-stats',gearScore:'canaan-stats',gearComparison:'canaan-stats',
-      equipItem:'canaan-equipment',unequip:'canaan-equipment'
+      gearStat:'canaan-stats',gearScore:'canaan-stats',gearComparison:'canaan-stats'
     };
     // Règle partagée (shared/rules/items.js) : disponible dès le départ, avant tous les scripts classiques.
     assert.equal(run('typeof applyItemName'),'function');
+    // Équipement (client/game/equipment.js) : exposé par le pont, lui aussi présent dès le départ.
+    assert.equal(run('typeof equipItem'),'function');assert.equal(run('typeof unequip'),'function');
     for(const [name,owner] of Object.entries(owners)){
       // Avant son module propriétaire, la fonction n'existe pas encore : aucun bouchon ni repli.
       assert.equal(run('typeof '+name),'undefined',name+' ('+owner+')');
@@ -49,7 +50,7 @@ test('Chargement complet : modules, panneaux et équipement sans chaîne histori
       earlyChecks++;
     }
   }}),{g,nodes,run}=runtime;
-  assert.equal(earlyChecks,14);
+  assert.equal(earlyChecks,12);
   assert.equal(runtime.errors.length,0,runtime.errors.join('\n'));
   assert.equal(g.CANAAN_READY,true);assert.equal(g.CANAAN_BOOTSTRAP.validate(),true);
   // Un export manquant est refusé par la validation, puis accepté une fois rétabli.

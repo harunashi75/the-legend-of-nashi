@@ -34,13 +34,13 @@
       // Le sac a pu changer entre l'ouverture du menu et le choix : on retrouve la pièce par son identifiant.
       at = () => game.hero.inventory.findIndex(it => String(it.id) === id),
       ring = item.slot === 'ring',
-      list = [
+      list = /** @type {{ icon: string, label: string, run: () => unknown, danger?: boolean }[]} */ ([
         {
           icon: '⚔️',
           label: ring ? 'Équiper (Bague 1)' : 'Équiper',
           run: () => at() >= 0 && equipBagIndex(at(), ring ? 'ring' : null)
         }
-      ];
+      ]);
     if (ring)
       list.push({
         icon: '⟦slot_ring⟧',

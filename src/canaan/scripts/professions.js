@@ -8,6 +8,21 @@
 // L'hôte décide de tout (pêche, cuisine, repas) ; un invité envoie ses demandes et reçoit son état.
 (() => {
   'use strict';
+  // Travail du cuir (client/game/leatherworking.js) : ce qu'il lit de la partie, relu à chaque appel.
+  CANAAN_LEATHER.connect({
+    tile: TS,
+    game: () => game,
+    prof: () => CANAAN_PROF,
+    bag: () => CANAAN_BAG,
+    mounts: () => CANAAN_MOUNTS,
+    campLife: () => CANAAN_CAMP_LIFE,
+    gather: () => CANAAN_GATHER,
+    net: () => CANAAN_NET,
+    notice: (hero, text) => canaanLootNotice(hero, text),
+    escape: text => safeGearText(text),
+    closePanels: () => closePanels(),
+    requestSave: () => window.CANAAN_PERSISTENCE.requestSave()
+  });
   // ---------------------------------------------------------------- Données
   const MAX_LEVEL = PROF_MAX_LEVEL;
   // Niveau requis pour chaque qualité (Commun, Peu commun, Rare, Épique, Légendaire, Mythique).

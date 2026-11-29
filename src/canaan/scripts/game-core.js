@@ -510,6 +510,28 @@ CANAAN_COLLECTIONS.start({
   head: title => canaanHead(title),
   tabs: (action, current, list) => canaanTabs(action, current, list)
 });
+// Équipement (client/game/equipment.js) : équiper, retirer, vendre depuis le sac et comparer.
+CANAAN_EQUIPMENT.connect({
+  game: () => game,
+  player: () => P,
+  stats: hero => characterStats(hero),
+  recompute: () => recomputeStats(),
+  updateCapacity: () => updateCapacity(),
+  refreshWeaponBar: () => refreshWeaponBar(),
+  refreshGearPanel: () => refreshGearPanel(),
+  save: () => saveGame(),
+  notice: (hero, text) => canaanLootNotice(hero, text),
+  toast: text => toast(text),
+  net: () => CANAAN_NET,
+  normalize: item => window.CANAAN_GEAR.normalize(item),
+  bagUsed: hero => canaanBagUsed(hero),
+  bagLimit: hero => canaanBagLimit(hero),
+  nearMerchant: () => nearMerchant(),
+  hideTooltip: () => hideGearTooltip(),
+  sellBagIndex: index => sellBagIndex(index),
+  sellValue: item => gearSellValue(item),
+  confirm: (text, yes, options) => canaanConfirm(text, yes, options)
+});
 // Moteur des objets : objet brut, statistiques, dépôt dans le sac, annonce et sauvegarde.
 CANAAN_GEAR_ENGINE.connect({
   game: () => game,

@@ -103,6 +103,8 @@ import * as progression from './client/game/progression.js';
 import * as gearEngine from './client/game/gear-engine.js';
 import * as mapPanel from './client/ui/map-panel.js';
 import * as collections from './client/ui/collections.js';
+import { CANAAN_LEATHER } from './client/game/leatherworking.js';
+import * as equipping from './client/game/equipment.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -207,6 +209,8 @@ Object.assign(
   gearEngine,
   mapPanel,
   collections,
+  { CANAAN_LEATHER },
+  equipping,
   preferences,
   music,
   gamepad,

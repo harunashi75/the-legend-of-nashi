@@ -128,11 +128,6 @@
       "file": "scripts/stats.js"
     },
     {
-      "kind": "script",
-      "id": "canaan-equipment",
-      "file": "scripts/equipment.js"
-    },
-    {
       "kind": "style",
       "id": "canaan-map-style",
       "file": "styles/map-style.css"
@@ -406,11 +401,6 @@
       "kind": "script",
       "id": "canaan-mounts",
       "file": "scripts/mounts.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-leatherworking",
-      "file": "scripts/leatherworking.js"
     },
     {
       "kind": "script",

@@ -59,6 +59,7 @@ declare global {
   var CANAAN_DUNGEON_TILES: typeof import('../client/art/dungeon-tiles.js').CANAAN_DUNGEON_TILES;
   var CANAAN_DWARF_ART: typeof import('../client/art/dwarf-art.js').CANAAN_DWARF_ART;
   var CANAAN_ELVEN_ART: typeof import('../client/art/elven-art.js').CANAAN_ELVEN_ART;
+  var CANAAN_EQUIPMENT: typeof import('../client/game/equipment.js').CANAAN_EQUIPMENT;
   var CANAAN_FAUNA_ART: typeof import('../client/art/fauna-art.js').CANAAN_FAUNA_ART;
   var CANAAN_GAME_LOOP: typeof import('../client/game/pipeline.js').CANAAN_GAME_LOOP;
   var CANAAN_GEAR_ENGINE: typeof import('../client/game/gear-engine.js').CANAAN_GEAR_ENGINE;
@@ -72,6 +73,7 @@ declare global {
   var CANAAN_KEYS: typeof import('../client/ui/keybinds.js').CANAAN_KEYS;
   var CANAAN_LAIR_DECOR: typeof import('../client/art/lair-art.js').CANAAN_LAIR_DECOR;
   var CANAAN_LAYOUT: typeof import('../client/ui/layout.js').CANAAN_LAYOUT;
+  var CANAAN_LEATHER: typeof import('../client/game/leatherworking.js').CANAAN_LEATHER;
   var CANAAN_MAP_PANEL: typeof import('../client/ui/map-panel.js').CANAAN_MAP_PANEL;
   var CANAAN_MERCHANT_ART: typeof import('../client/art/merchants.js').CANAAN_MERCHANT_ART;
   var CANAAN_MOB_SCALING: typeof import('../client/game/monster-scaling.js').CANAAN_MOB_SCALING;
@@ -164,6 +166,7 @@ declare global {
   var encodeLook: typeof import('../shared/data/looks.js').encodeLook;
   var enemyCritChance: typeof import('../shared/rules/combat.js').enemyCritChance;
   var ensureWeaponType: typeof import('../shared/rules/items.js').ensureWeaponType;
+  var equipItem: typeof import('../client/game/equipment.js').equipItem;
   var evenSecondaries: typeof import('../shared/rules/stats.js').evenSecondaries;
   var FRESCO: typeof import('../shared/data/quests.js').FRESCO;
   var freshHero: typeof import('../shared/save/schema.js').freshHero;
@@ -171,6 +174,7 @@ declare global {
   var GEAR_NAMES: typeof import('../shared/data/item-names.js').GEAR_NAMES;
   var GEAR_RARITIES: typeof import('../shared/data/equipment.js').GEAR_RARITIES;
   var gearDisplayName: typeof import('../shared/rules/items.js').gearDisplayName;
+  var gearUpgrade: typeof import('../client/game/equipment.js').gearUpgrade;
   var gemPoints: typeof import('../shared/rules/economy.js').gemPoints;
   var GHOST_CLUES: typeof import('../shared/data/quests.js').GHOST_CLUES;
   var giveGear: typeof import('../client/game/gear-engine.js').giveGear;
@@ -426,6 +430,7 @@ declare global {
   var SECONDARY_STATS: typeof import('../shared/data/stats.js').SECONDARY_STATS;
   var secondaryRange: typeof import('../shared/rules/stats.js').secondaryRange;
   var seededRandom: typeof import('../shared/rules/puzzles.js').seededRandom;
+  var sellInventoryCell: typeof import('../client/game/equipment.js').sellInventoryCell;
   var sellValue: typeof import('../shared/rules/economy.js').sellValue;
   var settingsRestart: typeof import('../client/ui/settings.js').settingsRestart;
   var settingsStep: typeof import('../client/ui/settings.js').settingsStep;
@@ -471,6 +476,7 @@ declare global {
   var TRAVELERS: typeof import('../shared/data/quests.js').TRAVELERS;
   var tt: typeof import('../client/i18n/i18n.js').tt;
   var UNDER_DATA: typeof import('../shared/data/underground.js').UNDER_DATA;
+  var unequip: typeof import('../client/game/equipment.js').unequip;
   var UTILITY_SKILLS: typeof import('../shared/data/classes.js').UTILITY_SKILLS;
   var validSecondaries: typeof import('../shared/rules/stats.js').validSecondaries;
   var VENDOR_MEALS: typeof import('../shared/data/economy.js').VENDOR_MEALS;
@@ -487,6 +493,7 @@ declare global {
   var WORLD_BOSS_GOLD: typeof import('../shared/data/economy.js').WORLD_BOSS_GOLD;
   var WORLD_FLAGS: typeof import('../shared/data/quests.js').WORLD_FLAGS;
   var worldBossGold: typeof import('../shared/rules/economy.js').worldBossGold;
+  var wornAgainst: typeof import('../client/game/equipment.js').wornAgainst;
   var XP_BRACKETS: typeof import('../shared/data/stats.js').XP_BRACKETS;
   var XP_PACE: typeof import('../shared/data/stats.js').XP_PACE;
   var xpGapFactor: typeof import('../shared/rules/stats.js').xpGapFactor;
@@ -539,7 +546,6 @@ declare global {
   var CANAAN_DUNGEON_MOBS: any;
   var CANAAN_DUNGEON_SECRET_LOOKS: any;
   var CANAAN_ENEMY_RAW_DAMAGE: any;
-  var CANAAN_EQUIPMENT: any;
   var CANAAN_GAMEPAD: any;
   var CANAAN_GATHER: any;
   var CANAAN_GEAR: any;
@@ -552,7 +558,6 @@ declare global {
   var CANAAN_HOUSE: any;
   var CANAAN_ITEM_MENU: any;
   var CANAAN_LAIRS: any;
-  var CANAAN_LEATHER: any;
   var CANAAN_LIFE: any;
   var CANAAN_LOOT: any;
   var CANAAN_MAP: any;
@@ -672,13 +677,11 @@ declare global {
   var dungeonMinimapColor: any;
   var enterArena: any;
   var equipArtefact: any;
-  var equipItem: any;
   var equipTalent: any;
   var forgetWorldGround: any;
   var gearComparison: any;
   var gearScore: any;
   var gearStat: any;
-  var gearUpgrade: any;
   var guildAbandon: any;
   var guildTake: any;
   var guildTurnIn: any;
@@ -706,7 +709,6 @@ declare global {
   var renderInventory: any;
   var renderTalents: any;
   var resetCanaanLights: any;
-  var sellInventoryCell: any;
   var showArtefactTooltip: any;
   var showEquippedTooltip: any;
   var showGearTooltip: any;
@@ -719,7 +721,6 @@ declare global {
   var toggleProfessions: any;
   var toggleTrade: any;
   var toggleWardrobe: any;
-  var unequip: any;
   var unequipArtefact: any;
   var unequipTalent: any;
   var updateCapacity: any;
@@ -729,7 +730,6 @@ declare global {
   var useSkill: any;
   var windAt: any;
   var worldAmbience: any;
-  var wornAgainst: any;
   // Application de bureau (app/preload.js, contextBridge).
   var canaanDesktop: any;
   // Éléments de template.html : toujours présents, getElementById les rend non nuls (les autres restent | null).

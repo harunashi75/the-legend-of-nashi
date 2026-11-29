@@ -22,7 +22,7 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-modules` (`shared/rules/items.js`) | `applyItemName` |
 | `canaan-stats` | `characterStats`, `gearStat`, `gearScore`, `gearComparison` |
 | `canaan-modules` (`client/game/progression.js`) | `CANAAN_PROGRESSION`, `canaanKillXp`, `canaanGrantXp` |
-| `canaan-equipment` | `equipItem`, `unequip`, `equipReserveWeapon`, `switchWeapon` |
+| `canaan-modules` (`client/game/equipment.js`) | `equipItem`, `unequip`, `wornAgainst`, `gearUpgrade`, `sellInventoryCell` |
 | `canaan-progression-economy` | `dropTierGear`, `prestigeRoll` |
 | `canaan-combat` | `hit`, `monsterDamage`, `canaanHurtPlayer`, `canaanDodge` |
 | `canaan-artefacts` | `CANAAN_ARTEFACTS`, `CANAAN_ARTEFACTS_STATE`, `equipArtefact`, `unequipArtefact`, `toggleArtefact`, `showArtefactTooltip`, `drawArtefact` |
