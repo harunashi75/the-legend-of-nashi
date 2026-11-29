@@ -1,6 +1,8 @@
 // @ts-check
-// Histoire « Les Échos de l'Aurore » : six chapitres (un par zone), 30 quêtes (12 principales, 18 secondaires), puis
-// l'Interlude des Tréfonds (quests-interlude.js, 16 quêtes à tout niveau).
+// Histoire « Les Échos de l'Aurore » : six chapitres (un par zone) de dix quêtes principales chacun, avec dans chaque
+// région huit quêtes secondaires, deux d'exploration et trois demandes d'habitants (contrats de la guilde), puis
+// l'Interlude des Tréfonds (quests-interlude.js, 16 quêtes à tout niveau). Personnages et lieux ajoutés :
+// quests/personnages.js.
 // Chaque quête : PNJ, lieu (site), objectifs (chacun avec sa mécanique), dialogues évolutifs et récompense.
 // Module partagé pur (shared/data) : aucune dépendance au navigateur, au réseau ni aux autres couches.
 import { deepFreeze } from '../freeze.js';
@@ -12,11 +14,13 @@ import CHAPTER_III_QUESTS from './quests/chapitre-3.js';
 import CHAPTER_IV_QUESTS from './quests/chapitre-4.js';
 import CHAPTER_V_QUESTS from './quests/chapitre-5.js';
 import CHAPTER_VI_QUESTS from './quests/chapitre-6.js';
+import STORY from './quests/personnages.js';
 
 export const STORY_TITLE = 'Les Échos de l’Aurore';
 export const STORY_INTRO =
-  'Autrefois, le Cœur de l’Aurore protégeait l’île. Pour le sauver d’une Ombre venue de la mer, les anciens l’ont endormi et ont caché ses six étoiles dans six sanctuaires. Des siècles plus tard, une petite lumière tombe près du Camp de l’Aurore. Ton but : retrouver les six étoiles et réveiller le Cœur, avant qu’une femme voilée, Vesper, ne les éteigne.';
+  'Il y a mille ans, sept chantres veillaient sur le Cœur de l’Aurore, l’étoile qui protège l’île. Face à une Ombre venue de la mer, ils l’ont endormi, ont caché ses six étoiles et abandonné la plus jeune, Vesper, au Phare du Soir. Aujourd’hui, une étincelle du Cœur te choisit : tu es le Porte-Étincelle. Mais réveiller le Cœur a un prix, et Vesper veut l’éteindre pour que nul ne le paie.';
 // under : chapitre des Tréfonds, à côté de l'histoire de la surface, au niveau du héros. intro : en tête du journal.
+// Chaque chapitre de la surface : dix quêtes principales dans sa région, entre ses deux niveaux.
 export const CHAPTERS = deepFreeze([
   {
     n: 'I',
@@ -24,7 +28,7 @@ export const CHAPTERS = deepFreeze([
     zone: 0,
     levels: [1, 10],
     intro:
-      'Une petite lumière tombe près du camp. Le vieil Orven sait ce qu’elle est : une étincelle du Cœur de l’Aurore, et le début de la quête des six étoiles.'
+      'Une étincelle tombe près du camp et te choisit. Les Voilés rôdent déjà, menés par un Héraut au voile noir, et le vieil Orven en sait plus qu’il ne le dit.'
   },
   {
     n: 'II',
@@ -32,7 +36,7 @@ export const CHAPTERS = deepFreeze([
     zone: 1,
     levels: [10, 20],
     intro:
-      'Première étoile : la Forêt ancienne. L’arbre gardien l’a recueillie, mais une femme voilée paie des gobelins pour le saigner.'
+      'La Forêt ancienne saigne, payée en argent gris. Kaël y retrouve un frère qu’il croyait noyé, et la première étoile se cache dans l’arbre gardien.'
   },
   {
     n: 'III',
@@ -40,7 +44,7 @@ export const CHAPTERS = deepFreeze([
     zone: 2,
     levels: [20, 30],
     intro:
-      'Deuxième étoile : le marais. Les lanternes éteintes cachent le chemin du Sanctuaire des Reflets, et ses miroirs savent qui est Vesper.'
+      'Au marais, les lanternes s’éteignent et les miroirs se souviennent de Vesper. Sous le voile du Héraut, Liora trouve le visage qu’elle cherchait depuis dix ans.'
   },
   {
     n: 'IV',
@@ -48,7 +52,7 @@ export const CHAPTERS = deepFreeze([
     zone: 3,
     levels: [30, 40],
     intro:
-      'Troisième étoile : la Forêt automnale. Un village oublié la garde, et les archives des saisons disent pourquoi le Cœur s’est endormi.'
+      'Les archives des saisons disent enfin le prix du réveil, et le nom de celui qui l’a caché. Le Héraut tombe, et il faut décider de son sort.'
   },
   {
     n: 'V',
@@ -56,7 +60,7 @@ export const CHAPTERS = deepFreeze([
     zone: 4,
     levels: [40, 50],
     intro:
-      'Quatrième et cinquième étoiles : le désert. Sous le sable, une machine des anciens sait comment réveiller le Cœur.'
+      'Sous le désert, la machine des anciens parle d’un chœur. Vesper demande à te voir, l’Ombre prend la tête des Voilés, et Orven part chercher celle que personne n’est jamais venu chercher.'
   },
   {
     n: 'VI',
@@ -64,7 +68,7 @@ export const CHAPTERS = deepFreeze([
     zone: 5,
     levels: [50, 60],
     intro:
-      'Les étoiles réunies, l’étincelle mène au sanctuaire central. Le Cœur peut se réveiller… si Vesper ne l’éteint pas avant.'
+      'Toutes les voix de l’île marchent vers la Chambre de l’Aurore. Le Cœur peut s’éveiller sans garder personne, si le chœur tient face à l’Ombre. Au-delà, les Brumes du sud-ouest attendent.'
   },
   {
     n: 'Interlude',
@@ -156,6 +160,7 @@ export const QUEST_SITES = deepFreeze({
   q28: { zone: 5, polar: [88, 112], r: 7 },
   q29: { zone: 5, polar: [124, 136], r: 6 },
   q30: { zone: 5, polar: [96, 86], r: 6 },
+  ...STORY.sites,
   ...INTERLUDE_SITES
 });
 // PNJ des quêtes : nom, lieu, position par rapport au lieu (en cases), apparence (looks.js) et répliques libres.
@@ -164,14 +169,17 @@ export const QUEST_NPCS = deepFreeze({
     name: 'Liora',
     site: 'q1',
     camp: [2, 3],
-    look: { sex: 'f', race: 'elfe', hair: '#f0e0a0', outfit: 'or' }
+    look: { sex: 'f', race: 'elfe', hair: '#f0e0a0', outfit: 'or' },
+    until: 208
   },
+  // Aux Ruines jusqu'à ce qu'il parte pour le désert (chapitre V) ; il y revient après l'histoire (orven7).
   orven: {
     name: 'Orven',
     site: 'q2',
     at: [-3, 0],
     look: { sex: 'm', race: 'humain', hair: '#e8e8e0', outfit: 'nuit' },
-    tool: 'staff'
+    tool: 'staff',
+    until: 282
   },
   milo: {
     name: 'Milo',
@@ -360,6 +368,7 @@ export const QUEST_NPCS = deepFreeze({
   },
   // Garde de Durgrim, sans quête : il goûte la bière de Dorn (quête 40).
   dwalin: { name: 'Garde Dwalin', site: 'q40', dwarfName: 'Garde Dwalin' },
+  ...STORY.npcs,
   ...INTERLUDE_NPCS,
   // Collectionneuse des coquillages chantants (sans quête) : au camp, elle récompense chaque palier.
   nacre: {
@@ -458,7 +467,26 @@ export const QUEST_KINDS = Object.freeze({
   search: 'Enquête',
   choice: 'Choix',
   catch: 'Adresse',
-  puzzle: 'Énigme'
+  puzzle: 'Énigme',
+  inspect: 'Enquête',
+  rescue: 'Sauvetage',
+  sneak: 'Infiltration',
+  sequence: 'Énigme',
+  explore: 'Exploration'
+});
+// Genre d'une étape : une question à bonne réponse (déduction) relève de l'enquête.
+/** @type {(step: { k: string, answer?: number }) => string | undefined} */
+export const questKind = step =>
+  step.k === 'choice' && step.answer !== undefined ? 'Enquête' : /** @type {any} */ (QUEST_KINDS)[step.k];
+// Ennemis de l'histoire : une créature du jeu (mob) sous un autre nom et d'autres couleurs (pal), élite ou non.
+export const QUEST_FOES = deepFreeze({
+  Voilé: { mob: 'Bandit', pal: ['#5a5468', '#2e2a3a', '#7e7890', '#9a7ad8', '#e8e0ff'] },
+  'Garde voilé': {
+    mob: 'Bandit',
+    elite: true,
+    pal: ['#3e3850', '#1e1a2a', '#625a78', '#b48aff', '#ffffff']
+  },
+  'Ombre rampante': { mob: 'Spectre', pal: ['#4a3a6a', '#22183a', '#6e5a9a', '#c84aff', '#ffb0ff'] }
 });
 // Indices de l'esprit (quête 14) : où les trouver (relatif au lieu) et ce qu'ils apprennent.
 export const GHOST_CLUES = deepFreeze([
@@ -635,11 +663,11 @@ export const GUARDIANS = deepFreeze({
     defeat: 'Karn-Duram pose un genou à terre, lâche la porte qu’il tenait depuis mille ans, et s’endort.'
   }
 });
-// Coquillages chantants : un caché près de chaque lieu de quête de la surface (30). Les voir demande d'être tout près ; la Loupe
-// d'Orven (fin du troc) les fait briller de loin. Madame Nacre récompense chaque palier.
+// Coquillages chantants : un caché près de chacun des trente lieux de quête d'origine de la surface (q1 à q30). Les voir
+// demande d'être tout près ; la Loupe d'Orven (fin du troc) les fait briller de loin. Madame Nacre récompense chaque palier.
 export const SHELLS = deepFreeze(
   Object.keys(QUEST_SITES)
-    .filter(site => !Object.hasOwn(INTERLUDE_SITES, site))
+    .filter(site => /^q\d+$/.test(site) && !Object.hasOwn(INTERLUDE_SITES, site))
     .map(site => ({ id: 'c_' + site, site }))
 );
 export const SHELL_LORE =

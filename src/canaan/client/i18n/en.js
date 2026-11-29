@@ -13,6 +13,12 @@ import montures from './en/montures.js';
 import trefonds from './en/trefonds.js';
 import histoire from './en/histoire.js';
 import quetes from './en/quetes.js';
+import recit1 from './en/recit-1.js';
+import recit2 from './en/recit-2.js';
+import recit3 from './en/recit-3.js';
+import recit4 from './en/recit-4.js';
+import recit5 from './en/recit-5.js';
+import recit6 from './en/recit-6.js';
 
 export default {
   ...interfaceTexts,
@@ -22,5 +28,11 @@ export default {
   ...montures,
   ...trefonds,
   ...histoire,
-  ...quetes
+  ...quetes,
+  ...recit1,
+  ...recit2,
+  ...recit3,
+  ...recit4,
+  ...recit5,
+  ...recit6
 };

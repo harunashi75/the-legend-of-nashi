@@ -11,7 +11,7 @@ import {
   TRADE_CHAIN
 } from '../data/quests.js';
 import { GUILD_BOARD_SIZE, GUILD_RANKS, GUILD_REFRESH_MS } from '../data/guild.js';
-import { XP_FRONTIER, XP_REWARDS, ZONE_LEVELS, MAX_LEVEL } from '../data/stats.js';
+import { QUEST_LEVELS, XP_FRONTIER, XP_REWARDS, ZONE_LEVELS, MAX_LEVEL } from '../data/stats.js';
 import { clampLevel, penaltyGap, xpToNext, xpUnit } from './stats.js';
 
 /**
@@ -59,8 +59,33 @@ export const questById = id => ALL.find(q => q.id === id) || null;
 // Niveau d'une quête pour un héros : le sien pour une quête à tout niveau (Interlude), sinon le niveau conseillé.
 /** @type {(quest: Quest | null | undefined, heroLevel?: number) => number} */
 export const questLevel = (quest, heroLevel = 1) => clampLevel(quest?.scaled ? heroLevel : quest?.level);
-// Quêtes de l'histoire, dans l'ordre (sans l'Interlude, à tout niveau).
-const STORY = ALL.filter(q => q.main && !q.scaled).sort((a, b) => a.id - b.id);
+// Type d'une quête : 'main' (histoire), 'side' (secondaire de région), 'explore' (exploration), 'contract' (guilde)
+// ou 'interlude' (Tréfonds, à tout niveau).
+/** @type {(quest: Quest | null | undefined) => 'main' | 'side' | 'explore' | 'contract' | 'interlude'} */
+export const questType = quest =>
+  quest?.contract
+    ? 'contract'
+    : quest?.scaled
+      ? 'interlude'
+      : quest?.main
+        ? 'main'
+        : quest?.explore
+          ? 'explore'
+          : 'side';
+// Quêtes de l'histoire, dans l'ordre des chapitres et de leurs fichiers (sans l'Interlude, à tout niveau).
+const STORY = ALL.filter(q => q.main && !q.scaled).sort((a, b) => a.chapter - b.chapter);
+/** @type {readonly Quest[]} */
+export const STORY_QUESTS = Object.freeze(STORY);
+// Rang d'une quête dans l'histoire (0 pour la première), ou -1.
+/** @type {(quest: Quest | null | undefined) => number} */
+export const storyIndex = quest => (quest ? STORY.indexOf(quest) : -1);
+// Niveau requis pour accepter une quête de région : son niveau − QUEST_LEVELS.minGap (ou `min`) ; 1 pour les quêtes
+// à tout niveau (Interlude, contrats).
+/** @type {(quest: Quest | null | undefined) => number} */
+export const questMinLevel = quest =>
+  !quest || quest.scaled || quest.contract
+    ? 1
+    : clampLevel(quest.min ?? Math.max(1, (quest.level || 1) - QUEST_LEVELS.minGap));
 // Frontière d'histoire : niveau maximum de la zone du chapitre en cours (prochaine quête de l'histoire pas encore
 // faite) ; histoire finie (ou état inconnu) : niveau maximum.
 /**
@@ -79,8 +104,11 @@ export const frontierFactor = (heroLevel, frontier) => {
   const over = clampLevel(heroLevel) - frontier;
   return over <= 0 ? 1 : Math.max(XP_FRONTIER.floor, 1 - XP_FRONTIER.step * over);
 };
+// Unités d'XP d'une quête de région, selon son type (XP_REWARDS.zone).
+const ZONE_XP = /** @type {Record<string, number>} */ (XP_REWARDS.zone);
 // XP d'une quête, en unités (XP_REWARDS) — les quêtes sont la principale source d'XP :
-//  - histoire : à son niveau conseillé, moins si le héros l'a dépassé (rien à 10 niveaux de plus) ;
+//  - quête de région (histoire, secondaire, exploration) : à son niveau, moins si le héros l'a dépassé (rien à 10
+//    niveaux de plus) ;
 //  - contrat de guilde et Interlude : au niveau du héros, freinés s'il a dépassé la zone de son chapitre (st : état
 //    des quêtes du héros) ;
 //  - jamais plus d'un niveau entier d'un coup (questCap).
@@ -101,18 +129,25 @@ export function questXp(quest, heroLevel = 1, st = null) {
       xpUnit(level) *
       (rank ? XP_REWARDS.contract * (rank.xpRate || 1) : XP_REWARDS.interlude) *
       frontierFactor(hero, storyFrontier(st));
-  else amount = xpUnit(level) * XP_REWARDS.story * penaltyGap(level, hero);
+  else amount = xpUnit(level) * (ZONE_XP[questType(quest)] || 0) * penaltyGap(level, hero);
   return Math.round(Math.min(amount, xpToNext(hero) * XP_REWARDS.questCap || amount));
 }
-// Or d'une quête : celui de sa récompense ; à tout niveau, il suit le héros comme celui des quêtes de la surface.
+// Or d'une quête : à tout niveau, il suit le héros ; une quête de région donne celui de sa récompense, sinon celui de
+// son type et de son niveau (QUEST_LEVELS.gold).
 /** @type {(quest: Quest | null | undefined, heroLevel?: number) => number} */
-export const questGold = (quest, heroLevel = 1) =>
-  quest?.scaled
-    ? Math.round(
-        ((quest.main ? 50 : 35) + (quest.main ? 9 : 7) * questLevel(quest, heroLevel)) *
-          (contractRank(quest)?.gold || 1)
-      )
-    : quest?.reward.gold || 0;
+export const questGold = (quest, heroLevel = 1) => {
+  if (!quest) return 0;
+  if (quest.scaled)
+    return Math.round(
+      ((quest.main ? 50 : 35) + (quest.main ? 9 : 7) * questLevel(quest, heroLevel)) *
+        (contractRank(quest)?.gold || 1)
+    );
+  if (quest.reward.gold !== undefined) return quest.reward.gold;
+  const g = /** @type {Record<string, { base: number, perLevel: number }>} */ (QUEST_LEVELS.gold)[
+    questType(quest)
+  ];
+  return g ? Math.round(g.base + g.perLevel * (quest.level || 1)) : 0;
+};
 
 // ---------------------------------------------------------------- Guilde
 // Rang d'un contrat (GUILD_RANKS), ou null pour une quête de l'histoire.
@@ -280,6 +315,21 @@ export function sanitizeQuests(raw) {
     }
   if (r.flags && typeof r.flags === 'object')
     for (const k of Object.keys(r.flags)) if (FLAGS.has(k) && r.flags[k]) out.flags[k] = true;
+  // Une quête finie l'est avec tout ce qu'elle demandait (aventure d'avant la refonte de l'histoire : les nouvelles
+  // quêtes placées avant une quête déjà faite comptent comme faites, avec leurs drapeaux).
+  const stamp = Object.values(out.done)[0] || 1;
+  /** @type {(q: Quest | null) => void} */
+  const settle = q => {
+    for (const id of q?.requires === undefined ? [] : [q.requires].flat()) {
+      const before = questById(/** @type {number} */ (id));
+      if (!before || out.done[before.id]) continue;
+      out.done[before.id] = stamp;
+      delete out.active[before.id];
+      for (const f of before.reward.flags || []) out.flags[f] = true;
+      settle(before);
+    }
+  };
+  for (const id of Object.keys(out.done)) settle(questById(Number(id)));
   if (r.choices && typeof r.choices === 'object')
     for (const [k, v] of Object.entries(r.choices))
       if (questById(Number(k)) && Number.isInteger(v) && v >= 0 && v < 8) out.choices[Number(k)] = v;
@@ -296,12 +346,13 @@ export function sanitizeQuests(raw) {
 /**
  * @param {QuestState} state
  * @param {Quest | null | undefined} quest
+ * @param {number} [heroLevel]
  * @returns {boolean}
  */
-// Un contrat ne se prend qu'au tableau de la guilde (canTakeContract).
-export function canStart(state, quest) {
+// Un contrat ne se prend qu'au tableau de la guilde (canTakeContract). heroLevel : niveau du héros (niveau requis).
+export function canStart(state, quest, heroLevel = MAX_LEVEL) {
   if (!quest || isContract(quest) || state.active[quest.id] || state.done[quest.id]) return false;
-  return !missingQuest(state, quest);
+  return !missingQuest(state, quest) && clampLevel(heroLevel) >= questMinLevel(quest);
 }
 // Quête à finir avant celle-ci (la première qui manque), ou null.
 /** @type {(state: QuestState, quest: Quest | null | undefined) => Quest | null} */

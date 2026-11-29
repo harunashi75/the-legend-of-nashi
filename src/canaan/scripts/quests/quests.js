@@ -330,8 +330,9 @@
 
   // Le grand troc (TRADE_CHAIN) : chaque habitant donne son objet contre celui du précédent.
   const tradeAt = (hero, npcId) => {
+    // Un personnage récurrent garde son troc partout où il se tient (home : sa fiche d'origine).
     const t = TRADE_CHAIN[stateOf(hero).troc];
-    return t && t.npc === npcId ? t : null;
+    return t && (t.npc === npcId || NPCS[npcId]?.def.home === t.npc) && present(hero, NPCS[npcId]) ? t : null;
   };
   function trade(hero, npcId) {
     const st = stateOf(hero),
@@ -530,7 +531,13 @@
     const q = quest(id),
       st = stateOf(hero),
       npc = q && NPCS[q.npc];
-    if (!q || !canStart(st, q) || !npc || Math.hypot(hero.player.x - npc.x, hero.player.y - npc.y) > 3.5 * T)
+    if (
+      !q ||
+      !canStart(st, q, hero.level) ||
+      !npc ||
+      !present(hero, npc) ||
+      Math.hypot(hero.player.x - npc.x, hero.player.y - npc.y) > 3.5 * T
+    )
       return false;
     st.active[q.id] = { step: 0, got: [], n: 0 };
     if (!st.track) st.track = q.id;
@@ -539,13 +546,14 @@
     return true;
   }
   // Un avis de la guilde se rend à la maîtresse de guilde ; une demande d'habitant, à cet habitant.
+  // Une quête de l'histoire peut se rendre à un autre personnage que celui qui l'a donnée (to).
   const nearGiver = (hero, q) => {
     if (q.npc === 'guilde') return CANAAN_GUILD.near(hero);
-    const npc = NPCS[q.npc];
-    return !!npc && Math.hypot(hero.player.x - npc.x, hero.player.y - npc.y) <= 3.5 * T;
+    const npc = NPCS[q.to || q.npc];
+    return !!npc && present(hero, npc) && Math.hypot(hero.player.x - npc.x, hero.player.y - npc.y) <= 3.5 * T;
   };
   // Personnage à qui rendre une quête (texte).
-  const whoTo = q => (q.npc === 'guilde' ? GUILD_MASTER + ', à la guilde' : QUEST_NPCS[q.npc].name);
+  const whoTo = q => (q.npc === 'guilde' ? GUILD_MASTER + ', à la guilde' : QUEST_NPCS[q.to || q.npc].name);
   function turnIn(hero, id) {
     const q = quest(id),
       st = stateOf(hero);
@@ -853,9 +861,9 @@
       const q = quest(Number(id));
       if (!q || st.step >= q.steps.length) continue;
       const step = q.steps[st.step],
-        site = SITES[q.site],
+        site = SITES[step.site || q.site],
         p = hero.player;
-      if (!here(site)) continue;
+      if (!site || !here(site)) continue;
       if (step.k === 'trail') {
         const end = q.id === 1 ? [px(site, 0), py(site, 0)] : site.trail.at(-1);
         if (Math.hypot(p.x - end[0], p.y - end[1]) < 2.4 * T) advance(hero, q);
@@ -1097,24 +1105,29 @@
     return false;
   }
   // Réponse ou choix moral : à une question (answer), une mauvaise réponse se retente ; sinon, chaque choix compte.
+  // L'étape peut porter sa propre question (ask, options, answer, wrong : déduction d'une enquête) ; sinon celle de la
+  // quête (talk.ask, choices, answer).
   function choose(hero, id, choice) {
     const q = quest(id),
       st = q && at(hero, q, 'choice'),
-      npc = st && NPCS[q.steps[st.step].npc || q.npc];
+      s = st && q.steps[st.step],
+      npc = s && NPCS[s.npc || q.npc],
+      options = s?.options || q?.choices,
+      answer = s?.options ? s.answer : q?.answer;
     if (
       !st ||
       !npc ||
       !here(npc) ||
       Math.hypot(hero.player.x - npc.x, hero.player.y - npc.y) > 3.5 * T ||
       !Number.isInteger(choice) ||
-      !q.choices[choice]
+      !options?.[choice]
     )
       return false;
-    if (q.answer !== undefined && choice !== q.answer) {
-      tell(hero, '👻 « Non… ce n’est pas ça. Je crois que non. »');
+    if (answer !== undefined && choice !== answer) {
+      tell(hero, s.wrong || '👻 « Non… ce n’est pas ça. Je crois que non. »');
       return true;
     }
-    stateOf(hero).choices[q.id] = choice;
+    if (answer === undefined) stateOf(hero).choices[q.id] = choice;
     return advance(hero, q);
   }
   // Étape « parler à quelqu'un » : ses répliques sont lues.
@@ -1138,12 +1151,39 @@
   }
   // Un nain de la forteresse garde ses répliques ordinaires quand il n'a rien à dire d'une quête.
   const hasWords = (hero, npc) =>
-    !!errand(hero, npc) || ['offer', 'active', 'ready'].includes(npcState(hero, npc.quest));
-  // Personnage visible seulement à une étape précise (Vesper).
+    !!errand(hero, npc) || ['offer', 'active', 'ready'].includes(npcState(hero, questFor(hero, npc)));
+  // Personnage visible à une étape précise (when : Vesper), ou entre deux moments de l'histoire : from (quête finie
+  // pour qu'il soit là) et until (quête finie : il est parti ailleurs). Les personnages récurrents ont une fiche par
+  // lieu où ils se tiennent au fil des chapitres.
   const present = (hero, npc) => {
-    const w = npc.def.when;
-    return !w || stateOf(hero).active[w.quest]?.step === w.step;
+    const w = npc.def.when,
+      st = stateOf(hero);
+    if (w && st.active[w.quest]?.step !== w.step) return false;
+    if (npc.def.from && !st.done[npc.def.from]) return false;
+    // Selon un choix moral (choice : [quête, réponse]).
+    if (npc.def.choice && st.choices[npc.def.choice[0]] !== npc.def.choice[1]) return false;
+    return !(npc.def.until && st.done[npc.def.until]);
   };
+  // Quête que ce personnage a pour ce héros : à rendre, en cours, à donner, contrat, puis la prochaine qui viendra, et
+  // à défaut la dernière faite (ses répliques d'après). Un personnage peut en avoir plusieurs, dans l'ordre de l'histoire.
+  function questFor(hero, npc) {
+    const qs = npc?.quests;
+    if (!qs?.length) return null;
+    const st = stateOf(hero),
+      gives = q => q.npc === npc.id;
+    return (
+      qs.find(q => questReady(st, q) && (q.to || q.npc) === npc.id) ||
+      qs.find(q => st.active[q.id] && gives(q)) ||
+      qs.find(q => gives(q) && canStart(st, q, hero.level)) ||
+      qs.find(q => isContract(q)) ||
+      qs.find(q => gives(q) && !st.done[q.id] && !missingQuest(st, q)) ||
+      // Répliques d'après : celles de la dernière quête rendue à ce personnage, sinon de la dernière qu'il a donnée.
+      [...qs].reverse().find(q => st.done[q.id] && (q.to || q.npc) === npc.id) ||
+      [...qs].reverse().find(q => st.done[q.id]) ||
+      qs.find(gives) ||
+      qs[0]
+    );
+  }
 
   // Cible de la quête suivie : le PNJ s'il faut y retourner, sinon le lieu ou l'objet de l'étape.
   function target(hero) {
@@ -1186,7 +1226,7 @@
           }
         : null;
     // Personnage à voir : celui de la quête à rendre, ou celui de l'étape.
-    const who = !step ? q.npc : step.k === 'talk' || step.k === 'choice' ? step.npc || q.npc : null,
+    const who = !step ? q.to || q.npc : step.k === 'talk' || step.k === 'choice' ? step.npc || q.npc : null,
       npc = who && NPCS[who],
       text = step ? step.text : 'Retourne voir ' + whoTo(q),
       count = step ? FIELD.progress(step, a) : null,
@@ -1206,7 +1246,13 @@
     }
     if (npc) return { x: npc.x, y: npc.y, text, q };
     const spot = FIELD.target(hero, site, q, step, a);
-    if (spot) return { ...spot, text: spot.lair ? text + ' — ' + spot.lair.name : text, count, q };
+    if (spot)
+      return {
+        ...spot,
+        text: spot.lair ? text + ' — ' + spot.lair.name : spot.place ? text + ' — ' + spot.place : text,
+        count,
+        q
+      };
     if (step.k === 'guardian') {
       const seal = site.objs.find(o => o.kind === 'gseal');
       if (seal) return { x: seal.x, y: seal.y, text, q };
@@ -1240,35 +1286,44 @@
   function nextOffer(hero) {
     const level = clampLevel(hero.level),
       p = hero.player,
+      st = stateOf(hero),
       under = canaanUnder(),
       fits = q => q.scaled || q.level <= level + 3,
       dist = n => Math.hypot(n.x - p.x, n.y - p.y);
-    const offers = Object.values(NPCS).filter(
-      n => n.quest && !n.def.collector && present(hero, n) && npcState(hero, n.quest) === 'offer'
-    );
-    if (!offers.length) return guildOffer(hero);
-    const near = offers.filter(n => !!n.under === under).sort((a, b) => dist(a) - dist(b)),
-      main = offers.filter(n => n.quest.main && !n.under).sort((a, b) => a.quest.id - b.quest.id)[0],
+    const offers = Object.values(NPCS)
+      .filter(n => n.quests?.length && !n.def.collector && present(hero, n))
+      .map(n => ({ n, q: questFor(hero, n) }))
+      .filter(o => o.q && npcState(hero, o.q) === 'offer');
+    // La suite de l'histoire, même si le héros n'a pas encore le niveau requis (elle est alors signalée « plus haute »).
+    const next = STORY_QUESTS.find(q => !st.done[q.id] && !st.active[q.id]),
+      nextNpc =
+        next &&
+        !missingQuest(st, next) &&
+        Object.values(NPCS).find(n => n.id === next.npc && present(hero, n) && !n.under);
+    if (!offers.length && !nextNpc) return guildOffer(hero);
+    const near = offers.filter(o => !!o.n.under === under).sort((a, b) => dist(a.n) - dist(b.n)),
+      main = offers.filter(o => o.q.main && !o.n.under).sort((a, b) => storyIndex(a.q) - storyIndex(b.q))[0],
       pick =
-        (main && fits(main.quest) && main) ||
-        near.find(n => n.quest.main && fits(n.quest)) ||
-        near.find(n => fits(n.quest)) ||
-        main;
-    if (!pick) return null;
+        (main && fits(main.q) && main) ||
+        near.find(o => o.q.main && fits(o.q)) ||
+        near.find(o => fits(o.q)) ||
+        main ||
+        (nextNpc ? { n: nextNpc, q: next } : null);
+    if (!pick) return guildOffer(hero);
     // La suite de l'histoire est trop haute : un contrat de la guilde d'abord, s'il n'y en a pas en cours.
-    if (!fits(pick.quest) && !activeContract(stateOf(hero)) && !under) {
+    if (!fits(pick.q) && !activeContract(st) && !under) {
       const g = guildOffer(hero);
       if (g) return g;
     }
-    const q = pick.quest,
-      text = tt('Parler à {nom} pour une nouvelle quête', { nom: pick.def.name });
-    if (!!pick.under !== under) {
+    const q = pick.q,
+      text = tt('Parler à {nom} pour une nouvelle quête', { nom: pick.n.def.name });
+    if (!!pick.n.under !== under) {
       const e = [...CANAAN_UNDER.ENTRANCES].sort(
         (u, v) => Math.hypot(u.x * T - p.x, u.y * T - p.y) - Math.hypot(v.x * T - p.x, v.y * T - p.y)
       )[0];
       return { x: (e.x + 0.5) * T, y: (e.y + 0.5) * T, text: 'Remonter à la surface', q, offer: true };
     }
-    return { x: pick.x, y: pick.y, text, q, offer: true, high: !fits(q) };
+    return { x: pick.n.x, y: pick.n.y, text, q, offer: true, high: !fits(q) || level < questMinLevel(q) };
   }
   // Le tableau de la guilde, quand le héros n'a pas de contrat en cours (à la surface).
   function guildOffer(hero) {
@@ -1309,7 +1364,7 @@
             '</small>'
           : '') +
         '<b>' +
-        (tr.q.main ? '📖 ' : isContract(tr.q) ? '🛡️ ' : '🍃 ') +
+        (tr.q.main ? '📖 ' : isContract(tr.q) ? '🛡️ ' : tr.q.explore ? '🧭 ' : '🍃 ') +
         esc(tr.q.title) +
         (tr.high ? ' <small>(' + tt('niveau {n}', { n: tr.q.level }) + ')</small>' : '') +
         '</b><span>' +
@@ -1450,7 +1505,9 @@
     turnIn,
     choose,
     hear,
-    errand
+    errand,
+    present,
+    questFor
   });
   // ---------------------------------------------------------------- Dessin (scripts/quests/render.js)
   const { art, drawWorld, drawBubbles, drawStage } = CANAAN_QUEST_RENDER.create({
@@ -1491,6 +1548,7 @@
     label,
     errand,
     present,
+    questFor,
     npcState,
     tracker
   });
@@ -1500,7 +1558,39 @@
     drawStage(ctx);
   };
   // Objectifs de terrain (quest-field.js), avec ce dont ils ont besoin d'ici.
+  // Lieu nommé d'une étape d'exploration : un lieu de quête (site, at), un lieu de l'île (place), un donjon (instance),
+  // l'habitat d'une créature (lair) ou un boss mondial (boss) ; { x, y } en pixels, ou null.
+  function placeAt(spec) {
+    if (spec.site) {
+      const site = SITES[spec.site];
+      return site ? { x: px(site, spec.at?.[0] || 0), y: py(site, spec.at?.[1] || 0) } : null;
+    }
+    if (spec.place) {
+      const p = PIXEL_PLACES.find(p => p.name === spec.place);
+      return p ? { x: (p.x + 0.5) * T, y: (p.y + 0.5) * T } : null;
+    }
+    if (spec.instance) {
+      const d = instances.find(d => d.name === spec.instance);
+      return d ? { x: d.x * T, y: d.y * T } : null;
+    }
+    if (spec.boss) {
+      const b = WORLD_BOSSES.find(b => b.name === spec.boss);
+      return b ? { x: (b.x + 0.5) * T, y: (b.y + 0.5) * T } : null;
+    }
+    if (spec.lair) {
+      const l = CANAAN_LAIRS.nearest(CANAAN_CAMP.x, CANAAN_CAMP.y, [spec.lair], game.hero);
+      return l ? { x: (l.x + 0.5) * T, y: (l.y + 0.5) * T } : null;
+    }
+    if (spec.polar) {
+      const tools = CANAAN_WORLD_TOOLS,
+        t = tools.polar(spec.polar[0], spec.polar[1]),
+        spot = tools.nearestSpot(t.x, t.y, spec.zone ?? 0, (x, y) => tools.walkableLand(x, y));
+      return spot ? { x: (spot.x + 0.5) * T, y: (spot.y + 0.5) * T } : null;
+    }
+    return null;
+  }
   const FIELD = canaanQuestField({
+    placeAt,
     px,
     py,
     stateOf,
@@ -1524,6 +1614,7 @@
     hear: (hero, id) => hear(hero, id),
     errand: (hero, npc) => !!errand(hero, npc),
     present,
+    questFor,
     npcs: () => NPCS,
     // Personnage à montrer sur la carte : 'offer' (!), 'ready' (?), sur la couche du groupe.
     npcMode: (hero, npc) =>
@@ -1531,8 +1622,8 @@
         ? 'none'
         : errand(hero, npc)
           ? 'ready'
-          : npc.quest
-            ? npcState(hero, npc.quest)
+          : npc.quests?.length
+            ? npcState(hero, questFor(hero, npc))
             : 'none',
     waystones: () => Object.values(WAYSTONE).filter(Boolean),
     state: stateOf,

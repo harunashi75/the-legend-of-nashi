@@ -1,7 +1,10 @@
 // Objectifs de terrain des quêtes (« Les Échos de l'Aurore » et l'Interlude des Tréfonds) : chasse (kill), objets lâchés
 // par les créatures (loot), objets du lieu à ramasser, allumer ou libérer (pick), défense par vagues (wave), escorte
 // (escort), fuyards à rattraper (chase), course chronométrée (race), champion nommé (hunt), parler à quelqu'un (talk),
-// métiers (work), donjon à terminer (clear), revoir le ciel (sky). Les étapes sont décrites dans shared/data/quests.js et
+// métiers (work), donjon à terminer (clear), revoir le ciel (sky), indices à examiner (inspect) et captifs à libérer
+// (rescue), comme des objets à ramasser, runes à activer dans le bon ordre (sequence), infiltration sans être vu des
+// sentinelles (sneak) et lieux de l'île à découvrir (explore). allies : des personnages de l'histoire combattent aux
+// côtés des héros pendant une défense, une escorte ou un champion. Les étapes sont décrites dans shared/data/quests.js et
 // quests-interlude.js ; scripts/quests/quests.js fournit les lieux, la progression et le dessin (kit de
 // scripts/quests/render.js) et appelle ce module.
 // - L'hôte décide de tout. Chacun garde sa progression ; un combat, une escorte ou une défense compte pour chaque héros
@@ -19,6 +22,20 @@
   const ESCORT_SPEED = 1.75,
     CHASE_SPEED = 3.3;
   const LOOT_CHANCE = 0.65;
+  // Objectifs qui se jouent comme des objets du lieu (E sur chacun) : ramasser, examiner un indice, libérer un captif.
+  const PICK = new Set(['pick', 'inspect', 'rescue']);
+  // Alliés : vitesse (px par pas), portée (px), temps entre deux coups (pas) et part des PV d'un ennemi par coup
+  // (un champion encaisse moins).
+  const ALLY = Object.freeze({
+    speed: 2.4,
+    reach: 1.2 * TS,
+    every: 55,
+    hit: 0.09,
+    champion: 0.035,
+    hunt: 9 * TS
+  });
+  // Infiltration : rayon de vue d'une sentinelle et rayon de sa ronde (cases), distance d'arrivée.
+  const SNEAK = Object.freeze({ sight: 2, patrol: 1.8, goal: 1.3 });
   // Décor propre au lieu, dessiné même sans la quête (éteint tant que le héros n'y a rien fait).
   const STATIC = new Set([
     'lantern',
@@ -120,14 +137,41 @@
               range: 1.4,
               ...extra
             });
-          if (s.k === 'pick') {
+          if (PICK.has(s.k)) {
             const pts = s.caverns
               ? s.caverns.map(([b, kind]) => {
                   const c = cavern(b, kind);
                   return [Math.round(c.x) - site.x, Math.round(c.y) - site.y];
                 })
               : s.at || ring(q, i, s.n, s.spread);
-            pts.forEach(([dx, dy], n) => add(n, ...(s.at ? [dx, dy] : spot(dx, dy, 1.6)), { i: n }));
+            pts.forEach(([dx, dy], n) =>
+              add(n, ...(s.at ? [dx, dy] : spot(dx, dy, 1.6)), {
+                i: n,
+                k: 'pick',
+                art: s.art || (s.k === 'rescue' ? 'captive' : undefined)
+              })
+            );
+          } else if (s.k === 'sequence') {
+            const pts = s.at || ring(q, i, s.n, s.spread || [2, 4]);
+            pts.forEach(([dx, dy], n) => add(n, ...(s.at ? [dx, dy] : spot(dx, dy, 1.8)), { i: n }));
+          } else if (s.k === 'sneak') {
+            const [fx, fy] = spot(...s.from, 1),
+              [tx, ty] = spot(...s.to, 1),
+              len = Math.hypot(tx - fx, ty - fy) || 1,
+              guards = s.guards || 3,
+              // Postes des sentinelles : le long du chemin, en quinconce, assez loin du départ et de l'arrivée.
+              keep = SNEAK.sight + SNEAK.patrol + 0.8,
+              from = Math.min(0.5, keep / len),
+              posts = Array.from({ length: guards }, (_, g) => {
+                const t = guards === 1 ? 0.5 : from + ((1 - 2 * from) * g) / (guards - 1),
+                  side = (g % 2 ? 1 : -1) * (s.wide ?? 1.4);
+                return [
+                  fx + (tx - fx) * t - ((ty - fy) / len) * side,
+                  fy + (ty - fy) * t + ((tx - fx) / len) * side
+                ];
+              });
+            add('go', fx, fy, { posts, home: site });
+            add('goal', tx, ty, { goal: true, range: 0 });
           } else if (s.k === 'race') {
             const pts = ring(q, i, s.n, s.spread).map(([dx, dy]) => spot(dx, dy, 2));
             add('go', ...spot(0, 1), { race: 'go' });
@@ -229,6 +273,13 @@
      * @param {Record<string, any>} [options]
      */
     function spawnFoe(site, name, x, y, { quest, ...extra } = {}) {
+      // Ennemi de l'histoire (QUEST_FOES : Voilés…) : une créature du jeu sous un autre nom et d'autres couleurs.
+      const foe = QUEST_FOES[name];
+      if (foe) {
+        extra = { alias: name, pal: [...foe.pal], ...extra };
+        if (foe.elite) extra.elite = true;
+        name = foe.mob;
+      }
       const type = canaanMobTypes().find(t => t.name === name) || MOB_TYPES[0],
         level = levelAt(site, quest),
         elite = !!extra.elite,
@@ -298,7 +349,10 @@
       const run = RUNS.get(keyOf(o));
       switch (o.k) {
         case 'pick':
+        case 'sequence':
           return !a.got.includes(o.id);
+        case 'sneak':
+          return !o.goal && !a.n;
         case 'race':
           return o.race === 'go' && !a.n;
         case 'chase':
@@ -309,7 +363,13 @@
     }
     function label(o) {
       const s = stepOf(o);
-      return s.label || (o.k === 'race' ? 'Prendre le départ' : 'Agir');
+      if (s.label) return s.label;
+      if (o.k === 'race') return 'Prendre le départ';
+      if (o.k === 'sneak') return 'Se faufiler';
+      if (o.k === 'sequence') return 'Toucher la rune';
+      if (s.k === 'inspect') return 'Examiner';
+      if (s.k === 'rescue') return 'Libérer';
+      return 'Agir';
     }
     function act(hero, site, o) {
       if (!usable(hero, site, o)) return false;
@@ -321,13 +381,38 @@
         a.got.push(o.id);
         burst(o.x, o.y - 10, '#ffe9a0', 16);
         cue(hero, s.art === 'miner' ? 'puzzle' : 'note' + (((a.got.length - 1) % 4) + 1));
-        tell(hero, s.icon + ' ' + s.item + ' · ' + a.got.length + ' / ' + s.n);
+        tell(hero, (s.icon || '🔍') + ' ' + (s.item || 'Indice') + ' · ' + a.got.length + ' / ' + s.n);
         if (s.ambush) {
           spawnRing(site, [s.ambush[0]], s.ambush[1], o.x, o.y, 2.6 * T, { quest: q });
           float(o.x, o.y - 60, '⚠️ Embuscade !', '#ff8a6a');
         }
         if (a.got.length >= s.n) advance(hero, q);
         if (s.panels) kit.panel(hero, s.icon + ' ' + s.item, s.panels[o.i]);
+        return true;
+      }
+      if (o.k === 'sequence') {
+        const want = (s.order || [...Array(s.n).keys()])[a.got.length];
+        if (o.i !== want) {
+          a.got = [];
+          burst(o.x, o.y - 10, '#8a6aff', 18);
+          cue(hero, 'wrong');
+          tell(hero, s.wrong || '🔮 Les runes s’éteignent toutes. Ce n’était pas le bon ordre.');
+          if (s.ambush) spawnRing(site, [s.ambush[0]], s.ambush[1], o.x, o.y, 2.6 * T, { quest: q });
+          changed();
+          return true;
+        }
+        a.got.push(o.id);
+        burst(o.x, o.y - 10, '#ffe9a0', 16);
+        cue(hero, 'note' + (((a.got.length - 1) % 4) + 1));
+        if (a.got.length >= s.n) advance(hero, q);
+        else tell(hero, '🔮 ' + a.got.length + ' / ' + s.n);
+        changed();
+        return true;
+      }
+      if (o.k === 'sneak') {
+        a.n = 1;
+        cue(hero, 'note1');
+        tell(hero, s.go || '🐾 Reste hors de vue des sentinelles jusqu’au bout.');
         return true;
       }
       if (o.k === 'race') {
@@ -355,7 +440,7 @@
           quest: q
         });
         if (s.adds) spawnRing(site, [s.adds[0]], s.adds[1], o.x, o.y, 2.6 * T, { questRun: key, quest: q });
-        RUNS.set(key, { k: 'hunt', o, site, m, x: o.x, y: o.y });
+        RUNS.set(key, { k: 'hunt', o, site, m, x: o.x, y: o.y, allies: rally(s, o, hero) });
         burst(o.x, o.y, '#ff6a3a', 34);
         for (const h of partners(o, o.x, o.y)) {
           tell(h, '⚔️ ' + s.title);
@@ -365,7 +450,17 @@
         return true;
       }
       if (o.k === 'wave') {
-        RUNS.set(key, { k: 'wave', o, site, x: o.x, y: o.y, hp: 100, wave: 0, next: time + 100 });
+        RUNS.set(key, {
+          k: 'wave',
+          o,
+          site,
+          x: o.x,
+          y: o.y,
+          hp: 100,
+          wave: 0,
+          next: time + 100,
+          allies: rally(s, o, hero)
+        });
         for (const h of partners(o, o.x, o.y)) tell(h, '🛡️ Défends ' + s.what + ' !');
         changed();
         return true;
@@ -380,7 +475,8 @@
           hp: 100,
           at: 0,
           sprung: 0,
-          path: route(o.x, o.y, px(site, o.end[0]), py(site, o.end[1]))
+          path: route(o.x, o.y, px(site, o.end[0]), py(site, o.end[1])),
+          allies: rally(s, o, hero)
         });
         for (const h of partners(o, o.x, o.y)) tell(h, '🐾 ' + s.who + ' te suit. Reste à ses côtés !');
         changed();
@@ -438,6 +534,63 @@
         break;
       }
       Object.assign(o, { x: run.x, y: run.y });
+    }
+
+    // ---------------------------------------------------------------- Alliés
+    // Les personnages de l'histoire nommés par l'étape (allies) rejoignent l'épreuve ; chacun lance son cri (cries).
+    function rally(s, o, hero) {
+      if (!s.allies?.length) return null;
+      const list = s.allies.map((id, j) => ({
+        id,
+        x: o.x + (j % 2 ? 1 : -1) * (30 + 14 * j),
+        y: o.y + 26,
+        cd: 30 + 12 * j,
+        face: 0,
+        swing: 0
+      }));
+      for (const h of new Set([hero, ...partners(o, o.x, o.y)]))
+        s.allies.forEach((id, j) =>
+          tell(h, '🤝 ' + QUEST_NPCS[id].name + ' : « ' + (s.cries?.[j] || 'Je suis avec toi !') + ' »')
+        );
+      return list;
+    }
+    // Un pas des alliés : chacun court vers l'ennemi de l'épreuve le plus proche et frappe ; sans ennemi, il revient
+    // près de ce qu'on protège (ou de la personne escortée). Les coups comptent pour le héros le plus proche.
+    function stepAllies(key, run) {
+      if (!run.allies) return;
+      const foes = foesOf(key);
+      for (const al of run.allies) {
+        if (al.swing > 0) al.swing--;
+        let goal = null;
+        for (const m of foes) {
+          const d = Math.hypot(m.x - al.x, m.y - al.y);
+          if (d < ALLY.hunt && (!goal || d < goal.d)) goal = { m, d };
+        }
+        const tx = goal ? goal.m.x : run.x + (al.x > run.x ? 34 : -34),
+          ty = goal ? goal.m.y : run.y + 24,
+          d = Math.hypot(tx - al.x, ty - al.y);
+        if (d > (goal ? ALLY.reach * 0.8 : 10)) {
+          const nx = al.x + ((tx - al.x) / d) * ALLY.speed,
+            ny = al.y + ((ty - al.y) / d) * ALLY.speed;
+          if (canWalk(nx, ny, true)) [al.x, al.y] = [nx, ny];
+          else al.x = nx;
+          al.face = Math.abs(tx - al.x) > Math.abs(ty - al.y) ? (tx > al.x ? 1 : 3) : ty < al.y ? 2 : 0;
+        }
+        if (--al.cd > 0 || !goal || goal.d > ALLY.reach) continue;
+        al.cd = ALLY.every;
+        al.swing = 10;
+        const m = goal.m,
+          owner = heroesNear(m.x, m.y, LOST).sort(
+            (u, v) =>
+              Math.hypot(u.player.x - m.x, u.player.y - m.y) - Math.hypot(v.player.x - m.x, v.player.y - m.y)
+          )[0];
+        if (owner)
+          canaanDamageMonster(
+            m,
+            Math.max(1, Math.round(m.mhp * (m.title ? ALLY.champion : ALLY.hit))),
+            owner
+          );
+      }
     }
 
     // ---------------------------------------------------------------- Étape de simulation (hôte)
@@ -617,6 +770,89 @@
         }
       }
     }
+    // Sentinelle j d'une infiltration : sa ronde autour de son poste (mêmes positions chez chacun).
+    function sentry(o, j) {
+      const [dx, dy] = o.posts[j],
+        a = time * 0.012 * (j % 2 ? 1 : -1) + j * 2.1;
+      return {
+        x: (o.home.x + dx + 0.5 + Math.cos(a) * SNEAK.patrol) * T,
+        y: (o.home.y + dy + 0.5 + Math.sin(a) * SNEAK.patrol) * T
+      };
+    }
+    // Infiltration : vu par une sentinelle, le héros est repéré (les gardes l'attaquent, il repart du départ) ; arrivé au
+    // bout sans être vu, l'étape est faite.
+    function stepSneaks(sites) {
+      for (const hero of game.heroes) {
+        const st = stateOf(hero);
+        for (const id of Object.keys(st.active)) {
+          const q = questById(Number(id)),
+            s = q && currentStep(hero, q),
+            a = st.active[id];
+          if (!q || s?.k !== 'sneak' || !a.n) continue;
+          const site = sites[s.site || q.site],
+            go = site?.objs.find(o => o.kind === 'field' && o.quest === q && o.step === a.step && o.posts),
+            goal = site?.objs.find(o => o.kind === 'field' && o.quest === q && o.step === a.step && o.goal),
+            p = hero.player;
+          if (!go || !goal) continue;
+          if (p.dead || Math.hypot(p.x - goal.x, p.y - goal.y) > LOST) {
+            a.n = 0;
+            continue;
+          }
+          if (Math.hypot(p.x - goal.x, p.y - goal.y) < SNEAK.goal * T) {
+            a.n = 0;
+            burst(goal.x, goal.y, '#c8a0ff', 24);
+            advance(hero, q);
+            continue;
+          }
+          for (let j = 0; j < go.posts.length; j++) {
+            const g = sentry(go, j);
+            if (Math.hypot(p.x - g.x, p.y - g.y) > (s.sight || SNEAK.sight) * T) continue;
+            a.n = 0;
+            cue(hero, 'wrong');
+            float(g.x, g.y - 60, '👁️ Repéré !', '#ff8a6a');
+            tell(hero, s.spotted || '👁️ Repéré ! Les gardes donnent l’alerte. Recommence depuis le départ.');
+            spawnRing(site, [s.mob || 'Voilé'], 2, p.x, p.y, 2.4 * T, { quest: q });
+            break;
+          }
+        }
+      }
+    }
+    // Exploration : chaque lieu nommé de l'étape s'approche (r cases, 4 par défaut) ; il raconte son histoire.
+    const PLACES = new Map();
+    const placesOf = (q, i, s) => {
+      const key = q.id + '_' + i;
+      if (!PLACES.has(key))
+        PLACES.set(
+          key,
+          s.places.map(spec => kit.placeAt(spec))
+        );
+      return PLACES.get(key);
+    };
+    function stepExplore() {
+      if (canaanUnder()) return;
+      for (const hero of game.heroes) {
+        if (hero.player.dead || hero.away) continue;
+        const st = stateOf(hero);
+        for (const id of Object.keys(st.active)) {
+          const q = questById(Number(id)),
+            s = q && currentStep(hero, q),
+            a = st.active[id];
+          if (!q || s?.k !== 'explore') continue;
+          const at = placesOf(q, a.step, s),
+            p = hero.player;
+          s.places.forEach((spec, i) => {
+            const pos = at[i];
+            if (!pos || a.got.includes('p' + i) || Math.hypot(p.x - pos.x, p.y - pos.y) > (spec.r || 4) * T)
+              return;
+            a.got.push('p' + i);
+            cue(hero, 'chest');
+            tell(hero, '🧭 Découvert : ' + spec.name + ' · ' + a.got.length + ' / ' + s.places.length);
+            if (spec.text) kit.panel(hero, '🧭 ' + spec.name, spec.text);
+            if (a.got.length >= s.places.length) advance(hero, q);
+          });
+        }
+      }
+    }
     function step(sites) {
       for (const [key, run] of [...RUNS]) {
         // Le groupe a changé de couche : l'épreuve est abandonnée.
@@ -628,7 +864,10 @@
         if (run.k === 'wave') stepWave(key, run);
         else if (run.k === 'escort') stepEscort(key, run);
         else if (run.k === 'hunt') stepHunt(key, run);
+        if (RUNS.get(key) === run) stepAllies(key, run);
       }
+      stepSneaks(sites);
+      if (time % 15 === 0) stepExplore();
       for (const site of Object.values(sites)) {
         if (!!site.under !== canaanUnder()) continue;
         for (const o of site.objs) if (o.kind === 'field' && o.k === 'chase') stepChase(site, o);
@@ -647,12 +886,27 @@
     // Où aller pour cette étape : { x, y, vague, area } (area : partout dans la région), ou null.
     function target(hero, site, q, s, a) {
       const mine = site.objs.filter(o => o.kind === 'field' && o.quest === q && o.step === a.step),
-        p = hero.player;
-      if (s.k === 'pick' || s.k === 'race') {
+        p = hero.player,
+        pick = PICK.has(s.k) || s.k === 'sequence';
+      if (pick || s.k === 'race') {
         const left = mine
-          .filter(o => (s.k === 'pick' ? !a.got.includes(o.id) : o.race === (a.n ? a.got.length : 'go')))
+          .filter(o => (pick ? !a.got.includes(o.id) : o.race === (a.n ? a.got.length : 'go')))
           .sort((u, v) => Math.hypot(u.x - p.x, u.y - p.y) - Math.hypot(v.x - p.x, v.y - p.y))[0];
-        if (left) return { x: left.x, y: left.y, vague: s.k === 'pick' && !s.caverns && !s.at };
+        if (left) return { x: left.x, y: left.y, vague: pick && !s.caverns && !s.at };
+      }
+      if (s.k === 'sneak') {
+        const o = mine.find(o => (a.n ? o.goal : o.posts));
+        if (o) return { x: o.x, y: o.y };
+      }
+      if (s.k === 'explore') {
+        const at = placesOf(q, a.step, s),
+          left = s.places
+            .map((spec, i) => ({ spec, pos: at[i], i }))
+            .filter(v => v.pos && !a.got.includes('p' + v.i))
+            .sort(
+              (u, v) => Math.hypot(u.pos.x - p.x, u.pos.y - p.y) - Math.hypot(v.pos.x - p.x, v.pos.y - p.y)
+            )[0];
+        if (left) return { x: left.pos.x, y: left.pos.y, place: left.spec.name };
       }
       if (s.k === 'kill' || s.k === 'loot') {
         const tx = p.x / T,
@@ -690,6 +944,7 @@
     }
     // Avancement d'une étape : [fait, total], ou null.
     function progress(s, a) {
+      if (s.k === 'explore') return [Math.min(s.places.length, a.got.length), s.places.length];
       if (!s.n || s.k === 'guardian') return null;
       if (['kill', 'loot', 'chase', 'work', 'clear'].includes(s.k))
         return s.n > 1 ? [Math.min(s.n, a.n || 0), s.n] : null;
@@ -706,20 +961,25 @@
         Math.round(r.hp ?? 100),
         r.wave || 0,
         r.face || 0,
-        r.moving ? 1 : 0
+        r.moving ? 1 : 0,
+        ...(r.allies || []).flatMap(al => [Math.round(al.x), Math.round(al.y), al.swing > 0 ? 1 : 0])
       ]);
     function applyRemote(list, sites) {
       const seen = new Set();
       for (const v of Array.isArray(list) ? list.slice(0, 40) : []) {
         if (
           !Array.isArray(v) ||
-          v.length !== 8 ||
+          v.length < 8 ||
+          v.length > 8 + 3 * 4 ||
+          (v.length - 8) % 3 !== 0 ||
           !['wave', 'escort', 'hunt', 'chase'].includes(v[1]) ||
           !v.slice(2).every(Number.isFinite)
         )
           continue;
         const [key, k, x, y, hp, wave, face, moving] = v,
-          old = RUNS.get(key);
+          old = RUNS.get(key),
+          allies = [];
+        for (let j = 8; j < v.length; j += 3) allies.push({ x: v[j], y: v[j + 1], swing: v[j + 2] ? 6 : 0 });
         let o = old?.o;
         if (!o)
           for (const site of Object.values(sites))
@@ -738,7 +998,10 @@
           hp,
           wave,
           face,
-          moving: !!moving
+          moving: !!moving,
+          allies: allies.length
+            ? allies.map((al, j) => ({ ...al, id: stepOf(o).allies?.[j], face: old?.allies?.[j]?.face || 0 }))
+            : null
         });
         if (k === 'chase') Object.assign(o, { x, y });
       }
@@ -833,7 +1096,12 @@
         case 'mob':
           return mobArt(c, id, s.mob, x, y + hop, s.scale || 1, s.pal);
         default:
-          return personArt(c, x, y + hop, s.look || { sex: 'm', race: 'humain', outfit: 'cuir' });
+          return personArt(
+            c,
+            x,
+            y + hop,
+            s.look || QUEST_NPCS[s.npc]?.look || { sex: 'm', race: 'humain', outfit: 'cuir' }
+          );
       }
     }
     // Point d'intérêt d'une étape en cours : lueur, icône et étincelle.
@@ -990,6 +1258,15 @@
           return;
         case 'chest':
           return chestArt(c, x, y, lit, '#ffd84a');
+        case 'captive': {
+          // Prisonnier assis, poignets liés à un pieu.
+          const look = stepOf(o).look || { sex: o.i % 2 ? 'f' : 'm', race: 'humain', outfit: 'cuir' };
+          block(c, x + 10, y - 30, 5, 40, PAL.wood);
+          personArt(c, x, y + 6, look);
+          R(c, x - 8, y - 14, 22, 3, '#c8a868');
+          R(c, x - 6, y - 4, 18, 3, '#c8a868');
+          return glow(c, x, y - 16, 30, '#ffe9a0', 0.25 + 0.1 * Math.sin(time * 0.1 + x));
+        }
       }
       return marker(c, o, stepOf(o).icon || '✦');
     }
@@ -998,13 +1275,75 @@
       R(c, x - 25, y, 50, 7, OUT);
       R(c, x - 24, y + 1, (48 * Math.max(0, hp)) / 100, 5, col);
     }
+    // Personnage de l'histoire qui combat (allies) : son apparence, son nom et l'éclat de son coup.
+    function drawAllies(c, run) {
+      for (const al of run.allies || []) {
+        const def = QUEST_NPCS[al.id];
+        if (!def) continue;
+        const hop = Math.abs(Math.sin(time * 0.25 + al.x)) * -3;
+        personArt(c, al.x, al.y + hop, def.look);
+        canaanText(c, def.name, al.x, al.y - 52, 11, '#bfe8ff');
+        if (al.swing > 0) {
+          c.strokeStyle = '#fff4c0';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.arc(al.x + (al.face === 3 ? -14 : 14), al.y - 18, 16, -1.2, 1.2);
+          c.stroke();
+        }
+      }
+    }
+    // Rune d'une énigme à séquence : une pierre levée et son signe, allumé une fois touché dans le bon ordre.
+    function runeStone(c, o, glyph, lit) {
+      shadowAt(c, o.x, o.y + 12, 13, 4);
+      block(c, o.x - 10, o.y - 30, 20, 42, PAL.stone);
+      block(c, o.x - 13, o.y + 6, 26, 7, PAL.stone);
+      if (lit) {
+        glow(c, o.x, o.y - 12, 32, '#bfa8ff', 0.5);
+        canaanLight(o.x, o.y - 12, 90, '#bfa8ff');
+      }
+      rune(c, o.x, o.y - 10, glyph, lit ? '#ffffff' : '#5a5466', 16);
+    }
     function draw(c, site, o) {
       const hero = game.hero,
         s = stepOf(o),
         a = activeAt(hero, o),
         done = passed(hero, o),
         run = RUNS.get(keyOf(o));
+      if (run?.allies) drawAllies(c, run);
       switch (o.k) {
+        case 'sequence': {
+          if (!a && !done) return;
+          const glyph = s.glyphs?.[o.i] || ['☀️', '🌙', '⭐', '💧', '🔥', '🍃'][o.i % 6];
+          runeStone(c, o, glyph, done || (!!a && a.got.includes(o.id)));
+          return;
+        }
+        case 'sneak': {
+          if (!a) return;
+          if (o.goal) return marker(c, o, s.icon || '🗝️', '#c8a0ff');
+          flagArt(c, o.x, o.y, a.n ? '#8a909a' : '#c8a0ff');
+          // Les sentinelles et leur champ de vue.
+          for (let j = 0; j < o.posts.length; j++) {
+            const g = sentry(o, j),
+              r = (s.sight || SNEAK.sight) * T;
+            c.fillStyle = 'rgba(255,90,70,0.10)';
+            c.beginPath();
+            c.arc(g.x, g.y, r, 0, Math.PI * 2);
+            c.fill();
+            c.strokeStyle = 'rgba(255,120,90,0.35)';
+            c.lineWidth = 2;
+            c.stroke();
+            mobArt(
+              c,
+              keyOf(o) + '_g' + j,
+              QUEST_FOES[s.mob || 'Voilé']?.mob || s.mob || 'Bandit',
+              g.x,
+              g.y,
+              1,
+              QUEST_FOES[s.mob || 'Voilé']?.pal
+            );
+          }
+          return;
+        }
         case 'pick': {
           const got = !!a && a.got.includes(o.id);
           if (STATIC.has(o.art)) {

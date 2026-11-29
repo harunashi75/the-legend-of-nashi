@@ -193,6 +193,13 @@
     }
   ];
   canaanDefineExtension('vallee', {
+    // Fin de l'histoire de l'île (quête 308, « Les Brumes du sud-ouest ») : avec l'extension, la brume s'ouvre.
+    questLines: {
+      308: {
+        ready:
+          'Une voix, de l’autre côté ? « Un autre Porte-Étincelle »… (Orven pâlit.) Valérion. Il attend encore. Et regarde : la brume s’ouvre devant toi. La Vallée des Héros, la terre de blé et d’or des légendes. Va, Gardien. Une dernière histoire t’attend de l’autre côté.'
+      }
+    },
     zone: {
       name: 'Vallée des Héros',
       t: 50,

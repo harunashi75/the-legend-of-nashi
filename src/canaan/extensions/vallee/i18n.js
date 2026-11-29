@@ -1,6 +1,9 @@
 // Extension 1 — la Vallée des Héros : traductions anglaises de ses textes (le français est la langue source et la
 // clé). Ajoutées au dictionnaire anglais au chargement : le build de sortie, sans l'extension, n'en contient rien.
 CANAAN_I18N.extend('en', {
+  // Fin de l'histoire de l'île (quête 308) : la brume s'ouvre sur la vallée.
+  'Une voix, de l’autre côté ? « Un autre Porte-Étincelle »… (Orven pâlit.) Valérion. Il attend encore. Et regarde : la brume s’ouvre devant toi. La Vallée des Héros, la terre de blé et d’or des légendes. Va, Gardien. Une dernière histoire t’attend de l’autre côté.':
+    'A voice, on the other side? “Another Sparkbearer”… (Orven goes pale.) Valérion. He is still waiting. And look: the mist is parting before you. The Valley of Heroes, the land of wheat and gold from the legends. Go, Guardian. One last story awaits you on the other side.',
   // Zone, créatures et boss.
   'Vallée des Héros': 'Valley of Heroes',
   'Champs de blé, arbres aux feuilles d’or, ruisseaux et statues des anciens héros. Zone de niveau 60.':

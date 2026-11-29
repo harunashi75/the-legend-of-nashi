@@ -41,6 +41,7 @@ function create(scene) {
     label,
     errand,
     present,
+    questFor,
     npcState,
     tracker
   } = scene;
@@ -807,7 +808,8 @@ function create(scene) {
         );
         c.globalAlpha = 1;
       }
-      const mode = npcState(scene.game.hero, npc.quest),
+      const nq = questFor(scene.game.hero, npc),
+        mode = npcState(scene.game.hero, nq),
         // Grand troc : l'habitant qui attend l'objet tenu montre un cadeau (de près) ; Madame Nacre, un palier atteint.
         gift =
           (Math.hypot(dx, dy) < 6 * T && tradeAt(scene.game.hero, npc.id)) ||
@@ -829,17 +831,9 @@ function create(scene) {
       if (mark) {
         // Au-dessus du nom et de l'invitation des nains.
         const yy = at0.y - (npc.dwarf ? 78 : 58 * s) + Math.sin(scene.clock() * 0.08) * 3;
-        scene.text(
-          c,
-          mark,
-          at0.x,
-          yy,
-          26,
-          mark === '…' ? '#c8c0b0' : npc.quest?.main ? '#ffd84a' : '#fff0a0',
-          {
-            line: 4
-          }
-        );
+        scene.text(c, mark, at0.x, yy, 26, mark === '…' ? '#c8c0b0' : nq?.main ? '#ffd84a' : '#fff0a0', {
+          line: 4
+        });
       }
       if (!npc.dwarf && Math.hypot(dx, dy) < 4 * T) nameTag(c, npc.x, npc.y - 46 * s, def.name);
     }
@@ -863,12 +857,12 @@ function create(scene) {
   function drawBubbles(c) {
     if (scene.game.world.instance) return;
     for (const npc of Object.values(NPCS)) {
-      if (!here(npc)) continue;
-      const d = Math.hypot(scene.hero().x - npc.x, scene.hero().y - npc.y);
-      if (!npc.quest || d > 4 * T || d < 1.6 * T || npcState(scene.game.hero, npc.quest) !== 'offer')
-        continue;
+      if (!here(npc) || !present(scene.game.hero, npc)) continue;
+      const d = Math.hypot(scene.hero().x - npc.x, scene.hero().y - npc.y),
+        nq = d <= 4 * T && d >= 1.6 * T ? questFor(scene.game.hero, npc) : null;
+      if (!nq || npcState(scene.game.hero, nq) !== 'offer') continue;
       // Traduite avant d'être coupée : un début de phrase seul ne serait pas reconnu.
-      const said = translateText(npc.quest.talk.offer[0]),
+      const said = translateText(nq.talk.offer[0]),
         text = said.slice(0, 60) + (said.length > 60 ? '…' : '');
       c.save();
       c.font = scene.font(12, '');

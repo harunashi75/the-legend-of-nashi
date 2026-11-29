@@ -195,13 +195,15 @@ export const LEVEL_UNITS = Object.freeze({ base: 26, perLevel: 10.4 });
 export const XP_GAP = Object.freeze({ bonus: 0.05, bonusMax: 1.2, step: 0.1, none: 10 });
 // Récompenses, en unités. Quêtes : la source principale (≈ 85 % de l'XP en jouant normalement).
 //  - contract : un contrat de guilde, à la mesure du héros (× le multiplicateur xp de son rang, GUILD_RANKS) ;
-//  - story : une quête de l'histoire, à son niveau conseillé ; interlude : une quête de l'Interlude (au niveau du héros) ;
+//  - zone : une quête de région à niveau fixe, en unités de son niveau : principale (main), secondaire (side) ou
+//    d'exploration (explore). Une quête prend à peu près le même temps à tout niveau (≈ 6 à 7 minutes) : elle rapporte
+//    ≈ 1,5 fois ce que rapporte le même temps de contrats ; interlude : une quête de l'Interlude (au niveau du héros) ;
 //  - questCap : une quête rapporte au plus cette part du niveau en cours (pas de bond de plusieurs niveaux) ;
 //  - boss : boss de donjon, de raid et boss mondial (soloable, de retour toutes les 12 minutes) ; clear : coffre de
 //    fin d'instance ; trash : part de l'XP d'un monstre ordinaire en instance.
 export const XP_REWARDS = deepFreeze({
   contract: 34,
-  story: 150,
+  zone: { main: 90, side: 60, explore: 60 },
   interlude: 100,
   questCap: 1,
   boss: { dungeon: 30, raid: 30, world: 16 },
@@ -212,3 +214,13 @@ export const XP_REWARDS = deepFreeze({
 // faire), les contrats et l'Interlude rapportent −step par niveau d'avance, jusqu'à floor. Le héros ne dépasse pas
 // sa zone trop vite sans jamais être bloqué.
 export const XP_FRONTIER = Object.freeze({ step: 0.15, floor: 0.25 });
+// Quêtes de région (niveau fixe) : niveau requis pour les accepter (niveau de la quête − minGap, au moins 1, sauf `min`
+// propre à la quête) et or de la récompense (base + perLevel × niveau de la quête, sauf `reward.gold`) selon le type.
+export const QUEST_LEVELS = deepFreeze({
+  minGap: 3,
+  gold: {
+    main: { base: 20, perLevel: 8 },
+    side: { base: 12, perLevel: 6 },
+    explore: { base: 15, perLevel: 6 }
+  }
+});

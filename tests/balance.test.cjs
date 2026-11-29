@@ -205,22 +205,27 @@ test('Équilibrage des classes au niveau 30 : dégâts soutenus dans une même f
 test('Équilibrage des classes au niveau 60 : dégâts soutenus dans une même fourchette', () => checkSpread(60));
 
 // Progression (shared/data/stats.js : XP_UNIT, LEVEL_UNITS, XP_GAP, XP_REWARDS, XP_FRONTIER). Modèle de temps de
-// jeu : en jouant normalement, 12 contrats de guilde par heure (trois par tableau de quinze minutes) et 80 monstres
-// de son niveau croisés en chemin, plus les deux quêtes de l'histoire du chapitre réparties sur ses dix niveaux ; en
-// farmant, 4 monstres par minute.
+// jeu : en jouant normalement, les quêtes de région de son niveau (principales, secondaires, exploration), qui
+// prennent du temps (REGION_MINUTES chacune), puis, pour le reste du niveau, 12 contrats de guilde par heure (trois
+// par tableau de quinze minutes) et 80 monstres de son niveau croisés en chemin ; en farmant, 4 monstres par minute.
+const REGION_MINUTES = { main: 7, side: 6, explore: 6 };
 async function leveling() {
   const S = await shared('rules/stats.js'),
     Q = await shared('rules/quests.js'),
     { QUESTS } = await shared('data/quests.js');
-  const story = QUESTS.filter(q => q.main && !q.scaled);
+  const region = QUESTS.filter(q => !q.contract && !q.scaled);
   const play = (L, rank = 'F') => {
     const need = S.xpToNext(L),
       mob = S.mobXp(L, L),
       contracts = 12 * Q.questXp(QUESTS.find(q => q.contract === rank), L),
-      chapter = Math.min(5, Math.floor((L - 1) / 10)),
-      tale = story.filter(q => q.chapter === chapter).reduce((a, q) => a + Q.questXp(q, Math.max(1, q.level - 1)), 0) / 10,
-      minutes = (60 * (need - tale)) / (contracts + 80 * mob);
-    return { minutes, pace: (60 * need) / (contracts + 80 * mob), farm: need / (4 * mob), quests: (contracts * minutes) / 60 / need + tale / need };
+      qs = region.filter(q => q.level === L),
+      given = qs.reduce((a, q) => a + Q.questXp(q, L), 0),
+      tale = Math.min(need, given),
+      // Des quêtes qui dépassent le niveau : seulement la part du temps qui sert à ce niveau.
+      taleMinutes = (qs.reduce((a, q) => a + REGION_MINUTES[Q.questType(q)], 0) * tale) / Math.max(1, given),
+      rest = (60 * (need - tale)) / (contracts + 80 * mob),
+      minutes = taleMinutes + rest;
+    return { minutes, pace: (60 * need) / (contracts + 80 * mob), farm: need / (4 * mob), quests: (tale + (contracts * rest) / 60) / need };
   };
   return { S, Q, QUESTS, play };
 }
@@ -233,10 +238,11 @@ test('Progression : ≈ 30 à 40 h jusqu’au niveau 60, plus lente à chaque ni
     const p = play(L);
     total += p.minutes;
     assert.ok(S.xpToNext(L + 1) > S.xpToNext(L) || L === 59, 'courbe croissante au niveau ' + L);
-    // Hors quêtes de l'histoire (une marche à chaque chapitre), chaque niveau est plus long que le précédent.
+    // Hors quêtes de région, chaque niveau est plus long que le précédent.
     assert.ok(L < 3 || p.pace > last, 'chaque niveau plus long que le précédent (' + L + ')');
     assert.ok(p.quests >= 0.8, 'quêtes ≥ 80 % de l’XP au niveau ' + L + ' : ' + p.quests.toFixed(2));
-    assert.ok(p.farm >= 2 * p.minutes, 'farmer au moins deux fois plus lent au niveau ' + L);
+    // Les deux premiers niveaux passent en quelques minutes, quoi qu'on fasse.
+    assert.ok(L < 3 || p.farm >= 2 * p.minutes, 'farmer au moins deux fois plus lent au niveau ' + L);
     last = p.pace;
   }
   assert.ok(total / 60 > 32 && total / 60 < 42, 'rang F : ' + (total / 60).toFixed(1) + ' h jusqu’au niveau 60');
@@ -270,16 +276,27 @@ test('Progression : quêtes de l’histoire, contrats et donjons — jamais plus
     tale = QUESTS.find(q => q.id === 11);
   // Une quête ne fait jamais gagner plus d'un niveau d'un coup.
   for (const q of QUESTS) for (const L of [1, 5, 20, 59]) assert.ok(Q.questXp(q, L) <= S.xpToNext(L), q.id + ' au niveau ' + L);
+  // Quêtes de région : l'essentiel des premières zones, puis une part qui décroît (contrats, donjons et raids
+  // prennent le relais) sans jamais passer sous le quart de l'XP de la zone.
+  for (let ch = 0; ch < 6; ch++) {
+    const qs = QUESTS.filter(q => !q.contract && !q.scaled && q.chapter === ch),
+      xp = qs.reduce((a, q) => a + Q.questXp(q, q.level), 0);
+    let need = 0;
+    for (let L = ch * 10 + 1; L <= Math.min(59, ch * 10 + 10); L++) need += S.xpToNext(L);
+    assert.ok(xp / need > 0.25 && xp / need < 1.8, 'chapitre ' + (ch + 1) + ' : quêtes de région ' + (xp / need).toFixed(2));
+  }
   // Histoire : à son niveau conseillé, moins si on l'a dépassée, rien à 10 niveaux de plus.
   assert.ok(Q.questXp(tale, 25) < Q.questXp(tale, 22) && Q.questXp(tale, 32) === 0);
   // Frontière : niveau maximum de la zone du chapitre en cours.
+  const chapterI = Object.fromEntries(QUESTS.filter(q => q.main && !q.scaled && q.chapter === 0).map(q => [q.id, 1]));
   assert.equal(Q.storyFrontier({ done: {} }), 10);
-  assert.equal(Q.storyFrontier({ done: { 1: 1, 2: 1 } }), 20);
+  assert.equal(Q.storyFrontier({ done: { 1: 1, 2: 1 } }), 10, 'le chapitre I a dix quêtes principales');
+  assert.equal(Q.storyFrontier({ done: chapterI }), 20);
   assert.equal(Q.storyFrontier({ done: Object.fromEntries(QUESTS.filter(q => q.main && !q.scaled).map(q => [q.id, 1])) }), 60);
   assert.equal(Q.storyFrontier(null), 60);
   // Au-delà : −15 % par niveau, jusqu'à 25 % ; jamais bloqué.
   const at = (L, st) => Q.questXp(contract, L, st) / S.xpUnit(L);
-  const ch2 = { done: { 1: 1, 2: 1 } };
+  const ch2 = { done: chapterI };
   assert.equal(at(20, ch2), at(20, null));
   assert.ok(Math.abs(at(22, ch2) / at(22, null) - 0.7) < 0.01);
   assert.ok(Math.abs(at(30, ch2) / at(30, null) - 0.25) < 0.01);

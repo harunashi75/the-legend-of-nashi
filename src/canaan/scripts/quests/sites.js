@@ -31,6 +31,12 @@
 
     // ---------------------------------------------------------------- Placement des lieux
     const px = (site, dx) => (site.x + dx + 0.5) * T;
+    // Quête propriétaire d'un lieu (énigmes, gardien) : celle du même numéro (q12 → quête 12), sinon la première qui
+    // s'y donne. D'autres quêtes peuvent s'y donner ou y avoir des étapes.
+    const siteQuest = id => {
+      const own = /^q\d+$/.test(id) ? questById(Number(id.slice(1))) : null;
+      return own && own.site === id ? own : QUESTS.find(q => q.site === id) || null;
+    };
     const py = (site, dy) => (site.y + dy + 0.5) * T;
     // Pose une case du lieu ; une route ou un pont de l'île ne sont jamais recouverts (renvoie false).
     /**
@@ -121,7 +127,7 @@
           tools.walkableLand(x, y) &&
           reach[y * MAPW + x] === 1 &&
           !isSafe(x, y) &&
-          roomy(tools, x, y, def.r) &&
+          (def.hub || roomy(tools, x, y, def.r)) &&
           (!free || !taken.some(([a, b]) => Math.hypot(a - x, b - y) < def.r + 5));
         const spot = tools.nearestSpot(target.x, target.y, def.zone, accept);
         const site = {
@@ -131,9 +137,11 @@
           zone: def.zone,
           r: def.r,
           objs: [],
-          quest: QUESTS.find(q => q.site === id)
+          quest: siteQuest(id)
         };
         SITES[id] = site;
+        // Halte d'un refuge (hub) : les personnages récurrents s'y tiennent, autour du refuge, sans rien dégager.
+        if (def.hub) continue;
         taken.push([site.x, site.y]);
         clearSite(site, def.r + (id === 'q8' ? 1 : 0), tools);
         BUILD[id]?.(site, tools);
@@ -151,7 +159,7 @@
           x: px(site, dx),
           y: py(site, dy),
           face: 0,
-          quest: QUESTS.find(q => q.npc === id),
+          quests: QUESTS.filter(q => q.npc === id || q.to === id),
           site
         };
       }
@@ -164,7 +172,7 @@
           x: (hall.x + 7.5) * T,
           y: (hall.y + 3.9) * T,
           face: 0,
-          quest: null,
+          quests: [],
           site: null,
           guild: true
         };
@@ -230,7 +238,7 @@
           biome: def.biome ?? 4,
           r: def.r,
           objs: [],
-          quest: QUESTS.find(q => q.site === id)
+          quest: siteQuest(id)
         };
         SITES[id] = site;
         taken.push([site.x, site.y]);
@@ -258,7 +266,7 @@
           x,
           y,
           face: 0,
-          quest: QUESTS.find(q => q.npc === id),
+          quests: QUESTS.filter(q => q.npc === id || q.to === id),
           site,
           under: true,
           dwarf

@@ -21,7 +21,8 @@
       turnIn,
       choose,
       hear,
-      errand
+      errand,
+      questFor
     } = scene;
     // État de quests.js relu à chaque usage (variables réassignées ou posées plus tard).
     const LIVE = scene.state;
@@ -35,7 +36,7 @@
       if (st.active[q.id]) return 'active';
       if (isContract(q)) return 'idle';
       if (st.done[q.id]) return 'after';
-      return canStart(st, q) ? 'offer' : 'locked';
+      return canStart(st, q, hero.level) ? 'offer' : 'locked';
     }
     function rewardLine(q) {
       const level = clampLevel(game.hero.level);
@@ -139,8 +140,8 @@
       if (NPCS[id].def.collector) return talkCollector(NPCS[id]);
       if (NPCS[id].def.guild) return CANAAN_GUILD.open();
       const npc = NPCS[id],
-        q = npc.quest,
         hero = game.hero,
+        q = questFor(hero, npc),
         st = stateOf(hero),
         mode = npcState(hero, q);
       let body = '',
@@ -152,8 +153,8 @@
           body = step.lines.map(t => '<p class="quest-text">« ' + esc(t) + ' »</p>').join('');
           buttons = '<button data-action="questHear" data-quest="' + tq.id + '">Continuer</button>';
         } else {
-          body = '<p class="quest-text">« ' + esc(tq.talk.ask) + ' »</p>';
-          buttons = tq.choices
+          body = '<p class="quest-text">« ' + esc(step.ask || tq.talk.ask) + ' »</p>';
+          buttons = (step.options || tq.choices)
             .map(
               (c, i) =>
                 '<button data-action="questChoice" data-quest="' +
@@ -179,23 +180,36 @@
           esc(tt('Demande affichée parfois au tableau de la guilde (rang {rang}).', { rang: q.contract })) +
           '</p>';
       else if (mode === 'locked') {
-        // Verrouillée : une quête précédente manque forcément.
-        const before = /** @type {NonNullable<ReturnType<typeof missingQuest>>} */ (missingQuest(st, q));
+        // Verrouillée : une quête précédente manque, ou le héros n'a pas encore le niveau requis.
+        const before = missingQuest(st, q);
         body =
-          '<p class="quest-text">« Bonjour, voyageur. Le vent tourne, ces temps-ci… »</p><p class="quest-note">Cette partie de l’histoire commence plus tard : termine d’abord « ' +
-          esc(before.title) +
-          ' » (' +
-          esc(QUEST_NPCS[before.npc].name) +
-          ').</p>';
+          '<p class="quest-text">« ' +
+          esc(q.talk.locked || 'Bonjour, voyageur. Le vent tourne, ces temps-ci…') +
+          ' »</p><p class="quest-note">' +
+          (before
+            ? 'Cette quête vient plus tard : termine d’abord « ' +
+              esc(before.title) +
+              ' » (' +
+              esc(QUEST_NPCS[before.npc].name) +
+              ').'
+            : esc(
+                tt('Reviens au niveau {n} : « {titre} » t’attendra.', { n: questMinLevel(q), titre: q.title })
+              )) +
+          '</p>';
       } else if (mode === 'offer') {
         body = q.talk.offer.map(t => '<p class="quest-text">« ' + esc(t) + ' »</p>').join('') + card(q, st);
         buttons = '<button data-action="questAccept" data-quest="' + q.id + '">Accepter la quête</button>';
       } else if (mode === 'active')
         body = '<p class="quest-text">« ' + esc(q.talk.active) + ' »</p>' + card(q, st);
       else if (mode === 'ready') {
+        // Une extension peut donner sa propre réplique de fin à une quête (questLines : la fin de l'histoire de l'île
+        // ouvre ses terres).
+        const extLine = canaanExtensionIds()
+          .map(id => canaanExtension(id).questLines?.[q.id]?.ready)
+          .find(Boolean);
         body =
           '<p class="quest-text">« ' +
-          esc(q.talk.ready) +
+          esc(extLine || q.talk.ready) +
           ' »</p><p class="quest-reward">🏆 ' +
           esc(rewardLine(q)) +
           '</p>';
@@ -234,37 +248,72 @@
       const p = LIVE.FIELD.progress(s, a);
       return p ? ' <em class="quest-count">' + p[0] + ' / ' + p[1] + '</em>' : '';
     };
-    const kindsOf = q => [...new Set(q.steps.map(s => QUEST_KINDS[s.k]).filter(Boolean))];
+    const kindsOf = q => [...new Set(q.steps.map(questKind).filter(Boolean))];
     const chapterName = c => (c.under ? c.n : 'Chapitre ' + c.n);
     const chapterPlace = c => (c.under ? 'Les Tréfonds' : ZONES[c.zone].name);
-    const placeOf = q => (SITES[q.site]?.under ? 'Les Tréfonds' : ZONES[SITES[q.site].zone].name);
+    const placeOf = q =>
+      !SITES[q.site] ? '' : SITES[q.site].under ? 'Les Tréfonds' : ZONES[SITES[q.site].zone].name;
+    // Région d'une quête (indice de zone), d'après son lieu.
+    const zoneOf = q =>
+      SITES[q.site] && !SITES[q.site].under ? SITES[q.site].zone : (QUEST_SITES[q.site]?.zone ?? -1);
+    // En-tête d'une carte : type de la quête et qui la donne.
+    function badge(q) {
+      const type = questType(q);
+      if (type === 'main') return '📖 Histoire · ' + chapterName(CHAPTERS[q.chapter]);
+      if (type === 'contract')
+        return (
+          '🛡️ Contrat de rang ' +
+          q.contract +
+          ' · ' +
+          (q.npc === 'guilde' ? 'Avis de la guilde' : QUEST_NPCS[q.npc].name)
+        );
+      if (type === 'interlude') return '🗿 Interlude · Les Tréfonds';
+      return (type === 'explore' ? '🧭 Exploration · ' : '🍃 Quête secondaire · ') + placeOf(q);
+    }
     function card(q, st) {
       const a = st.active[q.id],
-        chapter = CHAPTERS[q.chapter];
+        need =
+          q.requires === undefined
+            ? []
+            : [q.requires]
+                .flat()
+                .map(id => quest(id))
+                .filter(Boolean),
+        min = questMinLevel(q),
+        low = !q.scaled && !isContract(q) && clampLevel(game.hero.level) < min;
       return (
         '<div class="quest-card' +
-        (q.main ? ' main' : '') +
+        (q.main ? ' main' : q.explore ? ' explore' : '') +
         '"><b>' +
-        (q.main
-          ? '📖 Histoire · ' + chapterName(chapter)
-          : isContract(q)
-            ? '🛡️ Contrat de rang ' +
-              q.contract +
-              ' · ' +
-              (q.npc === 'guilde' ? 'Avis de la guilde' : QUEST_NPCS[q.npc].name)
-            : '🍃 Quête secondaire') +
+        badge(q) +
         ' — ' +
         esc(q.title) +
         '</b>' +
-        '<span class="quest-level">' +
-        (q.scaled ? 'À ton niveau' : 'Niveau conseillé ' + q.level) +
+        '<span class="quest-level' +
+        (low ? ' low' : '') +
+        '">' +
+        (q.scaled
+          ? 'À ton niveau'
+          : 'Niveau ' + q.level + (isContract(q) ? '' : ' · ' + tt('requis : niveau {n}', { n: min }))) +
         '</span><div class="quest-kinds">' +
         kindsOf(q)
           .map(k => '<i>' + k + '</i>')
           .join('') +
         '</div><p>' +
         esc(q.summary) +
-        '</p><ul>' +
+        '</p>' +
+        (!isContract(q) && q.npc !== 'guilde'
+          ? '<p class="quest-note">💬 ' +
+            esc(QUEST_NPCS[q.npc].name) +
+            (placeOf(q) ? ' · ' + esc(placeOf(q)) : '') +
+            (need.length
+              ? ' · ' +
+                'Après : ' +
+                need.map(n => (st.done[n.id] ? '✓ ' : '◦ ') + '« ' + esc(n.title) + ' »').join(', ')
+              : '') +
+            '</p>'
+          : '') +
+        '<ul>' +
         q.steps
           .map((s, i) => {
             const done = st.done[q.id] || (a && a.step > i),
@@ -331,12 +380,54 @@
       if (modalOpen()) return closePanels();
       renderJournal(ui.tab);
     }
-    const discover = q =>
-      '<p class="quest-note">➤ À découvrir : parle à ' +
-      esc(QUEST_NPCS[q.npc].name) +
-      ' (' +
-      esc(placeOf(q)) +
-      ').</p>';
+    // Quête pas encore prise : à prendre (qui, où), ou attendue (niveau requis).
+    const discover = q => {
+      const min = questMinLevel(q),
+        before = missingQuest(stateOf(game.hero), q),
+        low = clampLevel(game.hero.level) < min || !!before;
+      return (
+        '<p class="quest-note quest-discover' +
+        (low ? ' low' : '') +
+        '">' +
+        (low ? '🔒 ' : '➤ ') +
+        '« ' +
+        esc(q.title) +
+        ' » — ' +
+        (before
+          ? 'après « ' + esc(before.title) + ' » · '
+          : esc(tt(low ? 'au niveau {n}' : 'niveau {n}', { n: low ? min : q.level })) + ' · ') +
+        'parle à ' +
+        esc(QUEST_NPCS[q.npc].name) +
+        (placeOf(q) ? ' (' + esc(placeOf(q)) + ')' : '') +
+        '.</p>'
+      );
+    };
+    // Quêtes d'une région (secondaires ou exploration) : en cours, à prendre, attendues, et le compte des finies.
+    function regionList(st, list, filter) {
+      let html = '';
+      ZONES.slice(0, 6).forEach((z, i) => {
+        const qs = QUESTS.filter(q => filter(q) && zoneOf(q) === i);
+        if (!qs.length) return;
+        const done = qs.filter(q => st.done[q.id]).length,
+          open = qs.filter(q => !st.done[q.id] && !st.active[q.id]),
+          lvl = ZONE_LEVELS[i];
+        html +=
+          '<h3 class="quest-chapter">' +
+          esc(z.name) +
+          ' <small>· niveaux ' +
+          lvl.join(' à ') +
+          ' · ' +
+          done +
+          ' / ' +
+          qs.length +
+          '</small></h3>';
+        for (const q of qs) if (st.active[q.id]) html += list(q);
+        // Les régions encore lointaines ne dévoilent que leur compte.
+        if (clampLevel(game.hero.level) + 5 < lvl[0]) return;
+        for (const q of open) html += discover(q);
+      });
+      return html;
+    }
     function renderJournal(tab = 'main') {
       ui.tab = tab;
       const st = stateOf(game.hero),
@@ -416,13 +507,31 @@
               '<p class="quest-stars">🗿 ' +
               VOICES.map(v => (st.flags[v.flag] ? '◆ ' + esc(v.name) : '◇ …')).join(' · ') +
               '</p>';
+          if (!c.under && qs.length)
+            html +=
+              '<p class="quest-progress">' +
+              esc(
+                tt('Quêtes principales : {n} / {total}', {
+                  n: qs.filter(q => st.done[q.id]).length,
+                  total: qs.length
+                })
+              ) +
+              '</p>';
           for (const q of qs) {
             if (st.active[q.id]) html += list(q);
             else if (st.done[q.id]) html += '<p class="quest-done-line">✓ ' + esc(q.title) + '</p>';
-            else if (canStart(st, q)) html += discover(q);
+            else if (!missingQuest(st, q)) html += discover(q);
           }
         });
       } else if (tab === 'side') {
+        html +=
+          '<p class="quest-intro">Les habitants de chaque région ont leurs propres soucis. Une quête secondaire ne se fait qu’une fois ; elle a son niveau, et parfois une quête à finir avant.</p>' +
+          regionList(st, list, q => questType(q) === 'side');
+      } else if (tab === 'explore') {
+        html +=
+          '<p class="quest-intro">Cartographes, conteurs et curieux paient pour qu’on aille voir les recoins de l’île. Chaque lieu découvert raconte un bout de son histoire.</p>' +
+          regionList(st, list, q => questType(q) === 'explore');
+      } else if (tab === 'guild') {
         // Guilde : rang, renommée, contrat en cours (et les anciennes quêtes secondaires encore en cours).
         html += CANAAN_GUILD.summary(game.hero);
         const side = QUESTS.filter(q => !q.main && st.active[q.id]);
@@ -515,7 +624,12 @@
                       'près de ' +
                         all
                           .filter(sh => !st.shells.includes(sh.id))
-                          .map(sh => QUEST_NPCS[QUESTS.find(q => q.site === sh.site).npc].name)
+                          .map(
+                            sh =>
+                              QUEST_NPCS[
+                                (quest(Number(sh.site.slice(1))) || QUESTS.find(q => q.site === sh.site)).npc
+                              ].name
+                          )
                           .join(', ')
                     )
                   : '') +
@@ -548,7 +662,9 @@
       }
       const tabs = [
         ['main', '📖 Histoire principale'],
-        ['side', '🛡️ Guilde'],
+        ['side', '🍃 Secondaires'],
+        ['explore', '🧭 Exploration'],
+        ['guild', '🛡️ Guilde'],
         ['treasure', '🎁 Trésors'],
         ['done', '✓ Terminées']
       ];

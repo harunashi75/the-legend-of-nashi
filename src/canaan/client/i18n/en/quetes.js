@@ -2,6 +2,37 @@
 // Dictionnaire anglais (client/i18n/en.js), partie « quetes » :
 // Quêtes : énigmes, actions, journal et suivi ; Guilde des Aventuriers et ses avis.
 export default {
+  // ------------------------------------------------------------ Refonte des quêtes : journal, niveau requis, mécaniques
+  'Cette quête vient plus tard : termine d’abord': 'This quest comes later: first finish',
+  'Reviens au niveau {n} : « {titre} » t’attendra.':
+    'Come back at level {n}: “{titre}” will be waiting for you.',
+  'Après': 'After',
+  'après': 'after',
+  'parle à': 'talk to',
+  'niveaux': 'levels',
+  'requis : niveau {n}': 'requires level {n}',
+  'au niveau {n}': 'at level {n}',
+  'Quêtes principales : {n} / {total}': 'Main quests: {n} / {total}',
+  'Secondaires': 'Side quests',
+  'Chapitre': 'Chapter',
+  'Sauvetage': 'Rescue',
+  'Infiltration': 'Infiltration',
+  'Retourner voir': 'Go back to',
+  'Se faufiler': 'Sneak in',
+  'Toucher la rune': 'Touch the rune',
+  'Libérer': 'Free',
+  'Reste hors de vue des sentinelles jusqu’au bout.': 'Stay out of the sentries’ sight all the way.',
+  'Repéré ! Les gardes donnent l’alerte. Recommence depuis le départ.':
+    'Spotted! The guards raise the alarm. Start again from the beginning.',
+  'Repéré !': 'Spotted!',
+  'Les runes s’éteignent toutes. Ce n’était pas le bon ordre.':
+    'All the runes go out. That wasn’t the right order.',
+  'Découvert': 'Discovered',
+  'Je suis avec toi !': 'I’m with you!',
+  'Les habitants de chaque région ont leurs propres soucis. Une quête secondaire ne se fait qu’une fois ; elle a son niveau, et parfois une quête à finir avant.':
+    'The people of each region have their own troubles. A side quest can only be done once; it has its own level, and sometimes a quest to finish first.',
+  'Cartographes, conteurs et curieux paient pour qu’on aille voir les recoins de l’île. Chaque lieu découvert raconte un bout de son histoire.':
+    'Cartographers, storytellers and the curious pay for someone to go and see the island’s nooks and crannies. Every place discovered tells a piece of its story.',
   // ------------------------------------------------------------ Quêtes : énigmes, actions, journal et suivi
   'À ton niveau': 'At your level',
   'Vieille Odette : « Il allumait les lanternes chaque soir, en sifflant. Un garçon gentil. »':

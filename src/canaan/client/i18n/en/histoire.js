@@ -5,8 +5,6 @@
 export default {
   // ------------------------------------------------------------ Histoire « Les Échos de l’Aurore » (1) : chapitres, sanctuaires, quêtes des chapitres I à III
   'Les Échos de l’Aurore': 'The Echoes of Dawn',
-  'Autrefois, six sanctuaires reliés au Cœur de l’Aurore protégeaient l’île. Un jour, les anciens ont dispersé son énergie pour la sauver. Des siècles plus tard, une petite lumière tombe près du Camp de l’Aurore…':
-    'Long ago, six sanctuaries bound to the Heart of Dawn protected the island. One day, the ancients scattered its energy to save it. Centuries later, a small light falls near the Dawn Camp…',
   'La Première Étincelle': 'The First Spark',
   'La Forêt qui chante': 'The Singing Forest',
   'Les Lanternes du Marais': 'The Lanterns of the Marsh',
@@ -36,16 +34,10 @@ export default {
   'Érable': 'Maple',
   'La lumière tombée du ciel': 'The light that fell from the sky',
   'Suivre les traces lumineuses depuis le camp': 'Follow the glowing trail from the camp',
-  'L’étincelle tombée du ciel est à toi': 'The spark that fell from the sky is yours',
-  'La carte aux six étoiles': 'The map of six stars',
   'Carte des sanctuaires dans le journal': 'Map of the sanctuaries in the journal',
-  'Le Cœur de l’Aurore… on n’en parlait que dans les berceuses. Va voir Sylva, dans la Forêt ancienne.':
-    'The Heart of Dawn… we only spoke of it in lullabies. Go see Sylva, in the Ancient Forest.',
   'Le mouton aux grandes ambitions': 'The sheep with great ambitions',
   'Équipement Rare de ton niveau': 'Rare gear of your level',
   'Le trésor qui n’existe pas': 'The treasure that doesn’t exist',
-  'Bastian jure qu’un trésor est enterré « là où les ombres de trois arbres se rejoignent ». Tout le camp se moque de lui.':
-    'Bastian swears a treasure is buried “where the shadows of three trees meet”. The whole camp laughs at him.',
   'Trouver où se croisent les ombres des trois arbres et creuser (E)':
     'Find where the shadows of the three trees cross and dig (E)',
   'Le coffre secret (équipement Rare de ton niveau)': 'The secret chest (Rare gear of your level)',
@@ -126,8 +118,6 @@ export default {
   'Retrouver les quatre fragments de la fresque': 'Find the four fragments of the fresco',
   'Accès aux archives anciennes (un souvenir dans le journal)':
     'Access to the ancient archives (a memory in the journal)',
-  'Les archives des saisons : l’Ombre se nourrissait de lumière. Pour l’affamer, les anciens endormirent le Cœur et cachèrent ses six étoiles. Quand l’Ombre disparut, plus personne ne se souvenait comment le réveiller.':
-    'The archives of the seasons: the Shadow fed on light. To starve it, the ancients put the Heart to sleep and hid its six stars. When the Shadow vanished, no one remembered how to wake it.',
   'Le concours des feuilles': 'The leaf contest',
   'Attraper la feuille dorée dans le vent (E quand elle est sur toi)':
     'Catch the golden leaf in the wind (E when it is over you)',
@@ -147,12 +137,8 @@ export default {
   'La machine de l’Aurore': 'The Dawn machine',
   'Cinquième étoile et la salle du trésor (équipement Épique)':
     'The fifth star and the treasure room (Epic gear)',
-  'La machine de l’Aurore : pour réveiller le Cœur, il faut réunir les six étoiles dans le sanctuaire central, puis qu’une étincelle du Cœur lui-même chante avec elles.':
-    'The Dawn machine: to wake the Heart, the six stars must be united in the central sanctuary, then a spark of the Heart itself must sing with them.',
   'Le marchand qui vendait du vent': 'The merchant who sold wind',
   'Le temple des miroirs': 'The temple of mirrors',
-  'La porte d’un petit temple ne s’ouvre qu’à la lumière du soleil. Des miroirs anciens sont encore là.':
-    'The door of a small temple only opens to sunlight. Ancient mirrors are still there.',
   'Orienter les miroirs pour diriger le rayon solaire sur la porte':
     'Turn the mirrors to direct the sunbeam onto the door',
   'Le coffre du temple (équipement Épique)': 'The temple chest (Epic gear)',
@@ -165,9 +151,6 @@ export default {
   'Le sanctuaire des six lumières': 'The sanctuary of the six lights',
   'Placer les étoiles sur l’autel (E)': 'Place the stars on the altar (E)',
   'Accès à la Chambre de l’Aurore': 'Access to the Chamber of Dawn',
-  'Tu entends ? C’est ici. Le sanctuaire des six lumières… je m’en souviens, je crois.':
-    'Do you hear it? It’s here. The sanctuary of the six lights… I remember it, I think.',
-  'Je me sens… plus chaude. Comme si je rentrais chez moi.': 'I feel… warmer. As if I were coming home.',
   'Quatre': 'Four',
   'Cinq': 'Five',
   'Six': 'Six',
@@ -176,12 +159,6 @@ export default {
   'Réunir la lumière des six cristaux': 'Unite the light of the six crystals',
   'Titre « Gardien de l’Aurore », aura lumineuse, sixième étoile et la Chambre de l’Aurore pour toujours':
     'Title “Guardian of the Dawn”, a glowing aura, the sixth star and the Chamber of Dawn forever',
-  'Je suis Auralis. J’étais le gardien du Cœur… et je suis resté, même quand tout le monde est parti.':
-    'I am Auralis. I was the guardian of the Heart… and I stayed, even when everyone else left.',
-  'Tiens bon. Tant qu’il reste des cristaux, le Cœur peut se réveiller.':
-    'Hold on. As long as crystals remain, the Heart can wake.',
-  'L’île respire à nouveau. Les six sanctuaires brillent. Merci, Gardien.':
-    'The island breathes again. The six sanctuaries shine. Thank you, Guardian.',
   'Le monde à l’envers': 'The upside-down world',
   'Le coffre enchanté (équipement Légendaire)': 'The enchanted chest (Legendary gear)',
   'Regarde : deux clairières jumelles. Mais le miroir est capricieux : la gauche devient la droite.':
@@ -291,8 +268,6 @@ export default {
     'Goblins prowl all over the Ancient Forest. The sap glows in their vials, you can’t miss it.',
   'La racine écoute, la feuille répond, l’or coule en silence sous les troncs profonds.':
     'The root listens, the leaf replies, gold flows in silence where the deep trunk lies.',
-  'L’arbre gardien : « Petite étincelle, te voilà revenue. Une autre est venue avant toi, la voilée. Elle chantait, jadis. Maintenant elle cherche les étoiles pour les éteindre. Trouve-les avant elle. »':
-    'The guardian tree: “Little spark, you have come back. Another came before you, the veiled one. She used to sing. Now she seeks the stars to put them out. Find them before she does.”',
   'Luciole farceuse': 'Prankster firefly',
   'Attraper la luciole': 'Catch the firefly',
   'Attraper trois lucioles farceuses devant le bosquet': 'Catch three prankster fireflies outside the grove',
@@ -323,20 +298,12 @@ export default {
   'Défendre les lanternes jusqu’à l’aube': 'Defend the lanterns until dawn',
   'Une flamme avalée par un feu follet ne s’éteint pas. Il faut seulement la lui reprendre.':
     'A flame swallowed by a wisp doesn’t go out. You just have to take it back.',
-  'Dans la boue, une broche en forme de voile. Vesper n’est plus seule : des gens la suivent et se font appeler la Confrérie du Voile.':
-    'In the mud, a brooch shaped like a veil. Vesper is no longer alone: people follow her, and they call themselves the Brotherhood of the Veil.',
   'Éclat de miroir': 'Mirror shard',
   'Retrouver les éclats des miroirs brisés': 'Find the shards of the broken mirrors',
   'Miroir réparé': 'Mirror mended',
   'Réparer le miroir': 'Mend the mirror',
   'Le premier miroir : les anciens chantent autour du Cœur de l’Aurore. Deux voix mènent le chœur, un frère et une sœur. Auralis et Vesper.':
     'The first mirror: the ancients sing around the Heart of Dawn. Two voices lead the choir, a brother and a sister. Auralis and Vesper.',
-  'Le deuxième miroir : une ombre immense monte de la mer. Elle se nourrit de lumière. Vesper est la seule à ne pas reculer : elle écoute.':
-    'The second mirror: a vast shadow rises from the sea. It feeds on light. Vesper is the only one who doesn’t step back: she listens.',
-  'Le troisième miroir : le Cœur se brise en six étoiles pour échapper à l’Ombre. Vesper hurle. On ne l’a pas prévenue.':
-    'The third mirror: the Heart shatters into six stars to escape the Shadow. Vesper screams. No one had warned her.',
-  'Le dernier miroir : six sanctuaires s’allument sur l’île. Vesper est restée du mauvais côté de la mer, seule avec l’Ombre.':
-    'The last mirror: six sanctuaries light up across the island. Vesper is left on the wrong side of the sea, alone with the Shadow.',
   'Remettre les éclats dans leurs cadres et regarder': 'Put the shards back in their frames and look',
   'Le Reflet menteur': 'The Lying Reflection',
   'Regarder ton reflet': 'Look at your reflection',
@@ -345,8 +312,6 @@ export default {
     'Basilisks love anything shiny. Be careful when you pick up a shard.',
   'L’eau garde un visage que l’eau n’a pas pris ; qui regarde longtemps s’y trouve, et sourit.':
     'Water keeps a face that water never took; who looks long enough finds it there, and smiles back.',
-  'Le miroir des souvenirs : les anciens vivaient en paix autour du Cœur de l’Aurore, guidés par deux chanteurs, Auralis et sa sœur Vesper. Une ombre est venue de la mer. Ils ont brisé le Cœur en six étoiles pour le sauver. Vesper, restée au large, a entendu le silence tomber. Elle n’a jamais su que c’était un sacrifice. Elle a cru à une trahison.':
-    'The mirror of memories: the ancients lived in peace around the Heart of Dawn, led by two singers, Auralis and his sister Vesper. A shadow came from the sea. They shattered the Heart into six stars to save it. Vesper, left at sea, heard the silence fall. She never knew it was a sacrifice. She thought it was a betrayal.',
   'Planche solide': 'Sturdy plank',
   'Ramasser la planche': 'Pick up the plank',
   'Ramasser des planches échouées autour de l’étang': 'Gather planks washed up around the pond',
@@ -370,9 +335,6 @@ export default {
     'There’s a chest on the islet! I had the key, but Gulp gulped it. He gulps everything. That’s why he’s called that.',
   'Après, saute de nénuphar en nénuphar sans t’arrêter. Si tu tombes, l’eau te ramène sur la rive. Promis, je ne rirai pas !':
     'After that, jump from lily to lily without stopping. If you fall, the water brings you back to shore. I promise I won’t laugh!',
-  'Voilé mis en fuite': 'Veiled one driven off',
-  'Chasser les pilleurs et les bandits de la Confrérie':
-    'Drive off the raiders and bandits of the Brotherhood',
   'Objet du village': 'Village keepsake',
   'Reprendre ce qu’ils ont volé au village': 'Take back what they stole from the village',
   'Maison rendue à elle-même': 'House made whole again',
@@ -385,8 +347,6 @@ export default {
     'The fragments lie to the north, east, south and west. Like the seasons.',
   'Quatre saisons tournent autour d’un seul nom ; la feuille qui tombe est encore une chanson.':
     'Four seasons turn around a single name; the falling leaf is still a song, the same.',
-  'Les archives des saisons : l’Ombre se nourrissait de lumière. Pour l’affamer, les anciens endormirent le Cœur et cachèrent ses six étoiles. Quand l’Ombre disparut, plus personne ne se souvenait comment le réveiller. Dans la marge, une autre main a écrit : « Moi, je m’en souviens. »':
-    'The archives of the seasons: the Shadow fed on light. To starve it, the ancients put the Heart to sleep and hid its six stars. When the Shadow vanished, no one remembered how to wake it. In the margin, another hand has written: “I remember.”',
   'Courir la boucle du concours avant la fin du temps': 'Run the contest loop before time runs out',
   'Le grand concours d’automne ! Première épreuve : la boucle des érables. Six fanions, et le temps file.':
     'The great autumn contest! First trial: the maple loop. Six pennants, and the clock is ticking.',
@@ -428,8 +388,6 @@ export default {
     'Dune drakes molt often. The ones that are molting are in a bad mood.',
   'Le sable a tout bu, sauf l’étoile et le soir ; marche, voyageur, la nuit n’est pas le noir.':
     'The sand drank it all, but the star and the light; walk on, traveler, dark is not the night.',
-  'La machine de l’Aurore : pour réveiller le Cœur, il faut réunir les six étoiles dans le sanctuaire central, puis qu’une étincelle du Cœur lui-même chante avec elles. Derrière un pilier, une femme voilée écoutait. Elle est partie sans se battre.':
-    'The Dawn machine: to wake the Heart, the six stars must be gathered in the central sanctuary, then a spark of the Heart itself must sing with them. Behind a pillar, a veiled woman was listening. She left without a fight.',
   'Mettre en bouteille': 'Bottle it',
   'Remettre quatre tourbillons en bouteille': 'Put four whirlwinds back in their bottles',
   'Drake mis en fuite': 'Drake driven off',
@@ -471,29 +429,11 @@ export default {
   'Recueillir la lumière': 'Gather the light',
   'Épreuve de la lumière : recueillir les six lumières égarées':
     'Trial of light: gather the six stray lights',
-  'Trois épreuves. Les anciens voulaient des gens qui courent, qui tiennent et qui regardent. Puis pose les étoiles sur l’autel. Je reste près de toi.':
-    'Three trials. The ancients wanted people who run, who hold, and who look. Then place the stars on the altar. I’ll stay close to you.',
-  'Je brille plus fort quand tu es près de moi. Tu l’avais remarqué ?':
-    'I shine brighter when you’re near me. Had you noticed?',
-  'Les étoiles brillent ensemble ! La Chambre de l’Aurore est ouverte. Auralis nous attend… et quelqu’un d’autre.':
-    'The stars shine together! The Chamber of Dawn is open. Auralis is waiting for us… and someone else.',
   'Décider du sort de Vesper': 'Decide Vesper’s fate',
-  'Elle arrive, et l’Ombre avec elle. Lis ma fresque, puis défends les six cristaux pendant que le Cœur s’éveille.':
-    'She is coming, and the Shadow with her. Read my fresco, then defend the six crystals while the Heart awakens.',
-  'L’Ombre m’a tenu compagnie quand vous m’avez laissée. Elle n’était pas mauvaise, au début. Elle avait faim, et moi aussi. Je suis fatiguée, gardien. Que fais-tu de moi ?':
-    'The Shadow kept me company when you all left me. It wasn’t wicked, at first. It was hungry, and so was I. I’m tired, guardian. What will you do with me?',
-  'Le Cœur s’éveille… Et ton étincelle… regarde-la. Elle est tombée du ciel pour trouver quelqu’un capable de le réveiller. Elle t’a trouvé. Gardien de l’Aurore.':
-    'The Heart awakens… And your spark… look at it. It fell from the sky to find someone able to wake the Heart. It found you. Guardian of Dawn.',
-  'Ma sœur a repris sa place dans le chœur. Elle chante faux. C’est le plus beau son que j’aie entendu depuis mille ans.':
-    'My sister has taken her place in the choir again. She sings off-key. It’s the most beautiful sound I’ve heard in a thousand years.',
-  'Ma sœur a repris la mer. Elle écrira, dit-elle. Je lui ai laissé une étoile allumée, au cas où.':
-    'My sister has gone back to sea. She’ll write, she says. I left a star lit for her, just in case.',
   'Reviens chanter avec nous': 'Come back and sing with us',
   'Pars en paix, et ne reviens pas': 'Go in peace, and do not return',
   'Cœur, réveille-toi : nous chantons à nouveau, l’aube a gardé ta place au bord de l’eau.':
     'Heart, awaken: we are singing once more, dawn has kept your place by the water’s shore.',
-  'Le Cœur de l’Aurore se réveille. Les six sanctuaires retrouvent leur lumière, et l’étincelle tombée près du Camp révèle ce qu’elle était : un éclat du Cœur, tombé du ciel pour trouver quelqu’un capable de le réveiller. Ce quelqu’un, c’était toi. Quant à Vesper, elle a entendu son nom dans la Ballade. Personne ne l’avait effacé de la musique.':
-    'The Heart of Dawn awakens. The six sanctuaries regain their light, and the spark that fell near the Camp reveals what it was: a shard of the Heart, fallen from the sky to find someone able to wake it. That someone was you. As for Vesper, she heard her name in the Ballad. No one had erased it from the music.',
   'Fée calmée': 'Fairy soothed',
   'Calmer les fées qui brouillent le reflet': 'Soothe the fairies that blur the reflection',
   'Regarde : deux clairières jumelles. Mais le miroir est capricieux : la gauche devient la droite. Et les fées s’amusent à le rider.':
@@ -521,130 +461,20 @@ export default {
     'Soothe them, then walk on the stones of the lake in the same order. One mistake, and the reflection fades: you’ll have to start over.',
 
   // ------------------------------------------------------------ Histoire principale et contrats (réécriture)
-  'Cette nuit, une lumière est tombée juste à l’est du Camp de l’Aurore. Liora l’a vue, et elle a peur d’aller voir seule.':
-    'Last night, a light fell just east of the Dawn Camp. Liora saw it, and she is afraid to go and look alone.',
   'Tu l’as vue, toi aussi ? Une lumière est tombée cette nuit, juste à l’est du camp !':
     'You saw it too? A light fell last night, just east of the camp!',
-  'Elle a laissé des traces qui brillent dans l’herbe. Suis-les, s’il te plaît, et dis-moi ce que c’est. Moi, je n’ose pas y aller seule.':
-    'It left glowing tracks in the grass. Please follow them and tell me what it is. I don’t dare go alone.',
-  'Les traces partent vers l’est du camp. Suis-les jusqu’au bout : la lumière doit être là.':
-    'The tracks lead east of the camp. Follow them to the end: the light must be there.',
-  'Le cristal s’est calmé… et il tient dans ta main ! On dirait une petite étoile qui chante. Le vieil Orven, aux Ruines de la Couronne, saura ce que c’est. Va le lui montrer.':
-    'The crystal has calmed down… and it fits in your hand! It looks like a little singing star. Old Orven, at the Crown Ruins, will know what it is. Go and show it to him.',
-  'Va voir Orven aux Ruines de la Couronne. Il connaît toutes les vieilles histoires de lumière.':
-    'Go and see Orven at the Crown Ruins. He knows all the old stories about lights.',
-  'Orven reconnaît le cristal tombé du ciel : une étincelle du Cœur de l’Aurore. Sa vieille carte montre où dorment les six étoiles du Cœur, mais une femme voilée a lâché les loups dessus.':
-    'Orven recognizes the crystal that fell from the sky: a spark of the Heart of the Dawn. His old map shows where the Heart’s six stars sleep, but a veiled woman set the wolves on it.',
-  'Par ma barbe… Cette lumière vient du Cœur de l’Aurore ! Le Cœur protégeait l’île, autrefois. Les anciens l’ont endormi et ont caché ses six étoiles dans six sanctuaires. Ma carte les montre.':
-    'By my beard… This light comes from the Heart of the Dawn! The Heart protected the island, long ago. The ancients put it to sleep and hid its six stars in six sanctuaries. My map shows them.',
-  'Hier soir, une femme voilée a sifflé, et les loups ont mis ma carte en pièces. Reprends les morceaux aux loups et aux sangliers, puis arrache les sceaux noirs qu’elle a plantés dans mes ruines.':
-    'Last night, a veiled woman whistled, and the wolves tore my map to pieces. Take the pieces back from the wolves and boars, then rip out the black seals she planted in my ruins.',
-  'Les morceaux de ma carte sont dans la gueule des loups et des sangliers des plaines. Les sceaux noirs sont ici, dans les ruines.':
-    'The pieces of my map are in the jaws of the plains’ wolves and boars. The black seals are here, in the ruins.',
-  'La carte est entière ! Regarde : six étoiles, six sanctuaires. Si on les retrouve toutes et qu’on les ramène au Cœur, il se réveillera, et l’île sera de nouveau protégée. La première dort dans la Forêt ancienne : va voir Sylva, la gardienne des chants. Et méfie-toi de la femme voilée : elle cherche les étoiles, elle aussi.':
-    'The map is whole! Look: six stars, six sanctuaries. If we find them all and bring them back to the Heart, it will wake, and the island will be protected again. The first one sleeps in the Ancient Forest: go and see Sylva, the keeper of songs. And beware of the veiled woman: she is looking for the stars too.',
-  'La première étoile est dans la Forêt ancienne. Sylva t’y attend. Trouve les étoiles avant la femme voilée.':
-    'The first star is in the Ancient Forest. Sylva is waiting for you there. Find the stars before the veiled woman does.',
-  'Le Sanctuaire des Murmures, où dormait la première étoile, ne s’ouvre qu’à la mélodie des anciens. Mais des araignées étouffent la forêt sous leurs toiles.':
-    'The Sanctuary of Whispers, where the first star slept, only opens to the melody of the ancients. But spiders are smothering the forest in their webs.',
-  'Orven t’envoie ? Alors tu cherches la première étoile. Elle dormait dans le Sanctuaire des Murmures, et le sanctuaire ne s’ouvre qu’à la mélodie des anciens.':
-    'Orven sent you? Then you’re looking for the first star. It slept in the Sanctuary of Whispers, and the sanctuary only opens to the melody of the ancients.',
-  'Mais les araignées ont tout envahi, comme si quelqu’un le leur avait demandé. Chasse-les, libère les oiseaux chanteurs pris dans leurs cocons, retrouve les quatre pierres musicales, puis joue au cercle : la plus grave, la plus aiguë, puis les deux du milieu, de la plus grave à la plus aiguë.':
-    'But spiders have overrun everything, as if someone had asked them to. Drive them off, free the songbirds caught in their cocoons, find the four musical stones, then play at the circle: the lowest, the highest, then the two middle ones, from lowest to highest.',
-  'Le sanctuaire s’ouvre ! Mais l’autel est vide… L’étoile n’est plus là. Les arbres murmurent un nom : Aelor. Il veille sur l’arbre gardien aux racines d’or. Si quelqu’un sait où l’étoile est partie, c’est lui.':
-    'The sanctuary opens! But the altar is empty… The star is gone. The trees whisper a name: Aelor. He watches over the guardian tree with golden roots. If anyone knows where the star went, it’s him.',
-  'L’étoile a quitté le sanctuaire. Va voir Aelor, près de l’arbre gardien aux racines d’or, dans la Forêt ancienne.':
-    'The star has left the sanctuary. Go and see Aelor, by the guardian tree with golden roots, in the Ancient Forest.',
-  'L’arbre gardien a recueilli la première étoile. Il dépérit : des gobelins le saignent la nuit et vendent sa sève d’or à la femme voilée.':
-    'The guardian tree took in the first star. It is withering: goblins bleed it at night and sell its golden sap to the veiled woman.',
-  'La première étoile ? Elle s’est réfugiée dans l’arbre gardien, quand le sanctuaire s’est tu. Mais l’arbre dépérit : les gobelins percent son écorce et vendent sa sève à une femme voilée.':
-    'The first star? It took refuge in the guardian tree when the sanctuary fell silent. But the tree is withering: goblins pierce its bark and sell its sap to a veiled woman.',
-  'Reprends la sève aux gobelins et verse-la à ses racines. Ils reviendront la chercher : tiens bon le temps qu’il la boive. Quand il aura repris des forces, il te confiera l’étoile.':
-    'Take the sap back from the goblins and pour it on its roots. They’ll come back for it: hold out while it drinks. Once it has regained its strength, it will entrust you with the star.',
-  'Il t’a parlé, et il t’a confié l’étoile. Une sur six ! La femme voilée s’appelle Vesper, dit l’arbre, et elle veut éteindre les étoiles. La deuxième dort dans le marais, au Sanctuaire des Reflets. Maëline y entretient les lanternes : elle te montrera le chemin.':
-    'It spoke to you, and it entrusted you with the star. One of six! The veiled woman is called Vesper, the tree says, and she wants to put out the stars. The second sleeps in the marsh, at the Sanctuary of Reflections. Maëline tends the lanterns there: she’ll show you the way.',
-  'Une étoile sur six. La suivante dort au Sanctuaire des Reflets, dans le Marais brumeux. Va voir Maëline et ses lanternes.':
-    'One star of six. The next one sleeps at the Sanctuary of Reflections, in the Misty Marsh. Go and see Maëline and her lanterns.',
-  'Les lanternes de Maëline guidaient les voyageurs jusqu’au Sanctuaire des Reflets, où dort la deuxième étoile. Elles se sont toutes éteintes en une nuit.':
-    'Maëline’s lanterns guided travelers to the Sanctuary of Reflections, where the second star sleeps. They all went out in a single night.',
-  'Tu cherches le Sanctuaire des Reflets ? Mes lanternes en montraient le chemin. Elles se sont toutes éteintes la même nuit, et trois voyageurs ne sont pas rentrés.':
-    'You’re looking for the Sanctuary of Reflections? My lanterns showed the way. They all went out the same night, and three travelers never came back.',
-  'Les feux follets ont avalé leurs flammes. Reprends-les-leur, rallume les quatre lanternes, et défends-les jusqu’à l’aube : le marais n’aime pas la lumière.':
-    'The will-o’-the-wisps swallowed their flames. Take them back, relight the four lanterns, and defend them until dawn: the marsh doesn’t like light.',
-  'Elles brillent toutes ! J’ai vu des silhouettes au visage voilé s’enfuir : Vesper n’est plus seule. Et regarde, les lanternes tracent le chemin du Sanctuaire des Reflets. Néris garde ses vieux miroirs : elle t’attend là-bas.':
-    'They’re all shining! I saw veiled figures running away: Vesper is no longer alone. And look, the lanterns trace the path to the Sanctuary of Reflections. Néris keeps its old mirrors: she’s waiting for you there.',
-  'Le chemin du Sanctuaire des Reflets est éclairé. Néris t’attend près des vieux miroirs.':
-    'The path to the Sanctuary of Reflections is lit. Néris is waiting for you by the old mirrors.',
   'Les miroirs du Sanctuaire des Reflets montraient le passé. Les Voilés les ont brisés pour cacher la vérité sur Vesper. La deuxième étoile est derrière eux.':
     'The mirrors of the Sanctuary of Reflections showed the past. The Veiled broke them to hide the truth about Vesper. The second star is behind them.',
-  'Ces miroirs se souvenaient de tout. Une nuit, des hommes voilés les ont brisés, un par un. Ils ne voulaient pas qu’on voie ce qu’ils montrent : l’histoire de Vesper.':
-    'These mirrors remembered everything. One night, veiled men smashed them, one by one. They didn’t want anyone to see what they show: Vesper’s story.',
-  'Retrouve les éclats et remets-les dans leurs cadres. Quand les miroirs seront entiers, le sanctuaire te rendra la deuxième étoile. Méfie-toi : un miroir brisé a parfois un reflet qui ne te ressemble pas.':
-    'Find the shards and put them back in their frames. When the mirrors are whole, the sanctuary will give you the second star. Beware: a broken mirror sometimes has a reflection that doesn’t look like you.',
-  'Alors c’était ça… Vesper chantait avec les anciens. Ils ont endormi le Cœur pour le sauver, et ils l’ont oubliée au large. Elle croit qu’on l’a trahie. Voici la deuxième étoile : deux sur six. La troisième dort dans la Forêt automnale, où Érable garde un village oublié.':
-    'So that was it… Vesper sang with the ancients. They put the Heart to sleep to save it, and they forgot her out at sea. She believes she was betrayed. Here is the second star: two of six. The third sleeps in the Autumn Forest, where Érable guards a forgotten village.',
-  'Deux étoiles sur six. La troisième est dans la Forêt automnale : Érable t’y attend, dans les ruines du village aux feuilles dorées.':
-    'Two stars of six. The third is in the Autumn Forest: Érable is waiting for you in the ruins of the village of golden leaves.',
-  'La troisième étoile dort sous les feuilles d’un village oublié de la Forêt automnale. La Confrérie du Voile pille ses ruines pour la trouver avant toi.':
-    'The third star sleeps beneath the leaves of a forgotten village in the Autumn Forest. The Brotherhood of the Veil is looting its ruins to find it before you.',
   'Ici vivait un village, avant l’Ombre. Ses maisons sont tombées, mais les feuilles dorées se souviennent de tout, et la troisième étoile dort sous elles.':
     'A village lived here, before the Shadow. Its houses have fallen, but the golden leaves remember everything, and the third star sleeps beneath them.',
-  'Les Voilés fouillent les ruines et emportent les souvenirs des maisons. Touche les feuilles pour voir le village, chasse les pilleurs, reprends ce qu’ils ont volé et rends-le à chaque maison. Quand le village se souviendra de lui-même, l’étoile se lèvera.':
-    'The Veiled are searching the ruins and carrying off the houses’ memories. Touch the leaves to see the village, drive off the looters, take back what they stole and return it to each house. When the village remembers itself, the star will rise.',
-  'Les pilleurs de la Confrérie rôdent dans toute la Forêt automnale. Ils cherchent l’étoile sans savoir qu’elle est sous leurs pieds.':
-    'The Brotherhood’s looters prowl all over the Autumn Forest. They’re looking for the star without knowing it’s under their feet.',
-  'Le village se souvient… et l’étoile se lève des feuilles ! Trois sur six. Mais une question demeure : pourquoi les anciens ont-ils endormi le Cœur, et comment le réveiller ? Solenne garde la fresque des saisons, près des grands érables. Elle le sait peut-être.':
-    'The village remembers… and the star rises from the leaves! Three of six. But a question remains: why did the ancients put the Heart to sleep, and how do we wake it? Solenne keeps the fresco of the seasons, by the great maples. She may know.',
-  'Trois étoiles sur six. Solenne garde la fresque des saisons : elle sait pourquoi le Cœur s’est endormi.':
-    'Three stars of six. Solenne keeps the fresco of the seasons: she knows why the Heart fell asleep.',
-  'La fresque des saisons raconte pourquoi les anciens ont endormi le Cœur. Elle est en morceaux, et les esprits des saisons la gardent.':
-    'The fresco of the seasons tells why the ancients put the Heart to sleep. It is in pieces, and the spirits of the seasons guard it.',
-  'La fresque des saisons dit pourquoi le Cœur s’est endormi. Elle est en quatre morceaux : rassemble-les et repose-les au centre du cercle.':
-    'The fresco of the seasons tells why the Heart fell asleep. It’s in four pieces: gather them and set them back in the center of the circle.',
   'Les esprits du printemps, de l’été, de l’automne et de l’hiver viendront voir qui ose. Ils ne sont pas méchants : ils ont peur. Tiens bon.':
     'The spirits of spring, summer, autumn and winter will come to see who dares. They aren’t wicked: they’re afraid. Hold firm.',
-  'Les archives parlent : « Le Cœur fut endormi pour que l’Ombre ne le dévore pas. » Mais personne n’a écrit comment le réveiller… sauf une main, dans la marge : « Moi, je m’en souviens. » Vesper. Les anciens ont laissé une machine sous le désert, dans la Cité des Étoiles : elle saura. Sahir connaît le chemin.':
-    'The archives speak: “The Heart was put to sleep so the Shadow would not devour it.” But no one wrote how to wake it… except one hand, in the margin: “I remember.” Vesper. The ancients left a machine beneath the desert, in the City of Stars: it will know. Sahir knows the way.',
-  'Pour savoir comment réveiller le Cœur, il faut la machine de la Cité des Étoiles, sous le Désert oublié. Sahir connaît les obélisques qui en gardent l’entrée.':
-    'To learn how to wake the Heart, you need the machine of the City of Stars, beneath the Forgotten Desert. Sahir knows the obelisks that guard its entrance.',
-  'Trois obélisques gardent l’entrée de la Cité des Étoiles, où dorment la quatrième étoile et la machine des anciens. Les morts de la cité en barrent la route.':
-    'Three obelisks guard the entrance to the City of Stars, where the fourth star and the machine of the ancients sleep. The city’s dead bar the way.',
   'La Cité des Étoiles ? Trois obélisques en gardent l’entrée, sous le sable. La quatrième étoile y dort, et la machine des anciens aussi.':
     'The City of Stars? Three obelisks guard its entrance, beneath the sand. The fourth star sleeps there, and so does the machine of the ancients.',
-  'Mais les morts se sont relevés depuis le passage de la Confrérie. Renvoie-les au sable, dégage les trois obélisques et vaincs le gardien de l’escalier.':
-    'But the dead have risen since the Brotherhood came through. Send them back to the sand, uncover the three obelisks and defeat the guardian of the stairs.',
-  'Le sable s’effondre… un escalier ! La Cité des Étoiles, et sa lumière : la quatrième étoile ! Quatre sur six. En bas, Astéria étudie la vieille machine. Elle a besoin de toi pour la faire parler.':
-    'The sand gives way… a staircase! The City of Stars, and its light: the fourth star! Four of six. Down below, Astéria is studying the old machine. She needs you to make it speak.',
-  'Quatre étoiles sur six. Descends dans la Cité des Étoiles : Astéria t’y attend avec la machine des anciens.':
-    'Four stars of six. Go down into the City of Stars: Astéria is waiting for you with the machine of the ancients.',
-  'Sous la Cité des Étoiles, une machine des anciens sait comment réveiller le Cœur. Il lui faut du verre solaire, et quelqu’un pour la défendre quand elle s’éveille.':
-    'Beneath the City of Stars, a machine of the ancients knows how to wake the Heart. It needs sun glass, and someone to defend it as it wakes.',
-  'Cette machine a été faite pour une seule chose : dire comment réveiller le Cœur. Trois anneaux, six symboles chacun. Quand ils tournent ensemble, elle parle.':
-    'This machine was made for one thing only: to tell how to wake the Heart. Three rings, six symbols each. When they turn together, it speaks.',
-  'Il lui faut du verre solaire, et les drakes des dunes le portent sur le dos. Une fois lancée, elle fera du bruit. Beaucoup de bruit. Tout le désert viendra : il faudra la défendre.':
-    'It needs sun glass, and the dune drakes carry it on their backs. Once started, it will make noise. A lot of noise. The whole desert will come: you’ll have to defend it.',
-  'Elle parle : « Réunissez les six étoiles dans le sanctuaire central, et qu’une étincelle du Cœur chante avec elles. » Une étincelle du Cœur… c’est le cristal tombé près du Camp, celui que tu portes ! La cinquième étoile était dans la machine : cinq sur six. Le sanctuaire central est dans la Forêt enchantée. Et Vesper le sait aussi, maintenant : elle écoutait derrière un pilier.':
-    'It speaks: “Gather the six stars in the central sanctuary, and let a spark of the Heart sing with them.” A spark of the Heart… that’s the crystal that fell near the Camp, the one you carry! The fifth star was inside the machine: five of six. The central sanctuary is in the Enchanted Forest. And Vesper knows it too now: she was listening behind a pillar.',
-  'Cinq étoiles sur six. Porte ton étincelle dans la Forêt enchantée, jusqu’au Sanctuaire des Six Lumières. Vesper y va aussi.':
-    'Five stars of six. Carry your spark into the Enchanted Forest, to the Sanctuary of the Six Lights. Vesper is heading there too.',
   'Aëlys, l’esprit du Sanctuaire des Six Lumières, sent l’étincelle que tu portes. Trois épreuves attendent avant qu’on puisse poser les étoiles sur l’autel et ouvrir la Chambre de l’Aurore.':
     'Aëlys, the spirit of the Sanctuary of the Six Lights, senses the spark you carry. Three trials await before the stars can be set on the altar and the Chamber of the Dawn opened.',
-  '✨ Tu portes une étincelle du Cœur… je la sens d’ici. Bienvenue au Sanctuaire des Six Lumières. Si tu poses les étoiles sur l’autel, la Chambre de l’Aurore s’ouvrira, et le Cœur sera derrière.':
-    '✨ You carry a spark of the Heart… I can feel it from here. Welcome to the Sanctuary of the Six Lights. If you set the stars on the altar, the Chamber of the Dawn will open, and the Heart will be behind it.',
-  '✨ Mais les anciens ont laissé trois épreuves : courir avec la lumière, garder la flamme, et recueillir les lumières égarées. Je veille sur toi.':
-    '✨ But the ancients left three trials: run with the light, guard the flame, and gather the lost lights. I am watching over you.',
   '✨ Trois épreuves, puis l’autel. Ton étincelle brille plus fort à chaque épreuve. Tu l’avais remarqué ?':
     '✨ Three trials, then the altar. Your spark shines brighter with every trial. Had you noticed?',
-  '✨ Les étoiles brillent ensemble ! La Chambre de l’Aurore est ouverte. Auralis, le gardien du Cœur, nous y attend… et Vesper arrive.':
-    '✨ The stars shine together! The Chamber of the Dawn is open. Auralis, the Heart’s guardian, is waiting for us… and Vesper is coming.',
-  '✨ La Chambre de l’Aurore est ouverte. Auralis nous attend. Vite, avant Vesper !':
-    '✨ The Chamber of the Dawn is open. Auralis is waiting for us. Hurry, before Vesper!',
-  'Dans la Chambre de l’Aurore, Auralis, le dernier gardien, attend pour réveiller le Cœur. Sa sœur Vesper arrive en même temps que toi, et l’Ombre avec elle.':
-    'In the Chamber of the Dawn, Auralis, the last guardian, waits to wake the Heart. His sister Vesper arrives at the same time as you, and the Shadow with her.',
-  'Je suis Auralis, le gardien du Cœur. Je suis resté ici quand tout le monde est parti, même quand ma sœur Vesper a cessé de chanter.':
-    'I am Auralis, the Heart’s guardian. I stayed here when everyone left, even when my sister Vesper stopped singing.',
-  'Elle arrive, et l’Ombre avec elle. Lis ma fresque, puis défends les six cristaux pendant que le Cœur s’éveille. Si l’Ombre les brise tous, il se rendormira pour toujours.':
-    'She’s coming, and the Shadow with her. Read my fresco, then defend the six crystals while the Heart wakes. If the Shadow breaks them all, it will fall asleep forever.',
   'Milo, berger des Plaines verdoyantes : Pompon, son mouton, s’est encore sauvé pour monter au sommet de la colline, et les loups rôdent. Il faut le rattraper, chasser les loups et l’accompagner là-haut, sinon il recommencera cette nuit.':
     'Milo, shepherd of the Verdant Plains: Pompom, his sheep, has run off again to climb to the top of the hill, and wolves are prowling. Catch him, drive off the wolves and walk him up there, or he’ll do it again tonight.',
   'Rattrape Pompon, chasse les loups de la colline, puis monte avec lui jusqu’au drapeau. Têtu comme un mouton, je te dis !':
@@ -825,31 +655,11 @@ export default {
     'Bolet, a racing myconid, holds the spore race every season. He’s looking for a contestant: a race between the pennants, runaway spores to catch, then the rematch.',
   'Premier ! Bolet encore deuxième ! Mais deuxième derrière un pas-mousse, c’est une première. Revanche bientôt !':
     'First! Bolet second again! But second behind a not-moss, that’s a first. Rematch soon!',
-  'Une petite lumière tombe près du camp. Le vieil Orven sait ce qu’elle est : une étincelle du Cœur de l’Aurore, et le début de la quête des six étoiles.':
-    'A small light falls near the camp. Old Orven knows what it is: a spark of the Heart of the Dawn, and the start of the quest for the six stars.',
-  'Première étoile : la Forêt ancienne. L’arbre gardien l’a recueillie, mais une femme voilée paie des gobelins pour le saigner.':
-    'First star: the Ancient Forest. The guardian tree took it in, but a veiled woman pays goblins to bleed it.',
-  'Deuxième étoile : le marais. Les lanternes éteintes cachent le chemin du Sanctuaire des Reflets, et ses miroirs savent qui est Vesper.':
-    'Second star: the marsh. The dark lanterns hide the path to the Sanctuary of Reflections, and its mirrors know who Vesper is.',
-  'Troisième étoile : la Forêt automnale. Un village oublié la garde, et les archives des saisons disent pourquoi le Cœur s’est endormi.':
-    'Third star: the Autumn Forest. A forgotten village guards it, and the archives of the seasons tell why the Heart fell asleep.',
-  'Quatrième et cinquième étoiles : le désert. Sous le sable, une machine des anciens sait comment réveiller le Cœur.':
-    'Fourth and fifth stars: the desert. Beneath the sand, a machine of the ancients knows how to wake the Heart.',
-  'Les étoiles réunies, l’étincelle mène au sanctuaire central. Le Cœur peut se réveiller… si Vesper ne l’éteint pas avant.':
-    'With the stars gathered, the spark leads the way to the central sanctuary. The Heart can wake… unless Vesper puts it out first.',
-  'Autrefois, le Cœur de l’Aurore protégeait l’île. Pour le sauver d’une Ombre venue de la mer, les anciens l’ont endormi et ont caché ses six étoiles dans six sanctuaires. Des siècles plus tard, une petite lumière tombe près du Camp de l’Aurore. Ton but : retrouver les six étoiles et réveiller le Cœur, avant qu’une femme voilée, Vesper, ne les éteigne.':
-    'Long ago, the Heart of the Dawn protected the island. To save it from a Shadow that came from the sea, the ancients put it to sleep and hid its six stars in six sanctuaries. Centuries later, a small light falls near the Dawn Camp. Your goal: find the six stars and wake the Heart, before a veiled woman, Vesper, puts them out.',
 
   // ------------------------------------------------------------ Compléments vus à l'écran (butin, chapitres, bannières)
   'BUTIN {qualite} !': '{qualite} LOOT!',
   'Butin : {qualite}': 'Loot: {qualite}',
   'niveau {n}': 'level {n}',
-  'Chapitre I': 'Chapter I',
-  'Chapitre II': 'Chapter II',
-  'Chapitre III': 'Chapter III',
-  'Chapitre IV': 'Chapter IV',
-  'Chapitre V': 'Chapter V',
-  'Chapitre VI': 'Chapter VI',
   '{zone}, niveaux {n} à {m}': '{zone}, levels {n} to {m}',
   "Plaines d'Aube": 'Dawn Plains',
   '{n} × {nom}': '{n} × {nom}',
@@ -885,7 +695,6 @@ export default {
   'Miroitombe, l’écho des reflets': 'Mirrortomb, the echo of reflections',
   'Fanegrise, l’écho de l’automne': 'Greywither, the echo of autumn',
   'Sablamort, l’écho des dunes': 'Dunebane, the echo of the dunes',
-  'L’Ombre, le cœur des échos': 'The Shadow, heart of the echoes',
   'Les pierres tremblent… Une masse de mousse et de ronces se lève des ruines !':
     'The stones tremble… A mass of moss and brambles rises from the ruins!',
   'Ronce-Moussue s’effrite en pétales. Une douce chaleur reste dans l’air.':

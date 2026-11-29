@@ -1037,7 +1037,7 @@
             'quest',
             npc.x / TS,
             npc.y / TS,
-            { mark, main: npc.quest?.main },
+            { mark, main: CANAAN_QUESTS.questFor(game.hero, npc)?.main },
             names && v.scale >= 6 ? npc.def.name : null
           );
       }

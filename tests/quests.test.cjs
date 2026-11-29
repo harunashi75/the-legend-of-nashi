@@ -15,7 +15,7 @@ const PLAYER = `started=true;paused=false;P.dead=false;game.world.instance=null;
  globalThis.board=id=>{const g=st().guild;g.slot=guildSlot(Date.now());g.rank=guildRankIndex(g.fame);g.board=[id];g.taken=[]};
  globalThis.take=id=>{const q=QUESTS.find(q=>q.id===id);if(q.contract){board(id);toNpc('guilde');const ok=Q.take(HR,id);if(q.npc!=='guilde')toNpc(q.npc);return ok}toNpc(npcOf(id));return Q.accept(HR,id)};
  globalThis.dungeonFor=s=>instances.findIndex(d=>!d.arena&&(!s.raid||d.raid)&&(!s.under||d.under)&&(d.scaled||(d.mobLevel||1)>=clampLevel(HR.level)-6));
- globalThis.give=id=>{toNpc(npcOf(id));return Q.turnIn(HR,id)};
+ globalThis.give=id=>{const q=QUESTS.find(q=>q.id===id);toNpc(q.to||q.npc);return Q.turnIn(HR,id)};
  globalThis.alive=f=>game.world.monsters.filter(f);
  globalThis.slay=f=>{alive(f).forEach(m=>{m.hp=0});game.world.monsters=game.world.monsters.filter(m=>m.hp>0||m.questGuardian||m.title)};
  globalThis.PUZZLES={
@@ -48,14 +48,17 @@ const PLAYER = `started=true;paused=false;P.dead=false;game.world.instance=null;
   P.hp=P.mhp;P.dead=false;
   switch(s.k){
    case 'kill':case 'loot':for(let k=0;k<200&&step(id)===i;k++)canaanAchieve(HR,'kill',s.mobs==='*'?{t:'Loup',x:P.x,y:P.y,hp:0,level:clampLevel(HR.level),elite:!!s.elite,worldBoss:!!s.boss}:{t:s.mobs[k%s.mobs.length],x:P.x,y:P.y,hp:0});return;
-   case 'pick':for(const v of objs){at(v);if(Q.act(HR,site.id,v.id)===false)throw 'objet '+v.id}return;
+   case 'pick':case 'inspect':case 'rescue':for(const v of objs){at(v);if(Q.act(HR,site.id,v.id)===false)throw 'objet '+v.id}return;
+   case 'sequence':{const order=s.order||objs.map((_,k)=>k);for(const k of order){const v=objs.find(v=>v.i===k);at(v);if(Q.act(HR,site.id,v.id)===false)throw 'rune '+v.id}return}
+   case 'sneak':{const go=objs.find(v=>v.posts),goal=objs.find(v=>v.goal);at(go);act(site.id,go.id);at(goal);tick(1);return}
+   case 'explore':{st().track=id;for(let k=0;k<s.places.length;k++){const t=Q.target(HR);if(!t)throw 'pas de cible';layer(false);P.x=t.x;P.y=t.y;time=Math.ceil(time/15)*15-1;tick(1)}return}
    case 'wave':at(o);act(site.id,o.id);for(let k=0;k<30&&step(id)===i;k++){P.hp=P.mhp;tick(130);slay(m=>m.questRun===key)}return;
    case 'escort':{at(o);act(site.id,o.id);for(let k=0;k<6000&&step(id)===i;k++){const r=runs.get(key);if(!r)throw 'escorte perdue '+__t.at(-1);P.x=r.x+20;P.y=r.y;tick(1);slay(m=>m.questRun===key)}return}
    case 'hunt':{at(o);act(site.id,o.id);const m=alive(m=>m.title===s.title)[0];if(!m)throw 'champion absent';if(!m.elite||mobTitle(m)!==s.title)throw 'champion';m.hp=0;tick(1);return}
    case 'chase':for(let k=0;k<(s.n||1);k++){at(o);tick(2);at(o);act(site.id,o.id)}return;
    case 'race':{const go=objs.find(v=>v.race==='go');at(go);act(site.id,go.id);for(let k=0;k<s.n;k++){at(objs.find(v=>v.race===k));tick(1)}return}
    case 'talk':toNpc(s.npc);Q.handle(HR,{op:'quest-talk',q:id});return;
-   case 'choice':toNpc(s.npc||q.npc);Q.handle(HR,{op:'quest-choice',q:id,choice:q.answer??1});return;
+   case 'choice':toNpc(s.npc||q.npc);Q.handle(HR,{op:'quest-choice',q:id,choice:s.options?(s.answer??1):(q.answer??1)});return;
    case 'work':for(let k=0;k<s.n;k++)s.job==='fish'?canaanAchieve(HR,'fish','gardon',1):s.job==='cook'?canaanAchieve(HR,'cook','x',1):canaanAchieve(HR,'gather',s.job,'x',1);return;
    case 'clear':for(let k=0;k<(s.n||1);k++)canaanAchieve(HR,'clear',s.instance==='*'?dungeonFor(s):s.instance);return;
    case 'sky':layer(false);time=Math.ceil(time/30)*30-1;tick(2);return;
@@ -68,16 +71,24 @@ const PLAYER = `started=true;paused=false;P.dead=false;game.world.instance=null;
   for(let i=0;i<q.steps.length;i++){playStep(id);if(step(id)!==i+1)return 'étape '+i+' ('+q.steps[i].k+') : '+step(id)+' · '+__t.slice(-2).join(' | ')}
   return give(id)&&step(id)==='done'?'ok':'non rendue'};`;
 
-test('Quêtes : les 30 quêtes de la surface se jouent de bout en bout (chasse, escortes, défenses, champions, gardiens, choix), jusqu’au réveil du Cœur', () => {
+test('Quêtes : les 138 quêtes de la surface (histoire, secondaires, exploration, demandes) se jouent de bout en bout, jusqu’aux Brumes', () => {
   const { run, errors } = require('./helpers/canaan-runtime.cjs')(source);
   assert.equal(errors.length, 0, errors.join('\n'));
   run(PLAYER + ';game.hero.level=60;HR.inventory.length=0;HR.bagLimit=100;');
   assert.equal(run('take(2)'), false, 'la 2 après la 1');
-  for (let id = 1; id <= 30; id++) {
+  // Chaque chapitre dans l'ordre de ses fichiers : histoire, demandes d'habitants, secondaires, exploration.
+  const ids = JSON.parse(run('JSON.stringify(QUESTS.filter(q=>!q.scaled||q.contract).filter(q=>q.chapter<=5&&!QUEST_SITES[q.site]?.under&&q.npc!=="guilde").map(q=>q.id))'));
+  assert.equal(ids.length, 138);
+  for (const id of ids) {
     run('HR.inventory.length=0');
     assert.equal(run('play(' + id + ')'), 'ok', 'quête ' + id);
+    // Contrat du lac (rendu la première fois) : le bijou, en plus de l'équipement du rang.
+    if (id === 30) assert.ok(run('HR.inventory.some(i=>["ring","neck"].includes(i.slot)&&i.rarity==="Légendaire")'), 'bijou du lac');
   }
-  assert.equal(run('Object.keys(st().done).length'), 30);
+  assert.equal(run('Object.keys(st().done).length'), 138);
+  // Dix quêtes principales, huit secondaires et deux d'exploration par région.
+  for (let ch = 0; ch < 6; ch++)
+    assert.equal(run('["main","side","explore"].map(t=>QUESTS.filter(q=>q.chapter===' + ch + '&&!q.scaled&&questType(q)===t).length).join()'), '10,8,2', 'chapitre ' + (ch + 1));
   // Récompenses, gardiens, sanctuaires, monde changé.
   assert.ok(run('!st().flags.lumi&&st().flags.blessing&&st().flags.title&&st().flags.aurora'));
   assert.equal(run('[1,2,3,4,5,6].filter(n=>st().flags["star"+n]).length'), 6);
@@ -89,15 +100,15 @@ test('Quêtes : les 30 quêtes de la surface se jouent de bout en bout (chasse, 
     run('JSON.stringify(Q.world().flags)')
   );
   assert.equal(run('HR.prof.fish["dore:3"]'), 2, 'poissons dorés');
-  // Contrat du lac (rendu la première fois) : le bijou, en plus de l'équipement du rang.
-  assert.ok(run('HR.inventory.some(i=>["ring","neck"].includes(i.slot)&&i.rarity==="Légendaire")'), 'bijou du lac');
   assert.equal(run('CANAAN_QUESTS.questLook(HR)'), 6, 'bénédiction et aura (plus de compagnon)');
   // Le pont porte ; un sanctuaire ouvert reçoit son visiteur.
   assert.equal(run('(o=>canWalk(o.x,o.y))(S("q13").objs.find(o=>o.id==="plank1"))'), true);
   run('HR.inventory.length=0;act("q6","shrine")');
   assert.equal(run('HR.inventory.length'), 1);
-  // Choix moral : la réplique de fin en dépend.
+  // Choix moraux : la réplique de fin en dépend ; Maëlis gardée prisonnière ne revient pas en alliée.
   assert.equal(run('st().choices[27]'), 1);
+  assert.equal(run('st().choices[266]'), 1);
+  assert.equal(run('Q.present(HR,Q.npcs().maelis6)'), false);
   run('globalThis.__p=[];modernPanel=h=>__p.push(h);toNpc("auralis");Q.interact()');
   assert.match(run('__p.at(-1)'), /a repris la mer/);
   // Raccourci forestier.
@@ -105,7 +116,7 @@ test('Quêtes : les 30 quêtes de la surface se jouent de bout en bout (chasse, 
   assert.ok(run('Math.hypot(P.x-(CANAAN_CAMP.x*TS),P.y-(CANAAN_CAMP.y*TS))') < 14 * 48, 'pierre de passage');
   // Sauvegarde et rechargement.
   const snap = JSON.parse(run('JSON.stringify(CANAAN_PERSISTENCE.snapshot())'));
-  assert.equal(Object.keys(snap.heros.hote.quetes.done).length, 30);
+  assert.equal(Object.keys(snap.heros.hote.quetes.done).length, 138);
   assert.ok(snap.monde.quetes.flags.bridge);
   run('Q.importWorld({})');
   assert.equal(run('(o=>canWalk(o.x,o.y))(S("q13").objs.find(o=>o.id==="plank1"))'), false);
@@ -115,11 +126,15 @@ test('Quêtes : les 30 quêtes de la surface se jouent de bout en bout (chasse, 
   run('Q.importWorld({solved:{q13:true,q22:true}})');
   assert.equal(run('Q.world().flags.bridge&&Q.world().flags.machine'), true);
   // Journal.
-  run('__p.length=0;for(const t of ["main","side","treasure","done"])Q.render(t)');
+  run('__p.length=0;for(const t of ["main","side","treasure","done","explore","guild"])Q.render(t)');
   assert.match(run('__p[0]'), /★★★★★★/);
   assert.match(run('__p[0]'), /La Ballade de l’Aurore · 6 \/ 7/);
   assert.match(run('__p[0]'), /Interlude — Les Voix d’en bas/);
   assert.match(run('__p[3]'), /Souvenir/);
+  assert.match(run('__p[0]'), /Quêtes principales : 10 \/ 10/);
+  assert.match(run('__p[1]'), /Forêt enchantée <small>· niveaux 50 à 60 · 8 \/ 8/);
+  assert.match(run('__p[4]'), /Plaines verdoyantes <small>· niveaux 1 à 10 · 2 \/ 2/);
+  assert.match(run('__p[5]'), /Guilde des Aventuriers/);
   // Énigmes : le genre n'est plus qu'une étape sur dix.
   assert.ok(run('QUESTS.filter(q=>q.steps.some(s=>s.k==="puzzle")).length') <= 4);
   assert.ok(run('QUESTS.filter(q=>q.id<=30).every(q=>q.steps.some(s=>s.k!=="puzzle"))'));
@@ -237,15 +252,16 @@ test('Quêtes à plusieurs : chacun sa progression, une épreuve gagnée ensembl
   assert.equal(run('Q.field().runs().get("1_2").k'), 'wave');
   run('Q.applyRemote({s:{f:[["1_2"],[1,2,3],"x",["9_9","wave",1,2,3,4,5,6]]}})');
   assert.equal(run('Q.field().runs().size'), 0);
-  // Progression sauvegardée vérifiée : quête inconnue, étape hors limite et drapeau inventé retirés ; une quête en cours
-  // d'avant la refonte reprend à sa première étape.
+  // Progression sauvegardée vérifiée : quête inconnue, étape hors limite et drapeau inventé retirés ; une quête finie
+  // l'est avec tout ce qu'elle demandait (aventure d'avant la refonte de l'histoire : la 2 finie, le chapitre I aussi,
+  // avec la carte des sanctuaires) ; une quête en cours d'avant la refonte reprend à sa première étape.
   assert.equal(
     run(
-      'JSON.stringify((({guild,...o})=>o)(sanitizeQuests({v:2,active:{1:{step:99,n:7},77:{step:0}},done:{2:5},flags:{lumi:1,starmap:1,triche:1},deco:["mouton","x"]})))'
+      'JSON.stringify((({guild,...o})=>o)(sanitizeQuests({v:2,active:{1:{step:99,n:7},77:{step:0}},done:{2:5},flags:{lumi:1,triche:1},deco:["mouton","x"]})))'
     ),
     JSON.stringify({
-      active: { 1: { step: 3, got: [], n: 7 } },
-      done: { 2: 5 },
+      active: {},
+      done: { 1: 5, 2: 5, 201: 5, 202: 5, 203: 5, 204: 5, 205: 5, 206: 5, 207: 5 },
       flags: { starmap: true },
       choices: {},
       track: null,
@@ -255,6 +271,7 @@ test('Quêtes à plusieurs : chacun sa progression, une épreuve gagnée ensembl
       v: 2
     })
   );
+  assert.equal(run('JSON.stringify(sanitizeQuests({v:2,active:{1:{step:99,n:7}}}).active)'), '{"1":{"step":3,"got":[],"n":7}}', 'étape bornée');
   assert.equal(
     run('JSON.stringify(sanitizeQuests({active:{7:{step:2,got:["a"]}},done:{6:1}}).active)'),
     '{"7":{"step":0,"got":[],"n":0}}',
@@ -285,7 +302,7 @@ test('Objectifs de terrain : course au chronomètre, fuyard qui court, escorte p
   assert.equal(errors.length, 0, errors.join('\n'));
   run(PLAYER + ';game.hero.level=40;recomputeStats();');
   const jump = (id, k) => {
-    run('st().done={};st().active={};for(let i=1;i<=46;i++)if(i!==' + id + ')st().done[i]=1;take(' + id + ')');
+    run('st().done={};st().active={};for(const q of QUESTS)if(q.id!==' + id + '&&!q.contract)st().done[q.id]=1;take(' + id + ')');
     run('st().active[' + id + '].step=QUESTS.find(q=>q.id===' + id + ').steps.findIndex(s=>s.k==="' + k + '")');
   };
   // Course : hors temps, elle repart du départ.
@@ -321,8 +338,8 @@ test('Objectifs de terrain : course au chronomètre, fuyard qui court, escorte p
    for(const o of s.objs.filter(o=>o.kind==='field'&&o.step===i&&o.quest===q)){P.x=o.x;P.y=o.y;camX=P.x-W/2;camY=P.y-H/2;CANAAN_QUESTS.drawWorld(ctx)}
    P.x=(s.x+.5)*TS;P.y=(s.y+.5)*TS;camX=P.x-W/2;camY=P.y-H/2;time++;CANAAN_QUESTS.drawWorld(ctx);CANAAN_QUESTS.drawBubbles(ctx);CanaanStages.drawQuests();const t=Q.target(HR);if(!t||!Number.isFinite(t.x)||!t.text)throw new Error('objectif '+q.id+' étape '+i)}`);
   // Les personnages parlent tous, à chaque moment de leur quête.
-  run(`globalThis.__p=[];modernPanel=h=>__p.push(h);for(const n of Object.values(Q.npcs())){if(!n.quest||n.def.when)continue;const q=n.quest;
-   for(const s of [{},{active:{[q.id]:{step:0,got:[],n:0}}},{active:{[q.id]:{step:q.steps.length,got:[],n:0}}},{done:{[q.id]:1}}]){Object.assign(st(),{active:{},done:{}},s);toNpc(n.id);Q.interact()}}`);
+  run(`globalThis.__p=[];modernPanel=h=>__p.push(h);for(const n of Object.values(Q.npcs())){if(n.def.when)continue;for(const q of n.quests){
+   for(const s of [{},{active:{[q.id]:{step:0,got:[],n:0}}},{active:{[q.id]:{step:q.steps.length,got:[],n:0}}},{done:{[q.id]:1}}]){Object.assign(st(),{active:{},done:{}},s);toNpc(n.id);Q.interact()}}}`);
   assert.doesNotMatch(run('__p.join()'), /undefined|null|NaN/);
   assert.equal(errors.length, 0, errors.join('\n'));
 });
@@ -459,9 +476,9 @@ test('Suivi : sans quête en cours, il mène au prochain personnage qui en donne
   const next = () => run('(t=>t?t.q.id+" "+(t.offer?"offre":"étape"):"rien")(Q.target(HR)||Q.nextOffer(HR))');
   assert.equal(next(), '1 offre', 'Liora au départ');
   assert.equal(run('play(1)'), 'ok');
-  assert.equal(next(), '2 offre', 'Orven après la quête rendue');
-  run('take(2)');
-  assert.equal(next(), '2 étape', 'la quête prise est suivie');
+  assert.equal(next(), '201 offre', 'Kaël après la quête rendue');
+  run('take(201)');
+  assert.equal(next(), '201 étape', 'la quête prise est suivie');
   assert.equal(errors.length, 0, errors.join('\n'));
 });
 
@@ -504,7 +521,7 @@ test('Guilde : rangs F à S, tableau de trois contrats renouvelé tous les quart
   assert.equal(run('Q.handle(HR,{op:"quest-take",q:B[1]})'), true);
   run('Q.abandon(HR,B[1])');
   // Fenêtre de la guilde : rang, renommée, trois contrats et compte à rebours ; le journal a son onglet Guilde.
-  run('__p.length=0;CANAAN_GUILD.open();Q.render("side")');
+  run('__p.length=0;CANAAN_GUILD.open();Q.render("guild")');
   assert.match(run('__p.join("")'), /Rang F · Recrue/);
   assert.match(run('__p.join("")'), /nouveaux contrats dans \d+:\d\d/);
   assert.equal(run('(__p.find(h=>h.includes("guild-panel")&&h.includes("guildTake"))||"").match(/guild-contract/g).length'), 3);
@@ -554,5 +571,82 @@ test('Guilde : rangs F à S, tableau de trois contrats renouvelé tous les quart
   // En ligne : prendre et abandonner un contrat passent par l'hôte.
   assert.deepEqual(JSON.parse(run('JSON.stringify(sanitizeAction({op:"quest-take",q:101}))')), { op: 'quest-take', q: 101 });
   assert.equal(run('sanitizeAction({op:"quest-abandon",q:"x"})'), null);
+  assert.equal(errors.length, 0, errors.join('\n'));
+});
+
+test('Refonte des quêtes : niveau requis, prérequis, personnages récurrents, infiltration, énigme, alliés, exploration, journal', () => {
+  const { run, errors } = require('./helpers/canaan-runtime.cjs')(source);
+  assert.equal(errors.length, 0, errors.join('\n'));
+  run(PLAYER + ';game.hero.level=1;HR.inventory.length=0;HR.bagLimit=100;');
+  // Niveau fixe et niveau requis (niveau − 3) : une quête trop haute attend le héros, elle ne se prend pas.
+  assert.equal(run('questMinLevel(QUESTS.find(q=>q.id===508))'), 6);
+  run('st().done[1]=1;st().done[201]=1;st().done[202]=1;st().done[203]=1;st().done[204]=1;st().done[205]=1;st().done[206]=1');
+  assert.equal(run('take(508)'), false, 'niveau 1 : Sa Majesté Gluante (niveau 9) attend');
+  run('game.hero.level=6');
+  assert.equal(run('play(508)'), 'ok', 'au niveau 6, elle se prend');
+  // Prérequis : le chien de Tobin vient après « Les disparus du camp ».
+  run('delete st().done[206]');
+  assert.equal(run('take(505)'), false);
+  run('st().done[206]=1');
+  assert.equal(run('play(505)'), 'ok');
+  // Personnages récurrents : Kaël quitte le camp à la fin du chapitre I et attend au Refuge du Vieux Chêne.
+  run('st().done={};st().active={};game.hero.level=60');
+  assert.equal(run('Q.present(HR,Q.npcs().kael)&&!Q.present(HR,Q.npcs().kael2)'), true);
+  run('for(const id of [1,201,202,203,204,205,206,207])st().done[id]=1');
+  assert.equal(run('play(2)'), 'ok');
+  assert.equal(run('Q.present(HR,Q.npcs().kael)'), false, 'Kaël est parti');
+  assert.equal(run('Q.present(HR,Q.npcs().kael2)'), true, 'Kaël attend au refuge');
+  // Quête rendue à un autre personnage : donnée par Liora au camp, rendue à Kaël au refuge.
+  assert.equal(run('take(208)'), true);
+  assert.equal(run('Q.target(HR)&&Q.target(HR).text'), 'Dire au revoir à Orven, aux Ruines de la Couronne');
+  run('playStep(208);playStep(208)');
+  run('toNpc("liora")');
+  assert.equal(run('Q.turnIn(HR,208)'), false, 'pas à Liora');
+  assert.equal(run('give(208)'), true, 'à Kaël');
+  assert.equal(run('Q.present(HR,Q.npcs().liora)'), false, 'Liora a suivi');
+  // Infiltration : vu par une sentinelle, le héros est repéré, les gardes surgissent, il repart du départ.
+  run('st().done={1:1,201:1,202:1,203:1};st().active={};take(204)');
+  run('globalThis.go=S("s0b").objs.find(o=>o.quest?.id===204&&o.posts);P.x=go.x;P.y=go.y;act("s0b",go.id)');
+  assert.equal(run('st().active[204].n'), 1, 'infiltration lancée');
+  run('{const f=Q.field();const o=go;const g={x:(o.home.x+o.posts[0][0]+0.5)*TS,y:(o.home.y+o.posts[0][1]+0.5)*TS};P.x=g.x;P.y=g.y;for(let k=0;k<4&&st().active[204].n;k++)tick(1)}');
+  assert.equal(run('st().active[204].n'), 0, 'repéré');
+  assert.ok(run('alive(m=>m.alias==="Voilé").length') >= 1, 'les Voilés surgissent');
+  assert.match(run('__t.join("|")'), /Repéré/);
+  run('game.world.monsters=[];playStep(204)');
+  assert.equal(run('st().active[204].step'), 1, 'arrivé sans être vu');
+  // Énigme à séquence : une erreur éteint toutes les runes.
+  run('st().active={};delete st().done[203];take(203);st().active[203].step=1');
+  run('globalThis.runes=S("q2").objs.filter(o=>o.quest?.id===203&&o.k==="sequence");{const v=runes.find(v=>v.i===0);P.x=v.x;P.y=v.y;act("q2",v.id)}');
+  assert.equal(run('st().active[203].got.length'), 1);
+  run('{const v=runes.find(v=>v.i===2);P.x=v.x;P.y=v.y;act("q2",v.id)}');
+  assert.equal(run('st().active[203].got.length'), 0, 'mauvais ordre');
+  run('playStep(203)');
+  assert.equal(run('st().active[203].step'), 2);
+  // Alliés : Kaël et Liora combattent pendant la défense du camp, et leurs coups comptent.
+  run('st().active={};st().done[203]=1;st().done[204]=1;delete st().done[205];take(205);game.world.monsters=[]');
+  run('globalThis.w=S("s0c").objs.find(o=>o.quest?.id===205&&o.k==="wave");P.x=w.x;P.y=w.y;act("s0c",w.id)');
+  assert.equal(run('Q.field().runs().get("205_0").allies.map(a=>a.id).join()'), 'kael,liora');
+  assert.match(run('__t.join("|")'), /Capitaine Kaël : « Personne ne passe/);
+  run('tick(110)');
+  const before = run('alive(m=>m.questRun==="205_0").reduce((a,m)=>a+m.hp,0)');
+  run('for(let k=0;k<240;k++){P.hp=P.mhp;tick(1)}');
+  assert.ok(run('alive(m=>m.questRun==="205_0").reduce((a,m)=>a+m.hp,0)') < before, 'les alliés frappent');
+  assert.match(run('JSON.stringify(Q.netView().s.f)'), /"205_0","wave"(,-?\d+){6}(,-?\d+,-?\d+,[01]){2}\]/, 'les alliés passent par le réseau');
+  run('Q.field().reset()');
+  // Exploration : chaque lieu raconte son histoire ; la quête suit le lieu le plus proche.
+  run('st().active={};delete st().done[701];take(701);st().track=701');
+  assert.ok(run('Q.target(HR).text.includes(" — ")'), 'le nom du lieu dans le suivi');
+  run('playStep(701)');
+  assert.equal(run('st().active[701].step'), 1);
+  // Choix moral : Maëlis laissée libre revient en alliée au dernier chapitre.
+  run('st().active={};st().choices[266]=0;st().done[304]=1;delete st().done[27]');
+  assert.equal(run('Q.present(HR,Q.npcs().maelis6)'), true);
+  // Journal : niveau requis, donneur et prérequis sur la carte de quête.
+  run('globalThis.__p=[];modernPanel=h=>__p.push(h);game.hero.level=5;st().done={};st().active={};Q.render("side")');
+  assert.match(run('__p[0]'), /🔒 « Les champignons qui brillent » — au niveau 8/);
+  assert.match(run('__p[0]'), /🔒 « Le chien de Tobin » — après « Les disparus du camp »/);
+  run('st().active[505]={step:0,got:[],n:0};__p.length=0;Q.render("side")');
+  assert.match(run('__p[0]'), /requis : niveau 3/);
+  assert.match(run('__p[0]'), /Après : ◦ « Les disparus du camp »/);
   assert.equal(errors.length, 0, errors.join('\n'));
 });

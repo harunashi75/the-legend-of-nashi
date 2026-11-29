@@ -432,11 +432,14 @@ export const MOB_TYPES = deepFreeze([
 ]);
 // Nom affiché d'un monstre : celui de son espèce, ou de son élite.
 /**
- * @param {{ t?: string, elite?: boolean, title?: string }} m champion de quête : son propre nom (title)
+ * @param {{ t?: string, elite?: boolean, title?: string, alias?: string }} m champion de quête : son propre nom (title) ;
+ *   ennemi de l'histoire : son nom (alias)
  * @returns {string}
  */
 export function mobTitle(m) {
   if (m.title) return m.title;
+  // Ennemi de l'histoire sous un autre nom (QUEST_FOES, shared/data/quests.js).
+  if (m.alias) return m.alias;
   const name = m.t || '';
   if (!m.elite) return name;
   return MOB_TYPES.find(t => t.name === name)?.elite || name;

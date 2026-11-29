@@ -20,6 +20,20 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Butin des donjons et raids** : seul le **coffre de fin** donne de l’équipement, **une pièce** du niveau de l’instance par héros (plus de chance supplémentaire par boss). Les ennemis d’instance lâchent comme dehors : monstres et élites comme ceux du monde, boss comme un boss mondial (trésors, gemmes et pièces).
 - **Plafonds des cumuls** : critique 60 %, Puissance et Maîtrise +40 %, Soin +60 %, réduction des dégâts reçus 75 % au plus (une panoplie Mythique tout en Résistance avec les talents de garde atteignait 84 %).
 
+### Refonte de l’histoire (phase 4)
+- **Une vraie histoire** : le héros est le **Porte-Étincelle**, choisi par une étincelle du Cœur de l’Aurore. L’antagoniste, **Vesper**, septième chantre abandonnée il y a mille ans au Phare du Soir, veut éteindre le Cœur parce que le réveiller enchaîne quelqu’un à lui pour toujours ; elle mène les **Voilés**, des insulaires qu’elle a « sauvés de la peur ».
+- **Compagnons récurrents** qui changent de refuge au fil des chapitres et combattent à tes côtés : **Liora** (qui cherche sa mère), **Kaël** (dont le frère a rejoint les Voilés), **Orven** (qui a caché le prix du réveil). Révélations et rebondissements : le Héraut est la mère de Liora, Orven avoue, l’Ombre prend la tête des Voilés, deux choix moraux qui comptent pour la suite.
+- **Six chapitres de dix quêtes principales**, un par région, reliés par un fil conducteur jusqu’à une fin où toute l’île chante pour que le Cœur s’éveille sans garder personne. **Épilogue** vers les Brumes du sud-ouest et Valérion, le premier Porte-Étincelle (avec l’extension, la brume s’ouvre sur la Vallée des Héros).
+- Les douze anciennes quêtes principales (sanctuaires, gardiens, énigmes) sont gardées et réécrites au cœur de la nouvelle histoire ; une aventure en cours garde sa progression.
+
+### Refonte des quêtes (phase 5)
+- **Par région** : 10 quêtes principales en chaîne, **8 secondaires** et **2 d’exploration**, en plus des 3 demandes d’habitants (contrats de la guilde) — 120 quêtes de région, toutes traduites en anglais.
+- **Niveau fixe et niveau requis** (niveau − 3) pour chaque quête de région ; **prérequis** entre quêtes ; quêtes rendues à un autre personnage que leur donneur.
+- **Objectifs diversifiés** : enquêtes (indices et déduction), sauvetages, infiltration sans être vu des sentinelles, énigmes à séquence, exploration des lieux de l’île, en plus des chasses, collectes, escortes et défenses ; des **alliés** combattent pendant certaines épreuves.
+- **Récompenses au niveau de la quête** : XP en unités (principale 90, secondaire et exploration 60 : ≈ 1,5 fois le même temps de contrats), or selon le type et le niveau, équipement de plus en plus rare au fil de l’histoire.
+- **Journal** : onglets Secondaires et Exploration par région (finies, en cours, à prendre, verrouillées par un niveau ou une quête), avancement de chaque chapitre, niveau requis, donneur, lieu et prérequis sur chaque quête.
+- Banc de progression mis à jour (≈ 36 h jusqu’au niveau 60 au rang F) et test qui joue les 138 quêtes de la surface de bout en bout.
+
 ### Refonte du leveling (phase 3)
 - **Nouvelle courbe, progression ralentie** : tout se compte en unités d’XP (un monstre ordinaire de son niveau) ; un niveau L en demande 26 + 10,4 × L. En jouant normalement, ≈ 3 + 1,2 × L minutes par niveau, **≈ 30 à 38 h jusqu’au niveau 60** (≈ 13 h avant) ; le temps par niveau grandit régulièrement au lieu de plafonner vers 17 min dès le niveau 30.
 - **Les quêtes deviennent la source principale** (≈ 85 % de l’XP en jouant normalement) : quête de l’histoire 150 unités, contrat de guilde 34 unités × le rang (×1 à ×1,3, au lieu d’une part fixe d’un niveau), Interlude 100 unités. Jamais plus d’un niveau d’un coup ; une quête de l’histoire dépassée rapporte moins (rien à 10 niveaux de plus).
