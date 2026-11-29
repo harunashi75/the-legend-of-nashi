@@ -840,7 +840,6 @@ declare global {
     | 'stepsVolume'
     | 'title'
     | 'titleTools'
-    | 'toast'
     | 'touchControls'
     | 'ui'
     | 'uiVolume'

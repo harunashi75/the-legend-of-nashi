@@ -151,7 +151,7 @@ test('Manette en jeu : visée au stick droit, visée automatique, menu ouvert, l
   assert.equal(run('CANAAN_GAMEPAD.keyText("[E] Entrer")'), '[A] Entrer');
   assert.equal(run('CANAAN_GAMEPAD.keyText("Ça mord ! (E)")'), 'Ça mord ! (A)');
   run('toast("Approche-toi et appuie sur E pour ouvrir.")');
-  assert.equal(nodes.get('toast').textContent, 'Approche-toi et appuie sur A pour ouvrir.');
+  assert.match(nodes.get('chatlog').children.at(-1).textContent, /Approche-toi et appuie sur A pour ouvrir\./);
   // Vibrations : secousse de l'écran (forte) et coup reçu (légère) ; coupées dans les Paramètres.
   run('globalThis.__rumble = []; __pad.vibrationActuator = { playEffect: (t, o) => __rumble.push(o.strongMagnitude) }; CANAAN_GAMEPAD.poll(__t += 16)');
   run('shake = 18; CANAAN_GAMEPAD.poll(__t += 16); P.hp -= 5; CANAAN_GAMEPAD.poll(__t += 16)');

@@ -372,7 +372,7 @@ function showChat(who, msg) {
   d.textContent = (who ? '[' + tt(who) + '] ' : '') + msg;
   chatLog.appendChild(d);
   chatLog.scrollTop = 1e9;
-  while (chatLog.children.length > 40) chatLog.firstChild.remove();
+  while (chatLog.children.length > 40 && chatLog.firstChild) chatLog.firstChild.remove();
 }
 showChat('Système', 'Bienvenue à Canaan, héros. Explore, combats, deviens légende.');
 chatInput.addEventListener('keydown', e => {
@@ -573,23 +573,9 @@ CANAAN_MERCHANT_ART.connect({
   campName: () => CANAAN_CAMP.name,
   villageIndex: name => villages.findIndex(v => v.name === name)
 });
-// Indication centrale en haut de l'écran : les butins et messages s'empilent (4 lignes au plus) au lieu de s'écraser.
-const toastLines = [];
+// Butins et messages du jeu : tout passe par le chat, comme dans un MMORPG.
 function showToast(m) {
-  const t = document.getElementById('toast');
-  const line = { text: String(translateText(String(m))) };
-  const render = () => {
-    t.textContent = toastLines.map(l => l.text).join('\n');
-    t.style.opacity = toastLines.length ? 1 : 0;
-  };
-  toastLines.push(line);
-  while (toastLines.length > 4) toastLines.shift();
-  render();
-  setTimeout(() => {
-    const i = toastLines.indexOf(line);
-    if (i >= 0) toastLines.splice(i, 1);
-    render();
-  }, 2600);
+  game.view.chat('', String(m));
 }
 // L'interface branche ses fonctions d'affichage sur le relais.
 game.view.notify = showToast;

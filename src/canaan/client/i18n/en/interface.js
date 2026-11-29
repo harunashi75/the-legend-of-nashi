@@ -579,7 +579,6 @@ export default {
   'CRITIQUE !': 'CRITICAL!',
   'DÉVIATION': 'DEFLECT',
   'CRITIQUE ENNEMI': 'ENEMY CRITICAL',
-  '{nom} vaincu ! Ramasse le butin.': '{nom} defeated! Pick up the loot.',
   'Aucun bonus': 'No bonus',
   'Comparaison des statistiques': 'Stat comparison',
   'Niveau requis : {n}': 'Required level: {n}',

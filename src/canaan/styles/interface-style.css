@@ -454,29 +454,6 @@ svg.ico.solo {
   font-weight: 900;
   text-shadow: 0 2px 4px #000;
 }
-#toast {
-  white-space: pre-line;
-  text-align: center;
-  position: fixed;
-  top: 80px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 10px 24px;
-  font-weight: 700;
-  z-index: 30;
-  opacity: 0;
-  transition: 0.4s;
-  pointer-events: none;
-  background: linear-gradient(180deg, #2e2116, #17100a);
-  border: 2px solid var(--rpg-gold);
-  border-radius: 4px;
-  color: var(--rpg-gold-light);
-  font-family: var(--rpg-serif);
-  letter-spacing: 0.5px;
-  box-shadow:
-    0 0 0 1px var(--rpg-outline),
-    0 8px 24px rgba(0, 0, 0, 0.7);
-}
 #regionBanner {
   position: fixed;
   top: 55px;

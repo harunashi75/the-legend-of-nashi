@@ -286,6 +286,6 @@ test('Simulation sans écran : intention du héros, monstres, projectiles et but
  assert.equal(errors.length,0,errors.join('\n'));
  // Avec l'interface, le même relais affiche les messages à l'écran.
  run('game.view=__view;toast("Coffre ouvert")');
- assert.equal(nodes.get('toast').textContent,'Coffre ouvert');assert.equal(nodes.get('toast').style.opacity,1);
+ assert.equal(nodes.get('chatlog').children.at(-1).textContent,'Coffre ouvert','le message arrive dans le chat');
  const core=script('canaan-game-core');assert.doesNotMatch(core.slice(core.indexOf('function update() {'),core.indexOf('function updateView() {')),/document\.|getElementById|keys\[|mouseWorld|camX|shake/);
 });

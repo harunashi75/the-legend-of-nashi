@@ -84,7 +84,6 @@
     if (m.hp <= 0) {
       recordKill(m, hero);
       hero.kills++;
-      chat('Système', m.t + ' vaincu ! Ramasse le butin.');
       burst(m.x, m.y, '#ffd54a', 24);
       // Pièces au sol (en cuivre) : selon le niveau et la sorte du monstre (mobCoins ; un boss d'instance comme un boss
       // mondial) ; m.g = 0 : rien (invocations, clones, renforts).
