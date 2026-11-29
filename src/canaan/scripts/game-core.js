@@ -430,6 +430,59 @@ CANAAN_PORTALS.connect({
   toast: text => toast(text),
   escape: text => safeGearText(text)
 });
+// Moteur du jeu (client/game/) : chaque lien relit le nom global à chaque appel (un test peut le remplacer).
+// Pipeline de simulation et de rendu : étapes, état de la partie, cœur de la simulation et du dessin.
+CANAAN_GAME_LOOP.connect({
+  stages: () => CanaanStages,
+  game: () => game,
+  started: () => started,
+  paused: () => paused,
+  respawnPending: () => canaanRespawnPending,
+  hostRespawn: text => canaanHostRespawn(text),
+  update: () => update(),
+  readInput: () => readInput(),
+  draw: () => draw(),
+  ctx: () => ctx
+});
+// Niveau et PV des monstres, et ses deux étapes du pipeline.
+CANAAN_MOB_SCALING.connect({
+  tile: TS,
+  game: () => game,
+  zones: () => ZONES,
+  regionAt: (tx, ty) => regionAt(tx, ty),
+  worldBosses: () => WORLD_BOSSES,
+  mobTypes: () => canaanMobTypes(),
+  instances: () => instances,
+  difficulty: () => instanceDifficulty(),
+  groupScale: () => canaanGroupScale()
+});
+Object.assign(CanaanStages, CANAAN_MOB_SCALING.stages);
+// Niveau et expérience des héros.
+CANAAN_PROGRESSION.connect({
+  tile: TS,
+  game: () => game,
+  instances: () => instances,
+  difficulty: () => instanceDifficulty(),
+  float: (x, y, text, color) => float(x, y, text, color),
+  notice: (hero, text) => canaanLootNotice(hero, text),
+  chat: (from, text) => chat(from, text),
+  cue: name => CANAAN_SOUND.cue(name),
+  fx: (...args) => CANAAN_SKILLS.fx(...args),
+  syncPact: hero => CANAAN_SUMMONS.syncPact(hero),
+  recompute: hero => recomputeHeroStats(hero),
+  onLevel: hero => CANAAN_CLASS.onLevel(hero),
+  requestSave: () => window.CANAAN_PERSISTENCE.requestSave()
+});
+// Moteur des objets : objet brut, statistiques, dépôt dans le sac, annonce et sauvegarde.
+CANAAN_GEAR_ENGINE.connect({
+  game: () => game,
+  random: () => rnd(),
+  createRaw: (level, source, guaranteed, slot) => createRawGear(level, source, guaranteed, slot),
+  prepare: item => window.CANAAN_STATS_PREPARE(item),
+  deliver: (hero, item) => CANAAN_SALVAGE.deliver(hero, item),
+  notice: (hero, text) => canaanLootNotice(hero, text),
+  requestSave: () => window.CANAAN_PERSISTENCE.requestSave()
+});
 // Armes tenues en main (client/art/weapon-look.js) : horloge, particules, héros, travail, visée et bruitages.
 CANAAN_WEAPON_LOOK.connect({
   clock: () => time,

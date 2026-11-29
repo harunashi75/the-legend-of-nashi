@@ -21,7 +21,7 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-world-map` | `drawBigMap` |
 | `canaan-modules` (`shared/rules/items.js`) | `applyItemName` |
 | `canaan-stats` | `characterStats`, `gearStat`, `gearScore`, `gearComparison` |
-| `canaan-progression` | `CANAAN_PROGRESSION`, `canaanKillXp`, `canaanGrantXp` |
+| `canaan-modules` (`client/game/progression.js`) | `CANAAN_PROGRESSION`, `canaanKillXp`, `canaanGrantXp` |
 | `canaan-equipment` | `equipItem`, `unequip`, `equipReserveWeapon`, `switchWeapon` |
 | `canaan-progression-economy` | `dropTierGear`, `prestigeRoll` |
 | `canaan-combat` | `hit`, `monsterDamage`, `canaanHurtPlayer`, `canaanDodge` |
@@ -32,7 +32,7 @@ En cas d’échec, le démarrage est bloqué et l’écran d’accueil affiche l
 | `canaan-dungeons` | `makeDungeon`, `spawnInstanceBoss`, `onInstanceBossDown`, `dungeonChestSpot`, `drawDungeonTile`, `drawDungeonGround`, `drawDungeonDecor`, `dungeonAmbience`, `dungeonMinimapColor`, `arenaLayout` |
 | `canaan-world-look` | `drawWorldTile`, `worldAmbience` |
 | `canaan-item-rules` | `rarityRoll` |
-| `canaan-gear-engine` | `giveGear` |
+| `canaan-modules` (`client/game/gear-engine.js`) | `CANAAN_GEAR_ENGINE`, `giveGear` |
 | `canaan-interface-foundation` (capacité du sac) | `updateCapacity` |
 | `canaan-ui` | `renderInventory`, `renderCharacter`, `charSlot`, `showGearTooltip`, `showEquippedTooltip` |
 | `canaan-class-talents` | `renderTalents` |
@@ -43,15 +43,15 @@ Ces fonctions ne figurent plus dans `CANAAN_REQUIRED_BINDINGS` : leur module est
 
 ## Pipeline de simulation et de rendu
 
-La boucle de jeu appelle `runUpdatePipeline()` à chaque tick, puis `runDrawPipeline()` à chaque image. Les deux sont définies dans `canaan-pipeline`.
+La boucle de jeu appelle `runUpdatePipeline()` à chaque tick, puis `runDrawPipeline()` à chaque image. Les deux sont définies dans `client/game/pipeline.js` (bloc `canaan-modules`), que `game-core.js` branche sur la partie (`CANAAN_GAME_LOOP.connect`).
 
 Chaque étape de mise à jour est un objet de `CanaanStages` qui peut définir `before()` et `after(state)`. La valeur renvoyée par `before()` est transmise à `after()`. `CANAAN_PIPELINE.update` liste les étapes de l'intérieur vers l'extérieur :
 
 | Étape | Module | Rôle |
 | --- | --- | --- |
 | `weaponEffects` | `canaan-weapon-state` | Immobilisations, saignements, zones et recharges des sorts d'armes |
-| `mobScaling` | `canaan-monster-scaling` | PV des monstres ordinaires selon leur niveau |
-| `bossScaling` | `canaan-monster-scaling` | PV des boss |
+| `mobScaling` | `client/game/monster-scaling.js` | PV des monstres ordinaires selon leur niveau |
+| `bossScaling` | `client/game/monster-scaling.js` | PV des boss |
 | `weaponVfx` | `canaan-weapon-actions` | Sols consacrés, minuteurs différés, durée des effets visuels |
 | `facing` | `canaan-stats` | Orientation des monstres proches |
 | `classes` | `canaan-class-talents` | Ralentissements, déclencheurs de PV, effets sur la durée et zones des talents de classe |
@@ -68,7 +68,7 @@ Pour ajouter une étape, installer son objet dans le module propriétaire, l'ins
 
 Les scripts classiques partagent une seule portée globale. Un module encapsulé enveloppe son code dans `(() => { … })();` : ses déclarations restent privées, et ses noms publics sont exportés en une ligne, `Object.assign(window, { … })`, à la fin du module.
 
-Sont encapsulés : `canaan-world-generation`, `canaan-sprite-kit`, `canaan-dungeons`, `canaan-world-look`, `canaan-artefacts`, `canaan-arena`, `canaan-map-panel`, `canaan-pixel-art`, `canaan-monster-scaling`, `canaan-controls` et `canaan-bootstrap`. Beaucoup d'autres modules exposent déjà leur interface via un objet `window.CANAAN_…` construit dans une fonction auto-exécutée.
+Sont encapsulés : `canaan-world-generation`, `canaan-sprite-kit`, `canaan-dungeons`, `canaan-world-look`, `canaan-artefacts`, `canaan-arena`, `canaan-map-panel`, `canaan-pixel-art`, `canaan-controls` et `canaan-bootstrap`. Beaucoup d'autres modules exposent déjà leur interface via un objet `window.CANAAN_…` construit dans une fonction auto-exécutée.
 
 Restent globaux par conception les états partagés que plusieurs modules réaffectent, comme `monsters`, `world`, `inventory`, `instanceState` ou `materials`, ainsi que les fonctions que les tests remplacent par des doublures. Un nom exporté ne doit jamais être réaffecté hors de son module : le module continuerait d'utiliser sa propre version. Pour encapsuler un nouveau module, vérifier d'abord qu'aucun de ses noms publics n'est réaffecté ailleurs.
 

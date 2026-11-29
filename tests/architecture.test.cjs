@@ -165,13 +165,13 @@ test('Dépendances obligatoires : pas de garde optionnelle ni de fallback de mod
 
 test('Modules réellement absents : une erreur agrégée visible et aucun démarrage ni sauvegarde',()=>{
   let broken=source;
-  for(const id of ['canaan-stats','canaan-gear-engine','canaan-artefacts']){
+  for(const id of ['canaan-stats','canaan-ui','canaan-artefacts']){
     const pattern=new RegExp('(<script\\b[^>]*id="'+id+'"[^>]*>)[\\s\\S]*?(</script>)');
     assert.ok(pattern.test(broken),id);broken=broken.replace(pattern,'$1\n$2');
   }
   const {g,nodes,errors,run}=require('./helpers/canaan-runtime.cjs')(broken);
   assert.equal(errors.length,1,errors.join('\n'));
-  for(const name of ['CANAAN_STATS_PREPARE','CANAAN_GEAR_ENGINE.normalize','CANAAN_ARTEFACTS.stats']){
+  for(const name of ['CANAAN_STATS_PREPARE','CANAAN_UI.openInventory','CANAAN_ARTEFACTS.stats']){
     assert.ok(g.CANAAN_BOOT_ERROR.includes(name),name);
   }
   assert.equal(g.CANAAN_READY,false);assert.equal(run('started'),false);assert.equal(run('canaanLastFrame'),null);

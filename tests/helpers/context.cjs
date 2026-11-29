@@ -89,6 +89,8 @@ function game() {
   g.canaanCoinsHtml=c=>'<span class="coin coin-gold">'+Math.floor(c/10000)+'</span>';
   vm.createContext(g);
   vm.runInContext(script('canaan-modules'),g);
+  // Niveau des monstres : le pont expose le vrai module (client/game/monster-scaling.js) ; ces tests gardent leur double.
+  g.canaanMobLevel = m => m?.level || 1; g.bossTier = m => ({raid: false, level: m?.level || 1});
   vm.runInContext(section('function currentWeaponType()', "// Étape du pipeline : effets des sorts d'armes sur les monstres."), g);
   vm.runInContext(section("// Étape du pipeline : effets des sorts d'armes sur les monstres.", "// Fin des effets d'armes. Les PV des monstres viennent de leur niveau (monster-scaling.js)."), g);
   vm.runInContext(script('canaan-weapon-actions'), g);
@@ -99,7 +101,8 @@ function game() {
   vm.runInContext(script('canaan-combat'), g);
   vm.runInContext(script('canaan-artefacts'), g);
   vm.runInContext(script('canaan-arena'), g);
-  vm.runInContext(script('canaan-pipeline'), g);
+  // Pipeline (client/game/pipeline.js) branché sur les doubles de ce contexte, comme game-core.js le fait.
+  vm.runInContext('CANAAN_GAME_LOOP.connect({stages:()=>CanaanStages,game:()=>game,started:()=>started,paused:()=>paused,respawnPending:()=>canaanRespawnPending,hostRespawn:t=>canaanHostRespawn(t),update:()=>update(),readInput:()=>readInput(),draw:()=>draw(),ctx:()=>ctx})', g);
   g.attackBonus = () => g.characterStats().attack - 18;
   g.confirm = () => true;
   g.saveGame = () => true;

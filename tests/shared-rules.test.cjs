@@ -19,8 +19,6 @@ test('Portée des modules : modules encapsulés, noms privés inaccessibles et n
   'canaan-artefacts':{private:['LIST','BY_ID','BY_WAVE','rt','worn','secondary','dot','tooltipHtml'],public:['CANAAN_ARTEFACTS','CANAAN_ARTEFACTS_STATE','equipArtefact','unequipArtefact','toggleArtefact','showArtefactTooltip','drawArtefact']},
   'canaan-arena':{private:['BOSSES','MOVES','HP_MULT','DMG_MULT','strike','tele','spawnBoss','onBossDown'],public:['CANAAN_ARENA','CANAAN_ARENA_STATE','enterArena','openArenaPortal']},
   'canaan-pixel-art':{private:['PIX_COLORS','actorSprite','creatureSprite'],public:['PIXEL_TERRAIN','drawPixelMob','drawPixelRoads','drawHeroArt']},
-  'canaan-monster-scaling':{private:['bossMaxHealth','setupMob','hpClock','instanceLevel'],public:['bossTier','scaleBossHp','canaanMobLevel','canaanSetupMob']},
-  'canaan-progression':{private:['sharers','levelUp','SHARE'],public:['CANAAN_PROGRESSION','canaanKillXp','canaanGrantXp']},
   'canaan-stats':{private:['prepare','heroStrike','damageMonster','tooltip','table'],public:['characterStats','gearStat','gearScore','gearComparison','itemStatsOf','CANAAN_STATS_VIEW','canaanDamageTaken']},
   'canaan-controls':{private:['CANAAN_ACTIONS','touchDirections','actionInteger'],public:['dispatchCanaanAction','clearTouchControls']},
   'canaan-bootstrap':{private:['CANAAN_REQUIRED_MODULES','CANAAN_REQUIRED_BINDINGS','CANAAN_MODULES'],public:[]}
@@ -43,7 +41,7 @@ test('Version 1.9.0 : fonctions partagées définies une fois dans leur module, 
   'canaan-ui':['renderInventory','renderCharacter','charSlot','showGearTooltip','showEquippedTooltip'],
   'canaan-stats':['gearStat','gearScore','gearComparison','characterStats'],
   'canaan-equipment':['equipItem','unequip'],
-  'canaan-modules':['applyItemName'],'canaan-gear-engine':['giveGear'],'canaan-item-rules':['rarityRoll'],
+  'canaan-modules':['applyItemName','giveGear'],'canaan-item-rules':['rarityRoll'],
   'canaan-progression-economy':['dropTierGear'],'canaan-combat':['hit','monsterDamage'],'canaan-weapon-actions':['useSkill'],
   'canaan-class-talents':['renderTalents'],'canaan-world-map':['drawBigMap'],'canaan-map-panel':['toggleMap']
  };

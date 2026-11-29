@@ -96,6 +96,11 @@ import { CANAAN_DUNGEON_RENDER } from './client/art/dungeon-render.js';
 import { CANAAN_QUEST_RENDER } from './client/art/quest-render.js';
 import { CANAAN_HERO_ART } from './client/art/hero-art.js';
 import { CANAAN_FAUNA_ART } from './client/art/fauna-art.js';
+// Moteur du jeu (client/game/) : branché par game-core.js (connect).
+import * as pipeline from './client/game/pipeline.js';
+import * as mobScaling from './client/game/monster-scaling.js';
+import * as progression from './client/game/progression.js';
+import * as gearEngine from './client/game/gear-engine.js';
 import * as preferences from './client/preferences.js';
 import * as music from './client/audio/music.js';
 import * as gamepad from './client/input/gamepad.js';
@@ -194,6 +199,10 @@ Object.assign(
   { CANAAN_QUEST_RENDER },
   { CANAAN_HERO_ART },
   { CANAAN_FAUNA_ART },
+  pipeline,
+  mobScaling,
+  progression,
+  gearEngine,
   preferences,
   music,
   gamepad,

@@ -118,11 +118,6 @@
       "file": "scripts/weapon-state.js"
     },
     {
-      "kind": "script",
-      "id": "canaan-monster-scaling",
-      "file": "scripts/monster-scaling.js"
-    },
-    {
       "kind": "style",
       "id": "canaan-equipment-style",
       "file": "styles/equipment-style.css"
@@ -136,11 +131,6 @@
       "kind": "script",
       "id": "canaan-stats",
       "file": "scripts/stats.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-progression",
-      "file": "scripts/progression.js"
     },
     {
       "kind": "script",
@@ -264,11 +254,6 @@
     },
     {
       "kind": "script",
-      "id": "canaan-pipeline",
-      "file": "scripts/pipeline.js"
-    },
-    {
-      "kind": "script",
       "id": "canaan-combat",
       "file": "scripts/combat.js"
     },
@@ -331,11 +316,6 @@
       "kind": "script",
       "id": "canaan-item-menu",
       "file": "scripts/item-menu.js"
-    },
-    {
-      "kind": "script",
-      "id": "canaan-gear-engine",
-      "file": "scripts/gear-engine.js"
     },
     {
       "kind": "script",
