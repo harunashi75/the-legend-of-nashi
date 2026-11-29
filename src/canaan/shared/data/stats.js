@@ -119,14 +119,12 @@ export const MOB_BASE = deepFreeze({
 });
 // Rangs des ennemis, par rapport à un monstre ordinaire du même niveau : PV, dégâts, armure (part des dégâts du
 // héros retirée) et XP (reward, en monstres ordinaires ; 0 pour les boss, payés à part : bossXp).
-// Mini-boss : champions titrés des quêtes (en instance, les boss intermédiaires jouent ce rôle). Boss : donjon,
-// raid, boss de monde (soloable). En instance, PV et dégâts sont encore multipliés (INSTANCE).
+// Boss : donjon, raid, boss de monde (soloable). En instance, PV et dégâts sont encore multipliés (INSTANCE).
 /** @typedef {{ hp: number, damage: number, armor: number, reward: number }} MobRank */
 /** @type {Readonly<Record<string, Readonly<MobRank>>>} */
 export const MOB_RANKS = deepFreeze({
   normal: { hp: 1, damage: 1, armor: 0.05, reward: 1 },
   elite: { hp: 3, damage: 1.5, armor: 0.07, reward: 3.5 },
-  miniboss: { hp: 6, damage: 1.8, armor: 0.08, reward: 7 },
   dungeon: { hp: 10, damage: 1.15, armor: 0.1, reward: 0 },
   raid: { hp: 14, damage: 1.35, armor: 0.1, reward: 0 },
   world: { hp: 9, damage: 1.25, armor: 0.15, reward: 0 }

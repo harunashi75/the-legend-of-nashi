@@ -199,10 +199,10 @@ export function zoneLevel(index, heroLevel) {
   const [lo, hi] = ZONE_LEVELS[Math.max(0, Math.min(ZONE_LEVELS.length - 1, index | 0))];
   return Math.max(lo, Math.min(hi, Math.floor(Number(heroLevel)) || 1));
 }
-// Rang d'un ennemi (MOB_RANKS) : boss de monde, boss de raid ou de donjon (raid : il se trouve dans un raid),
-// mini-boss (champion titré d'une quête), élite (dont les gardiens de sceau des donjons) ou monstre ordinaire.
+// Rang d'un ennemi (MOB_RANKS) : boss de monde, boss de raid ou de donjon (raid : il se trouve dans un raid), élite
+// (dont les gardiens de sceau des donjons et les champions titrés des quêtes) ou monstre ordinaire.
 /**
- * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean, title?: string } | null | undefined} m
+ * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean } | null | undefined} m
  * @param {boolean} [raid]
  * @returns {string}
  */
@@ -210,7 +210,6 @@ export function mobRank(m, raid = false) {
   if (!m) return 'normal';
   if (m.worldBoss) return 'world';
   if (m.boss) return raid ? 'raid' : 'dungeon';
-  if (m.title) return 'miniboss';
   return m.elite ? 'elite' : 'normal';
 }
 // Rang donné par un booléen (ancien paramètre « élite ») ou par son nom ; inconnu : monstre ordinaire.
@@ -324,7 +323,7 @@ export function xpToNext(level) {
  * @returns {number}
  */
 export function mobXp(mobLevel, heroLevel, elite = false) {
-  // Rang : une élite (×3 PV) en vaut 3,5, un mini-boss (×6 PV) 7 ; MOB_XP_PACE suit la durée des combats.
+  // Rang : une élite (×3 PV) en vaut 3,5 ; MOB_XP_PACE suit la durée des combats.
   return Math.max(
     1,
     Math.round(

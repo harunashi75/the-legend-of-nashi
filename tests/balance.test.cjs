@@ -25,7 +25,7 @@ async function bench() {
       100
     );
   const calm = () => 0.99;
-  const look = rank => ({ elite: rank === 'elite', title: rank === 'miniboss' ? 'Champion' : undefined, boss: rank === 'dungeon' || rank === 'raid', worldBoss: rank === 'world' });
+  const look = rank => ({ elite: rank === 'elite', boss: rank === 'dungeon' || rank === 'raid', worldBoss: rank === 'world' });
   // Secondes pour abattre un ennemi de ce rang et coups qu'il lui faut pour abattre le héros, au même niveau.
   const duel = (L, rank) => {
     const h = hero(L),
@@ -43,16 +43,16 @@ test('Équilibrage : à chaque niveau, un monstre tombe en ≈ 4 s et abat un h�
     const normal = duel(L, 'normal');
     assert.ok(normal.seconds > 3 && normal.seconds < 5, 'niveau ' + L + ' : monstre abattu en ' + normal.seconds.toFixed(1) + ' s');
     assert.ok(normal.hits >= 12 && normal.hits <= 16, 'niveau ' + L + ' : héros abattu en ' + normal.hits.toFixed(1) + ' coups');
-    // Plus le rang est haut, plus l'ennemi dure et frappe fort : élite, mini-boss, boss de donjon.
-    const ranks = ['normal', 'elite', 'miniboss', 'dungeon'].map(rank => duel(L, rank));
+    // Plus le rang est haut, plus l'ennemi dure : élite, boss de donjon ; l'élite frappe aussi plus fort.
+    const ranks = ['normal', 'elite', 'dungeon'].map(rank => duel(L, rank));
     for (let k = 1; k < ranks.length; k++) assert.ok(ranks[k].seconds > ranks[k - 1].seconds * 1.5, 'niveau ' + L + ' : durée du rang ' + k);
-    assert.ok(ranks[1].hits < normal.hits && ranks[2].hits < ranks[1].hits, 'niveau ' + L + ' : élite et mini-boss frappent plus fort');
+    assert.ok(ranks[1].hits < normal.hits, 'niveau ' + L + ' : l’élite frappe plus fort');
     // Un boss de donjon dure 35 à 50 s seul, et laisse 9 à 12 coups (un toutes les 1,6 s) avant d'abattre le héros.
-    assert.ok(ranks[3].seconds > 35 && ranks[3].seconds < 50, 'niveau ' + L + ' : boss en ' + ranks[3].seconds.toFixed(0) + ' s');
-    assert.ok(ranks[3].hits > 9 && ranks[3].hits < 12, 'niveau ' + L + ' : boss, ' + ranks[3].hits.toFixed(1) + ' coups');
+    assert.ok(ranks[2].seconds > 35 && ranks[2].seconds < 50, 'niveau ' + L + ' : boss en ' + ranks[2].seconds.toFixed(0) + ' s');
+    assert.ok(ranks[2].hits > 9 && ranks[2].hits < 12, 'niveau ' + L + ' : boss, ' + ranks[2].hits.toFixed(1) + ' coups');
     const raid = duel(L, 'raid'), world = duel(L, 'world');
-    assert.ok(raid.seconds > ranks[3].seconds && raid.hits < ranks[3].hits, 'niveau ' + L + ' : un boss de raid dépasse un boss de donjon');
-    assert.ok(world.seconds < ranks[3].seconds, 'niveau ' + L + ' : un boss de monde reste soloable');
+    assert.ok(raid.seconds > ranks[2].seconds && raid.hits < ranks[2].hits, 'niveau ' + L + ' : un boss de raid dépasse un boss de donjon');
+    assert.ok(world.seconds < ranks[2].seconds, 'niveau ' + L + ' : un boss de monde reste soloable');
   }
 });
 

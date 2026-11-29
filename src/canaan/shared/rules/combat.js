@@ -4,22 +4,14 @@ import { CLASS_POWER } from '../data/stats.js';
 import { defenseReduction, incomingGapFactor, levelGapFactor, mobArmor, mobRank } from './stats.js';
 // Module partagé pur (shared/rules) : aucune dépendance au navigateur, au réseau ni aux autres couches.
 
-// Chance de coup critique d'un ennemi : boss de monde 13 %, boss 10 %, mini-boss 8 %, élite 6 %, monstre 4 %.
+// Chance de coup critique d'un ennemi : boss de monde 13 %, boss 10 %, élite 6 %, monstre 4 %.
 /**
- * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean, title?: string } | null | undefined} enemy
+ * @param {{ worldBoss?: boolean, boss?: boolean, elite?: boolean } | null | undefined} enemy
  * @returns {number}
  */
 export function enemyCritChance(enemy) {
   const rank = mobRank(enemy);
-  return rank === 'world'
-    ? 0.13
-    : rank === 'dungeon'
-      ? 0.1
-      : rank === 'miniboss'
-        ? 0.08
-        : rank === 'elite'
-          ? 0.06
-          : 0.04;
+  return rank === 'world' ? 0.13 : rank === 'dungeon' ? 0.1 : rank === 'elite' ? 0.06 : 0.04;
 }
 // Dégâts finaux d'un coup reçu par un héros. stats : statistiques du héros (heroStats : level, defense, resist,
 // guard, dodge) ; attackerLevel : niveau de l'ennemi (la Défense compte moins contre un ennemi de haut niveau, et
@@ -63,7 +55,7 @@ export function mitigateIncoming(raw, stats, attackerLevel, rng, critChance, cri
 /**
  * @param {unknown} value dégâts de base
  * @param {{ level: number, crit: number, critPower: number, damageBonus?: number }} stats
- * @param {{ level?: number, elite?: boolean, boss?: boolean, worldBoss?: boolean, title?: string }} target
+ * @param {{ level?: number, elite?: boolean, boss?: boolean, worldBoss?: boolean }} target
  * @param {() => number} rng
  * @param {number} [armorFactor]
  * @param {number} [critFactor]

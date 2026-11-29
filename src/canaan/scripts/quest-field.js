@@ -11,6 +11,8 @@
 (() => {
   'use strict';
   const T = TS;
+  // Un champion a un peu plus de PV qu'une élite de son niveau.
+  const CHAMPION_HP = 1.6;
   // Distance (px) à laquelle un héros participe, et au-delà de laquelle une épreuve est abandonnée.
   const CLOSE = 16 * T,
     LOST = 22 * T;
@@ -230,8 +232,7 @@
       const type = canaanMobTypes().find(t => t.name === name) || MOB_TYPES[0],
         level = levelAt(site, quest),
         elite = !!extra.elite,
-        // Champion titré : un mini-boss (shared/data/stats.js, MOB_RANKS).
-        hp = mobHealth(level, mobRank({ elite, title: extra.title }), type.hp),
+        hp = Math.round(mobHealth(level, elite, type.hp) * (extra.title ? CHAMPION_HP : 1)),
         m = {
           x,
           y,

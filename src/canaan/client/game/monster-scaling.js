@@ -116,8 +116,8 @@ function scaleBossHp(m) {
   m.hp = Math.max(1, Math.round(desired * ratio));
   m._scaledMaxHp = desired;
 }
-// Ennemi ordinaire (monstre, élite, mini-boss) : PV fixés une fois, d'après son niveau, son rang (élite ×3, mini-boss
-// ×6 : shared/data/stats.js, MOB_RANKS), son espèce, et en instance la robustesse d'instance, la difficulté et la
+// Ennemi ordinaire (monstre, élite) : PV fixés une fois, d'après son niveau, son rang (élite ×3 :
+// shared/data/stats.js, MOB_RANKS), son espèce, et en instance la robustesse d'instance, la difficulté et la
 // taille du groupe. Un ennemi déjà blessé garde sa part de PV.
 /** @param {CanaanMob} m */
 function setupMob(m) {

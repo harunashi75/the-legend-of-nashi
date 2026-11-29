@@ -166,10 +166,10 @@ test('Règles partagées dans Node : objets, statistiques, niveaux, XP, économi
  // Monstres et XP : plus fort avec le niveau ; l'XP ralentit par tranche, un monstre trop faible rapporte peu.
  assert.ok(stats.mobHealth(60)>stats.mobHealth(1)&&stats.mobDamage(60)>stats.mobDamage(1));
  assert.ok(stats.bossHealth(30,'raid')>stats.bossHealth(30,'dungeon'));
- // Rangs : élite ×3 PV, mini-boss ×6, boss de donjon ×10 ; un champion titré est un mini-boss, un gardien de sceau une élite.
- assert.deepEqual(['normal','elite','miniboss','dungeon'].map(r=>Math.round(stats.mobHealth(30,r)/stats.mobHealth(30))),[1,3,6,10]);
+ // Rangs : élite ×3 PV, boss de donjon ×10 ; un champion titré et un gardien de sceau sont des élites.
+ assert.deepEqual(['normal','elite','dungeon'].map(r=>Math.round(stats.mobHealth(30,r)/stats.mobHealth(30))),[1,3,10]);
  assert.equal(stats.mobHealth(30,true),stats.mobHealth(30,'elite'));assert.equal(stats.bossHealth(30),stats.mobHealth(30,'dungeon'));
- assert.deepEqual([{},{elite:true},{elite:true,title:'Champion'},{elite:true,guardian:'g1'},{boss:true},{worldBoss:true}].map(m=>stats.mobRank(m)),['normal','elite','miniboss','elite','dungeon','world']);
+ assert.deepEqual([{},{elite:true},{elite:true,title:'Champion'},{elite:true,guardian:'g1'},{boss:true},{worldBoss:true}].map(m=>stats.mobRank(m)),['normal','elite','elite','elite','dungeon','world']);
  assert.equal(stats.mobRank({boss:true},true),'raid');
  // Écart de niveau : immunisé à 10 niveaux au-dessus du héros ; un monstre de niveau 60 tue un héros nu de niveau 1 d'un coup.
  assert.deepEqual([stats.levelGapFactor(30,39)>0,stats.levelGapFactor(30,40),stats.levelGapFactor(1,60)],[true,0,0]);

@@ -5,11 +5,11 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 ## [Non publié]
 
 ### Équilibrage des combats (phase 1)
-- **Les combats comptent à nouveau** : un monstre de ton niveau te met à terre en 12 à 16 coups (il en fallait 40 à 60) et tombe en ≈ 4 s (≈ 1,5 s avant). Élites ×3 PV et ×1,5 dégâts ; les **champions titrés** des quêtes deviennent des **mini-boss** (×6 PV, ×1,8 dégâts) ; boss de donjon ≈ 40 s seul, un coup lourd toutes les 1,6 s ; boss de raid et boss de monde réglés de même.
+- **Les combats comptent à nouveau** : un monstre de ton niveau te met à terre en 12 à 16 coups (il en fallait 40 à 60) et tombe en ≈ 4 s (≈ 1,5 s avant). Élites ×3 PV et ×1,5 dégâts (les champions titrés des quêtes gardent 1,6 fois les PV d’une élite) ; boss de donjon ≈ 40 s seul, un coup lourd toutes les 1,6 s ; boss de raid et boss de monde réglés de même.
 - **Écart de niveau** dans les deux sens : un ennemi plus haut subit moins et frappe plus fort ; à **10 niveaux d’écart ou plus, il est immunisé** à tes coups (« IMMUNISÉ »). Un monstre de niveau 60 tue un héros de niveau 1 d’un seul coup.
 - **Héros** : plus de PV et d’Attaque viennent du niveau (moins de l’équipement) ; critique plafonné à 60 %. Récupération hors combat bien plus rapide (plein en ≈ 25 s).
 - **Classes** : une Puissance par classe garde les dégâts soutenus dans une même fourchette (hybrides de soutien ≈ 30 % en dessous). **Invocateur** : trois squelettes au plus, invocations moins fortes (il infligeait près de trois fois les dégâts des autres classes).
-- **XP** des monstres ×1,5 pour des combats plus longs ; élite ×3,5, mini-boss ×7, boss de monde 16 monstres.
+- **XP** des monstres ×1,5 pour des combats plus longs ; élite ×3,5, boss de monde 16 monstres.
 - **Embuscades** des donjons : les issues se ferment 1,5 s après l’entrée du premier héros, le temps que le groupe le suive.
 
 ## [0.13.0] — 2026-11-29
