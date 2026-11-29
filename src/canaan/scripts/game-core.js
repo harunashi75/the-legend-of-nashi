@@ -757,7 +757,7 @@ const canaanDisplay = {
   fps: false,
   fpsCap: 0,
   rumble: true,
-  // Conseils de Lumi (guide.js) : astuces au bon moment pour découvrir le jeu.
+  // Conseils du guide (guide.js) : astuces au bon moment pour découvrir le jeu.
   tips: true
 };
 // Touches réglables (client/ui/keybinds.js), avec les actions des extensions, puis les Paramètres

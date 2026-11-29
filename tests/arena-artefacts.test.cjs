@@ -4,7 +4,7 @@ const {
   source
 } = require('./helpers/context.cjs');
 
-test('Artéfacts de l’Arène : douze artéfacts, un par boss, rangs 1 à 5, quatre emplacements, verrous et fiche du personnage',()=>{
+test('Artéfacts de l’Arène : douze artéfacts, un par boss, rangs 1 à 6 par raffinement, quatre emplacements, verrous et fiche du personnage',()=>{
  const {g,run,errors}=require('./helpers/canaan-runtime.cjs')(source);
  assert.equal(errors.length,0,errors.join('\n'));assert.equal(g.CANAAN_READY,true);
  const list=JSON.parse(run('JSON.stringify(CANAAN_ARTEFACTS.list)'));
@@ -12,19 +12,47 @@ test('Artéfacts de l’Arène : douze artéfacts, un par boss, rangs 1 à 5, qu
  assert.deepEqual(list.map(a=>a.wave),[1,2,3,4,5,6,7,8,9,10,11,12],'un artéfact par boss, dans l’ordre des vagues');
  assert.deepEqual([list[0].name,list[11].name],['Cœur de Fer','Couronne du Souverain']);
  for(const a of list){
-  assert.equal(a.n.length,5,a.id);assert.ok(a.n.every((v,k)=>!k||v>=a.n[k-1]),'chaque rang renforce '+a.id);
-  assert.ok(!a.desc.includes('{m}')||a.m.length===5,a.id);
+  assert.equal(a.n.length,6,a.id);assert.ok(a.n.every((v,k)=>!k||v>=a.n[k-1]),'chaque rang renforce '+a.id);
+  assert.ok(!a.desc.includes('{m}')||a.m.length===6,a.id);
  }
- assert.equal(run('CANAAN_ARTEFACTS.slots'),4);assert.equal(run('CANAAN_ARTEFACTS.maxRank'),5);
+ assert.equal(run('CANAAN_ARTEFACTS.slots'),4);assert.equal(run('CANAAN_ARTEFACTS.maxRank'),6);
  run('started=true;paused=false;P.dead=false;time=10000');
  // Un artéfact non possédé ne s'équipe pas.
  assert.equal(run("equipArtefact('coeur_fer')"),false);
- // Le boss de la vague 1 donne le Cœur de Fer ; chaque doublon le fait monter d'un rang ; au rang 5, de l'or.
+ // Le boss de la vague 1 donne le Cœur de Fer au rang 1 ; un doublon ne le fait plus monter : il rapporte de l'or.
  let got=JSON.parse(run('JSON.stringify(CANAAN_ARTEFACTS.grant(1))'));
  assert.deepEqual([got.artefact.id,got.rank,got.fresh,got.gold],['coeur_fer',1,true,0]);
- for(let k=2;k<=5;k++){got=JSON.parse(run('JSON.stringify(CANAAN_ARTEFACTS.grant(1))'));assert.deepEqual([got.rank,got.fresh,got.gold],[k,false,0])}
  const gold0=run('P.gold');got=JSON.parse(run('JSON.stringify(CANAAN_ARTEFACTS.grant(1))'));
- assert.equal(got.gold,run('artefactMaxedGold(1)'));assert.equal(run('P.gold'),gold0+got.gold);assert.equal(run("CANAAN_ARTEFACTS.rank('coeur_fer')"),5);
+ assert.deepEqual([got.rank,got.fresh,got.gold],[1,false,run('artefactDuplicateGold(1)')]);
+ assert.equal(run('P.gold'),gold0+got.gold);assert.equal(run("CANAAN_ARTEFACTS.rank('coeur_fer')"),1);
+ // Raffinement, comme l'arme de classe : la marche vers le rang r coûte comme celle de l'arme vers la qualité r − 1.
+ assert.deepEqual(JSON.parse(run('JSON.stringify(ARTEFACT_UPGRADES.map(u=>[u.rank,u.level,u.points,u.gold,u.chance]))')),
+  JSON.parse(run('JSON.stringify(CLASS_WEAPON_UPGRADES.map(u=>[u.tier+1,u.level,u.points,u.gold,u.chance]))')));
+ assert.equal(run('nextArtefactUpgrade(6)'),null);assert.equal(run('nextArtefactUpgrade(0)'),null);
+ run('game.hero.level=9;game.hero.refine=0;P.gold=0');
+ assert.equal(run("CANAAN_ARTEFACTS.upgrade('coeur_fer',game.hero,()=>0)"),false,'il manque niveau, points et or');
+ assert.deepEqual(JSON.parse(run("JSON.stringify(CANAAN_ARTEFACTS.upgradeStatus('coeur_fer').missing)")),['niveau 10','100 points de raffinement','20 or']);
+ run('game.hero.level=60;game.hero.refine=100000;P.gold=100000');
+ // Rang 2 sûr (100 %, comme la première marche de l'arme) ; puis un échec vers le rang 3 : le coût est perdu, le rang reste.
+ assert.equal(run("CANAAN_ARTEFACTS.upgrade('coeur_fer',game.hero,()=>0.99)"),true);
+ assert.deepEqual([run("CANAAN_ARTEFACTS.rank('coeur_fer')"),run('game.hero.refine'),run('P.gold')],[2,99900,99980]);
+ assert.equal(run("CANAAN_ARTEFACTS.upgrade('coeur_fer',game.hero,()=>0.99)"),true);
+ assert.deepEqual([run("CANAAN_ARTEFACTS.rank('coeur_fer')"),run('game.hero.refine'),run('P.gold')],[2,99400,99780]);
+ // Réussites jusqu'au rang 6, puis plus rien à raffiner.
+ for(let r=3;r<=6;r++){assert.equal(run("CANAAN_ARTEFACTS.upgrade('coeur_fer',game.hero,()=>0)"),true);assert.equal(run("CANAAN_ARTEFACTS.rank('coeur_fer')"),r)}
+ assert.equal(run("CANAAN_ARTEFACTS.upgrade('coeur_fer',game.hero,()=>0)"),false);
+ assert.equal(run('game.hero.refine'),100000-100-500-500-2000-5000-10000);
+ // Pas de raffinement en combat ni d'un artéfact non possédé.
+ assert.equal(run("CANAAN_ARTEFACTS.upgrade('croc_ombres',game.hero,()=>0)"),false);
+ run("CANAAN_ARTEFACTS_STATE.import({ranks:{coeur_fer:6,croc_ombres:1},equipped:[]})");
+ run("CANAAN_ARTEFACTS.attackBefore({hp:9,mhp:9,x:0,y:0},10)");assert.equal(run("CANAAN_ARTEFACTS.upgrade('croc_ombres',game.hero,()=>0)"),false);
+ run('time+=600');
+ // Panneau : clic droit → Raffiner, chance et coût, bouton qui raffine.
+ run("CANAAN_ARTEFACTS.openRefine('croc_ombres')");let panel=g.document.getElementById('window').innerHTML;
+ assert.match(panel,/Raffiner l’artéfact[\s\S]*Croc des Ombres[\s\S]*100 %[\s\S]*data-action="upgradeArtefact" data-artefact="croc_ombres"/);
+ run("upgradeArtefact('croc_ombres')");assert.equal(run("CANAAN_ARTEFACTS.rank('croc_ombres')"),2);
+ assert.match(g.document.getElementById('window').innerHTML,/Raffinement réussi : Croc des Ombres passe au rang II/);
+ run("CANAAN_ARTEFACTS_STATE.import({ranks:{},equipped:[]});CANAAN_ARTEFACTS.grant(1)");
  run('for(let w=2;w<=12;w++)CANAAN_ARTEFACTS.grant(w)');assert.equal(run('CANAAN_ARTEFACTS.owned().length'),12);
  // Quatre emplacements, jamais deux fois le même.
  for(const id of ['coeur_fer','pierre_colosse','sceau_executeur','couronne_souverain'])assert.equal(run("equipArtefact('"+id+"')"),true,id);
@@ -37,7 +65,7 @@ test('Artéfacts de l’Arène : douze artéfacts, un par boss, rangs 1 à 5, qu
  run("instanceState={index:'arena',arena:true}");assert.equal(run("equipArtefact('pierre_colosse')"),false);run('instanceState=null');
  // Données non fiables : rangs bornés, artéfacts inconnus ou non possédés retirés, jamais deux fois le même.
  run("CANAAN_ARTEFACTS_STATE.import({ranks:{coeur_fer:9,inconnu:2,croc_ombres:0},equipped:['coeur_fer','inconnu','coeur_fer','croc_ombres']})");
- assert.deepEqual(JSON.parse(run('JSON.stringify(game.hero.artefacts)')),{ranks:{coeur_fer:5},equipped:['coeur_fer',null,null,null]});
+ assert.deepEqual(JSON.parse(run('JSON.stringify(game.hero.artefacts)')),{ranks:{coeur_fer:6},equipped:['coeur_fer',null,null,null]});
  run("CANAAN_ARTEFACTS_STATE.import({ranks:Object.fromEntries(CANAAN_ARTEFACTS.list.map(a=>[a.id,3])),equipped:['coeur_fer','croc_ombres',null,null]})");
  // Fiche du personnage : plus d'onglet Runes ; la seconde bague à la place de l'artéfact ; sous le héros, les quatre
  // emplacements d'artéfacts, sans collection : les artéfacts à équiper sont des objets du sac.
@@ -56,8 +84,8 @@ test('Artéfacts de l’Arène : douze artéfacts, un par boss, rangs 1 à 5, qu
  run("toggleArtefact('pierre_colosse')");html=g.document.getElementById('window').innerHTML;
  assert.equal((html.match(/class="bag-cell art-bag-cell"/g)||[]).length,9,'le sac ouvert se met à jour');
  assert.equal(run("CANAAN_ARTEFACTS.equipped().includes('pierre_colosse')"),true);run("unequipArtefact(2)");run('renderCharacter()');
- assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_ITEM_MENU.entriesFor({dataset:{menu:"artefact",artefact:"coeur_fer"}}))')),['Retirer']);
- assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_ITEM_MENU.entriesFor({dataset:{menu:"artefact",artefact:"pierre_colosse"}}))')),['Équiper']);
+ assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_ITEM_MENU.entriesFor({dataset:{menu:"artefact",artefact:"coeur_fer"}}))')),['Retirer','Raffiner']);
+ assert.deepEqual(JSON.parse(run('JSON.stringify(CANAAN_ITEM_MENU.entriesFor({dataset:{menu:"artefact",artefact:"pierre_colosse"}}))')),['Équiper','Raffiner']);
  // Info-bulle : effet au rang actuel et au rang suivant.
  run("showArtefactTooltip('coeur_fer',{clientX:0,clientY:0})");
  assert.match(run('gearTooltip.innerHTML'),/Rang III[\s\S]*−4 % de dégâts subis par plaque[\s\S]*Rang IV :<\/b>[^<]*−4,5 % de dégâts subis/);
@@ -248,7 +276,7 @@ test('Arène à plusieurs : boss selon le groupe, zones sur chaque héros, relev
  // Lina relève l'hôte.
  run('lina.player.x=P.x+20;lina.player.y=P.y');for(let i=0;i<60*3.2;i++)run('time++;simulateStep()');
  assert.equal(run('P.dead'),false,'l’hôte est relevé');
- // Boss vaincu : un artéfact (ou un rang) et un record pour chacun ; un héros à terre se relève.
+ // Boss vaincu : un artéfact (ou de l'or) et un record pour chacun ; un héros à terre se relève.
  run('oren.player.dead=true;oren.player.hp=0;globalThis.owned0=game.heroes.map(h=>Object.values(h.artefacts.ranks).reduce((a,b)=>a+b,0))');
  run('{const b=CANAAN_ARENA.run().boss;canaanDamageMonster(b,b.hp+1e6,game.hero)}');
  assert.equal(run('game.heroes.every((h,k)=>Object.values(h.artefacts.ranks).reduce((a,b)=>a+b,0)===owned0[k]+1)'),true,'un artéfact pour chaque héros');

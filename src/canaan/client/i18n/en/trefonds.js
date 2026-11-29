@@ -472,8 +472,8 @@ export default {
     'Don’t forget to put the stopper back in properly. Sky must leak.',
   'La nuit, je débouche un tout petit peu la fiole. Ça sent l’herbe.':
     'At night, I open the vial just a tiny bit. It smells of grass.',
-  'Le caillou de Fili : un éclat de la même étoile que Lumi. Elle n’est pas tombée à côté du Camp par hasard : une moitié est allée vers l’île, l’autre vers ce qu’il y a dessous.':
-    'Fili’s pebble: a shard of the same star as Lumi. She didn’t fall near the Camp by chance: one half went to the island, the other to what lies beneath it.',
+  'Le caillou de Fili : un éclat de la même étoile que ton étincelle. Elle n’est pas tombée à côté du Camp par hasard : une moitié est allée vers l’île, l’autre vers ce qu’il y a dessous.':
+    'Fili’s pebble: a shard of the same star as your spark. It didn’t fall near the Camp by chance: one half went to the island, the other to what lies beneath it.',
   'Équipement Peu commun de ton niveau et le secret de Fili': 'Uncommon gear of your level and Fili’s secret',
   'Les pioches de la Mine Effondrée': 'The pickaxes of the Collapsed Mine',
   'Bête des Galeries vaincue': 'Beast of the Tunnels defeated',

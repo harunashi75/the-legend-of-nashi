@@ -554,7 +554,7 @@ export const INTERLUDE_QUESTS = deepFreeze([
         'La nuit, je débouche un tout petit peu la fiole. Ça sent l’herbe. Quand elle sera vide, tu reviendras ?'
     },
     memory:
-      'Le caillou de Fili : un éclat de la même étoile que Lumi. Elle n’est pas tombée à côté du Camp par hasard : une moitié est allée vers l’île, l’autre vers ce qu’il y a dessous.'
+      'Le caillou de Fili : un éclat de la même étoile que ton étincelle. Elle n’est pas tombée à côté du Camp par hasard : une moitié est allée vers l’île, l’autre vers ce qu’il y a dessous.'
   },
   {
     id: 39,

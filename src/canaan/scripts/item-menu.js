@@ -128,16 +128,16 @@
     const id = el.dataset.artefact,
       a = CANAAN_ARTEFACTS.get(id);
     if (!a || !CANAAN_ARTEFACTS.rank(id)) return null;
-    const worn = CANAAN_ARTEFACTS.equipped().includes(id);
-    return {
-      title: a.name,
-      color: a.light,
-      list: [
+    const worn = CANAAN_ARTEFACTS.equipped().includes(id),
+      list = [
         worn
           ? { icon: '✖', label: 'Retirer', run: () => toggleArtefact(id) }
           : { icon: '🔮', label: 'Équiper', run: () => equipArtefact(id) }
-      ]
-    };
+      ];
+    // Raffiner : jusqu'au rang maximum, comme l'arme de classe.
+    if (CANAAN_ARTEFACTS.rank(id) < CANAAN_ARTEFACTS.maxRank)
+      list.push({ icon: '⚒️', label: 'Raffiner', run: () => CANAAN_ARTEFACTS.openRefine(id) });
+    return { title: a.name, color: a.light, list };
   }
   // Pièce portée (fiche C) : l'arme de classe se raffine ; les autres pièces se retirent.
   function wornMenu(el) {

@@ -931,24 +931,23 @@ export default {
     'Different content: the host and the guest must have the same game extensions.',
 
   // ------------------------------------------------------------ Arène : artéfacts gagnés (scripts/arena.js)
-  '{nom} (rang maximum) : +{n} or': '{nom} (maximum rank): +{n} gold',
+  '{nom} (déjà possédé) : +{n} or': '{nom} (already owned): +{n} gold',
   'Artéfact obtenu : {nom} !': 'Artifact obtained: {nom}!',
-  '{nom} passe au rang {n} !': '{nom} reaches rank {n}!',
   '{nom} est vaincu ! Son artéfact pour chaque héros de l’arène.':
     '{nom} is defeated! Its artifact for every hero in the arena.',
   'Tentative terminée : {n} vague(s) réussie(s), {m} artéfact(s) gagné(s).':
     'Attempt over: {n} wave(s) cleared, {m} artifact(s) won.',
   '[E] au portail de l’antichambre pour quitter avec tes artéfacts':
     '[E] at the antechamber portal to leave with your artifacts',
-  'RANG MAXIMUM': 'MAXIMUM RANK',
+  'DÉJÀ POSSÉDÉ': 'ALREADY OWNED',
   '+{n} OR': '+{n} GOLD',
   'ARTÉFACT OBTENU': 'ARTIFACT OBTAINED',
-  'ARTÉFACT': 'ARTIFACT',
-  'RANG {n} !': 'RANK {n}!',
   'Rang {n} / {m}': 'Rank {n} / {m}',
   'Artéfacts obtenus': 'Artifacts obtained',
-  'Chaque boss vaincu donne son artéfact ; un doublon le fait monter de rang (5 au plus).':
-    'Each boss defeated gives its artifact; a duplicate raises its rank (up to 5).',
+  'Chaque boss vaincu donne son artéfact ; un doublon rapporte de l’or.':
+    'Each boss defeated gives its artifact; a duplicate brings gold.',
+  'Les artéfacts montent de rang (6 au plus) par raffinement : clic droit sur l’artéfact.':
+    'Artifacts rank up (up to 6) through refinement: right-click the artifact.',
   'Équipement et artéfacts se préparent avant d’entrer.': 'Gear and artifacts are prepared before entering.',
   'Abandon possible entre les vagues ; la mort met fin à la tentative. Les artéfacts gagnés sont conservés.':
     'You can give up between waves; death ends the attempt. Artifacts won are kept.',
@@ -968,11 +967,11 @@ export default {
   'Posséder les 12 artéfacts de l’Arène.': 'Own all 12 Arena artifacts.',
   'Le Maître des artéfacts': 'The Artifact Master',
   'Artéfact parfait': 'Perfect artifact',
-  'Faire monter un artéfact au rang 5.': 'Raise an artifact to rank 5.',
+  'Raffiner un artéfact jusqu’au rang 6.': 'Refine an artifact up to rank 6.',
   'Quatre reliques': 'Four relics',
   'Remplir tes quatre emplacements d’artéfacts.': 'Fill your four artifact slots.',
   'Arsenal du Souverain': 'Sovereign’s arsenal',
-  'Faire monter quatre artéfacts au rang 5.': 'Raise four artifacts to rank 5.',
+  'Raffiner quatre artéfacts jusqu’au rang 6.': 'Refine four artifacts up to rank 6.',
   'Immortalité du Souverain': 'Sovereign’s immortality',
   'Être sauvé par la Couronne du Souverain en plein combat de boss.':
     'Be saved by the Sovereign’s Crown in the middle of a boss fight.',

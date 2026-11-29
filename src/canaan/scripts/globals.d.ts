@@ -24,7 +24,8 @@ declare global {
   var arenaTempo: typeof import('../shared/data/arena.js').arenaTempo;
   var ARTEFACT_MAX_RANK: typeof import('../shared/data/arena-artefacts.js').ARTEFACT_MAX_RANK;
   var ARTEFACT_SLOTS: typeof import('../shared/data/arena-artefacts.js').ARTEFACT_SLOTS;
-  var artefactMaxedGold: typeof import('../shared/data/arena-artefacts.js').artefactMaxedGold;
+  var ARTEFACT_UPGRADES: typeof import('../shared/data/arena-artefacts.js').ARTEFACT_UPGRADES;
+  var artefactDuplicateGold: typeof import('../shared/data/arena-artefacts.js').artefactDuplicateGold;
   var artefactRank: typeof import('../shared/data/arena-artefacts.js').artefactRank;
   var ARTEFACTS: typeof import('../shared/data/arena-artefacts.js').ARTEFACTS;
   var artefactText: typeof import('../shared/data/arena-artefacts.js').artefactText;
@@ -299,6 +300,7 @@ declare global {
   var MUSIC_RHYTHMS: typeof import('../client/audio/music.js').MUSIC_RHYTHMS;
   var MUSIC_THEMES: typeof import('../client/audio/music.js').MUSIC_THEMES;
   var musicSeed: typeof import('../client/audio/music.js').musicSeed;
+  var nextArtefactUpgrade: typeof import('../shared/data/arena-artefacts.js').nextArtefactUpgrade;
   var nextWeaponUpgrade: typeof import('../shared/rules/items.js').nextWeaponUpgrade;
   var normalizeRelayUrl: typeof import('../shared/net/messages.js').normalizeRelayUrl;
   var normalizeRoomCode: typeof import('../shared/net/messages.js').normalizeRoomCode;
@@ -726,6 +728,7 @@ declare global {
   var updateCapacity: any;
   var updateWorld: any;
   var updateZoneDisplay: any;
+  var upgradeArtefact: any;
   var upgradeClassWeapon: any;
   var useSkill: any;
   var windAt: any;

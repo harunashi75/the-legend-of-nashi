@@ -671,7 +671,7 @@ export const ACHIEVEMENTS = deepFreeze([
     id: 'm7',
     icon: '◆',
     name: 'Artéfact parfait',
-    desc: 'Faire monter un artéfact au rang 5.',
+    desc: 'Raffiner un artéfact jusqu’au rang 6.',
     goal: 1,
     reward: { gold: 800 },
     pts: 10
@@ -691,7 +691,7 @@ export const ACHIEVEMENTS = deepFreeze([
     id: 'm9',
     icon: '◆',
     name: 'Arsenal du Souverain',
-    desc: 'Faire monter quatre artéfacts au rang 5.',
+    desc: 'Raffiner quatre artéfacts jusqu’au rang 6.',
     goal: 4,
     reward: { gold: 800 },
     pts: 10

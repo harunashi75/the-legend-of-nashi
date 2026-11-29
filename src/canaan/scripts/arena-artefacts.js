@@ -1,6 +1,8 @@
 // Artéfacts de l'Arène des Épreuves : douze artéfacts, un par boss, et quatre emplacements sous le héros (fiche C).
-// Chaque boss vaincu donne son artéfact ; un doublon le fait monter de rang (1 à 5) et renforce son effet ; au rang
-// maximum, il rapporte de l'or. Les effets (shared/data/arena-artefacts.js) ne s'appliquent qu'aux artéfacts
+// Chaque boss vaincu donne son artéfact au rang 1 ; un doublon rapporte de l'or. L'artéfact monte de rang (1 à 6) par
+// raffinement, comme l'arme de classe (ARTEFACT_UPGRADES : niveau, points de raffinement, or, chance de réussite ; un
+// échec consomme le coût) : clic droit sur l'artéfact → Raffiner. L'hôte décide (tirage compris) : un invité demande
+// le raffinement (action artefact-upgrade) et reçoit sa collection avec son inventaire. Les effets (shared/data/arena-artefacts.js) ne s'appliquent qu'aux artéfacts
 // équipés, aux points d'entrée du combat : stats, attackBefore / attackAfter, defense, beforeHurt, onCast,
 // cooldownFactor, dodgeCooldownFactor / onDodge et healFactor.
 (() => {
@@ -45,19 +47,93 @@
     });
     return { ranks, equipped: slots };
   }
-  // Artéfact gagné sur un boss de l'Arène (sa vague). Renvoie { artefact, rank, fresh, gold }.
+  // Artéfact gagné sur un boss de l'Arène (sa vague) : nouveau, il arrive au rang 1 ; déjà possédé, il rapporte de
+  // l'or (son rang ne monte que par raffinement). Renvoie { artefact, rank, fresh, gold }.
   function grant(wave, hero = game.hero) {
     const a = BY_WAVE.get(wave);
     if (!a) return null;
     hero.artefacts ??= { ranks: {}, equipped: Array(SLOTS).fill(null) };
     const before = rankOf(a.id, hero);
-    if (before >= MAX) {
-      const gold = artefactMaxedGold(wave);
+    if (before > 0) {
+      const gold = artefactDuplicateGold(wave);
       hero.player.gold += gold;
-      return { artefact: a, rank: MAX, fresh: false, gold };
+      return { artefact: a, rank: before, fresh: false, gold };
     }
-    hero.artefacts.ranks[a.id] = before + 1;
-    return { artefact: a, rank: before + 1, fresh: before === 0, gold: 0 };
+    hero.artefacts.ranks[a.id] = 1;
+    return { artefact: a, rank: 1, fresh: true, gold: 0 };
+  }
+
+  // ---------------------------------------------------------------- Raffinement
+  const say = (hero, text) =>
+    hero === game.hero || typeof canaanLootNotice !== 'function' ? toast(text) : canaanLootNotice(hero, text);
+  // État du raffinement d'un artéfact : rang, prochaine marche et ce qui manque (null s'il n'est pas possédé).
+  function upgradeStatus(id, hero = game.hero) {
+    const a = BY_ID.get(id),
+      rank = rankOf(id, hero);
+    if (!a || !rank) return null;
+    const next = nextArtefactUpgrade(rank),
+      missing = [];
+    if (next) {
+      const points = CANAAN_REFINE.points(hero),
+        gold = hero.player.gold || 0;
+      if (clampLevel(hero.level) < next.level) missing.push(tt('niveau {n}', { n: next.level }));
+      if (points < next.points)
+        missing.push(tt('{n} points de raffinement', { n: (next.points - points).toLocaleString('fr-FR') }));
+      if (gold < next.gold) missing.push(tt('{n} or', { n: (next.gold - gold).toLocaleString('fr-FR') }));
+    }
+    return { artefact: a, rank, next, missing };
+  }
+  // Raffine un artéfact (l'hôte décide et tire la réussite). Renvoie true si la tentative a eu lieu (réussie ou non),
+  // false si elle était impossible. rng : tirage de la réussite (tests).
+  function upgrade(id, hero = game.hero, rng = Math.random) {
+    const st = upgradeStatus(id, hero);
+    if (!st || !st.next) return false;
+    if (game.world.instance?.arena) {
+      say(hero, '🔒 ' + tt('Les artéfacts se changent avant d’entrer dans l’Arène.'));
+      return false;
+    }
+    if (inCombat(hero)) {
+      say(hero, '🔒 ' + tt('Impossible de raffiner un artéfact en combat.'));
+      return false;
+    }
+    if (st.missing.length) {
+      say(hero, '🔒 ' + tt('Il te manque : {liste}.', { liste: st.missing.join(', ') }));
+      return false;
+    }
+    // Le coût est payé, que la tentative réussisse ou non.
+    CANAAN_REFINE.spend(hero, st.next.points);
+    hero.player.gold -= st.next.gold;
+    const a = st.artefact,
+      p = hero.player;
+    hero.lastArtRefine = { id, ok: false, rank: st.next.rank, at: Date.now() };
+    if (rng() >= st.next.chance) {
+      burst(p.x, p.y - 20, '#8a7a9a', 18);
+      if (hero === game.hero) CANAAN_SOUND.cue('wrong');
+      say(
+        hero,
+        '💔 ' +
+          tt('Le raffinement a échoué : {nom} reste au rang {r}. Le coût est perdu.', {
+            nom: tt(a.name),
+            r: ROMAN[st.rank]
+          })
+      );
+    } else {
+      hero.lastArtRefine.ok = true;
+      hero.artefacts.ranks[id] = st.next.rank;
+      if (hero === game.hero) recomputeStats();
+      else recomputeHeroStats(hero);
+      burst(p.x, p.y - 20, a.light, 40);
+      CANAAN_SKILLS.fx('ring', p.x, p.y, 0, 90, 0, a.light, 0.7);
+      if (hero === game.hero) CANAAN_SOUND.cue('levelup');
+      say(
+        hero,
+        '✨ ' +
+          tt('Raffinement réussi : {nom} passe au rang {r} !', { nom: tt(a.name), r: ROMAN[st.next.rank] })
+      );
+    }
+    hero.netBag = null;
+    window.CANAAN_PERSISTENCE.requestSave();
+    return true;
   }
 
   // ---------------------------------------------------------------- Effets passagers (non sauvegardés)
@@ -487,7 +563,7 @@
       /[&<>"']/g,
       c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
     );
-  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
   // Les quatre emplacements, sous le héros : l'artéfact porté (clic : le retirer) ou un socle vide.
   function slotHtml(k) {
     const a = BY_ID.get(state().equipped[k] ?? '');
@@ -582,7 +658,7 @@
             ' :</b> ' +
             esc(artefactText(a, rank + 1)) +
             '</div>'
-          : '<div class="art-tip-note">Rang maximum : un nouveau doublon rapporte de l’or.</div>';
+          : '<div class="art-tip-note">Rang maximum.</div>';
     return (
       '<div class="art-tip"><span class="art-cell" style="--art:' +
       a.color +
@@ -606,6 +682,7 @@
       next +
       '<div class="art-tip-note">' +
       (slot >= 0 ? '✅ Équipé (emplacement ' + (slot + 1) + ') · clic : retirer' : 'Clic : équiper') +
+      (rank < MAX ? ' · clic droit : raffiner' : '') +
       '</div>'
     );
   }
@@ -614,6 +691,150 @@
     gearTooltip.style.display = 'block';
     moveGearTooltip(event);
   }
+  // ---------------------------------------------------------------- Panneau de raffinement (clic droit → Raffiner)
+  // Même présentation que le raffinement de l'arme (class-weapons.js) : échelle des rangs, chance, coût, bouton.
+  let refining = null;
+  const pct = chance => Math.round(chance * 100) + ' %';
+  const refineOpen = () => !!refining && modalOpen() && !!document.querySelector('#window .art-refine');
+  function refineHtml(id, hero = game.hero) {
+    const st = upgradeStatus(id, hero);
+    if (!st) return '<p class="muted">' + esc(tt('Artéfact inconnu')) + '</p>';
+    const a = st.artefact;
+    let html =
+      '<div class="class-weapon refine-weapon" style="--weapon-color:' +
+      a.color +
+      '"><div class="class-weapon-head"><span class="art-cell" style="--art:' +
+      a.color +
+      ';--art-l:' +
+      a.light +
+      '"><b>' +
+      a.icon +
+      '</b></span><div><strong style="color:' +
+      a.light +
+      '">' +
+      esc(tt(a.name)) +
+      '</strong><small>' +
+      esc(tt('Rang {n} / {m}', { n: ROMAN[st.rank], m: ROMAN[MAX] })) +
+      '</small></div></div><p class="class-weapon-note">' +
+      esc(artefactText(a, st.rank)) +
+      '</p><div class="class-weapon-ladder">';
+    for (let r = 1; r <= MAX; r++)
+      html +=
+        '<span class="rung' +
+        (r <= st.rank ? ' done' : r === st.rank + 1 ? ' next' : '') +
+        '" style="--rung:' +
+        a.light +
+        '">' +
+        esc(tt('Rang {rang}', { rang: ROMAN[r] })) +
+        '</span>';
+    html += '</div>';
+    if (!st.next) return html + '<p class="class-weapon-note">✨ ' + esc(tt('Rang maximum.')) + '</p></div>';
+    const n = st.next,
+      ready = !st.missing.length,
+      points = CANAAN_REFINE.points(hero),
+      gold = hero.player.gold || 0,
+      last =
+        hero.lastArtRefine && hero.lastArtRefine.id === id && Date.now() - hero.lastArtRefine.at < 8000
+          ? hero.lastArtRefine
+          : null;
+    html +=
+      '<div class="art-tip-note"><b>' +
+      esc(tt('Rang {rang}', { rang: ROMAN[n.rank] })) +
+      ' :</b> ' +
+      esc(artefactText(a, n.rank)) +
+      '</div><div class="refine-odds"><span>' +
+      esc(tt('Vers')) +
+      ' <b style="color:' +
+      a.light +
+      '">' +
+      esc(tt('Rang {rang}', { rang: ROMAN[n.rank] })) +
+      '</b></span><span class="refine-chance" title="' +
+      esc(tt('Chance de réussite')) +
+      '">' +
+      pct(n.chance) +
+      '</span></div><ul class="refine-cost"><li class="' +
+      (points >= n.points ? 'ok' : 'short') +
+      '">⟦refine_points⟧ ' +
+      esc(tt('{n} points de raffinement', { n: n.points.toLocaleString('fr-FR') })) +
+      ' <small>(' +
+      esc(tt('tu en as {n}', { n: points.toLocaleString('fr-FR') })) +
+      ')</small></li><li class="' +
+      (gold >= n.gold ? 'ok' : 'short') +
+      '">' +
+      canaanCoinsHtml(n.gold * COPPER_PER_GOLD) +
+      ' <small>(' +
+      esc(tt('tu en as {n} or', { n: Math.floor(gold).toLocaleString('fr-FR') })) +
+      ')</small></li><li class="' +
+      (clampLevel(hero.level) >= n.level ? 'ok' : 'short') +
+      '">' +
+      esc(tt('Niveau {n} requis', { n: n.level })) +
+      '</li></ul>' +
+      (last
+        ? '<p class="refine-result ' +
+          (last.ok ? 'ok' : 'fail') +
+          '">' +
+          esc(
+            last.ok
+              ? tt('Raffinement réussi : {nom} passe au rang {r} !', { nom: tt(a.name), r: ROMAN[last.rank] })
+              : tt('Échec : le coût est perdu, l’artéfact garde son rang.')
+          ) +
+          '</p>'
+        : '') +
+      '<p class="class-weapon-hint">' +
+      esc(tt('En cas d’échec, les points et l’or sont perdus ; l’artéfact garde son rang.')) +
+      '</p><button type="button" class="class-weapon-up" ' +
+      (ready ? 'data-action="upgradeArtefact" data-artefact="' + a.id + '"' : 'disabled') +
+      '>' +
+      (ready
+        ? '⚒️ ' + esc(tt('Raffiner ({n})', { n: pct(n.chance) }))
+        : '🔒 ' + esc(tt('Il te manque : {liste}.', { liste: st.missing.join(', ') }))) +
+      '</button>';
+    return html + '</div>';
+  }
+  let refineShown = '';
+  const refineSignature = () =>
+    JSON.stringify([
+      refining,
+      rankOf(refining),
+      CANAAN_REFINE.points(game.hero),
+      Math.floor(game.hero.player.gold || 0),
+      game.hero.level,
+      game.hero.lastArtRefine?.at
+    ]);
+  function renderRefine() {
+    if (!refineOpen()) return;
+    refineShown = refineSignature();
+    modernPanel(
+      rpgHeader('⚒️ ' + esc(tt('Raffiner l’artéfact'))) +
+        '<div class="refine-panel art-refine panel-scroll">' +
+        refineHtml(refining, game.hero) +
+        '<div class="refine-foot"><button type="button" data-action="renderCharacter">' +
+        esc(tt('Retour à la fiche')) +
+        '</button></div></div>'
+    );
+  }
+  function openRefine(id) {
+    if (!rankOf(id)) return;
+    hideGearTooltip();
+    refining = id;
+    showPanel('<div class="refine-panel art-refine"></div>');
+    renderRefine();
+  }
+  // Réponse de l'hôte (invité, à la réception de sa collection) ou tirage local : le panneau se met à jour.
+  const refreshRefine = () => {
+    if (refineOpen() && refineSignature() !== refineShown) renderRefine();
+  };
+  // Bouton du panneau : un invité demande à l'hôte.
+  function upgradeArtefact(id) {
+    if (game.mode === 'guest') {
+      game.hero.lastArtRefine = null;
+      return CANAAN_NET.requestAction({ op: 'artefact-upgrade', artefact: id });
+    }
+    const done = upgrade(id, game.hero);
+    renderRefine();
+    return done;
+  }
+
   // Artéfact dessiné sur le canevas (bandeau de l'Arène) : cadre de sa couleur et son icône.
   function drawArtefact(c, x, y, size, id) {
     const a = BY_ID.get(id);
@@ -694,12 +915,18 @@
     tooltip: tooltipHtml,
     legacyRefund,
     equipFor,
-    unequipFor
+    unequipFor,
+    upgradeStatus,
+    upgrade,
+    openRefine,
+    refreshRefine,
+    refineOpen
   });
   Object.assign(window, {
     equipArtefact,
     unequipArtefact,
     toggleArtefact,
+    upgradeArtefact,
     showArtefactTooltip,
     drawArtefact
   });

@@ -638,7 +638,18 @@ export default {
   'Vaincs ce boss de l’Arène des Épreuves pour l’obtenir.':
     'Defeat this boss of the Arena of Trials to get it.',
   'Rang {rang}': 'Rank {rang}',
-  'Rang maximum : un nouveau doublon rapporte de l’or.': 'Maximum rank: another duplicate brings gold.',
+  'Rang maximum.': 'Maximum rank.',
+  'clic droit : raffiner': 'right-click: refine',
+  // Raffinement d'un artéfact (clic droit → Raffiner), sur le modèle de celui de l'arme.
+  'Raffiner l’artéfact': 'Refine the artifact',
+  'Impossible de raffiner un artéfact en combat.': 'Cannot refine an artifact in combat.',
+  'Le raffinement a échoué : {nom} reste au rang {r}. Le coût est perdu.':
+    'The refinement failed: {nom} stays at rank {r}. The cost is lost.',
+  'Raffinement réussi : {nom} passe au rang {r} !': 'Refinement succeeded: {nom} reaches rank {r}!',
+  'Échec : le coût est perdu, l’artéfact garde son rang.':
+    'Failed: the cost is lost, the artifact keeps its rank.',
+  'En cas d’échec, les points et l’or sont perdus ; l’artéfact garde son rang.':
+    'On failure, the points and gold are lost; the artifact keeps its rank.',
   'Équipé (emplacement {n})': 'Equipped (slot {n})',
   'Les artéfacts se changent avant d’entrer dans l’Arène.':
     'Artifacts are changed before entering the Arena.',
@@ -789,7 +800,7 @@ export default {
   'Mythique': 'Mythic',
   'Relique': 'Relic',
 
-  // Guide du joueur : conseils de Lumi, pastilles, repère du sac (guide.js)
+  // Guide du joueur : conseils, pastilles, repère du sac (guide.js)
   'Astuce': 'Tip',
   'Compétence {n} · {arme} · {genre}': 'Skill {n} · {arme} · {genre}',
   'invocation': 'summon',
@@ -854,7 +865,7 @@ export default {
   'Suivant ▸': 'Next ▸',
   'Compris': 'Got it',
   'Fermer': 'Close',
-  '✨ Conseils de Lumi': '✨ Lumi’s tips',
+  '✨ Conseils': '✨ Tips',
   'Mieux que ce que tu portes': 'Better than what you wear',
   'Bienvenue à Canaan ! Déplace-toi avec {h} {g} {b} {d} (ou les flèches), attaque avec le clic gauche et parle aux habitants avec {e}.':
     'Welcome to Canaan! Move with {h} {g} {b} {d} (or the arrow keys), attack with left click and talk to people with {e}.',
@@ -862,8 +873,6 @@ export default {
     'The box on the right, under the minimap, always shows where to go: follow its arrow to the character marked with a golden “!”.',
   'Quête acceptée ! Sa prochaine étape est dans l’encadré à droite. Le journal ({l}) raconte toutes tes quêtes et permet d’en suivre une autre.':
     'Quest accepted! Its next step is in the box on the right. The journal ({l}) tells all your quests and lets you track another one.',
-  'Coucou, c’est Lumi ! Je reste avec toi : je vole toujours du côté où tu dois aller, et je te soufflerai des conseils en chemin.':
-    'Hi, I’m Lumi! I’m staying with you: I always fly towards where you need to go, and I’ll whisper tips along the way.',
   'Tu as trouvé un équipement meilleur que le tien ! Ouvre ton inventaire ({i}) et clique dessus pour l’équiper : le ▲ vert marque ce qui est mieux que ce que tu portes.':
     'You found gear better than yours! Open your inventory ({i}) and click it to equip it: the green ▲ marks what beats what you wear.',
   'Tu as un talent à choisir ! Ouvre Classe et talents ({t}) : le bouton garde un point doré tant qu’une case est libre.':

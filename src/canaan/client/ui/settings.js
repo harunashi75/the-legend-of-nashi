@@ -2,7 +2,7 @@
 // Paramètres (écran d'accueil, menu pause, barre du haut), rangés en onglets : Audio (bouton et volumes, gérés par
 // audio.js), Affichage (plein écran, résolution de la fenêtre, échelle, synchronisation verticale), Graphismes (lueurs,
 // particules et vent, limite et compteur d'images par seconde), Interface (langue, taille des textes, chiffres de
-// dégâts, secousses de l'écran, conseils de Lumi), Clavier (touches réglables, keybinds.js), Manette (commandes, vibrations), et Quitter le jeu.
+// dégâts, secousses de l'écran, conseils du guide), Clavier (touches réglables, keybinds.js), Manette (commandes, vibrations), et Quitter le jeu.
 // Dans l'application de bureau, la fenêtre est réglée par Electron (canaanDesktop.display) ; dans un navigateur, seul
 // le plein écran est possible. Les réglages du jeu sont gardés dans les préférences de l'appareil.
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).

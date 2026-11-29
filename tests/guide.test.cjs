@@ -1,9 +1,9 @@
 const { test } = require('node:test');
 const { assert, source } = require('./helpers/context.cjs');
 
-// Guide du joueur (scripts/guide.js) : conseils de Lumi au bon moment, une fois chacun, pastilles des menus,
+// Guide du joueur (scripts/guide.js) : conseils au bon moment, une fois chacun, pastilles des menus,
 // marchand de l'île sur la carte.
-test('Guide : bienvenue d’abord, puis suivi, équipement, Lumi, talent, donjon et échoppe, chacun une fois', () => {
+test('Guide : bienvenue d’abord, puis suivi, équipement, talent, donjon et échoppe, chacun une fois', () => {
   const { run, errors } = require('./helpers/canaan-runtime.cjs')(source);
   assert.equal(errors.length, 0, errors.join('\n'));
   run(
@@ -20,9 +20,9 @@ test('Guide : bienvenue d’abord, puis suivi, équipement, Lumi, talent, donjon
   );
   assert.equal(run('gearUpgrade(HR.inventory[0])'), true);
   assert.ok(run('frames(3000)').includes('gear'));
-  // Lumi rejoint le héros : elle se présente, et parle désormais en son nom.
-  run('Q.state(HR).flags.lumi=true');
-  assert.ok(run('frames(1000)').includes('lumi'));
+  // Plus de compagnon : la quête 1 terminée, la carte reste une « Astuce » et aucun conseil ne le présente.
+  run('Q.state(HR).done[1]=1');
+  assert.ok(!run('frames(1000)').includes('lumi'));
   // Une case de talent libre.
   run('CANAAN_CLASS.choose("paladin")');
   assert.ok(run('frames(1000)').includes('talent:1'));
@@ -61,5 +61,5 @@ test('Guide : une arme d’un autre type ou trop haute n’est pas marquée comm
 });
 
 test('Guide : la carte cachée ne reste pas affichée vide (display: flex ne l’emporte pas sur hidden)', () => {
-  assert.match(source, /#lumiTip\[hidden\]\s*\{\s*display:\s*none/);
+  assert.match(source, /#guideTip\[hidden\]\s*\{\s*display:\s*none/);
 });

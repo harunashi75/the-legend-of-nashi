@@ -816,8 +816,8 @@
     run.curse = new Map();
     game.world.monsters = game.world.monsters.filter(m => !m.arenaClone && !(m.arenaBoss && m.hp <= 0));
   }
-  // Mort du boss : arrêt immédiat de ses attaques. Chaque héros du colisée gagne l'artéfact du boss (ou un rang de plus,
-  // ou de l'or s'il est déjà au rang maximum) et son record ;
+  // Mort du boss : arrêt immédiat de ses attaques. Chaque héros du colisée gagne l'artéfact du boss (ou de l'or
+  // s'il le possède déjà) et son record ;
   // les héros debout récupèrent 20 % de leurs PV et de leur mana, ceux à terre se relèvent avec 20 % de leurs PV.
   function onBossDown(m) {
     if (!run || m !== run.boss) return;
@@ -836,10 +836,8 @@
       const got = CANAAN_ARTEFACTS.grant(wave, hero),
         a = got.artefact,
         text = got.gold
-          ? '🔮 ' + a.name + ' (rang maximum) : +' + got.gold + ' or'
-          : got.fresh
-            ? '🔮 Artéfact obtenu : ' + a.name + ' !'
-            : '🔮 ' + a.name + ' passe au rang ' + got.rank + ' !',
+          ? '🔮 ' + a.name + ' (déjà possédé) : +' + got.gold + ' or'
+          : '🔮 Artéfact obtenu : ' + a.name + ' !',
         banner = { id: a.id, rank: got.rank, fresh: got.fresh, gold: got.gold, until: run.clock + 5, wave };
       if (host) {
         run.banner = banner;
@@ -1487,10 +1485,8 @@
         c.textAlign = 'left';
         text(
           run.banner.gold
-            ? '🔮 RANG MAXIMUM · +' + run.banner.gold + ' OR'
-            : run.banner.fresh
-              ? '🔮 ARTÉFACT OBTENU · NOUVEAU !'
-              : '🔮 ARTÉFACT · RANG ' + rank + ' !',
+            ? '🔮 DÉJÀ POSSÉDÉ · +' + run.banner.gold + ' OR'
+            : '🔮 ARTÉFACT OBTENU · NOUVEAU !',
           W / 2 - 140,
           y - 16,
           13,
@@ -1687,7 +1683,8 @@
       '<h3>📜 Règles</h3><ul class="arena-rules">' +
       '<li>12 vagues, un boss par vague, difficulté fixe dès la vague 1.</li>' +
       '<li>Aucun niveau minimum : la difficulté ne s’adapte jamais à ton équipement.</li>' +
-      '<li>Chaque boss vaincu donne son artéfact ; un doublon le fait monter de rang (5 au plus).</li>' +
+      '<li>Chaque boss vaincu donne son artéfact ; un doublon rapporte de l’or.</li>' +
+      '<li>Les artéfacts montent de rang (6 au plus) par raffinement : clic droit sur l’artéfact.</li>' +
       '<li>Entre deux vagues : +20 % des PV et du mana, 10 s de répit.</li>' +
       '<li>Équipement et artéfacts se préparent avant d’entrer.</li>' +
       '<li>Abandon possible entre les vagues ; la mort met fin à la tentative. Les artéfacts gagnés sont conservés.</li>' +

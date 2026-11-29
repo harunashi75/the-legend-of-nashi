@@ -132,9 +132,9 @@ export default [
       ],
       active: 'Les drakes des dunes muent souvent. Ceux qui muent sont de mauvaise humeur.',
       ready:
-        'Elle parle : « Réunissez les six étoiles dans le sanctuaire central, et qu’une étincelle du Cœur chante avec elles. » Une étincelle du Cœur… c’est Lumi ! La cinquième étoile était dans la machine : cinq sur six. Lumi connaît le chemin du sanctuaire central, dans la Forêt enchantée. Et Vesper aussi, maintenant : elle écoutait derrière un pilier.',
+        'Elle parle : « Réunissez les six étoiles dans le sanctuaire central, et qu’une étincelle du Cœur chante avec elles. » Une étincelle du Cœur… c’est le cristal tombé près du Camp, celui que tu portes ! La cinquième étoile était dans la machine : cinq sur six. Le sanctuaire central est dans la Forêt enchantée. Et Vesper le sait aussi, maintenant : elle écoutait derrière un pilier.',
       after:
-        'Cinq étoiles sur six. Suis Lumi dans la Forêt enchantée, jusqu’au Sanctuaire des Six Lumières. Vesper y va aussi.'
+        'Cinq étoiles sur six. Porte ton étincelle dans la Forêt enchantée, jusqu’au Sanctuaire des Six Lumières. Vesper y va aussi.'
     },
     verse: 'Le sable a tout bu, sauf l’étoile et le soir ; marche, voyageur, la nuit n’est pas le noir.',
     memory:

@@ -10,12 +10,12 @@ export default [
     chapter: 5,
     main: true,
     title: 'Le sanctuaire des six lumières',
-    npc: 'lumi',
+    npc: 'aelys',
     site: 'q26',
     requires: 22,
     level: 52,
     summary:
-      'Lumi te mène au Sanctuaire des Six Lumières. Trois épreuves attendent avant qu’on puisse poser les étoiles sur l’autel et ouvrir la Chambre de l’Aurore.',
+      'Aëlys, l’esprit du Sanctuaire des Six Lumières, sent l’étincelle que tu portes. Trois épreuves attendent avant qu’on puisse poser les étoiles sur l’autel et ouvrir la Chambre de l’Aurore.',
     steps: [
       {
         k: 'race',
@@ -49,11 +49,11 @@ export default [
     reward: { gold: 520, flags: ['sanct_lumieres'], text: 'Accès à la Chambre de l’Aurore' },
     talk: {
       offer: [
-        '✨ C’est ici. Le Sanctuaire des Six Lumières… je m’en souviens. Si tu poses les étoiles sur l’autel, la Chambre de l’Aurore s’ouvrira, et le Cœur sera derrière.',
-        '✨ Mais les anciens ont laissé trois épreuves : courir avec la lumière, garder la flamme, et recueillir les lumières égarées. Je reste près de toi.'
+        '✨ Tu portes une étincelle du Cœur… je la sens d’ici. Bienvenue au Sanctuaire des Six Lumières. Si tu poses les étoiles sur l’autel, la Chambre de l’Aurore s’ouvrira, et le Cœur sera derrière.',
+        '✨ Mais les anciens ont laissé trois épreuves : courir avec la lumière, garder la flamme, et recueillir les lumières égarées. Je veille sur toi.'
       ],
       active:
-        '✨ Trois épreuves, puis l’autel. Je brille plus fort quand tu es près de moi. Tu l’avais remarqué ?',
+        '✨ Trois épreuves, puis l’autel. Ton étincelle brille plus fort à chaque épreuve. Tu l’avais remarqué ?',
       ready:
         '✨ Les étoiles brillent ensemble ! La Chambre de l’Aurore est ouverte. Auralis, le gardien du Cœur, nous y attend… et Vesper arrive.',
       after: '✨ La Chambre de l’Aurore est ouverte. Auralis nous attend. Vite, avant Vesper !'
@@ -93,7 +93,7 @@ export default [
       active: 'Tiens bon. Tant qu’il reste des cristaux, le Cœur peut se réveiller.',
       ask: 'L’Ombre m’a tenu compagnie quand vous m’avez laissée. Elle n’était pas mauvaise, au début. Elle avait faim, et moi aussi. Je suis fatiguée, gardien. Que fais-tu de moi ?',
       ready:
-        'Le Cœur s’éveille… Et Lumi… regarde-la. Elle était une étincelle du Cœur depuis le début. Elle pouvait rentrer. Elle a choisi de rester avec toi. Gardien de l’Aurore.',
+        'Le Cœur s’éveille… Et ton étincelle… regarde-la. Elle est tombée du ciel pour trouver quelqu’un capable de le réveiller. Elle t’a trouvé. Gardien de l’Aurore.',
       after: 'L’île respire à nouveau. Les six sanctuaires brillent. Merci, Gardien.',
       afterChoice: [
         'Ma sœur a repris sa place dans le chœur. Elle chante faux. C’est le plus beau son que j’aie entendu depuis mille ans.',
@@ -103,7 +103,7 @@ export default [
     choices: ['Reviens chanter avec nous', 'Pars en paix, et ne reviens pas'],
     verse: 'Cœur, réveille-toi : nous chantons à nouveau, l’aube a gardé ta place au bord de l’eau.',
     memory:
-      'Le Cœur de l’Aurore se réveille. Les six sanctuaires retrouvent leur lumière, et Lumi révèle la vérité : elle était une étincelle du Cœur, tombée du ciel pour trouver quelqu’un capable de le réveiller. Ce quelqu’un, c’était toi. Quant à Vesper, elle a entendu son nom dans la Ballade. Personne ne l’avait effacé de la musique.'
+      'Le Cœur de l’Aurore se réveille. Les six sanctuaires retrouvent leur lumière, et l’étincelle tombée près du Camp révèle ce qu’elle était : un éclat du Cœur, tombé du ciel pour trouver quelqu’un capable de le réveiller. Ce quelqu’un, c’était toi. Quant à Vesper, elle a entendu son nom dans la Ballade. Personne ne l’avait effacé de la musique.'
   },
   {
     id: 28,

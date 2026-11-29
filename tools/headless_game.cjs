@@ -95,7 +95,7 @@ async function openGame(
     await until(LOADER_GONE, 'fin de l’écran de chargement');
   };
   // Crée une aventure dans un slot : la page se recharge et ouvre l'aventure. Les bandeaux passagers (succès
-  // débloqués, conseils de Lumi) sont écartés : ils cacheraient le centre de l'écran.
+  // débloqués, conseils du guide) sont écartés : ils cacheraient le centre de l'écran.
   const newGame = async (name, slot = 1) => {
     await run(
       'CANAAN_SLOT_MENU.newSlot(' +

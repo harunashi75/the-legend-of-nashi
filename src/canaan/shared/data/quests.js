@@ -64,7 +64,7 @@ export const CHAPTERS = deepFreeze([
     zone: 5,
     levels: [50, 60],
     intro:
-      'Les étoiles réunies, Lumi mène au sanctuaire central. Le Cœur peut se réveiller… si Vesper ne l’éteint pas avant.'
+      'Les étoiles réunies, l’étincelle mène au sanctuaire central. Le Cœur peut se réveiller… si Vesper ne l’éteint pas avant.'
   },
   {
     n: 'Interlude',
@@ -314,7 +314,14 @@ export const QUEST_NPCS = deepFreeze({
     look: { sex: 'f', race: 'humain', skin: '#c08a5a', hair: '#3a2420', outfit: 'foret' },
     tool: 'basket'
   },
-  lumi: { name: 'Lumi', site: 'q26', at: [0, 4], spirit: true, look: { sex: 'f', race: 'elfe' } },
+  aelys: {
+    name: 'Aëlys',
+    site: 'q26',
+    at: [0, 4],
+    ghost: true,
+    look: { sex: 'f', race: 'elfe', hair: '#e8f4ff', outfit: 'nuit' },
+    tool: 'staff'
+  },
   auralis: {
     name: 'Auralis',
     site: 'q27',

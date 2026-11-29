@@ -33,10 +33,6 @@
   color: #c9b48a;
   margin: 6px 0;
 }
-#window .quest-lumi {
-  font-size: calc(13px * var(--font-scale));
-  color: #bfe8ff;
-}
 #window .quest-reward {
   color: var(--rpg-gold-bright);
   font-size: calc(13px * var(--font-scale));

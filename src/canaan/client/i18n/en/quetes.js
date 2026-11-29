@@ -186,7 +186,6 @@ export default {
   'Agir': 'Act',
   'Non… ce n’est pas ça. Je crois que non.': 'No… that’s not it. I don’t think so.',
   '+{n} XP': '+{n} XP',
-  'Lumi tinte doucement près de {nom}.': 'Lumi chimes softly near {nom}.',
   'Bonjour, voyageur. Le vent tourne, ces temps-ci…': 'Hello, traveler. The wind is turning, these days…',
   'Cette partie de l’histoire commence plus tard : termine d’abord « {quete} » ({nom}).':
     'This part of the story begins later: first complete “{quete}” ({nom}).',
@@ -203,7 +202,6 @@ export default {
   'Suivie': 'Tracked',
   'Suivre': 'Track',
   'Étoiles du Cœur :': 'Stars of the Heart:',
-  'Lumi t’accompagne': 'Lumi is with you',
   'Carte des sanctuaires': 'Map of the sanctuaries',
   '(visité)': '(visited)',
   '(ouvert)': '(open)',

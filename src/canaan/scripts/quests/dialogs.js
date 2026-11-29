@@ -135,10 +135,7 @@
         q = npc.quest,
         hero = game.hero,
         st = stateOf(hero),
-        mode = npcState(hero, q),
-        lumi = st.flags.lumi
-          ? '<p class="quest-lumi">✨ Lumi tinte doucement près de ' + esc(npc.def.name) + '.</p>'
-          : '';
+        mode = npcState(hero, q);
       let body = '',
         buttons = '';
       const task = errand(hero, npc);
@@ -218,7 +215,6 @@
               : '') +
           '</h2>' +
           body +
-          lumi +
           '<div class="quest-buttons">' +
           buttons +
           '<button data-action="closePanels">' +
@@ -357,11 +353,7 @@
         const stars = starCount(st);
         html += '<p class="quest-intro"><b>' + esc(STORY_TITLE) + '</b> — ' + esc(STORY_INTRO) + '</p>';
         html +=
-          '<p class="quest-stars">Étoiles du Cœur : ' +
-          '★'.repeat(stars) +
-          '☆'.repeat(6 - stars) +
-          (st.flags.lumi ? ' · ✨ Lumi t’accompagne' : '') +
-          '</p>';
+          '<p class="quest-stars">Étoiles du Cœur : ' + '★'.repeat(stars) + '☆'.repeat(6 - stars) + '</p>';
         if (st.flags.starmap)
           html +=
             '<div class="quest-map"><b>🗺️ Carte des sanctuaires</b><ul>' +

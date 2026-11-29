@@ -4,6 +4,9 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 
 ## [Non publié]
 
+### Histoire
+- **Plus de compagnon : Lumi est retirée du jeu.** La lumière tombée près du Camp devient le cristal que le héros porte, l’étincelle du Cœur ; Aëlys, l’esprit du Sanctuaire des Six Lumières, accueille le héros à la quête 26. Les conseils s’affichent toujours comme des « Astuces » (Paramètres → Interface → **Conseils**).
+
 ### Interface, butin et confort
 - **Affichage tête haute** : la bourse et la zone quittent le panneau de vie ; le badge du **rang de guilde** se place à côté du nom (son titre en infobulle).
 - Les boutons **Pause**, **Paramètres** et **Déplacer l’interface** disparaissent du haut de l’écran : le placement des panneaux et sa réinitialisation passent dans **Paramètres → Interface** (Échap). Pendant le placement, un bouton « Terminer le placement » flotte en haut (Échap le termine aussi).
@@ -15,6 +18,7 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 - **Icônes des pièces** d’or, d’argent et de cuivre à la place des points de couleur.
 
 ### Économie, butin et raffinement
+- **Raffinement des artéfacts** : ils ne montent plus de rang en les regagnant dans l’Arène. Clic droit sur l’artéfact → **Raffiner**, avec les mêmes marches que l’arme de classe (niveau, points de raffinement, or, chance de réussite 100 → 25 %, coût perdu en cas d’échec). **Six rangs** au lieu de cinq, comme les six qualités de l’arme ; chaque effet reçoit une valeur de rang VI. Un doublon gagné dans l’Arène rapporte de l’or.
 - **Raffinement de l’arme de classe** : fiche C, clic droit sur l’arme → **Raffiner**. Un petit panneau donne la chance de réussite (100 % vers Peu commun, puis 80, 60, 40 et 25 %) et le coût en **points de raffinement** et en or ; un échec consomme le coût. Le panneau T n’a plus de section d’amélioration, et les essences des boss disparaissent.
 - **Démanteler devient « Convertir en points de raffinement »** (clic droit) : l’équipement et les **gemmes** (rubis, perle, adamante, opale, jadéite) donnent des points, affichés à gauche de la bourse au pied de l’inventaire. Les poudres d’enchantement disparaissent.
 - **Butin** : monstres, élites, boss mondiaux, ennemis et boss des donjons et des raids ne lâchent **plus d’équipement**, mais des **trésors à vendre** (douze nouveaux, deux par tranche de niveau), des gemmes et des pièces. L’équipement de l’instance est dans le **coffre de fin** (une pièce garantie, puis une chance par autre boss vaincu).

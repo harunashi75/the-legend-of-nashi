@@ -196,6 +196,7 @@
       hideGearTooltip();
       unequipArtefact(actionInteger(element, 'slot'));
     },
+    upgradeArtefact: element => upgradeArtefact(actionText(element, 'artefact')),
     enterArena: () => enterArena(),
     closePanels: () => closePanels()
   });

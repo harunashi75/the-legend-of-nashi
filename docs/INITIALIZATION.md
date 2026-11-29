@@ -59,7 +59,7 @@ Chaque étape de mise à jour est un objet de `CanaanStages` qui peut définir `
 | `arena` | `canaan-arena` | Vagues, intelligence des boss de l'Arène, annonces, projectiles et sols dangereux |
 | `quests` | `canaan-quests` | Objectifs de terrain (vagues, escortes, fuyards, courses, champions), traces et points à atteindre, poisson doré, nénuphars qui coulent |
 
-Les `before()` s'exécutent de la dernière étape à la première, puis `update()` du cœur, puis les `after()` de la première à la dernière. Aucune étape ne tourne hors partie, en pause ou pendant la mort du héros. Le rendu appelle `draw()` du cœur puis les étapes de `CANAAN_PIPELINE.draw` : effets des armes (`drawWeaponEffects`), zones, boucliers et forme féline des classes (`drawClassEffects`), Lumi, bénédiction et suivi de quête (`drawQuests`), recharge de la roulade (`drawDodge`) et interface de l'Arène (`drawArenaHud`).
+Les `before()` s'exécutent de la dernière étape à la première, puis `update()` du cœur, puis les `after()` de la première à la dernière. Aucune étape ne tourne hors partie, en pause ou pendant la mort du héros. Le rendu appelle `draw()` du cœur puis les étapes de `CANAAN_PIPELINE.draw` : effets des armes (`drawWeaponEffects`), zones, boucliers et forme féline des classes (`drawClassEffects`), bénédiction, aura et suivi de quête (`drawQuests`), recharge de la roulade (`drawDodge`) et interface de l'Arène (`drawArenaHud`).
 
 Pour ajouter une étape, installer son objet dans le module propriétaire, l'inscrire à sa place dans `CANAAN_PIPELINE` et ajouter ses fonctions aux contrats du bootstrap. Une étape ne capture jamais une autre étape et ne réaffecte ni `update` ni `draw`.
 

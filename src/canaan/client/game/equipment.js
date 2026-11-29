@@ -230,7 +230,7 @@ export const CANAAN_EQUIPMENT = Object.freeze({
 // Pièce portée à laquelle comparer un objet (info-bulles) : celle qu'il remplacerait.
 const wornAgainst = (/** @type {any} */ item, hero = hooks.game().hero) =>
   item ? hero.equipment[equipSlotFor(item, hero)] || null : null;
-// Pièce du sac meilleure que celle portée à sa place (repère ▲ du sac, pastille du bouton, conseil de Lumi) :
+// Pièce du sac meilleure que celle portée à sa place (repère ▲ du sac, pastille du bouton, conseil du guide) :
 // portable dès maintenant et plus forte par son niveau et sa qualité, ou pour un emplacement vide. Une arme ne
 // compte que du même type que celle en main (changer de type change les compétences), jamais à côté d'une arme liée.
 function gearUpgrade(/** @type {any} */ item, hero = hooks.game().hero) {

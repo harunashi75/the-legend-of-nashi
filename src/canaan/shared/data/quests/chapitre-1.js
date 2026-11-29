@@ -37,7 +37,7 @@ export default [
         text: 'Protéger le cristal des slimes attirés par sa lumière'
       }
     ],
-    reward: { gold: 60, flags: ['lumi'], text: 'Lumi devient ta compagne de voyage' },
+    reward: { gold: 60, text: 'L’étincelle tombée du ciel est à toi' },
     talk: {
       offer: [
         'Tu l’as vue, toi aussi ? Une lumière est tombée cette nuit, juste à l’est du camp !',
@@ -45,7 +45,7 @@ export default [
       ],
       active: 'Les traces partent vers l’est du camp. Suis-les jusqu’au bout : la lumière doit être là.',
       ready:
-        'Elle te suit ? C’est une petite créature de lumière… Lumi, c’est ça ? Le vieil Orven, aux Ruines de la Couronne, saura ce qu’elle est. Va le voir avec elle.',
+        'Le cristal s’est calmé… et il tient dans ta main ! On dirait une petite étoile qui chante. Le vieil Orven, aux Ruines de la Couronne, saura ce que c’est. Va le lui montrer.',
       after: 'Va voir Orven aux Ruines de la Couronne. Il connaît toutes les vieilles histoires de lumière.'
     }
   },
@@ -59,7 +59,7 @@ export default [
     requires: 1,
     level: 5,
     summary:
-      'Orven reconnaît Lumi : une étincelle du Cœur de l’Aurore. Sa vieille carte montre où dorment les six étoiles du Cœur, mais une femme voilée a lâché les loups dessus.',
+      'Orven reconnaît le cristal tombé du ciel : une étincelle du Cœur de l’Aurore. Sa vieille carte montre où dorment les six étoiles du Cœur, mais une femme voilée a lâché les loups dessus.',
     steps: [
       {
         k: 'loot',

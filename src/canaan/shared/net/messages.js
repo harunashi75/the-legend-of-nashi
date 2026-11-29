@@ -233,7 +233,8 @@ export function sanitizeAction(raw) {
       /^[a-z0-9_]{1,24}$/.test(r.obj)
       ? { op: r.op, site: r.site, obj: r.obj }
       : null;
-  if (r.op === 'artefact-equip') return word(r.artefact) ? { op: r.op, artefact: r.artefact } : null;
+  if (r.op === 'artefact-equip' || r.op === 'artefact-upgrade')
+    return word(r.artefact) ? { op: r.op, artefact: r.artefact } : null;
   // Marchand : l'hôte vérifie la présence d'un marchand, l'or et l'objet.
   if (r.op === 'sell') return id ? { op: r.op, id } : null;
   // Démanteler une pièce du sac ou de la sacoche, reprendre une pièce de la sacoche (l'hôte vérifie qu'elle y est).

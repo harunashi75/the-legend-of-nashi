@@ -457,7 +457,7 @@
   function canaanFont(size, style = 'bold') {
     return (style ? style + ' ' : '') + size + 'px ' + CANAAN_SERIF;
   }
-  // Émojis et symboles dessinés comme des icônes (effets, sceaux, énigmes, Lumi) : police du système, puis émojis.
+  // Émojis et symboles dessinés comme des icônes (effets, sceaux, énigmes) : police du système, puis émojis.
   function canaanGlyphFont(size, style = '') {
     return (
       (style ? style + ' ' : '') + size + 'px system-ui, "Segoe UI Emoji", "Noto Color Emoji", sans-serif'

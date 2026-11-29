@@ -70,9 +70,6 @@
     get raised() {
       return raised;
     },
-    get guideTo() {
-      return guideTo;
-    },
     get FIELD() {
       return FIELD;
     }
@@ -423,8 +420,7 @@
     troc: st.troc,
     shells: st.shells.length,
     hearts: heartCount(st),
-    stars: starCount(st),
-    lumi: !!st.flags.lumi
+    stars: starCount(st)
   });
   function fanfare(icon, title, text, kind = 'item') {
     fanfares.push({ icon, title, text, kind });
@@ -464,8 +460,6 @@
             'Une étoile du Cœur de l’Aurore te rejoint (' + cur.stars + ' / 6).'
           );
       }
-      if (cur.lumi && !seen.lumi)
-        fanfare('✨', 'Lumi', 'Une petite lumière tombée du ciel devient ta compagne de voyage.');
     }
     seen = cur;
     // Carte de titre d'un gardien qui apparaît près du héros.
@@ -711,7 +705,7 @@
       case 'crystal':
         return tell(
           hero,
-          stateOf(hero).flags.lumi
+          stateOf(hero).done[1]
             ? '✨ Il ne reste que des éclats de lumière.'
             : '✨ Une petite lumière tremble dans le cristal. Il lui manque des éclats.'
         );
@@ -1295,14 +1289,11 @@
   trackerEl.id = 'questTracker';
   trackerEl.hidden = true;
   document.body.appendChild(trackerEl);
-  // Objectif montré par le suivi : Lumi vole de ce côté.
-  let guideTo = null;
   function tracker() {
     const tr =
       started && !game.world.instance
         ? target(game.hero) || nextOffer(game.hero) || shellTarget(game.hero)
         : null;
-    guideTo = tr;
     trackerEl.hidden = !tr;
     if (!tr) return;
     const d = Math.round(Math.hypot(tr.x - P.x, tr.y - P.y) / T),
@@ -1425,9 +1416,9 @@
           Object.assign(ST.q15.pads[i], { t: Number(p[0]) || 0, sunk: p[1] ? 1 : 0 })
       );
   }
-  // Apparence visible chez les autres : Lumi (1), bénédiction des racines d'or (2), aura (4) et Écho (8).
+  // Apparence visible chez les autres : bénédiction des racines d'or (2), aura (4) et Écho (8). Le bit 1 (l'ancien
+  // compagnon) n'est plus utilisé.
   const questLook = hero =>
-    (stateOf(hero).flags.lumi ? 1 : 0) |
     (stateOf(hero).flags.blessing ? 2 : 0) |
     (stateOf(hero).flags.aurora ? 4 : 0) |
     (stateOf(hero).flags.echo ? 8 : 0);
@@ -1471,7 +1462,6 @@
     underground: () => canaanUnder(),
     dwarfArt: (...args) => CANAAN_UNDER.dwarfArt(...args),
     modalOpen: () => modalOpen(),
-    guideSpeaking: () => CANAAN_GUIDE.speaking(),
     state: LIVE,
     T,
     SITES,
@@ -1504,7 +1494,7 @@
     npcState,
     tracker
   });
-  // Lumi, bénédiction et suivi de la quête, au-dessus des héros : étape du pipeline.
+  // Bénédiction, aura, Écho et suivi de la quête, au-dessus des héros : étape du pipeline.
   window.CanaanStages.drawQuests = function () {
     if (!started) return;
     drawStage(ctx);
@@ -1577,7 +1567,7 @@
     render: renderJournal,
     card: (q, st) => card(q, st),
     target,
-    // Prochaine quête à prendre quand aucune n'est suivie (suivi, conseils de Lumi).
+    // Prochaine quête à prendre quand aucune n'est suivie (suivi, conseils du guide).
     nextOffer
   });
   Object.assign(window, { toggleJournal });

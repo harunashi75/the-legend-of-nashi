@@ -36,7 +36,7 @@ export default {
   'Érable': 'Maple',
   'La lumière tombée du ciel': 'The light that fell from the sky',
   'Suivre les traces lumineuses depuis le camp': 'Follow the glowing trail from the camp',
-  'Lumi devient ta compagne de voyage': 'Lumi becomes your traveling companion',
+  'L’étincelle tombée du ciel est à toi': 'The spark that fell from the sky is yours',
   'La carte aux six étoiles': 'The map of six stars',
   'Carte des sanctuaires dans le journal': 'Map of the sanctuaries in the journal',
   'Le Cœur de l’Aurore… on n’en parlait que dans les berceuses. Va voir Sylva, dans la Forêt ancienne.':
@@ -147,8 +147,6 @@ export default {
   'La machine de l’Aurore': 'The Dawn machine',
   'Cinquième étoile et la salle du trésor (équipement Épique)':
     'The fifth star and the treasure room (Epic gear)',
-  'Lumi t’attend dans la Forêt enchantée. Elle sait où se trouve le sanctuaire central.':
-    'Lumi is waiting for you in the Enchanted Forest. She knows where the central sanctuary is.',
   'La machine de l’Aurore : pour réveiller le Cœur, il faut réunir les six étoiles dans le sanctuaire central, puis qu’une étincelle du Cœur lui-même chante avec elles.':
     'The Dawn machine: to wake the Heart, the six stars must be united in the central sanctuary, then a spark of the Heart itself must sing with them.',
   'Le marchand qui vendait du vent': 'The merchant who sold wind',
@@ -184,8 +182,6 @@ export default {
     'Hold on. As long as crystals remain, the Heart can wake.',
   'L’île respire à nouveau. Les six sanctuaires brillent. Merci, Gardien.':
     'The island breathes again. The six sanctuaries shine. Thank you, Guardian.',
-  'Le Cœur de l’Aurore se réveille. Les six sanctuaires retrouvent leur lumière, et Lumi révèle la vérité : elle était une étincelle du Cœur, tombée du ciel pour trouver quelqu’un capable de le réveiller. Ce quelqu’un, c’était toi.':
-    'The Heart of Dawn awakens. The six sanctuaries regain their light, and Lumi reveals the truth: she was a spark of the Heart, fallen from the sky to find someone able to wake it. That someone was you.',
   'Le monde à l’envers': 'The upside-down world',
   'Le coffre enchanté (équipement Légendaire)': 'The enchanted chest (Legendary gear)',
   'Regarde : deux clairières jumelles. Mais le miroir est capricieux : la gauche devient la droite.':
@@ -486,8 +482,8 @@ export default {
     'She is coming, and the Shadow with her. Read my fresco, then defend the six crystals while the Heart awakens.',
   'L’Ombre m’a tenu compagnie quand vous m’avez laissée. Elle n’était pas mauvaise, au début. Elle avait faim, et moi aussi. Je suis fatiguée, gardien. Que fais-tu de moi ?':
     'The Shadow kept me company when you all left me. It wasn’t wicked, at first. It was hungry, and so was I. I’m tired, guardian. What will you do with me?',
-  'Le Cœur s’éveille… Et Lumi… regarde-la. Elle était une étincelle du Cœur depuis le début. Elle pouvait rentrer. Elle a choisi de rester avec toi. Gardien de l’Aurore.':
-    'The Heart awakens… And Lumi… look at her. She was a spark of the Heart from the very start. She could have gone home. She chose to stay with you. Guardian of Dawn.',
+  'Le Cœur s’éveille… Et ton étincelle… regarde-la. Elle est tombée du ciel pour trouver quelqu’un capable de le réveiller. Elle t’a trouvé. Gardien de l’Aurore.':
+    'The Heart awakens… And your spark… look at it. It fell from the sky to find someone able to wake the Heart. It found you. Guardian of Dawn.',
   'Ma sœur a repris sa place dans le chœur. Elle chante faux. C’est le plus beau son que j’aie entendu depuis mille ans.':
     'My sister has taken her place in the choir again. She sings off-key. It’s the most beautiful sound I’ve heard in a thousand years.',
   'Ma sœur a repris la mer. Elle écrira, dit-elle. Je lui ai laissé une étoile allumée, au cas où.':
@@ -496,8 +492,8 @@ export default {
   'Pars en paix, et ne reviens pas': 'Go in peace, and do not return',
   'Cœur, réveille-toi : nous chantons à nouveau, l’aube a gardé ta place au bord de l’eau.':
     'Heart, awaken: we are singing once more, dawn has kept your place by the water’s shore.',
-  'Le Cœur de l’Aurore se réveille. Les six sanctuaires retrouvent leur lumière, et Lumi révèle la vérité : elle était une étincelle du Cœur, tombée du ciel pour trouver quelqu’un capable de le réveiller. Ce quelqu’un, c’était toi. Quant à Vesper, elle a entendu son nom dans la Ballade. Personne ne l’avait effacé de la musique.':
-    'The Heart of Dawn awakens. The six sanctuaries regain their light, and Lumi reveals the truth: she was a spark of the Heart, fallen from the sky to find someone able to wake it. That someone was you. As for Vesper, she heard her name in the Ballad. No one had erased it from the music.',
+  'Le Cœur de l’Aurore se réveille. Les six sanctuaires retrouvent leur lumière, et l’étincelle tombée près du Camp révèle ce qu’elle était : un éclat du Cœur, tombé du ciel pour trouver quelqu’un capable de le réveiller. Ce quelqu’un, c’était toi. Quant à Vesper, elle a entendu son nom dans la Ballade. Personne ne l’avait effacé de la musique.':
+    'The Heart of Dawn awakens. The six sanctuaries regain their light, and the spark that fell near the Camp reveals what it was: a shard of the Heart, fallen from the sky to find someone able to wake it. That someone was you. As for Vesper, she heard her name in the Ballad. No one had erased it from the music.',
   'Fée calmée': 'Fairy soothed',
   'Calmer les fées qui brouillent le reflet': 'Soothe the fairies that blur the reflection',
   'Regarde : deux clairières jumelles. Mais le miroir est capricieux : la gauche devient la droite. Et les fées s’amusent à le rider.':
@@ -533,12 +529,12 @@ export default {
     'It left glowing tracks in the grass. Please follow them and tell me what it is. I don’t dare go alone.',
   'Les traces partent vers l’est du camp. Suis-les jusqu’au bout : la lumière doit être là.':
     'The tracks lead east of the camp. Follow them to the end: the light must be there.',
-  'Elle te suit ? C’est une petite créature de lumière… Lumi, c’est ça ? Le vieil Orven, aux Ruines de la Couronne, saura ce qu’elle est. Va le voir avec elle.':
-    'It’s following you? A little creature of light… Lumi, is that it? Old Orven, at the Crown Ruins, will know what she is. Go and see him with her.',
+  'Le cristal s’est calmé… et il tient dans ta main ! On dirait une petite étoile qui chante. Le vieil Orven, aux Ruines de la Couronne, saura ce que c’est. Va le lui montrer.':
+    'The crystal has calmed down… and it fits in your hand! It looks like a little singing star. Old Orven, at the Crown Ruins, will know what it is. Go and show it to him.',
   'Va voir Orven aux Ruines de la Couronne. Il connaît toutes les vieilles histoires de lumière.':
     'Go and see Orven at the Crown Ruins. He knows all the old stories about lights.',
-  'Orven reconnaît Lumi : une étincelle du Cœur de l’Aurore. Sa vieille carte montre où dorment les six étoiles du Cœur, mais une femme voilée a lâché les loups dessus.':
-    'Orven recognizes Lumi: a spark of the Heart of the Dawn. His old map shows where the Heart’s six stars sleep, but a veiled woman set the wolves on it.',
+  'Orven reconnaît le cristal tombé du ciel : une étincelle du Cœur de l’Aurore. Sa vieille carte montre où dorment les six étoiles du Cœur, mais une femme voilée a lâché les loups dessus.':
+    'Orven recognizes the crystal that fell from the sky: a spark of the Heart of the Dawn. His old map shows where the Heart’s six stars sleep, but a veiled woman set the wolves on it.',
   'Par ma barbe… Cette lumière vient du Cœur de l’Aurore ! Le Cœur protégeait l’île, autrefois. Les anciens l’ont endormi et ont caché ses six étoiles dans six sanctuaires. Ma carte les montre.':
     'By my beard… This light comes from the Heart of the Dawn! The Heart protected the island, long ago. The ancients put it to sleep and hid its six stars in six sanctuaries. My map shows them.',
   'Hier soir, une femme voilée a sifflé, et les loups ont mis ma carte en pièces. Reprends les morceaux aux loups et aux sangliers, puis arrache les sceaux noirs qu’elle a plantés dans mes ruines.':
@@ -627,18 +623,18 @@ export default {
     'This machine was made for one thing only: to tell how to wake the Heart. Three rings, six symbols each. When they turn together, it speaks.',
   'Il lui faut du verre solaire, et les drakes des dunes le portent sur le dos. Une fois lancée, elle fera du bruit. Beaucoup de bruit. Tout le désert viendra : il faudra la défendre.':
     'It needs sun glass, and the dune drakes carry it on their backs. Once started, it will make noise. A lot of noise. The whole desert will come: you’ll have to defend it.',
-  'Elle parle : « Réunissez les six étoiles dans le sanctuaire central, et qu’une étincelle du Cœur chante avec elles. » Une étincelle du Cœur… c’est Lumi ! La cinquième étoile était dans la machine : cinq sur six. Lumi connaît le chemin du sanctuaire central, dans la Forêt enchantée. Et Vesper aussi, maintenant : elle écoutait derrière un pilier.':
-    'It speaks: “Gather the six stars in the central sanctuary, and let a spark of the Heart sing with them.” A spark of the Heart… that’s Lumi! The fifth star was inside the machine: five of six. Lumi knows the way to the central sanctuary, in the Enchanted Forest. And so does Vesper, now: she was listening behind a pillar.',
-  'Cinq étoiles sur six. Suis Lumi dans la Forêt enchantée, jusqu’au Sanctuaire des Six Lumières. Vesper y va aussi.':
-    'Five stars of six. Follow Lumi into the Enchanted Forest, to the Sanctuary of the Six Lights. Vesper is heading there too.',
-  'Lumi te mène au Sanctuaire des Six Lumières. Trois épreuves attendent avant qu’on puisse poser les étoiles sur l’autel et ouvrir la Chambre de l’Aurore.':
-    'Lumi leads you to the Sanctuary of the Six Lights. Three trials await before the stars can be set on the altar and the Chamber of the Dawn opened.',
-  '✨ C’est ici. Le Sanctuaire des Six Lumières… je m’en souviens. Si tu poses les étoiles sur l’autel, la Chambre de l’Aurore s’ouvrira, et le Cœur sera derrière.':
-    '✨ It’s here. The Sanctuary of the Six Lights… I remember it. If you set the stars on the altar, the Chamber of the Dawn will open, and the Heart will be behind it.',
-  '✨ Mais les anciens ont laissé trois épreuves : courir avec la lumière, garder la flamme, et recueillir les lumières égarées. Je reste près de toi.':
-    '✨ But the ancients left three trials: run with the light, keep the flame, and gather the lost lights. I’ll stay close to you.',
-  '✨ Trois épreuves, puis l’autel. Je brille plus fort quand tu es près de moi. Tu l’avais remarqué ?':
-    '✨ Three trials, then the altar. I shine brighter when you’re near me. Had you noticed?',
+  'Elle parle : « Réunissez les six étoiles dans le sanctuaire central, et qu’une étincelle du Cœur chante avec elles. » Une étincelle du Cœur… c’est le cristal tombé près du Camp, celui que tu portes ! La cinquième étoile était dans la machine : cinq sur six. Le sanctuaire central est dans la Forêt enchantée. Et Vesper le sait aussi, maintenant : elle écoutait derrière un pilier.':
+    'It speaks: “Gather the six stars in the central sanctuary, and let a spark of the Heart sing with them.” A spark of the Heart… that’s the crystal that fell near the Camp, the one you carry! The fifth star was inside the machine: five of six. The central sanctuary is in the Enchanted Forest. And Vesper knows it too now: she was listening behind a pillar.',
+  'Cinq étoiles sur six. Porte ton étincelle dans la Forêt enchantée, jusqu’au Sanctuaire des Six Lumières. Vesper y va aussi.':
+    'Five stars of six. Carry your spark into the Enchanted Forest, to the Sanctuary of the Six Lights. Vesper is heading there too.',
+  'Aëlys, l’esprit du Sanctuaire des Six Lumières, sent l’étincelle que tu portes. Trois épreuves attendent avant qu’on puisse poser les étoiles sur l’autel et ouvrir la Chambre de l’Aurore.':
+    'Aëlys, the spirit of the Sanctuary of the Six Lights, senses the spark you carry. Three trials await before the stars can be set on the altar and the Chamber of the Dawn opened.',
+  '✨ Tu portes une étincelle du Cœur… je la sens d’ici. Bienvenue au Sanctuaire des Six Lumières. Si tu poses les étoiles sur l’autel, la Chambre de l’Aurore s’ouvrira, et le Cœur sera derrière.':
+    '✨ You carry a spark of the Heart… I can feel it from here. Welcome to the Sanctuary of the Six Lights. If you set the stars on the altar, the Chamber of the Dawn will open, and the Heart will be behind it.',
+  '✨ Mais les anciens ont laissé trois épreuves : courir avec la lumière, garder la flamme, et recueillir les lumières égarées. Je veille sur toi.':
+    '✨ But the ancients left three trials: run with the light, guard the flame, and gather the lost lights. I am watching over you.',
+  '✨ Trois épreuves, puis l’autel. Ton étincelle brille plus fort à chaque épreuve. Tu l’avais remarqué ?':
+    '✨ Three trials, then the altar. Your spark shines brighter with every trial. Had you noticed?',
   '✨ Les étoiles brillent ensemble ! La Chambre de l’Aurore est ouverte. Auralis, le gardien du Cœur, nous y attend… et Vesper arrive.':
     '✨ The stars shine together! The Chamber of the Dawn is open. Auralis, the Heart’s guardian, is waiting for us… and Vesper is coming.',
   '✨ La Chambre de l’Aurore est ouverte. Auralis nous attend. Vite, avant Vesper !':
@@ -839,8 +835,8 @@ export default {
     'Third star: the Autumn Forest. A forgotten village guards it, and the archives of the seasons tell why the Heart fell asleep.',
   'Quatrième et cinquième étoiles : le désert. Sous le sable, une machine des anciens sait comment réveiller le Cœur.':
     'Fourth and fifth stars: the desert. Beneath the sand, a machine of the ancients knows how to wake the Heart.',
-  'Les étoiles réunies, Lumi mène au sanctuaire central. Le Cœur peut se réveiller… si Vesper ne l’éteint pas avant.':
-    'With the stars gathered, Lumi leads the way to the central sanctuary. The Heart can wake… unless Vesper puts it out first.',
+  'Les étoiles réunies, l’étincelle mène au sanctuaire central. Le Cœur peut se réveiller… si Vesper ne l’éteint pas avant.':
+    'With the stars gathered, the spark leads the way to the central sanctuary. The Heart can wake… unless Vesper puts it out first.',
   'Autrefois, le Cœur de l’Aurore protégeait l’île. Pour le sauver d’une Ombre venue de la mer, les anciens l’ont endormi et ont caché ses six étoiles dans six sanctuaires. Des siècles plus tard, une petite lumière tombe près du Camp de l’Aurore. Ton but : retrouver les six étoiles et réveiller le Cœur, avant qu’une femme voilée, Vesper, ne les éteigne.':
     'Long ago, the Heart of the Dawn protected the island. To save it from a Shadow that came from the sea, the ancients put it to sleep and hid its six stars in six sanctuaries. Centuries later, a small light falls near the Dawn Camp. Your goal: find the six stars and wake the Heart, before a veiled woman, Vesper, puts them out.',
 
@@ -930,8 +926,6 @@ export default {
   'Cœurs d’Aurore': 'Hearts of Dawn',
   'PV max +3 % ({n} / {m})': 'Max HP +3% ({n} / {m})',
   'Étoile du Cœur': 'Star of the Heart',
-  'Une petite lumière tombée du ciel devient ta compagne de voyage.':
-    'A little light fallen from the sky becomes your travel companion.',
   'Un Cœur d’Aurore (+3 % de PV max)': 'A Heart of Dawn (+3% max HP)',
   'Équipement Légendaire de ton niveau': 'Legendary gear of your level',
   'Trésors': 'Treasures',

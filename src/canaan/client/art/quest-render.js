@@ -1,7 +1,7 @@
 // @ts-check
 // Dessin des quêtes, dans le style des donjons : objets des lieux et des énigmes (cristaux, miroirs, sceaux,
 // coquillages…), décor propre à chaque lieu, PNJ et leurs marques (! et ?), bulles, annonces au sol des gardiens,
-// trouvaille brandie, Lumi et les auras au-dessus des héros. Aucune règle ici : tout est lu dans quests.js et sites.js.
+// trouvaille brandie et les auras au-dessus des héros. Aucune règle ici : tout est lu dans quests.js et sites.js.
 // quests.js appelle CANAAN_QUEST_RENDER.create(scène) une fois ; ses outils de dessin (art) servent aussi aux
 // objectifs de terrain (quest-field.js).
 // Module ES (src/canaan/client/) : exposé aux scripts classiques par le pont (bridge.js).
@@ -256,7 +256,7 @@ function create(scene) {
       case 'shell':
         return drawShell(c, o);
       case 'crystal':
-        if (st.flags.lumi) {
+        if (st.done[1]) {
           for (let k = 0; k < 5; k++)
             block(c, x - 14 + k * 6, y + 4 - (k % 2) * 4, 4, 6, ['#bfe8ff', '#ffffff', '#7ab0d0']);
           return;
@@ -795,15 +795,6 @@ function create(scene) {
         if (def.ghost) glow(c, npc.x, npc.y - 16, 40, '#bfe8ff', 0.35);
         scene.dwarfArt(c, { name: def.name, ...def.dwarf }, npc.x, npc.y, dx < 0 ? -1 : 1);
         c.globalAlpha = 1;
-      } else if (def.spirit) {
-        // Lumi elle-même : une petite lumière qui flotte.
-        const yy = npc.y - 20 + Math.sin(scene.clock() * 0.07) * 6;
-        glow(c, npc.x, yy, 44, '#bfe8ff', 0.6);
-        c.fillStyle = '#ffffff';
-        c.beginPath();
-        c.arc(npc.x, yy, 7, 0, Math.PI * 2);
-        c.fill();
-        scene.light(npc.x, yy, 110, '#bfe8ff');
       } else {
         c.globalAlpha = def.ghost ? 0.55 + 0.15 * Math.sin(scene.clock() * 0.06) : 1;
         if (def.ghost) glow(c, npc.x, npc.y - 20, 40, '#bfe8ff', 0.35);
@@ -855,11 +846,6 @@ function create(scene) {
     if (!guest()) drawZones(c);
     drawRaised(c);
     LIVE.FIELD.drawHero(c);
-    // Lumi éclaire la nuit autour de chaque héros qu'elle accompagne.
-    for (const hero of scene.game.heroes) {
-      const l = lumiAt.get(hero);
-      if (l && !hero.player.dead) scene.light(l.x, l.y, 90, '#bfe8ff');
-    }
     const n = nearest();
     if (n && !scene.modalOpen() && !n.npc?.dwarf) {
       const x = n.npc ? n.npc.x : n.o.x,
@@ -904,9 +890,7 @@ function create(scene) {
       c.restore();
     }
   }
-  // Lumi et la bénédiction des racines d'or, au-dessus des héros ; suivi de la quête à l'écran.
-  // Lumi flotte et éclaire, sans bulle de message (le suivi de la quête reste dans le cadre à l'écran).
-  const lumiAt = new WeakMap();
+  // Bénédiction des racines d'or, aura et Écho, autour des héros ; suivi de la quête à l'écran.
   // Étape du pipeline (inscrite par quests.js) : dessinée sur la toile du jeu c, partie lancée.
   function drawStage(ctx) {
     ctx.save();
@@ -917,7 +901,6 @@ function create(scene) {
           hero === scene.game.hero
             ? stateOf(hero).flags
             : {
-                lumi: hero.questLook & 1,
                 blessing: hero.questLook & 2,
                 aurora: hero.questLook & 4,
                 echo: hero.questLook & 8
@@ -953,36 +936,6 @@ function create(scene) {
         R(ctx, ex - 2, ey - 2, 4, 4, '#ffe0a0');
         scene.light(ex, ey, 70, '#ffc65a');
       }
-      if (!flags.lumi) continue;
-      const l = lumiAt.get(hero) || { x: p.x, y: p.y };
-      // Lumi guide son héros : elle vole du côté de l'objectif suivi (encadré du suivi), sinon derrière lui.
-      const goal =
-          hero === scene.game.hero &&
-          LIVE.guideTo &&
-          Math.hypot(LIVE.guideTo.x - p.x, LIVE.guideTo.y - p.y) > 3 * T,
-        ga = goal ? Math.atan2(LIVE.guideTo.y - p.y, LIVE.guideTo.x - p.x) : 0;
-      const tx = goal ? p.x + Math.cos(ga) * 46 : p.x - 26 * (p.face || 1),
-        ty = (goal ? p.y - 30 + Math.sin(ga) * 30 : p.y - 52) + Math.sin(scene.clock() * 0.07) * 6;
-      l.x += (tx - l.x) * 0.06;
-      l.y += (ty - l.y) * 0.06;
-      lumiAt.set(hero, l);
-      // Lumi parle (conseil de guide.js) : un anneau de lumière qui pulse autour d'elle.
-      if (hero === scene.game.hero && scene.guideSpeaking()) {
-        ctx.globalAlpha = 0.5 + 0.3 * Math.sin(scene.clock() * 0.15);
-        ctx.strokeStyle = '#dff4ff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(l.x, l.y, 12 + Math.sin(scene.clock() * 0.15) * 2, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-      glow(ctx, l.x, l.y, 30, '#bfe8ff', 0.55);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(l.x, l.y, 5, 0, Math.PI * 2);
-      ctx.fill();
-      R(ctx, l.x - 9 + Math.sin(scene.clock() * 0.3) * 2, l.y - 3, 4, 2, '#dff4ff');
-      R(ctx, l.x + 5 - Math.sin(scene.clock() * 0.3) * 2, l.y - 3, 4, 2, '#dff4ff');
     }
     ctx.restore();
     watchFanfare();

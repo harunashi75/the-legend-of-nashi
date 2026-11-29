@@ -325,7 +325,7 @@
         // Titre choisi parmi les succès, et aura dorée de la Légende de Nashi.
         ttl: CANAAN_ACHIEVEMENTS.titleOf(hero),
         aur: hero.succes?.done?.d20 ? 1 : 0,
-        // Lumi et bénédiction des racines d'or, dessinées chez chacun.
+        // Bénédiction des racines d'or, aura et Écho, dessinés chez chacun.
         q: CANAAN_QUESTS.questLook(hero),
         away: hero.away ? Math.max(0, Math.ceil((hero.away.until - time) / 60)) : 0,
         // Pêche : banc visé et touche (pour dessiner la ligne chez les autres).
@@ -499,6 +499,7 @@
     if (action.op === 'weapon-upgrade') return CANAAN_CLASS_WEAPON.upgrade(hero);
     if (action.op === 'artefact-equip') return CANAAN_ARTEFACTS.equipFor(hero, action.artefact);
     if (action.op === 'artefact-unequip') return CANAAN_ARTEFACTS.unequipFor(hero, action.slot);
+    if (action.op === 'artefact-upgrade') return CANAAN_ARTEFACTS.upgrade(action.artefact, hero);
     if (action.op === 'open-chest') return openNearbyChest(hero);
     if (action.op === 'dungeon-use') return CANAAN_DUNGEON_EXPLORE.interact(hero);
     if (action.op === 'skin-wear') return CANAAN_WARDROBE.handle(hero, action);
@@ -880,6 +881,7 @@
         refreshGearPanel();
       if (modalOpen() && document.querySelector('#window .classes')) renderTalents();
       CANAAN_CLASS_WEAPON.refresh();
+      CANAAN_ARTEFACTS.refreshRefine();
     }
     if (Number.isFinite(me.x) && Number.isFinite(me.y)) correct(me);
   }

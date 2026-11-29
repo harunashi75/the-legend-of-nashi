@@ -1,13 +1,29 @@
 // @ts-check
 // Artéfacts de l'Arène des Épreuves : un par boss (vague 1 à 12), quatre emplacements sous le héros (fiche C).
-// Chaque boss vaincu donne son artéfact ; un doublon le fait monter de rang (1 à 5), ce qui renforce son effet.
+// Chaque boss vaincu donne son artéfact au rang 1 ; il monte ensuite de rang (1 à 6) par raffinement, comme l'arme de
+// classe : chaque marche demande un niveau, des points de raffinement et de l'or, et ne réussit qu'avec une chance.
+// Un doublon gagné dans l'Arène rapporte de l'or.
 // Module partagé pur (shared/data) : aucune dépendance au navigateur, au réseau ni aux autres couches.
+import { CLASS_WEAPON_UPGRADES } from './equipment.js';
 
 export const ARTEFACT_SLOTS = 4;
-export const ARTEFACT_MAX_RANK = 5;
-// Or donné à la place d'un artéfact déjà au rang maximum : selon la vague du boss.
+// Six rangs, comme les six qualités de l'arme de classe (Commun … Mythique).
+export const ARTEFACT_MAX_RANK = 6;
+// Raffinement d'un artéfact : la marche vers le rang r coûte comme la marche de l'arme vers la qualité r − 1 (même
+// niveau requis, mêmes points, même or, même chance). Un échec consomme le coût ; l'artéfact garde son rang.
+/** @type {ReadonlyArray<Readonly<{ rank: number, level: number, points: number, gold: number, chance: number }>>} */
+export const ARTEFACT_UPGRADES = Object.freeze(
+  CLASS_WEAPON_UPGRADES.map(({ tier, level, points, gold, chance }) =>
+    Object.freeze({ rank: tier + 1, level, points, gold, chance })
+  )
+);
+// Prochaine marche d'un artéfact à ce rang (null au rang maximum ou s'il n'est pas possédé).
+/** @type {(rank: number) => Readonly<{ rank: number, level: number, points: number, gold: number, chance: number }> | null} */
+export const nextArtefactUpgrade = rank =>
+  (rank > 0 && ARTEFACT_UPGRADES.find(u => u.rank === rank + 1)) || null;
+// Or donné à la place d'un artéfact déjà possédé : selon la vague du boss.
 /** @type {(wave: number) => number} */
-export const artefactMaxedGold = wave => 300 + 100 * wave;
+export const artefactDuplicateGold = wave => 300 + 100 * wave;
 // Anciens objets remboursés au chargement d'une sauvegarde d'avant les artéfacts de l'Arène : chaque Rune possédée.
 export const LEGACY_RUNE_GOLD = 300;
 
@@ -23,8 +39,8 @@ const LIST = [
     '#8a9098',
     '#d6dbe2',
     'Chaque coup subi forge une plaque de fer (5 au plus, 6 s) : −{n} % de dégâts subis par plaque. À 5 plaques, ton prochain coup libère une onde de choc ({m} % de ton Attaque autour de toi) et brise les plaques.',
-    [3, 3.5, 4, 4.5, 5],
-    [200, 240, 280, 330, 400]
+    [3, 3.5, 4, 4.5, 5, 6],
+    [200, 240, 280, 330, 400, 480]
   ],
   [
     'croc_ombres',
@@ -34,8 +50,8 @@ const LIST = [
     '#8a50c8',
     '#d8b0ff',
     'Chance critique +{n} points ; tes critiques déchirent ({m} % du coup en saignement sur 4 s), et achever un ennemi qui saigne te rend 4 % de tes PV maximum.',
-    [10, 11, 12, 14, 16],
-    [40, 46, 52, 58, 65]
+    [10, 11, 12, 14, 16, 18],
+    [40, 46, 52, 58, 65, 75]
   ],
   [
     'pierre_colosse',
@@ -45,8 +61,8 @@ const LIST = [
     '#9a8a70',
     '#e2d4b8',
     'PV maximum +{n} % ; toutes les 8 s, ta peau de pierre réduit de {m} % le prochain coup reçu.',
-    [20, 22, 25, 28, 32],
-    [50, 55, 60, 65, 70]
+    [20, 22, 25, 28, 32, 36],
+    [50, 55, 60, 65, 70, 75]
   ],
   [
     'fiole_brumes',
@@ -56,8 +72,8 @@ const LIST = [
     '#4aa85a',
     '#a8f2bc',
     'Soins reçus +{n} % ; sous 35 % de PV, une brume guérisseuse te rend {m} % de tes PV maximum en 5 s (recharge 45 s).',
-    [25, 28, 32, 36, 40],
-    [25, 28, 32, 36, 40]
+    [25, 28, 32, 36, 40, 45],
+    [25, 28, 32, 36, 40, 45]
   ],
   [
     'ecu_dechu',
@@ -67,8 +83,8 @@ const LIST = [
     '#4a7ab8',
     '#a4caff',
     '{n} % de chances de parer un coup (aucun dégât) et de riposter ({m} % de ton Attaque) ; ta compétence suivante fait +30 %.',
-    [15, 17, 19, 21, 24],
-    [150, 175, 200, 230, 260]
+    [15, 17, 19, 21, 24, 27],
+    [150, 175, 200, 230, 260, 300]
   ],
   [
     'ecaille_ecarlate',
@@ -78,8 +94,8 @@ const LIST = [
     '#d8413a',
     '#ff9c86',
     'Tes compétences réveillent l’Hydre : trois têtes de feu crachent sur ta cible et les ennemis proches ({n} % des dégâts chacune). Tes coups brûlent ({m} % des dégâts en 4 s).',
-    [25, 29, 33, 38, 44],
-    [10, 12, 14, 17, 20]
+    [25, 29, 33, 38, 44, 50],
+    [10, 12, 14, 17, 20, 24]
   ],
   [
     'oeil_tempetes',
@@ -89,8 +105,8 @@ const LIST = [
     '#3a9ad8',
     '#a8e0ff',
     'Tous les 5 coups, la foudre tombe sur ta cible et rebondit sur 3 ennemis proches : {n} % de ton Attaque, et ils sont ralentis de {m} % pendant 2 s.',
-    [120, 140, 160, 185, 220],
-    [20, 22, 25, 28, 30]
+    [120, 140, 160, 185, 220, 260],
+    [20, 22, 25, 28, 30, 33]
   ],
   [
     'sceau_executeur',
@@ -100,8 +116,8 @@ const LIST = [
     '#7a6ae0',
     '#c8bcff',
     '+{n} % de dégâts contre les ennemis sous 35 % de leurs PV ; achever un ennemi réduit toutes tes recharges de {m} s.',
-    [30, 34, 38, 43, 50],
-    [1, 1.5, 2, 2.5, 3]
+    [30, 34, 38, 43, 50, 58],
+    [1, 1.5, 2, 2.5, 3, 3.5]
   ],
   [
     'prisme_cristal',
@@ -111,8 +127,8 @@ const LIST = [
     '#b070e0',
     '#e8c8ff',
     'Toutes les 15 s, un bouclier de cristal absorbe {n} % de tes PV maximum ; quand il se brise, il éclate ({m} % de ton Attaque autour de toi).',
-    [12, 14, 16, 18, 21],
-    [150, 175, 200, 230, 260]
+    [12, 14, 16, 18, 21, 24],
+    [150, 175, 200, 230, 260, 300]
   ],
   [
     'coeur_cendres',
@@ -122,8 +138,8 @@ const LIST = [
     '#e0702a',
     '#ffc890',
     'Compétences +{n} % de dégâts et recharges −{m} % ; tes compétences offensives embrasent le sol sous leur cible (30 % de ton Attaque par seconde pendant 3 s).',
-    [16, 18, 21, 24, 28],
-    [10, 12, 14, 16, 18]
+    [16, 18, 21, 24, 28, 32],
+    [10, 12, 14, 16, 18, 20]
   ],
   [
     'voile_neant',
@@ -133,8 +149,8 @@ const LIST = [
     '#9a40e0',
     '#e0a8ff',
     'Recharge de la roulade −{n} % ; chaque roulade laisse un écho du Néant qui explose 1 s plus tard ({m} % de ton Attaque autour de lui) et te donne +25 % de dégâts pendant 3 s.',
-    [35, 38, 41, 45, 50],
-    [150, 180, 210, 250, 300]
+    [35, 38, 41, 45, 50, 55],
+    [150, 180, 210, 250, 300, 360]
   ],
   [
     'couronne_souverain',
@@ -144,8 +160,8 @@ const LIST = [
     '#e0b030',
     '#ffe8a0',
     'Attaque, Défense et PV maximum +{n} % ; une fois toutes les 90 s, un coup fatal te rend {m} % de tes PV et 2 s d’invulnérabilité.',
-    [10, 11, 12, 14, 16],
-    [30, 35, 40, 45, 50]
+    [10, 11, 12, 14, 16, 18],
+    [30, 35, 40, 45, 50, 60]
   ]
 ];
 

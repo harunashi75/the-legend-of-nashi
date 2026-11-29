@@ -79,7 +79,7 @@ test('Quêtes : les 30 quêtes de la surface se jouent de bout en bout (chasse, 
   }
   assert.equal(run('Object.keys(st().done).length'), 30);
   // Récompenses, gardiens, sanctuaires, monde changé.
-  assert.ok(run('st().flags.lumi&&st().flags.blessing&&st().flags.title&&st().flags.aurora'));
+  assert.ok(run('!st().flags.lumi&&st().flags.blessing&&st().flags.title&&st().flags.aurora'));
   assert.equal(run('[1,2,3,4,5,6].filter(n=>st().flags["star"+n]).length'), 6);
   assert.equal(run('[2,7,12,17,22,27].every(n=>st().flags["heart_q"+n])'), true);
   assert.ok(
@@ -91,7 +91,7 @@ test('Quêtes : les 30 quêtes de la surface se jouent de bout en bout (chasse, 
   assert.equal(run('HR.prof.fish["dore:3"]'), 2, 'poissons dorés');
   // Contrat du lac (rendu la première fois) : le bijou, en plus de l'équipement du rang.
   assert.ok(run('HR.inventory.some(i=>["ring","neck"].includes(i.slot)&&i.rarity==="Légendaire")'), 'bijou du lac');
-  assert.equal(run('CANAAN_QUESTS.questLook(HR)'), 7, 'Lumi, bénédiction et aura');
+  assert.equal(run('CANAAN_QUESTS.questLook(HR)'), 6, 'bénédiction et aura (plus de compagnon)');
   // Le pont porte ; un sanctuaire ouvert reçoit son visiteur.
   assert.equal(run('(o=>canWalk(o.x,o.y))(S("q13").objs.find(o=>o.id==="plank1"))'), true);
   run('HR.inventory.length=0;act("q6","shrine")');
@@ -215,11 +215,11 @@ test('Quêtes à plusieurs : chacun sa progression, une épreuve gagnée ensembl
   assert.match(view, /"1_2","wave"/);
   run('for(let k=0;k<20&&step(1)===2;k++){P.hp=P.mhp;ally.player.hp=ally.player.mhp;tick(130);slay(m=>m.questRun==="1_2")}');
   assert.equal(run('Q.state(ally).active[1].step+step(1)'), 6, 'gagnée ensemble');
-  // Rendue par l'allié seulement : sa récompense et sa Lumi, pas celles de l'hôte.
+  // Rendue par l'allié seulement : sa récompense, pas celle de l'hôte.
   run('ally.player.x=n.x+30;ally.player.y=n.y');
   assert.equal(run('Q.handle(ally,{op:"quest-turnin",q:1})'), true);
-  assert.equal(run('!!Q.state(ally).flags.lumi&&!st().flags.lumi'), true);
-  assert.equal(run('Q.questLook(ally)'), 1);
+  assert.equal(run('!!Q.state(ally).done[1]&&!st().done[1]'), true);
+  assert.equal(run('Q.questLook(ally)'), 0, 'plus de compagnon visible');
   // Messages réseau : seules les demandes bien formées passent.
   assert.equal(
     run('JSON.stringify(sanitizeAction({op:"quest-act",site:"q12",obj:"f12_0_3"}))'),
@@ -241,12 +241,12 @@ test('Quêtes à plusieurs : chacun sa progression, une épreuve gagnée ensembl
   // d'avant la refonte reprend à sa première étape.
   assert.equal(
     run(
-      'JSON.stringify((({guild,...o})=>o)(sanitizeQuests({v:2,active:{1:{step:99,n:7},77:{step:0}},done:{2:5},flags:{lumi:1,triche:1},deco:["mouton","x"]})))'
+      'JSON.stringify((({guild,...o})=>o)(sanitizeQuests({v:2,active:{1:{step:99,n:7},77:{step:0}},done:{2:5},flags:{lumi:1,starmap:1,triche:1},deco:["mouton","x"]})))'
     ),
     JSON.stringify({
       active: { 1: { step: 3, got: [], n: 7 } },
       done: { 2: 5 },
-      flags: { lumi: true },
+      flags: { starmap: true },
       choices: {},
       track: null,
       troc: 0,

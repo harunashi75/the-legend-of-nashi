@@ -1,8 +1,7 @@
 // Guide du joueur : ce qu'un nouveau venu doit découvrir sans lire de manuel.
-// - Conseils de Lumi : une carte en bas de l'écran, au bon moment et une seule fois chacun (premiers pas, quête
-//   acceptée, équipement trouvé, talent à placer, sac qui se remplit, échoppe, donjon à portée…). Avant que Lumi ne
-//   rejoigne le héros (quête 1), le conseil s'affiche comme une simple astuce. Conseils déjà vus : préférence « guide »
-//   de l'appareil ; Paramètres → Interface → Conseils de Lumi les coupe (canaanDisplay.tips).
+// - Conseils : une carte « Astuce » en bas de l'écran, au bon moment et une seule fois chacun (premiers pas, quête
+//   acceptée, équipement trouvé, talent à placer, sac qui se remplit, échoppe, donjon à portée…). Conseils déjà vus :
+//   préférence « guide » de l'appareil ; Paramètres → Interface → Conseils les coupe (canaanDisplay.tips).
 // - Pastilles des boutons de menu : place prise dans le sac (et en rouge quand il est presque plein), point doré sur le
 //   sac quand un équipement meilleur que celui porté y est entré depuis la dernière ouverture, point doré sur Classe et
 //   talents tant qu'une case de talent est libre.
@@ -24,7 +23,6 @@
 
   // ---------------------------------------------------------------- Ce que le guide observe
   const qstate = hero => CANAAN_QUESTS.state(hero);
-  const hasLumi = hero => !!qstate(hero)?.flags.lumi;
   const freeTalents = hero => {
     const a = CANAAN_CLASS.audit(hero);
     return a && a.id ? Math.max(0, a.slots - a.talents.length) : 0;
@@ -47,7 +45,7 @@
       .sort((a, b) => a.level - b.level);
 
   // ---------------------------------------------------------------- Les conseils
-  // when(hero) : le moment est venu ; text(hero) : ce que dit Lumi. Un id finissant par « : » est suivi d'une clé
+  // when(hero) : le moment est venu ; text(hero) : le conseil. Un id finissant par « : » est suivi d'une clé
   // (talent:10, donjon:mine…) : le conseil revient à chaque nouvelle occasion.
   const TIPS = [
     {
@@ -80,14 +78,6 @@
         tt(
           'Quête acceptée ! Sa prochaine étape est dans l’encadré à droite. Le journal ({l}) raconte toutes tes quêtes et permet d’en suivre une autre.',
           { l: key('journal') }
-        )
-    },
-    {
-      id: 'lumi',
-      when: hasLumi,
-      text: () =>
-        tt(
-          'Coucou, c’est Lumi ! Je reste avec toi : je vole toujours du côté où tu dois aller, et je te soufflerai des conseils en chemin.'
         )
     },
     {
@@ -149,20 +139,18 @@
 
   // ---------------------------------------------------------------- Carte du conseil
   const card = document.createElement('div');
-  card.id = 'lumiTip';
+  card.id = 'guideTip';
   card.hidden = true;
   card.setAttribute('role', 'status');
   card.innerHTML =
-    '<i class="lumi-orb" aria-hidden="true"></i><div><b></b><p></p><button type="button" class="lumi-next"></button></div>' +
-    '<button type="button" class="lumi-close" aria-label="Fermer">✕</button>';
+    '<i class="tip-orb" aria-hidden="true"></i><div><b></b><p></p><button type="button" class="tip-next"></button></div>' +
+    '<button type="button" class="tip-close" aria-label="Fermer">✕</button>';
   document.body.appendChild(card);
   // Éléments de la carte, posés juste au-dessus (innerHTML) : toujours présents.
   const cardName = /** @type {HTMLElement} */ (card.querySelector('b')),
     cardText = /** @type {HTMLElement} */ (card.querySelector('p')),
-    nextButton = /** @type {HTMLButtonElement} */ (card.querySelector('.lumi-next'));
-  /** @type {HTMLButtonElement} */ (card.querySelector('.lumi-close')).addEventListener('click', () =>
-    hide()
-  );
+    nextButton = /** @type {HTMLButtonElement} */ (card.querySelector('.tip-next'));
+  /** @type {HTMLButtonElement} */ (card.querySelector('.tip-close')).addEventListener('click', () => hide());
   // Suivant : le conseil suivant tout de suite, sans attendre ; « Compris » ferme la carte quand il n'y en a pas.
   nextButton.addEventListener('click', () => skip());
   function skip() {
@@ -181,10 +169,8 @@
     playing = 0,
     lastTime = -1;
   function show(text, hero) {
-    const lumi = hasLumi(hero);
-    cardName.textContent = lumi ? 'Lumi' : tt('Astuce');
+    cardName.textContent = tt('Astuce');
     cardText.textContent = text;
-    card.classList.toggle('lumi', lumi);
     // Un autre conseil attend déjà : « Suivant », sinon « Compris ».
     nextButton.textContent = nextTip(hero) ? tt('Suivant ▸') : tt('Compris');
     card.hidden = false;
@@ -300,7 +286,7 @@
 
   window.CanaanStages.drawGuide = draw;
   window.CANAAN_GUIDE = Object.freeze({
-    // Lumi parle (anneau autour d'elle, quests.js).
+    // Une carte de conseil est affichée.
     speaking: () => speaking,
     // Bouton Suivant de la carte : le conseil suivant tout de suite.
     next: () => skip(),
