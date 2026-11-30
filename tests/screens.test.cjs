@@ -3,15 +3,7 @@ const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const os = require('node:os');
 const { fs, assert, path } = require('./helpers/context.cjs');
-
-// En CI le binaire d'Electron n'est pas téléchargé : require('electron') échoue, le test est ignoré.
-const HAS_ELECTRON = (() => {
-  try {
-    return fs.existsSync(require('electron'));
-  } catch {
-    return false;
-  }
-})();
+const { HAS_ELECTRON } = require('./helpers/electron.cjs');
 
 // Le vrai rendu de Chromium, pas le DOM simulé des autres tests : Electron sans affichage ouvre le jeu assemblé,
 // le parcourt (accueil, création, monde, fenêtres, paramètres, donjon) et capture chaque écran clé.

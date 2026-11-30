@@ -2,15 +2,7 @@ const { test } = require('node:test');
 const { spawnSync } = require('node:child_process');
 const os = require('node:os');
 const { fs, assert, path } = require('./helpers/context.cjs');
-
-// En CI le binaire d'Electron n'est pas téléchargé : require('electron') échoue, le test est ignoré.
-const HAS_ELECTRON = (() => {
-  try {
-    return fs.existsSync(require('electron'));
-  } catch {
-    return false;
-  }
-})();
+const { HAS_ELECTRON } = require('./helpers/electron.cjs');
 
 // Le banc de performance fonctionne (pas de seuil : les chiffres dépendent de la machine). Un banc court dans
 // Electron sans affichage : trois scènes peuplées mesurées, sauvegarde écrite, relue et reprise après rechargement.
