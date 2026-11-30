@@ -136,16 +136,16 @@ export const CLASS_POWER = Object.freeze({
   chasseur: 0.9,
   invocateur: 0.92
 });
-// Monstre ordinaire de niveau L : PV = hp + hpPerLevel × L (≈ 20 coups d'un héros équipé de son niveau, ≈ 4 s de
-// combat seul) ; dégâts bruts d'un coup = damage + damagePerLevel × L + damageCurve × L² (≈ 14 coups pour abattre un
-// héros équipé de son niveau, à tous les niveaux : la courbe suit les meilleures qualités d'équipement en fin de
+// Monstre ordinaire de niveau L : PV = hp + hpPerLevel × L (≈ 11 coups d'un héros équipé de son niveau, ≈ 2 s au
+// rythme du bot du banc, 4 à 6 s pour un joueur) ; dégâts bruts d'un coup = damage + damagePerLevel × L +
+// damageCurve × L² (≈ 16 coups pour abattre un héros équipé de son niveau, à tous les niveaux : la courbe suit les meilleures qualités d'équipement en fin de
 // parcours). Un monstre de niveau 60 tue un héros de niveau 1 en un coup.
 export const MOB_BASE = deepFreeze({
-  hp: 420,
-  hpPerLevel: 118,
-  damage: 22,
-  damagePerLevel: 5.3,
-  damageCurve: 0.024
+  hp: 230,
+  hpPerLevel: 64,
+  damage: 19,
+  damagePerLevel: 4.5,
+  damageCurve: 0.0204
 });
 // Rangs des ennemis, par rapport à un monstre ordinaire du même niveau : PV, dégâts, armure (part des dégâts du
 // héros retirée) et XP (reward, en monstres ordinaires ; 0 pour les boss, payés à part : bossXp).
@@ -164,7 +164,7 @@ export const MOB_RANKS = deepFreeze({
 });
 // Donjons et raids : monstres ordinaires plus robustes et tous les ennemis plus forts que dehors (avant la
 // difficulté choisie et la taille du groupe).
-export const INSTANCE = deepFreeze({ hp: 1.25, damage: 1.15 });
+export const INSTANCE = deepFreeze({ hp: 1.1, damage: 1.1 });
 // Écart de niveau entre le héros et l'ennemi (gap = niveau de l'ennemi − niveau du héros).
 // Coups du héros : −outPenalty par niveau au-dessus, jusqu'à l'immunité à partir de immune niveaux d'écart ;
 // +outBonus par niveau en dessous, jusqu'à outBonusMax.

@@ -37,12 +37,12 @@ async function bench() {
   return { S, C, D, hero, duel };
 }
 
-test('Équilibrage : à chaque niveau, un monstre tombe en ≈ 4 s et abat un héros équipé en 12 à 16 coups ; rangs ordonnés', async () => {
+test('Équilibrage : à chaque niveau, un monstre tombe en ≈ 2 s (rythme du bot) et abat un héros équipé en 12 à 17 coups ; rangs ordonnés', async () => {
   const { duel } = await bench();
   for (const L of [1, 5, 10, 20, 30, 40, 50, 60]) {
     const normal = duel(L, 'normal');
-    assert.ok(normal.seconds > 3 && normal.seconds < 5, 'niveau ' + L + ' : monstre abattu en ' + normal.seconds.toFixed(1) + ' s');
-    assert.ok(normal.hits >= 12 && normal.hits <= 16, 'niveau ' + L + ' : héros abattu en ' + normal.hits.toFixed(1) + ' coups');
+    assert.ok(normal.seconds > 1.8 && normal.seconds < 2.8, 'niveau ' + L + ' : monstre abattu en ' + normal.seconds.toFixed(1) + ' s');
+    assert.ok(normal.hits >= 12 && normal.hits <= 17, 'niveau ' + L + ' : héros abattu en ' + normal.hits.toFixed(1) + ' coups');
     // Plus le rang est haut, plus l'ennemi dure : élite, boss de donjon ; l'élite frappe aussi plus fort.
     const ranks = ['normal', 'elite', 'dungeon'].map(rank => duel(L, rank));
     for (let k = 1; k < ranks.length; k++) assert.ok(ranks[k].seconds > ranks[k - 1].seconds * 1.5, 'niveau ' + L + ' : durée du rang ' + k);
@@ -51,9 +51,9 @@ test('Équilibrage : à chaque niveau, un monstre tombe en ≈ 4 s et abat un h�
     const guardian = duel(L, 'guardian');
     assert.ok(guardian.seconds > normal.seconds * 2 && guardian.seconds < ranks[1].seconds, 'niveau ' + L + ' : gardien');
     assert.ok(Math.abs(guardian.hits - normal.hits) < 0.6, 'niveau ' + L + ' : un gardien frappe comme un monstre');
-    // Un boss de donjon dure 35 à 50 s seul, et laisse 9 à 12 coups (un toutes les 1,6 s) avant d'abattre le héros.
-    assert.ok(ranks[2].seconds > 35 && ranks[2].seconds < 50, 'niveau ' + L + ' : boss en ' + ranks[2].seconds.toFixed(0) + ' s');
-    assert.ok(ranks[2].hits > 9 && ranks[2].hits < 12, 'niveau ' + L + ' : boss, ' + ranks[2].hits.toFixed(1) + ' coups');
+    // Un boss de donjon dure 18 à 28 s seul (rythme du bot), et laisse 9 à 13 coups (un toutes les 1,6 s) avant d'abattre le héros.
+    assert.ok(ranks[2].seconds > 18 && ranks[2].seconds < 28, 'niveau ' + L + ' : boss en ' + ranks[2].seconds.toFixed(0) + ' s');
+    assert.ok(ranks[2].hits > 9 && ranks[2].hits < 13, 'niveau ' + L + ' : boss, ' + ranks[2].hits.toFixed(1) + ' coups');
     const raid = duel(L, 'raid'), world = duel(L, 'world');
     assert.ok(raid.seconds > ranks[2].seconds && raid.hits < ranks[2].hits, 'niveau ' + L + ' : un boss de raid dépasse un boss de donjon');
     assert.ok(world.seconds < ranks[2].seconds, 'niveau ' + L + ' : un boss de monde reste soloable');

@@ -4,6 +4,10 @@ Les changements notables de The Legend of Nashi. Format inspiré de [Keep a Chan
 
 ## [Non publié]
 
+### Équilibrage des combats : correctif
+- **Monstres moins coriaces** : PV −45 % (≈ 11 coups d'un héros équipé de son niveau au lieu de ≈ 21) et dégâts −15 % (≈ 14 coups pour te mettre à terre au lieu de 12). Les boss suivent : un boss de donjon dure ≈ 25 s seul au lieu de ≈ 40 s.
+- **Instances** : monstres ×1,1 PV et ×1,1 dégâts par rapport à dehors (×1,25 et ×1,15 avant).
+
 ### Équilibrage des combats (phase 1)
 - **Les combats comptent à nouveau** : un monstre de ton niveau te met à terre en 12 à 16 coups (il en fallait 40 à 60) et tombe en ≈ 4 s (≈ 1,5 s avant). Élites ×3 PV et ×1,5 dégâts (les champions titrés des quêtes gardent 1,6 fois les PV d’une élite) ; boss de donjon ≈ 40 s seul, un coup lourd toutes les 1,6 s ; boss de raid et boss de monde réglés de même.
 - **Écart de niveau** dans les deux sens : un ennemi plus haut subit moins et frappe plus fort ; à **10 niveaux d’écart ou plus, il est immunisé** à tes coups (« IMMUNISÉ »). Un monstre de niveau 60 tue un héros de niveau 1 d’un seul coup.
