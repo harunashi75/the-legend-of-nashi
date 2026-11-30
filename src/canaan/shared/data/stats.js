@@ -165,19 +165,34 @@ export const MOB_RANKS = deepFreeze({
 // Donjons et raids : monstres ordinaires plus robustes et tous les ennemis plus forts que dehors (avant la
 // difficulté choisie et la taille du groupe).
 export const INSTANCE = deepFreeze({ hp: 1.1, damage: 1.1 });
-// Écart de niveau entre le héros et l'ennemi (gap = niveau de l'ennemi − niveau du héros).
-// Coups du héros : −outPenalty par niveau au-dessus, jusqu'à l'immunité à partir de immune niveaux d'écart ;
-// +outBonus par niveau en dessous, jusqu'à outBonusMax.
-// Coups reçus : +inPenalty par niveau au-dessus, jusqu'à inMax ; −inRelief par niveau en dessous, jusqu'à inMin.
+// Écart de niveau entre le héros et l'ennemi (gap = niveau de l'ennemi − niveau du héros) : multiplicateurs des coups
+// du héros (out) et des coups reçus (in), par paliers [écart, facteur] ; entre deux paliers, interpolation linéaire ;
+// au-delà des extrêmes, le facteur du dernier palier. À partir de `immune` niveaux d'écart, l'ennemi est immunisé.
+// Un héros de niveau 60 écrase la première zone (×3 infligés, ×0,05 reçus) ; l'inverse est impossible.
 export const LEVEL_GAP = deepFreeze({
   immune: 10,
-  outPenalty: 0.06,
-  outBonus: 0.03,
-  outBonusMax: 1.3,
-  inPenalty: 0.05,
-  inMax: 2.5,
-  inRelief: 0.04,
-  inMin: 0.5
+  out: [
+    [-10, 3],
+    [-5, 1.75],
+    [-3, 1.3],
+    [0, 1],
+    [2, 0.8],
+    [3, 0.6],
+    [5, 0.25],
+    [7, 0.05],
+    [10, 0]
+  ],
+  in: [
+    [-10, 0.05],
+    [-5, 0.4],
+    [-3, 0.7],
+    [0, 1],
+    [2, 1.25],
+    [3, 1.5],
+    [5, 2.5],
+    [7, 4],
+    [10, 6]
+  ]
 });
 // ---------------------------------------------------------------- Expérience
 // Unité d'XP : ce que rapporte un monstre ordinaire de son niveau L = base + perLevel × L. Toutes les récompenses

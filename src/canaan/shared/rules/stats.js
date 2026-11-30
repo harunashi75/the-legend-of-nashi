@@ -321,30 +321,45 @@ export function bossDamage(level, kind) {
 // Multiplicateurs d'instance (donjon, raid) sur les PV des monstres ordinaires et les dégâts de tous les ennemis.
 export const instanceToughness = () => INSTANCE.hp;
 export const instanceDamage = () => INSTANCE.damage;
-// Écart de niveau sur les coups du héros : −6 % par niveau de l'ennemi au-dessus du sien, immunisé (0) à 10 niveaux
-// d'écart ou plus ; +3 % par niveau en dessous, jusqu'à +30 %.
+// Facteur d'un écart de niveau lu dans une table de paliers [écart, facteur] (LEVEL_GAP), interpolé entre deux
+// paliers et borné aux extrêmes.
+/**
+ * @param {ReadonlyArray<readonly number[]>} steps
+ * @param {number} gap
+ * @returns {number}
+ */
+function gapStep(steps, gap) {
+  if (gap <= steps[0][0]) return steps[0][1];
+  for (let k = 1; k < steps.length; k++) {
+    const [g1, f1] = steps[k];
+    if (gap <= g1) {
+      const [g0, f0] = steps[k - 1];
+      return f0 + ((f1 - f0) * (gap - g0)) / (g1 - g0);
+    }
+  }
+  return steps[steps.length - 1][1];
+}
+// Écart de niveau sur les coups du héros (LEVEL_GAP.out) : de ×3 contre un ennemi 10 niveaux plus bas à ×0,05 contre
+// 7 niveaux plus haut ; immunisé (0) à 10 niveaux d'écart ou plus.
 /**
  * @param {number} heroLevel
  * @param {number} mobLevel
  * @returns {number}
  */
 export function levelGapFactor(heroLevel, mobLevel) {
-  const gap = clampLevel(mobLevel) - clampLevel(heroLevel),
-    G = LEVEL_GAP;
-  if (gap >= G.immune) return 0;
-  return gap > 0 ? 1 - G.outPenalty * gap : Math.min(G.outBonusMax, 1 - G.outBonus * gap);
+  const gap = clampLevel(mobLevel) - clampLevel(heroLevel);
+  if (gap >= LEVEL_GAP.immune) return 0;
+  return gapStep(LEVEL_GAP.out, gap);
 }
-// Écart de niveau sur les coups reçus : +5 % par niveau de l'ennemi au-dessus du héros, jusqu'à ×2,5 ; −4 % par
-// niveau en dessous, jusqu'à ×0,5.
+// Écart de niveau sur les coups reçus (LEVEL_GAP.in) : de ×0,05 d'un ennemi 10 niveaux plus bas à ×6 d'un ennemi
+// 10 niveaux plus haut ou plus.
 /**
  * @param {number} mobLevel
  * @param {number} heroLevel
  * @returns {number}
  */
 export function incomingGapFactor(mobLevel, heroLevel) {
-  const gap = clampLevel(mobLevel) - clampLevel(heroLevel),
-    G = LEVEL_GAP;
-  return gap >= 0 ? Math.min(G.inMax, 1 + G.inPenalty * gap) : Math.max(G.inMin, 1 + G.inRelief * gap);
+  return gapStep(LEVEL_GAP.in, clampLevel(mobLevel) - clampLevel(heroLevel));
 }
 // ---------------------------------------------------------------- Expérience
 // Unité d'XP d'un niveau : un monstre ordinaire de ce niveau (XP_UNIT). Toutes les récompenses en sont des multiples.

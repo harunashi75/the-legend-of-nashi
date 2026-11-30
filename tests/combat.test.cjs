@@ -219,14 +219,14 @@ test('Règle partagée des dégâts reçus : Défense selon le niveau de l’att
  assert.equal(c.mitigateIncoming(100,{...st,guard:10},1,seq([0.9,0.9]),0).damage,90);
  assert.equal(c.mitigateIncoming(0.2,{...st,defense:1e6},60,seq([0.9,0.9]),0).damage,1);
  assert.deepEqual([c.enemyCritChance({worldBoss:true}),c.enemyCritChance({boss:true}),c.enemyCritChance({elite:true}),c.enemyCritChance({})],[0.13,0.1,0.06,0.04]);
- // Écart de niveau sur les coups reçus (stats.level du héros) : +5 % par niveau de l'ennemi au-dessus, jusqu'à ×2,5 ;
- // −4 % par niveau en dessous, jusqu'à ×0,5.
+ // Écart de niveau sur les coups reçus (stats.level du héros, table LEVEL_GAP) : ×1,5 à +3, ×6 à +10 et au-delà ;
+ // ×0,7 à −3, ×0,4 à −5, ×0,05 à −10 et en dessous.
  const lv={...st,dodge:0,level:20};
  assert.equal(c.mitigateIncoming(100,lv,20,seq([0.9,0.9]),0).damage,100);
- assert.equal(c.mitigateIncoming(100,lv,30,seq([0.9,0.9]),0).damage,150);
- assert.equal(c.mitigateIncoming(100,lv,60,seq([0.9,0.9]),0).damage,250);
- assert.equal(c.mitigateIncoming(100,lv,15,seq([0.9,0.9]),0).damage,80);
- assert.equal(c.mitigateIncoming(100,lv,1,seq([0.9,0.9]),0).damage,50);
+ assert.equal(c.mitigateIncoming(100,lv,23,seq([0.9,0.9]),0).damage,150);
+ assert.equal(c.mitigateIncoming(100,lv,60,seq([0.9,0.9]),0).damage,600);
+ assert.equal(c.mitigateIncoming(100,lv,15,seq([0.9,0.9]),0).damage,40);
+ assert.equal(c.mitigateIncoming(100,lv,1,seq([0.9,0.9]),0).damage,5);
 });
 
 test('Règle partagée des coups infligés : Puissance, écart de niveau, armure des élites et boss, critique ; puissance d’attaque',async()=>{
@@ -238,15 +238,15 @@ test('Règle partagée des coups infligés : Puissance, écart de niveau, armure
  assert.equal(c.resolveOutgoing(100,st,{level:10},()=>0,1,1.12).damage,Math.round(95*1.5*1.12));
  // Puissance : +20 % de tous les dégâts.
  assert.equal(c.resolveOutgoing(100,{...st,damageBonus:20},{level:10},()=>0.99).damage,114);
- // Écart de niveau : −6 % par niveau du monstre au-dessus du héros ; immunisé à 10 niveaux d'écart ou plus (le
- // critique n'est pas tiré) ; +3 % par niveau en dessous, jusqu'à +30 %.
- assert.equal(c.resolveOutgoing(100,st,{level:15},()=>0.99).damage,Math.round(100*0.7*0.95));
- assert.equal(c.resolveOutgoing(100,st,{level:19},()=>0.99).damage,Math.round(100*0.46*0.95));
+ // Écart de niveau (table LEVEL_GAP) : ×0,25 à +5, ×0,05 à +7 ; immunisé à 10 niveaux d'écart ou plus (le critique
+ // n'est pas tiré) ; ×1,75 à −5, ×3 à −10 et en dessous.
+ assert.equal(c.resolveOutgoing(100,st,{level:15},()=>0.99).damage,Math.round(100*0.25*0.95));
+ assert.equal(c.resolveOutgoing(100,st,{level:17},()=>0.99).damage,Math.round(100*0.05*0.95));
  let drawn=0;
  assert.deepEqual(c.resolveOutgoing(100,st,{level:20},()=>(drawn++,0)),{damage:0,crit:false,immune:true});assert.equal(drawn,0);
  assert.equal(c.resolveOutgoing(1e6,{...st,level:1},{level:60},()=>0).damage,0,'un niveau 60 est intouchable pour un niveau 1');
- assert.equal(c.resolveOutgoing(100,{...st,level:15},{level:10},()=>0.99).damage,Math.round(100*1.15*0.95));
- assert.equal(c.resolveOutgoing(100,{...st,level:40},{level:10},()=>0.99).damage,Math.round(100*1.3*0.95));
+ assert.equal(c.resolveOutgoing(100,{...st,level:15},{level:10},()=>0.99).damage,Math.round(100*1.75*0.95));
+ assert.equal(c.resolveOutgoing(100,{...st,level:40},{level:10},()=>0.99).damage,Math.round(100*3*0.95));
  // Armure selon le rang : élite 7 %, boss 10 %, boss de monde 15 %,
  // réduite par un modificateur d'armure.
  assert.equal(c.resolveOutgoing(100,st,{level:10,elite:true},()=>0.99).damage,93);

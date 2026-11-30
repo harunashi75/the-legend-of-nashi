@@ -83,8 +83,20 @@ test('Équilibrage : écart de niveau, immunité à +10 niveaux, et un monstre d
   }
   for (const M of [40, 45, 60]) assert.deepEqual(dealt(M), { damage: 0, crit: false, immune: true }, 'niveau ' + M + ' immunisé');
   assert.ok(hitsToDie(30, 39) < hitsToDie(30, 35) && hitsToDie(30, 35) < hitsToDie(30, 30) && hitsToDie(30, 30) < hitsToDie(30, 25));
-  // Le gain contre plus faible que soi est plafonné : +30 % au plus.
+  // Le gain contre plus faible que soi est plafonné : ×3 à 10 niveaux d'écart et au-delà.
   assert.equal(dealt(1).damage, dealt(20).damage);
+  // Table de l'écart de niveau (LEVEL_GAP) : paliers exacts, dégâts infligés et reçus.
+  const table = [[-10, 3, 0.05], [-5, 1.75, 0.4], [-3, 1.3, 0.7], [0, 1, 1], [2, 0.8, 1.25], [3, 0.6, 1.5], [5, 0.25, 2.5], [7, 0.05, 4], [10, 0, 6]];
+  for (const [gap, out, inc] of table) {
+    assert.ok(Math.abs(S.levelGapFactor(30, 30 + gap) - out) < 1e-9, 'infligés à ' + gap);
+    assert.ok(Math.abs(S.incomingGapFactor(30 + gap, 30) - inc) < 1e-9, 'reçus à ' + gap);
+  }
+  assert.equal(S.levelGapFactor(30, 50), 0);assert.equal(S.incomingGapFactor(50, 30), 6);
+  // Un héros de niveau 60 écrase la première zone : un monstre de niveau 10 tombe en deux coups au plus et lui fait
+  // à peine une égratignure (plus de 100 coups pour l'abattre).
+  const h60 = hero(60), blow = C.resolveOutgoing(C.heroPower(h60.attack), h60, { level: 10 }, calm).damage;
+  assert.ok(S.mobHealth(10) / blow <= 2, 'niveau 10 contre niveau 60 : ' + (S.mobHealth(10) / blow).toFixed(1) + ' coups');
+  assert.ok(hitsToDie(60, 10) > 100, 'niveau 60 contre niveau 10 : ' + hitsToDie(60, 10).toFixed(0) + ' coups');
 });
 
 // ---------------------------------------------------------------- Équipements (phase 2)
